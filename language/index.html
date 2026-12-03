@@ -1,1 +1,1688 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Mime Jr.'s Language Passport — Pokémon Kids World</title>
+  <style>
+    /* ================= TRAVEL PASSPORT DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #fef3c7 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --surface-soft: #f8fafc;
+      --passport-bg: #1e3a8a;
+      --passport-page: #fffbeb;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --pink: #ec4899;
+      --pink-dark: #be185d;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --passport-bg: #0f172a;
+      --passport-page: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= LANGUAGE & PARTNER BAR ================= */
+    .setup-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setup-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 9px 15px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 4px 0 #1e3a8a;
+      transform: translateY(-1px);
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--pink);
+      background: rgba(236, 72, 153, 0.15);
+      transform: scale(1.04);
+    }
+
+    /* ================= 3 MAIN MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-flash {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 5px 0 #1e3a8a;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #ffffff;
+      border-color: #6d28d9;
+      box-shadow: 0 5px 0 #4c1d95;
+    }
+
+    .mode-tab.active-stamp {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 5px 0 #9a3412;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .travel-banner {
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #ec4899 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-teal   { background: linear-gradient(135deg, #14b8a6, #0d9488); box-shadow: 0 4px 0 #0f766e; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-gold   { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-pink   { background: linear-gradient(135deg, #ec4899, #db2777); box-shadow: 0 4px 0 #9d174d; }
+    .btn-gray   { background: #64748b; box-shadow: 0 4px 0 #475569; }
+
+    /* ================= MODE 1: FLASHCARDS & PHRASEBOOK ================= */
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cat-btn, .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #ffffff;
+      border-color: #6d28d9;
+      box-shadow: 0 3px 0 #4c1d95;
+    }
+
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .flash-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .flash-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.14);
+    }
+
+    .flash-card.practiced {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .fc-emoji {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    .fc-foreign {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+
+    body.night .fc-foreign {
+      color: #38bdf8;
+    }
+
+    .fc-pron {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .fc-en {
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .fc-example {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.35;
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 7px 9px;
+      width: 100%;
+    }
+
+    .fc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+      width: 100%;
+    }
+
+    .mini-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .mini-btn.prac-done {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    /* ================= MODE 2: LISTENING & WORD QUIZ ================= */
+    .quiz-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .quiz-prompt-big {
+      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .quiz-sub {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 580px;
+    }
+
+    @media (max-width: 540px) {
+      .quiz-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-opt {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 12px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 rgba(148, 163, 184, 0.35);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .quiz-opt.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .feedback-banner {
+      min-height: 28px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    /* ================= MODE 3: TRAVEL STAMP CHALLENGE & PASSPORT BOOK ================= */
+    .passport-book {
+      background: var(--passport-bg);
+      border: 4px solid #f59e0b;
+      border-radius: 24px;
+      padding: 16px;
+      color: #fef3c7;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .passport-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px dashed rgba(254, 243, 199, 0.35);
+      padding-bottom: 8px;
+    }
+
+    .passport-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #fde047;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .stamps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stamp-slot {
+      background: var(--passport-page);
+      color: var(--text-main);
+      border: 3px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      opacity: 0.55;
+      filter: grayscale(0.85);
+      transition: all 0.3s ease;
+    }
+
+    .stamp-slot.unlocked {
+      opacity: 1;
+      filter: none;
+      border-style: solid;
+      border-color: #f59e0b;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+    }
+
+    .stamp-svg {
+      width: 92px;
+      height: 92px;
+      display: block;
+    }
+
+    .stamp-label {
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .mission-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.92rem;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      width: 100%;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🌍</div>
+        <div>
+          <h1>Mime Jr.'s Language Passport</h1>
+          <p>Speak Spanish, French &amp; Japanese and collect Passport Stamps!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        <span class="stat-pill">🛂 Stamps: <span id="stampsVal">0</span> / 3</span>
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Language & Travel Partner Selector -->
+    <section class="setup-card">
+      <div class="setup-row">
+        <div class="lang-pills" role="group" aria-label="Choose Language">
+          <button id="lang-es" class="lang-btn active" type="button">🇪🇸 Spanish</button>
+          <button id="lang-fr" class="lang-btn" type="button">🇫🇷 French</button>
+          <button id="lang-ja" class="lang-btn" type="button">🇯🇵 Japanese</button>
+        </div>
+        <div id="partnerList" class="partner-list">
+          <span class="partner-label">✈️ Travel Buddy:</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Passport Modes">
+      <button id="tab-flash" class="mode-tab active-flash" type="button">📖 Flashcards &amp; Phrasebook</button>
+      <button id="tab-quiz" class="mode-tab" type="button">🎧 Listening &amp; Word Quiz</button>
+      <button id="tab-stamp" class="mode-tab" type="button">🛂 Travel Stamp Challenge</button>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Travel Banner -->
+      <div class="travel-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Travel Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🇪🇸 Spain • Flashcards &amp; Phrasebook</div>
+            <p id="bannerPrompt" class="banner-prompt">Tap any card to hear how it sounds, or tap 🐢 Slow to practice carefully!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MODE 1: FLASHCARDS & PHRASEBOOK ================= -->
+      <section id="panel-flash" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="cat-pills">
+          <button class="cat-btn active" data-cat="greetings" type="button">👋 Greetings</button>
+          <button class="cat-btn" data-cat="numbers" type="button">🔢 Numbers</button>
+          <button class="cat-btn" data-cat="colors" type="button">🎨 Colors &amp; Nature</button>
+          <button class="cat-btn" data-cat="food" type="button">🍎 Food &amp; Animals</button>
+        </div>
+        <div id="flashGrid" class="flash-grid"></div>
+      </section>
+
+      <!-- ================= MODE 2: LISTENING & WORD QUIZ ================= -->
+      <section id="panel-quiz" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="cat-pills">
+          <button id="qlvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="qlvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="qlvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+
+        <div class="quiz-stage">
+          <div id="quizPromptBig" class="quiz-prompt-big">Listen &amp; Match!</div>
+          <div id="quizSub" class="quiz-sub">Tap 🔊 Hear Word to listen again!</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizSpeakBtn" class="big-btn btn-blue" type="button">🔊 Hear Word</button>
+            <button id="quizSlowBtn" class="big-btn btn-teal" type="button">🐢 Slow</button>
+          </div>
+          <div id="quizOpts" class="quiz-opts"></div>
+          <div id="quizFeedback" class="feedback-banner"></div>
+          <button id="quizNextBtn" class="big-btn btn-green hidden" type="button">🚀 Next Question</button>
+        </div>
+      </section>
+
+      <!-- ================= MODE 3: TRAVEL STAMP CHALLENGE ================= -->
+      <section id="panel-stamp" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Visual Passport Book -->
+        <div class="passport-book">
+          <div class="passport-header">
+            <h3>🛂 Official Pokémon Travel Passport</h3>
+            <span style="font-size:0.84rem; font-weight:800;">Score 4/5 in each country to earn its stamp!</span>
+          </div>
+          <div id="stampsGrid" class="stamps-grid"></div>
+        </div>
+
+        <!-- 5-Question Stamp Mission -->
+        <div class="quiz-stage">
+          <div class="mission-progress">
+            <span id="stampCountryTitle">🇪🇸 Spain Passport Mission</span>
+            <span>Question <span id="stampQNum">1</span> / 5 • Score: <span id="stampScore">0</span></span>
+          </div>
+
+          <div id="stampMissionArea" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:12px;">
+            <div id="stampPrompt" class="quiz-prompt-big">Loading mission...</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="stampSpeakBtn" class="big-btn btn-blue" type="button">🔊 Hear Word</button>
+              <button id="stampSlowBtn" class="big-btn btn-teal" type="button">🐢 Slow</button>
+            </div>
+            <div id="stampOpts" class="quiz-opts"></div>
+            <div id="stampFeedback" class="feedback-banner"></div>
+            <button id="stampNextBtn" class="big-btn btn-gold hidden" type="button">Next Question →</button>
+          </div>
+
+          <div id="stampResultArea" class="hidden" style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <div id="stampResultTitle" style="font-size:1.45rem; font-weight:900;"></div>
+            <p id="stampResultDesc" style="margin:0; font-weight:800; font-size:1rem;"></p>
+            <button id="stampRetryBtn" class="big-btn btn-pink" type="button">🔄 Play Mission Again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Language Explorer Badges -->
+    <section class="badges-card">
+      <h2>🏅 Language Explorer Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      const PARTNERS = [
+        { id: 439, name: "Mime Jr." },
+        { id: 25,  name: "Pikachu" },
+        { id: 494, name: "Victini" },
+        { id: 133, name: "Eevee" },
+        { id: 175, name: "Togepi" }
+      ];
+
+      const LANG_META = {
+        es: { name: "Spanish",  country: "Spain",  flag: "🇪🇸", locale: "es-ES", stampName: "Madrid Sun" },
+        fr: { name: "French",   country: "France", flag: "🇫🇷", locale: "fr-FR", stampName: "Paris Tower" },
+        ja: { name: "Japanese", country: "Japan",  flag: "🇯🇵", locale: "ja-JP", stampName: "Tokyo Sakura" }
+      };
+
+      // ================= 96 VOCABULARY WORDS (32 PER LANGUAGE × 3 LANGUAGES) =================
+      const VOCAB = {
+        es: {
+          greetings: [
+            { emoji: "👋", en: "Hello",        word: "Hola",          pron: "OH-lah",          example: "Pikachu waves and says Hola!" },
+            { emoji: "🙋", en: "Goodbye",      word: "Adiós",         pron: "ah-DYOHS",        example: "Eevee waves Adiós after playing!" },
+            { emoji: "🙏", en: "Please",       word: "Por favor",     pron: "por fah-VOR",     example: "Mime Jr. asks politely: Por favor!" },
+            { emoji: "💖", en: "Thank you",    word: "Gracias",       pron: "GRAH-syahs",      example: "Togepi says Gracias for the berry!" },
+            { emoji: "✅", en: "Yes",          word: "Sí",            pron: "SEE",             example: "Victini nods and cheers Sí!" },
+            { emoji: "❌", en: "No",           word: "No",            pron: "NOH",             example: "Snorlax says No to waking up early!" },
+            { emoji: "🌅", en: "Good morning", word: "Buenos días",   pron: "BWEH-nohs DEE-ahs", example: "Buenos días, sunny Pokémon world!" },
+            { emoji: "🤝", en: "Friend",       word: "Amigo",         pron: "ah-MEE-goh",      example: "Pikachu is my best Amigo!" }
+          ],
+          numbers: [
+            { emoji: "1️⃣", en: "One",   word: "Uno",    pron: "OO-noh",    example: "Uno shiny Poké Ball!" },
+            { emoji: "2️⃣", en: "Two",   word: "Dos",    pron: "DOHS",      example: "Dos happy Pikachus!" },
+            { emoji: "3️⃣", en: "Three", word: "Tres",   pron: "TREHS",     example: "Tres starter Pokémon!" },
+            { emoji: "4️⃣", en: "Four",  word: "Cuatro", pron: "KWAH-troh", example: "Cuatro golden stars!" },
+            { emoji: "5️⃣", en: "Five",  word: "Cinco",  pron: "SEEN-koh",  example: "Cinco yummy berries!" },
+            { emoji: "6️⃣", en: "Six",   word: "Seis",   pron: "SAYS",      example: "Seis Pokémon on your team!" },
+            { emoji: "7️⃣", en: "Seven", word: "Siete",  pron: "SYEH-teh",  example: "Siete colors in the rainbow!" },
+            { emoji: "8️⃣", en: "Eight", word: "Ocho",   pron: "OH-choh",   example: "Ocho Gym Badges to collect!" }
+          ],
+          colors: [
+            { emoji: "🔴", en: "Red",    word: "Rojo",     pron: "ROH-hoh",     example: "Charmander's flame is Rojo!" },
+            { emoji: "🔵", en: "Blue",   word: "Azul",     pron: "ah-SOOL",     example: "Squirtle loves the Azul ocean!" },
+            { emoji: "🟡", en: "Yellow", word: "Amarillo", pron: "ah-mah-REE-yoh", example: "Pikachu is bright Amarillo!" },
+            { emoji: "🟢", en: "Green",  word: "Verde",    pron: "VEHR-deh",    example: "Bulbasaur's leaf is Verde!" },
+            { emoji: "☀️", en: "Sun",    word: "Sol",      pron: "SOHL",        example: "Solgaleo shines like the Sol!" },
+            { emoji: "🌙", en: "Moon",   word: "Luna",     pron: "LOO-nah",     example: "Clefairy dances under the Luna!" },
+            { emoji: "⭐", en: "Star",   word: "Estrella", pron: "ehs-TREH-yah", example: "Jirachi is a wishing Estrella!" },
+            { emoji: "💧", en: "Water",  word: "Agua",     pron: "AH-gwah",     example: "Piplup splashes in cool Agua!" }
+          ],
+          food: [
+            { emoji: "🍎", en: "Apple", word: "Manzana", pron: "mahn-SAH-nah", example: "Applin hides inside a sweet Manzana!" },
+            { emoji: "🥛", en: "Milk",  word: "Leche",   pron: "LEH-cheh",     example: "Miltank shares fresh Leche!" },
+            { emoji: "🍞", en: "Bread", word: "Pan",     pron: "PAHN",         example: "Fidough smells like warm Pan!" },
+            { emoji: "🍰", en: "Cake",  word: "Pastel",  pron: "pahs-TEHL",    example: "Alcremie decorates a berry Pastel!" },
+            { emoji: "🐱", en: "Cat",   word: "Gato",    pron: "GAH-toh",      example: "Meowth is a clever Gato!" },
+            { emoji: "🐶", en: "Dog",   word: "Perro",   pron: "PEH-rroh",     example: "Growlithe is a loyal Perro!" },
+            { emoji: "🐦", en: "Bird",  word: "Pájaro",  pron: "PAH-hah-roh",  example: "Pidgey is a speedy Pájaro!" },
+            { emoji: "🐟", en: "Fish",  word: "Pez",     pron: "PEHS",         example: "Magikarp is a splashy Pez!" }
+          ]
+        },
+        fr: {
+          greetings: [
+            { emoji: "👋", en: "Hello",        word: "Bonjour",      pron: "bohn-ZHOOR",   example: "Mime Jr. bows and says Bonjour!" },
+            { emoji: "🙋", en: "Goodbye",      word: "Au revoir",    pron: "oh ruh-VWAHR", example: "Eevee waves Au revoir!" },
+            { emoji: "🙏", en: "Please",       word: "S'il te plaît",pron: "seel tuh PLEH",example: "Togepi asks sweetly: S'il te plaît!" },
+            { emoji: "💖", en: "Thank you",    word: "Merci",        pron: "mehr-SEE",     example: "Pikachu says Merci for the snack!" },
+            { emoji: "✅", en: "Yes",          word: "Oui",          pron: "WEE",          example: "Victini cheers Oui!" },
+            { emoji: "❌", en: "No",           word: "Non",          pron: "NOHN",         example: "Psyduck shakes his head Non!" },
+            { emoji: "🌅", en: "Good morning", word: "Bon matin",    pron: "bohn mah-TAN", example: "Bon matin from sunny Paris!" },
+            { emoji: "🤝", en: "Friend",       word: "Ami",          pron: "ah-MEE",       example: "Eevee is my wonderful Ami!" }
+          ],
+          numbers: [
+            { emoji: "1️⃣", en: "One",   word: "Un",     pron: "UHN",     example: "Un bright Poké Ball!" },
+            { emoji: "2️⃣", en: "Two",   word: "Deux",   pron: "DUH",     example: "Deux bouncy Togepis!" },
+            { emoji: "3️⃣", en: "Three", word: "Trois",  pron: "TRWAH",   example: "Trois brave starters!" },
+            { emoji: "4️⃣", en: "Four",  word: "Quatre", pron: "KAH-truh",example: "Quatre glowing stars!" },
+            { emoji: "5️⃣", en: "Five",  word: "Cinq",   pron: "SANK",    example: "Cinq sweet berries!" },
+            { emoji: "6️⃣", en: "Six",   word: "Six",    pron: "SEES",    example: "Six Pokémon in a party!" },
+            { emoji: "7️⃣", en: "Seven", word: "Sept",   pron: "SEHT",    example: "Sept colors in the sky!" },
+            { emoji: "8️⃣", en: "Eight", word: "Huit",   pron: "WEET",    example: "Huit Gym Badges won!" }
+          ],
+          colors: [
+            { emoji: "🔴", en: "Red",    word: "Rouge",  pron: "ROOZH",   example: "Charizard's fire is Rouge!" },
+            { emoji: "🔵", en: "Blue",   word: "Bleu",   pron: "BLUH",    example: "Lapras swims in Bleu water!" },
+            { emoji: "🟡", en: "Yellow", word: "Jaune",  pron: "ZHOHN",   example: "Pikachu's cheeks glow Jaune!" },
+            { emoji: "🟢", en: "Green",  word: "Vert",   pron: "VEHR",    example: "Sprigatito is soft Vert!" },
+            { emoji: "☀️", en: "Sun",    word: "Soleil", pron: "soh-LAY", example: "Warm Soleil shines on the park!" },
+            { emoji: "🌙", en: "Moon",   word: "Lune",   pron: "LOON",    example: "Umbreon loves the silver Lune!" },
+            { emoji: "⭐", en: "Star",   word: "Étoile", pron: "ay-TWAHL",example: "Staryu looks like an Étoile!" },
+            { emoji: "💧", en: "Water",  word: "Eau",    pron: "OH",      example: "Squirtle plays in fresh Eau!" }
+          ],
+          food: [
+            { emoji: "🍎", en: "Apple", word: "Pomme",   pron: "POHM",      example: "Snorlax crunches a crisp Pomme!" },
+            { emoji: "🥛", en: "Milk",  word: "Lait",    pron: "LEH",       example: "A cozy glass of Moomoo Lait!" },
+            { emoji: "🍞", en: "Bread", word: "Pain",    pron: "PAN",       example: "Fresh French Pain from the bakery!" },
+            { emoji: "🍰", en: "Cake",  word: "Gâteau",  pron: "gah-TOH",   example: "Alcremie bakes a yummy Gâteau!" },
+            { emoji: "🐱", en: "Cat",   word: "Chat",    pron: "SHAH",      example: "Skitty is a playful Chat!" },
+            { emoji: "🐶", en: "Dog",   word: "Chien",   pron: "SHYAN",     example: "Yamper is a speedy Chien!" },
+            { emoji: "🐦", en: "Bird",  word: "Oiseau",  pron: "wah-ZOH",   example: "Rowlet is a round Oiseau!" },
+            { emoji: "🐟", en: "Fish",  word: "Poisson", pron: "pwah-SOHN", example: "Goldeen is a graceful Poisson!" }
+          ]
+        },
+        ja: {
+          greetings: [
+            { emoji: "👋", en: "Hello",        word: "こんにちは",   pron: "Konnichiwa (kohn-nee-chee-wah)", example: "Pikachu smiles and says Konnichiwa!" },
+            { emoji: "🙋", en: "Goodbye",      word: "さようなら",   pron: "Sayōnara (sah-yoh-nah-rah)",     example: "Mime Jr. waves Sayōnara!" },
+            { emoji: "🙏", en: "Please",       word: "おねがいします",pron: "Onegaishimasu (oh-neh-guy-shee-mahs)", example: "Eevee asks politely: Onegaishimasu!" },
+            { emoji: "💖", en: "Thank you",    word: "ありがとう",   pron: "Arigatō (ah-ree-gah-toh)",       example: "Togepi cheers Arigatō!" },
+            { emoji: "✅", en: "Yes",          word: "はい",         pron: "Hai (HIGH)",                     example: "Victini nods proudly: Hai!" },
+            { emoji: "❌", en: "No",           word: "いいえ",       pron: "Iie (ee-eh)",                    example: "Snorlax yawns and says Iie!" },
+            { emoji: "🌅", en: "Good morning", word: "おはよう",     pron: "Ohayō (oh-hah-yoh)",             example: "Ohayō from sunny Tokyo!" },
+            { emoji: "🤝", en: "Friend",       word: "ともだち",     pron: "Tomodachi (toh-moh-dah-chee)",   example: "Pikachu is my best Tomodachi!" }
+          ],
+          numbers: [
+            { emoji: "1️⃣", en: "One",   word: "いち", pron: "Ichi (ee-chee)",     example: "Ichi sparkling Poké Ball!" },
+            { emoji: "2️⃣", en: "Two",   word: "に",   pron: "Ni (nee)",           example: "Ni happy Eevees!" },
+            { emoji: "3️⃣", en: "Three", word: "さん", pron: "San (sahn)",         example: "San starter friends!" },
+            { emoji: "4️⃣", en: "Four",  word: "よん", pron: "Yon (yohn)",         example: "Yon golden stars!" },
+            { emoji: "5️⃣", en: "Five",  word: "ご",   pron: "Go (goh)",           example: "Go tasty berries!" },
+            { emoji: "6️⃣", en: "Six",   word: "ろく", pron: "Roku (roh-koo)",     example: "Roku Pokémon teammates!" },
+            { emoji: "7️⃣", en: "Seven", word: "なな", pron: "Nana (nah-nah)",     example: "Nana rainbow stripes!" },
+            { emoji: "8️⃣", en: "Eight", word: "はち", pron: "Hachi (hah-chee)",   example: "Hachi Gym Badges earned!" }
+          ],
+          colors: [
+            { emoji: "🔴", en: "Red",    word: "あか",   pron: "Aka (ah-kah)",       example: "Poké Balls have bright Aka tops!" },
+            { emoji: "🔵", en: "Blue",   word: "あお",   pron: "Ao (ah-oh)",         example: "Piplup loves the Ao sea!" },
+            { emoji: "🟡", en: "Yellow", word: "きいろ", pron: "Kiiro (kee-ee-roh)", example: "Pikachu is sunny Kiiro!" },
+            { emoji: "🟢", en: "Green",  word: "みどり", pron: "Midori (mee-doh-ree)", example: "Bulbasaur's bulb is Midori!" },
+            { emoji: "☀️", en: "Sun",    word: "たいよう",pron: "Taiyō (tie-yoh)",    example: "The warm Taiyō wakes up the forest!" },
+            { emoji: "🌙", en: "Moon",   word: "つき",   pron: "Tsuki (tsoo-kee)",   example: "Lunala flies past the Tsuki!" },
+            { emoji: "⭐", en: "Star",   word: "ほし",   pron: "Hoshi (hoh-shee)",   example: "Jirachi is a wishing Hoshi!" },
+            { emoji: "💧", en: "Water",  word: "みず",   pron: "Mizu (mee-zoo)",     example: "Squirtle splashes in Mizu!" }
+          ],
+          food: [
+            { emoji: "🍎", en: "Apple", word: "りんご",   pron: "Ringo (reen-goh)",     example: "Pikachu loves a crunchy Ringo!" },
+            { emoji: "🥛", en: "Milk",  word: "ぎゅうにゅう",pron: "Gyūnyū (gyoo-nyoo)", example: "Fresh Gyūnyū from Miltank's farm!" },
+            { emoji: "🍞", en: "Bread", word: "パン",     pron: "Pan (pahn)",           example: "Fidough smells like sweet Pan!" },
+            { emoji: "🍰", en: "Cake",  word: "ケーキ",   pron: "Kēki (keh-kee)",       example: "Alcremie makes strawberry Kēki!" },
+            { emoji: "🐱", en: "Cat",   word: "ねこ",     pron: "Neko (neh-koh)",       example: "Meowth is a lucky Neko!" },
+            { emoji: "🐶", en: "Dog",   word: "いぬ",     pron: "Inu (ee-noo)",         example: "Rockruff is a friendly Inu!" },
+            { emoji: "🐦", en: "Bird",  word: "とり",     pron: "Tori (toh-ree)",       example: "Pidgey is a flying Tori!" },
+            { emoji: "🐟", en: "Fish",  word: "さかな",   pron: "Sakana (sah-kah-nah)", example: "Magikarp is a jumping Sakana!" }
+          ]
+        }
+      };
+
+      const BADGES = [
+        { id: "first_word", icon: "✈️", name: "First Word",      desc: "Practice or answer 1st word" },
+        { id: "polyglot",   icon: "🗣️", name: "Polyglot",        desc: "Try all 3 languages" },
+        { id: "streak5",    icon: "🔥", name: "5-in-a-Row",      desc: "Reach a 5+ quiz streak" },
+        { id: "stamp_es",   icon: "🇪🇸", name: "Spanish Stamp",   desc: "Earn the Madrid Sun stamp" },
+        { id: "stamp_fr",   icon: "🇫🇷", name: "French Stamp",    desc: "Earn the Paris Tower stamp" },
+        { id: "stamp_ja",   icon: "🇯🇵", name: "Japanese Stamp",  desc: "Earn the Tokyo Sakura stamp" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 439,
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        practiced: [], // keys like "es:Hola"
+        langsTried: ["es"],
+        stamps: { es: false, fr: false, ja: false },
+        badges: {}
+      };
+
+      // Runtime State
+      let activeLang = "es";
+      let activeMode = "flash"; // "flash" | "quiz" | "stamp"
+      let activeCat = "greetings";
+      let quizLevel = "easy"; // "easy" | "med" | "hard"
+
+      let currentQuizItem = null;
+      let currentQuizType = "listen_en"; // "listen_en" | "en_to_foreign" | "listen_only"
+      let quizAnswered = false;
+
+      let stampQuestions = [];
+      let stampIdx = 0;
+      let stampScore = 0;
+      let stampAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._langUtterance = null;
+
+      // ================= AUDIO & SPEECH =================
+      function playTone(freqs, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.08;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.18));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.18));
+          });
+        } catch (e) {}
+      }
+
+      function speakWord(text, langCode, rate) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const locale = LANG_META[langCode] ? LANG_META[langCode].locale : "en-US";
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._langUtterance = u;
+            u.lang = locale;
+            u.rate = rate || 0.92;
+            u.pitch = 1.04;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function getAllWords(langCode) {
+        const cats = VOCAB[langCode];
+        return [].concat(cats.greetings, cats.numbers, cats.colors, cats.food);
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_language_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_language_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.practiced)) stats.practiced = [];
+              if (!Array.isArray(stats.langsTried)) stats.langsTried = ["es"];
+              if (!stats.stamps || typeof stats.stamps !== "object") stats.stamps = { es: false, fr: false, ja: false };
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.practiced.length >= 1 || stats.stars >= 5) stats.badges.first_word = true;
+        if (stats.langsTried.length >= 3) stats.badges.polyglot = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.stamps.es) stats.badges.stamp_es = true;
+        if (stats.stamps.fr) stats.badges.stamp_fr = true;
+        if (stats.stamps.ja) stats.badges.stamp_ja = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        const stampCount = ["es", "fr", "ja"].filter(function (k) { return stats.stamps[k]; }).length;
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("stampsVal").textContent = stampCount;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span class="partner-label">✈️ Travel Buddy:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playTone([587.33], "triangle", 0.1);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= MODE 1: FLASHCARDS =================
+      function renderFlashcards() {
+        const grid = document.getElementById("flashGrid");
+        grid.innerHTML = "";
+        const words = VOCAB[activeLang][activeCat];
+
+        words.forEach(function (item) {
+          const pracKey = activeLang + ":" + item.en;
+          const isPracticed = stats.practiced.indexOf(pracKey) !== -1;
+
+          const card = document.createElement("div");
+          card.className = "flash-card" + (isPracticed ? " practiced" : "");
+
+          card.innerHTML =
+            '<div class="fc-emoji">' + item.emoji + '</div>' +
+            '<div class="fc-foreign">' + item.word + '</div>' +
+            '<div class="fc-pron">' + item.pron + '</div>' +
+            '<div class="fc-en">' + item.en + '</div>' +
+            '<div class="fc-example">' + item.example + '</div>';
+
+          const actRow = document.createElement("div");
+          actRow.className = "fc-actions";
+
+          const speakBtn = document.createElement("button");
+          speakBtn.type = "button";
+          speakBtn.className = "mini-btn";
+          speakBtn.textContent = "🔊 Speak";
+          speakBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            speakWord(item.word, activeLang, 0.95);
+          });
+
+          const slowBtn = document.createElement("button");
+          slowBtn.type = "button";
+          slowBtn.className = "mini-btn";
+          slowBtn.textContent = "🐢 Slow";
+          slowBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            speakWord(item.word, activeLang, 0.65);
+          });
+
+          const pracBtn = document.createElement("button");
+          pracBtn.type = "button";
+          pracBtn.className = "mini-btn" + (isPracticed ? " prac-done" : "");
+          pracBtn.textContent = isPracticed ? "✅ Practiced" : "⭐ Practiced!";
+          pracBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (stats.practiced.indexOf(pracKey) === -1) {
+              stats.practiced.push(pracKey);
+              stats.stars += 5;
+              playTone([523.25, 659.25, 783.99], "triangle", 0.16);
+              saveStats();
+              renderStatsAndBadges();
+              renderFlashcards();
+            } else {
+              speakWord(item.word, activeLang, 0.92);
+            }
+          });
+
+          actRow.appendChild(speakBtn);
+          actRow.appendChild(slowBtn);
+          actRow.appendChild(pracBtn);
+          card.appendChild(actRow);
+
+          card.addEventListener("click", function () {
+            speakWord(item.word, activeLang, 0.92);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      // ================= MODE 2: LISTENING & WORD QUIZ =================
+      function loadQuizQuestion(autoSpeak) {
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("quizFeedback").textContent = "";
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const all = getAllWords(activeLang);
+        const item = all[Math.floor(Math.random() * all.length)];
+        currentQuizItem = item;
+
+        const choiceCount = quizLevel === "easy" ? 3 : 4;
+        if (quizLevel === "easy") {
+          currentQuizType = "listen_en";
+        } else if (quizLevel === "med") {
+          currentQuizType = Math.random() < 0.5 ? "listen_en" : "en_to_foreign";
+        } else {
+          currentQuizType = Math.random() < 0.5 ? "listen_only" : "en_to_foreign";
+        }
+
+        const distractors = shuffle(all.filter(function (w) { return w.en !== item.en; })).slice(0, choiceCount - 1);
+        const options = shuffle([item].concat(distractors));
+
+        const promptBig = document.getElementById("quizPromptBig");
+        const subEl = document.getElementById("quizSub");
+
+        if (currentQuizType === "listen_en") {
+          promptBig.textContent = item.word;
+          subEl.textContent = "Pronunciation: " + item.pron + " — What does this mean in English?";
+        } else if (currentQuizType === "listen_only") {
+          promptBig.textContent = "🎧 Mystery Audio Word!";
+          subEl.textContent = "Listen carefully (no text hint!) and pick the matching English meaning!";
+        } else {
+          promptBig.textContent = item.emoji + " " + item.en;
+          subEl.textContent = "How do you say \"" + item.en + "\" in " + LANG_META[activeLang].name + "?";
+        }
+
+        const optsWrap = document.getElementById("quizOpts");
+        optsWrap.innerHTML = "";
+        options.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.dataset.correct = opt.en === item.en ? "1" : "0";
+
+          if (currentQuizType === "en_to_foreign") {
+            btn.textContent = opt.word;
+          } else {
+            btn.textContent = (quizLevel === "easy" ? opt.emoji + " " : "") + opt.en;
+          }
+
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            optsWrap.querySelectorAll(".quiz-opt").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (opt.en === item.en) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.style.color = "#16a34a";
+              fb.textContent = "🎉 Awesome! " + item.word + " = " + item.en + " (+10 ⭐)";
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.2);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.style.color = "#dc2626";
+              fb.textContent = "💡 Good try! " + item.word + " (" + item.pron + ") means " + item.en + ".";
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            saveStats();
+            renderStatsAndBadges();
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+          });
+          optsWrap.appendChild(btn);
+        });
+
+        if (autoSpeak && currentQuizType !== "en_to_foreign") {
+          setTimeout(function () { speakWord(item.word, activeLang, 0.92); }, 180);
+        }
+      }
+
+      // ================= MODE 3: TRAVEL STAMP CHALLENGE & PASSPORT BOOK =================
+      function buildStampSvg(langCode) {
+        if (langCode === "es") {
+          return '<svg class="stamp-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+            '<circle cx="50" cy="50" r="44" fill="#fef08a" stroke="#dc2626" stroke-width="5" stroke-dasharray="6 3"/>' +
+            '<circle cx="50" cy="46" r="18" fill="#f59e0b"/>' +
+            '<g stroke="#ea580c" stroke-width="4" stroke-linecap="round">' +
+            '<line x1="50" y1="14" x2="50" y2="23"/><line x1="50" y1="69" x2="50" y2="76"/>' +
+            '<line x1="20" y1="46" x2="28" y2="46"/><line x1="72" y1="46" x2="80" y2="46"/>' +
+            '<line x1="28" y1="24" x2="34" y2="30"/><line x1="66" y1="62" x2="72" y2="68"/>' +
+            '<line x1="72" y1="24" x2="66" y2="30"/><line x1="34" y1="62" x2="28" y2="68"/>' +
+            '</g>' +
+            '<text x="50" y="88" font-size="11" font-weight="900" fill="#991b1b" text-anchor="middle">MADRID</text>' +
+            '</svg>';
+        }
+        if (langCode === "fr") {
+          return '<svg class="stamp-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+            '<rect x="8" y="8" width="84" height="84" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="5" stroke-dasharray="6 3"/>' +
+            '<path d="M50,18 L56,52 L68,74 L58,74 L54,62 L46,62 L42,74 L32,74 L44,52 Z" fill="#1d4ed8"/>' +
+            '<line x1="39" y1="54" x2="61" y2="54" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>' +
+            '<text x="50" y="87" font-size="11" font-weight="900" fill="#1e3a8a" text-anchor="middle">PARIS</text>' +
+            '</svg>';
+        }
+        return '<svg class="stamp-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+          '<circle cx="50" cy="50" r="44" fill="#fce7f3" stroke="#db2777" stroke-width="5" stroke-dasharray="6 3"/>' +
+          '<g fill="#f472b6">' +
+          '<circle cx="50" cy="28" r="11"/><circle cx="67" cy="40" r="11"/>' +
+          '<circle cx="60" cy="60" r="11"/><circle cx="40" cy="60" r="11"/><circle cx="33" cy="40" r="11"/>' +
+          '</g>' +
+          '<circle cx="50" cy="46" r="8" fill="#facc15"/>' +
+          '<text x="50" y="88" font-size="11" font-weight="900" fill="#9d174d" text-anchor="middle">TOKYO</text>' +
+          '</svg>';
+      }
+
+      function renderPassportBook() {
+        const grid = document.getElementById("stampsGrid");
+        grid.innerHTML = "";
+        ["es", "fr", "ja"].forEach(function (code) {
+          const meta = LANG_META[code];
+          const unlocked = !!stats.stamps[code];
+          const slot = document.createElement("div");
+          slot.className = "stamp-slot" + (unlocked ? " unlocked" : "");
+          slot.innerHTML =
+            buildStampSvg(code) +
+            '<span class="stamp-label">' + meta.flag + ' ' + meta.stampName + (unlocked ? ' ✅' : ' 🔒') + '</span>';
+          grid.appendChild(slot);
+        });
+      }
+
+      function startStampMission() {
+        const all = shuffle(getAllWords(activeLang));
+        stampQuestions = all.slice(0, 5);
+        stampIdx = 0;
+        stampScore = 0;
+        stampAnswered = false;
+
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("stampMissionArea").classList.remove("hidden");
+        document.getElementById("stampResultArea").classList.add("hidden");
+        const meta = LANG_META[activeLang];
+        document.getElementById("stampCountryTitle").textContent = meta.flag + " " + meta.country + " Passport Mission";
+        renderStampQuestion();
+      }
+
+      function renderStampQuestion() {
+        stampAnswered = false;
+        document.getElementById("stampFeedback").textContent = "";
+        document.getElementById("stampNextBtn").classList.add("hidden");
+        document.getElementById("stampQNum").textContent = stampIdx + 1;
+        document.getElementById("stampScore").textContent = stampScore;
+
+        const item = stampQuestions[stampIdx];
+        const all = getAllWords(activeLang);
+        const distractors = shuffle(all.filter(function (w) { return w.en !== item.en; })).slice(0, 3);
+        const options = shuffle([item].concat(distractors));
+
+        document.getElementById("stampPrompt").textContent = item.word + " (" + item.pron + ")";
+
+        const optsWrap = document.getElementById("stampOpts");
+        optsWrap.innerHTML = "";
+        options.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = opt.emoji + " " + opt.en;
+          btn.dataset.correct = opt.en === item.en ? "1" : "0";
+          btn.addEventListener("click", function () {
+            if (stampAnswered) return;
+            stampAnswered = true;
+            optsWrap.querySelectorAll(".quiz-opt").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("stampFeedback");
+            if (opt.en === item.en) {
+              stampScore += 1;
+              document.getElementById("stampScore").textContent = stampScore;
+              fb.style.color = "#16a34a";
+              fb.textContent = "✅ Correct! " + item.word + " means " + item.en + "!";
+              playTone([523.25, 659.25, 783.99], "triangle", 0.18);
+            } else {
+              btn.classList.add("wrong");
+              fb.style.color = "#dc2626";
+              fb.textContent = "💡 Good try! " + item.word + " means " + item.en + ".";
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+
+            const nextBtn = document.getElementById("stampNextBtn");
+            nextBtn.textContent = stampIdx === 4 ? "Finish Mission →" : "Next Question →";
+            nextBtn.classList.remove("hidden");
+          });
+          optsWrap.appendChild(btn);
+        });
+      }
+
+      function finishStampMission() {
+        document.getElementById("stampMissionArea").classList.add("hidden");
+        document.getElementById("stampResultArea").classList.remove("hidden");
+
+        const meta = LANG_META[activeLang];
+        const titleEl = document.getElementById("stampResultTitle");
+        const descEl = document.getElementById("stampResultDesc");
+
+        if (stampScore >= 4) {
+          stats.stamps[activeLang] = true;
+          stats.stars += 25;
+          saveStats();
+          renderPassportBook();
+          renderStatsAndBadges();
+          document.getElementById("partnerImg").classList.add("bounce");
+          titleEl.style.color = "#16a34a";
+          titleEl.textContent = "🛂 PASSPORT STAMPED! (" + stampScore + " / 5)";
+          descEl.textContent = "Hooray! You unlocked the " + meta.flag + " " + meta.stampName + " stamp and earned +25 ⭐!";
+          playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], "triangle", 0.26);
+        } else {
+          titleEl.style.color = "#d97706";
+          titleEl.textContent = "✈️ Almost There! (" + stampScore + " / 5)";
+          descEl.textContent = "Score 4 out of 5 to stamp your passport for " + meta.country + ". Try again!";
+          playTone([392, 349.23], "triangle", 0.2);
+        }
+      }
+
+      // ================= LANGUAGE & MODE SWITCHING =================
+      function updateBanner() {
+        const meta = LANG_META[activeLang];
+        if (activeMode === "flash") {
+          document.getElementById("bannerKicker").textContent = meta.flag + " " + meta.country + " • Flashcards & Phrasebook";
+          document.getElementById("bannerPrompt").textContent = "Tap any card to hear " + meta.name + ", or tap 🐢 Slow to practice carefully!";
+        } else if (activeMode === "quiz") {
+          document.getElementById("bannerKicker").textContent = meta.flag + " " + meta.country + " • Listening & Word Quiz";
+          document.getElementById("bannerPrompt").textContent = "Match the " + meta.name + " word to earn +10 ⭐ Stars and build your streak!";
+        } else {
+          document.getElementById("bannerKicker").textContent = meta.flag + " " + meta.country + " • Travel Stamp Challenge";
+          document.getElementById("bannerPrompt").textContent = "Score 4/5 to unlock the official " + meta.stampName + " stamp in your Passport Book!";
+        }
+      }
+
+      function setLanguage(code) {
+        activeLang = code;
+        if (stats.langsTried.indexOf(code) === -1) {
+          stats.langsTried.push(code);
+          saveStats();
+          renderStatsAndBadges();
+        }
+        ["es", "fr", "ja"].forEach(function (k) {
+          document.getElementById("lang-" + k).classList.toggle("active", k === code);
+        });
+        updateBanner();
+        if (activeMode === "flash") renderFlashcards();
+        else if (activeMode === "quiz") loadQuizQuestion(true);
+        else startStampMission();
+      }
+
+      function switchMode(mode) {
+        activeMode = mode;
+        document.getElementById("panel-flash").classList.toggle("hidden", mode !== "flash");
+        document.getElementById("panel-quiz").classList.toggle("hidden", mode !== "quiz");
+        document.getElementById("panel-stamp").classList.toggle("hidden", mode !== "stamp");
+
+        document.getElementById("tab-flash").className = "mode-tab" + (mode === "flash" ? " active-flash" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (mode === "quiz" ? " active-quiz" : "");
+        document.getElementById("tab-stamp").className = "mode-tab" + (mode === "stamp" ? " active-stamp" : "");
+
+        updateBanner();
+        if (mode === "flash") renderFlashcards();
+        else if (mode === "quiz") loadQuizQuestion(true);
+        else { renderPassportBook(); startStampMission(); }
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            document.body.classList.add("night");
+            document.getElementById("nightBtn").textContent = "☀️ Day";
+          }
+        } catch (e) {}
+
+        document.getElementById("nightBtn").addEventListener("click", function () {
+          const isNight = !document.body.classList.contains("night");
+          document.body.classList.toggle("night", isNight);
+          this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+          try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+        });
+
+        ["es", "fr", "ja"].forEach(function (code) {
+          document.getElementById("lang-" + code).addEventListener("click", function () {
+            setLanguage(code);
+          });
+        });
+
+        document.getElementById("tab-flash").addEventListener("click", function () { switchMode("flash"); });
+        document.getElementById("tab-quiz").addEventListener("click", function () { switchMode("quiz"); });
+        document.getElementById("tab-stamp").addEventListener("click", function () { switchMode("stamp"); });
+
+        // Category pills
+        document.querySelectorAll(".cat-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeCat = btn.getAttribute("data-cat");
+            document.querySelectorAll(".cat-btn").forEach(function (b) {
+              b.classList.toggle("active", b === btn);
+            });
+            renderFlashcards();
+          });
+        });
+
+        // Quiz level pills & buttons
+        ["easy", "med", "hard"].forEach(function (lvl) {
+          document.getElementById("qlvl-" + lvl).addEventListener("click", function () {
+            quizLevel = lvl;
+            ["easy", "med", "hard"].forEach(function (k) {
+              document.getElementById("qlvl-" + k).classList.toggle("active", k === lvl);
+            });
+            loadQuizQuestion(true);
+          });
+        });
+
+        document.getElementById("quizSpeakBtn").addEventListener("click", function () {
+          if (currentQuizItem) speakWord(currentQuizItem.word, activeLang, 0.92);
+        });
+        document.getElementById("quizSlowBtn").addEventListener("click", function () {
+          if (currentQuizItem) speakWord(currentQuizItem.word, activeLang, 0.65);
+        });
+        document.getElementById("quizNextBtn").addEventListener("click", function () {
+          loadQuizQuestion(true);
+        });
+
+        // Stamp Challenge buttons
+        document.getElementById("stampSpeakBtn").addEventListener("click", function () {
+          if (stampQuestions[stampIdx]) speakWord(stampQuestions[stampIdx].word, activeLang, 0.92);
+        });
+        document.getElementById("stampSlowBtn").addEventListener("click", function () {
+          if (stampQuestions[stampIdx]) speakWord(stampQuestions[stampIdx].word, activeLang, 0.65);
+        });
+        document.getElementById("stampNextBtn").addEventListener("click", function () {
+          if (stampIdx < 4) {
+            stampIdx += 1;
+            renderStampQuestion();
+          } else {
+            finishStampMission();
+          }
+        });
+        document.getElementById("stampRetryBtn").addEventListener("click", startStampMission);
+
+        // Initial Render
+        renderPartners();
+        renderStatsAndBadges();
+        renderPassportBook();
+        updateBanner();
+        renderFlashcards();
+      });
+    })();
+  </script>
+</body>
+</html>
