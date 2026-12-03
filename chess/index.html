@@ -1,1 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#6d28d9" />
+  <title>Alakazam's Chess Academy — Pokémon Kids World</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #ede9fe 0%, #ddd6fe 45%, #fef3c7 100%);
+      --card-bg: #ffffff;
+      --card-border: #c4b5fd;
+      --text-main: #1e1b4b;
+      --text-muted: #4c1d95;
+      --accent: #7c3aed;
+      --accent-dark: #5b21b6;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --sq-light: #fef3c7;
+      --sq-dark: #a78bfa;
+      --sq-selected: #fde047;
+      --sq-legal: rgba(34, 197, 94, 0.55);
+      --sq-danger: rgba(239, 68, 68, 0.45);
+      --shadow: 0 12px 28px rgba(46, 16, 101, 0.16);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #2e1065 0%, #1e1b4b 55%, #0f172a 100%);
+      --card-bg: #1e293b;
+      --card-border: #4c1d95;
+      --text-main: #f8fafc;
+      --text-muted: #c4b5fd;
+      --accent: #8b5cf6;
+      --accent-dark: #6d28d9;
+      --sq-light: #fde68a;
+      --sq-dark: #7c3aed;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 40px;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Mode Tabs & Stats */
+    .controls-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mode-tab {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      border-color: #4338ca;
+      box-shadow: 0 3px 0 #3730a3;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .stat-badge {
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+
+    /* Partner Selector */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 10px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.18);
+      transform: scale(1.04);
+    }
+
+    /* Main Stage Card */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mission-banner {
+      background: linear-gradient(135deg, #6d28d9, #4338ca);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mission-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .partner-stage-img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounce 0.5s ease infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.06); }
+    }
+
+    .mission-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fde047;
+    }
+
+    .mission-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .btn-speak {
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Sub-controls (Piece Selector or Age Tier) */
+    .sub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-btn.active {
+      background: var(--gold);
+      color: #1e1b4b;
+      border-color: var(--gold-dark);
+      box-shadow: 0 3px 0 var(--gold-dark);
+    }
+
+    /* Chessboard + Side Info */
+    .board-workspace {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .board-frame {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      background: #4c1d95;
+      padding: 8px;
+      border-radius: 18px;
+      box-shadow: 0 12px 26px rgba(46, 16, 101, 0.25);
+    }
+
+    .chess-board {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .sq {
+      position: relative;
+      border: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: clamp(1.45rem, 5.2vw, 2.35rem);
+      line-height: 1;
+      user-select: none;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .sq.light { background: var(--sq-light); }
+    .sq.dark  { background: var(--sq-dark); }
+
+    .sq.selected {
+      background: var(--sq-selected) !important;
+      box-shadow: inset 0 0 0 3px #b45309;
+    }
+
+    .sq.legal::after {
+      content: "";
+      position: absolute;
+      width: 34%;
+      height: 34%;
+      border-radius: 50%;
+      background: rgba(22, 163, 74, 0.78);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.8);
+      pointer-events: none;
+    }
+
+    .sq.legal.has-target {
+      background: rgba(34, 197, 94, 0.65) !important;
+      box-shadow: inset 0 0 0 3px #15803d;
+    }
+
+    .sq.legal.has-target::after {
+      display: none;
+    }
+
+    .sq.danger {
+      background: #fca5a5 !important;
+      box-shadow: inset 0 0 0 3px #dc2626;
+    }
+
+    .sq.hint-pulse {
+      animation: hintGlow 0.7s ease-in-out infinite alternate;
+      box-shadow: inset 0 0 0 4px #f59e0b !important;
+    }
+
+    @keyframes hintGlow {
+      from { background: #fef08a; }
+      to { background: #4ade80; }
+    }
+
+    .piece-glyph {
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+    }
+
+    .piece-white {
+      color: #ffffff;
+      text-shadow: 0 0 3px #1e1b4b, 0 2px 3px rgba(0, 0, 0, 0.65);
+    }
+
+    .piece-black {
+      color: #0f172a;
+      text-shadow: 0 0 3px #ffffff;
+    }
+
+    .coord-rank {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      opacity: 0.65;
+      color: #1e1b4b;
+      pointer-events: none;
+    }
+
+    .coord-file {
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      opacity: 0.65;
+      color: #1e1b4b;
+      pointer-events: none;
+    }
+
+    /* Side Info Panel */
+    .side-panel {
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-card {
+      background: rgba(124, 58, 237, 0.08);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .rule-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .rule-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease;
+    }
+
+    .big-btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-hint {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 4px 0 #b45309;
+    }
+
+    .btn-reset {
+      background: #64748b;
+      box-shadow: 0 4px 0 #475569;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .feedback-banner {
+      min-height: 30px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      padding: 4px 2px;
+    }
+
+    /* Badges Tray */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      border: 2px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      opacity: 0.4;
+      transition: all 0.2s ease;
+    }
+
+    .badge-pill.unlocked {
+      opacity: 1;
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">♟️</div>
+        <div>
+          <h1>Alakazam's Chess Academy</h1>
+          <p>Learn every chess piece, capture PokéBalls, and master Checkmate!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Mode Tabs & Stats -->
+    <div class="controls-bar">
+      <div class="tab-group">
+        <button id="tab-dojo" class="mode-tab active" type="button">🎓 Piece Dojo</button>
+        <button id="tab-capture" class="mode-tab" type="button">🎯 PokéBall Capture</button>
+        <button id="tab-mate" class="mode-tab" type="button">👑 Mate-in-1</button>
+      </div>
+      <div class="stats-row">
+        <span class="stat-badge">⭐ Stars: <span id="scoreVal">0</span></span>
+        <span class="stat-badge">🔥 Streak: <span id="streakVal">0</span></span>
+      </div>
+    </div>
+
+    <!-- Chess Partner Bar -->
+    <div class="partner-bar">
+      <span class="partner-label">🧠 Chess Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </div>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <div class="mission-banner">
+        <div class="mission-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Chess Partner" />
+          <div>
+            <div id="missionKicker" class="mission-kicker">Piece Dojo</div>
+            <div id="missionTitle" class="mission-title">Tap any green dot to move the Rook!</div>
+          </div>
+        </div>
+        <button id="speakBtn" class="btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- Sub-controls: Piece Selector (Dojo) or Age Tiers (Capture) -->
+      <div id="dojoBar" class="sub-bar">
+        <button class="sub-btn active" data-piece="P" type="button">♟ Pawn</button>
+        <button class="sub-btn" data-piece="R" type="button">♜ Rook</button>
+        <button class="sub-btn" data-piece="N" type="button">♞ Knight</button>
+        <button class="sub-btn" data-piece="B" type="button">♝ Bishop</button>
+        <button class="sub-btn" data-piece="Q" type="button">♛ Queen</button>
+        <button class="sub-btn" data-piece="K" type="button">♚ King</button>
+      </div>
+
+      <div id="tierBar" class="sub-bar hidden">
+        <button id="tier-easy" class="sub-btn active" type="button">🌱 Ages 5–6</button>
+        <button id="tier-med" class="sub-btn" type="button">🌿 Ages 7–8</button>
+        <button id="tier-hard" class="sub-btn" type="button">🔥 Ages 9–10</button>
+      </div>
+
+      <!-- Board & Side Info -->
+      <div class="board-workspace">
+        <div class="board-frame">
+          <div id="chessBoard" class="chess-board" role="grid" aria-label="8 by 8 Chessboard"></div>
+        </div>
+
+        <div class="side-panel">
+          <div class="rule-card">
+            <h3 id="ruleHeading">♟ The Pawn</h3>
+            <p id="ruleBody">Pawns march forward 1 square at a time (or 2 squares on their very first move from rank 2)!</p>
+          </div>
+
+          <div id="feedbackBanner" class="feedback-banner"></div>
+
+          <div id="puzzleActions" class="action-row hidden">
+            <button id="hintBtn" class="big-btn btn-hint" type="button">💡 Hint</button>
+            <button id="resetBtn" class="big-btn btn-reset" type="button">🔄 Reset</button>
+            <button id="nextBtn" class="big-btn btn-next" type="button">⏭️ Next Puzzle</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Badges Tray -->
+    <section class="badges-card">
+      <h2>🏅 Chess Academy Badges</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      const PARTNERS = [
+        { id: 65,  name: "Alakazam" },
+        { id: 494, name: "Victini" },
+        { id: 25,  name: "Pikachu" },
+        { id: 150, name: "Mewtwo" },
+        { id: 625, name: "Bisharp" }
+      ];
+
+      const PIECE_GLYPHS = {
+        wP: "♙", wR: "♖", wN: "♘", wB: "♗", wQ: "♕", wK: "♔",
+        bP: "♟", bR: "♜", bN: "♞", bB: "♝", bQ: "♛", bK: "♚",
+        BALL: "🔴"
+      };
+
+      const DOJO_RULES = {
+        P: {
+          title: "♟ The Pawn",
+          start: [6, 3],
+          rule: "Pawns march straight forward 1 square at a time! From their starting row (rank 2), they can jump 2 squares forward. Tap any green dot to move!"
+        },
+        R: {
+          title: "♜ The Rook",
+          start: [4, 3],
+          rule: "Rooks zoom in straight lines—up, down, left, or right—as far as they want! They cannot jump over other pieces."
+        },
+        N: {
+          title: "♞ The Knight",
+          start: [4, 3],
+          rule: "Knights hop in an L-shape: 2 squares in one direction, then 1 square to the side! Knights are the only piece that can jump over others."
+        },
+        B: {
+          title: "♝ The Bishop",
+          start: [4, 3],
+          rule: "Bishops glide diagonally as far as they want, always staying on the exact same square color!"
+        },
+        Q: {
+          title: "♛ The Queen",
+          start: [4, 3],
+          rule: "The Queen is the most powerful piece! She can slide straight like a Rook OR diagonally like a Bishop."
+        },
+        K: {
+          title: "♚ The King",
+          start: [4, 3],
+          rule: "The King is the most important piece. He can step 1 square in any direction—keep him safe from Checkmate!"
+        }
+      };
+
+      // 15 Handcrafted PokéBall Capture Puzzles (5 per age tier)
+      const CAPTURE_PUZZLES = {
+        easy: [
+          { title: "Rook Straight Shot", desc: "Slide your Rook straight up to capture the PokéBall!", pieces: [{ type: "wR", r: 6, c: 3 }], targets: [[2, 3]], danger: [], hint: [2, 3] },
+          { title: "Queen Diagonal Dash", desc: "Glide your Queen diagonally to catch the PokéBall!", pieces: [{ type: "wQ", r: 6, c: 1 }], targets: [[2, 5]], danger: [], hint: [2, 5] },
+          { title: "King's Royal Step", desc: "Step your King 1 square to grab the PokéBall!", pieces: [{ type: "wK", r: 4, c: 4 }], targets: [[3, 5]], danger: [], hint: [3, 5] },
+          { title: "Rook Sideways Zoom", desc: "Zoom your Rook across the row to capture the PokéBall!", pieces: [{ type: "wR", r: 3, c: 1 }], targets: [[3, 7]], danger: [], hint: [3, 7] },
+          { title: "Queen Straight Strike", desc: "Slide your Queen straight down to capture the PokéBall!", pieces: [{ type: "wQ", r: 1, c: 6 }], targets: [[6, 6]], danger: [], hint: [6, 6] }
+        ],
+        med: [
+          { title: "Knight's First L-Jump", desc: "Hop your Knight in an L-shape to catch the PokéBall!", pieces: [{ type: "wN", r: 5, c: 3 }], targets: [[3, 4]], danger: [], hint: [3, 4] },
+          { title: "Bishop Long Diagonal", desc: "Slide your Bishop across the diagonal to capture the PokéBall!", pieces: [{ type: "wB", r: 7, c: 0 }], targets: [[2, 5]], danger: [], hint: [2, 5] },
+          { title: "Knight Over the Wall", desc: "Jump your Knight right over the pawns to grab the PokéBall!", pieces: [{ type: "wN", r: 6, c: 4 }, { type: "bP", r: 5, c: 4 }, { type: "bP", r: 5, c: 3 }], targets: [[4, 3]], danger: [], hint: [4, 3] },
+          { title: "Bishop Corner Snipe", desc: "Glide your Bishop diagonally up-left to catch the PokéBall!", pieces: [{ type: "wB", r: 6, c: 6 }], targets: [[1, 1]], danger: [], hint: [1, 1] },
+          { title: "Knight Sidestep Hop", desc: "Hop 2 squares right and 1 square up with your Knight!", pieces: [{ type: "wN", r: 4, c: 2 }], targets: [[3, 4]], danger: [], hint: [3, 4] }
+        ],
+        hard: [
+          { title: "Safe Capture (Avoid Red!)", desc: "Capture the SAFE PokéBall! Don't land on the red danger square.", pieces: [{ type: "wR", r: 5, c: 3 }], targets: [[1, 3]], danger: [[5, 6]], hint: [1, 3] },
+          { title: "2-Move Rook Capture", desc: "Move your Rook in 2 steps to capture the PokéBall!", pieces: [{ type: "wR", r: 6, c: 1 }], targets: [[2, 6]], danger: [[2, 1]], hint: [6, 6] },
+          { title: "2-Move Knight Hop", desc: "Use 2 Knight L-jumps to reach the PokéBall!", pieces: [{ type: "wN", r: 6, c: 1 }], targets: [[2, 3]], danger: [], hint: [4, 2] },
+          { title: "Queen Safe Lane", desc: "Dodge the red danger squares and capture the PokéBall!", pieces: [{ type: "wQ", r: 5, c: 2 }], targets: [[2, 5]], danger: [[5, 5], [2, 2]], hint: [2, 5] },
+          { title: "2-Move Bishop Bounce", desc: "Slide your Bishop in 2 diagonal moves to catch the PokéBall!", pieces: [{ type: "wB", r: 7, c: 2 }], targets: [[3, 2]], danger: [], hint: [5, 4] }
+        ]
+      };
+
+      // 8 Handcrafted, Verified Mate-in-1 Puzzles
+      const MATE_PUZZLES = [
+        {
+          title: "Back-Rank Rook Mate",
+          desc: "The Black King is trapped behind its own pawns! Slide your Rook to rank 8 for Checkmate!",
+          pieces: [
+            { type: "bK", r: 0, c: 6 }, { type: "bP", r: 1, c: 5 }, { type: "bP", r: 1, c: 6 }, { type: "bP", r: 1, c: 7 },
+            { type: "wR", r: 7, c: 3 }, { type: "wK", r: 7, c: 6 }
+          ],
+          winMove: { from: [7, 3], to: [0, 3] }
+        },
+        {
+          title: "Queen Kiss-of-Death",
+          desc: "Your King protects e7! Move your Queen right in front of the Black King for Checkmate!",
+          pieces: [
+            { type: "bK", r: 0, c: 4 },
+            { type: "wK", r: 2, c: 4 }, { type: "wQ", r: 4, c: 7 }
+          ],
+          winMove: { from: [4, 7], to: [1, 4] }
+        },
+        {
+          title: "Double-Rook Ladder Mate",
+          desc: "Your a7 Rook guards rank 7. Slide your b6 Rook to rank 8 to trap the Black King!",
+          pieces: [
+            { type: "bK", r: 0, c: 4 },
+            { type: "wR", r: 1, c: 0 }, { type: "wR", r: 2, c: 1 }, { type: "wK", r: 7, c: 4 }
+          ],
+          winMove: { from: [2, 1], to: [0, 1] }
+        },
+        {
+          title: "Queen & Bishop Team Mate",
+          desc: "Your Bishop on d4 protects g7! Slide your Queen to g7 for Checkmate!",
+          pieces: [
+            { type: "bK", r: 0, c: 7 },
+            { type: "wB", r: 4, c: 3 }, { type: "wQ", r: 5, c: 6 }, { type: "wK", r: 7, c: 4 }
+          ],
+          winMove: { from: [5, 6], to: [1, 6] }
+        },
+        {
+          title: "King & Rook Box Mate",
+          desc: "Your King blocks all escape squares on rank 7! Slide your Rook to a8 for Checkmate!",
+          pieces: [
+            { type: "bK", r: 0, c: 4 },
+            { type: "wK", r: 2, c: 4 }, { type: "wR", r: 7, c: 0 }
+          ],
+          winMove: { from: [7, 0], to: [0, 0] }
+        },
+        {
+          title: "Queen & Knight Support Mate",
+          desc: "Your Knight on f6 protects h7! Move your Queen to h7 for Checkmate!",
+          pieces: [
+            { type: "bK", r: 0, c: 7 },
+            { type: "wN", r: 2, c: 5 }, { type: "wQ", r: 4, c: 7 }, { type: "wK", r: 7, c: 4 }
+          ],
+          winMove: { from: [4, 7], to: [1, 7] }
+        },
+        {
+          title: "Queen Back-Rank Mate",
+          desc: "The Black King is boxed in by its pawns on b8! Slide your Queen to f8 for Checkmate!",
+          pieces: [
+            { type: "bK", r: 0, c: 1 }, { type: "bP", r: 1, c: 0 }, { type: "bP", r: 1, c: 1 }, { type: "bP", r: 1, c: 2 },
+            { type: "wQ", r: 5, c: 5 }, { type: "wK", r: 7, c: 6 }
+          ],
+          winMove: { from: [5, 5], to: [0, 5] }
+        },
+        {
+          title: "Rook Corridor Checkmate",
+          desc: "Slide your Rook all the way up to d8 to deliver a classic Back-Rank Checkmate!",
+          pieces: [
+            { type: "bK", r: 0, c: 7 }, { type: "bP", r: 1, c: 7 }, { type: "bP", r: 1, c: 6 },
+            { type: "wR", r: 6, c: 3 }, { type: "wK", r: 7, c: 4 }
+          ],
+          winMove: { from: [6, 3], to: [0, 3] }
+        }
+      ];
+
+      const BADGES = [
+        { id: "pawn",   label: "♟ Pawn Starter",        check: function (s) { return s.dojoMoves >= 1 || s.solved >= 1; } },
+        { id: "knight", label: "♞ Knight Jumper",       check: function (s) { return s.knightUsed || s.captures >= 2; } },
+        { id: "rook",   label: "♜ Rook Crusher (3)",    check: function (s) { return s.captures >= 3; } },
+        { id: "cap",    label: "🎯 Capture Pro (8)",    check: function (s) { return s.captures >= 8; } },
+        { id: "mate",   label: "👑 Checkmate Hero (3)", check: function (s) { return s.mates >= 3; } },
+        { id: "grand",  label: "🏆 Alakazam Grandmaster", check: function (s) { return s.score >= 100; } }
+      ];
+
+      // App State
+      let mode = "dojo"; // "dojo" | "capture" | "mate"
+      let dojoPiece = "P";
+      let captureTier = "easy";
+      let captureIdx = 0;
+      let mateIdx = 0;
+      let partner = PARTNERS[0];
+
+      let boardPieces = []; // [{ type, r, c }]
+      let targets = [];     // [[r, c]]
+      let dangers = [];     // [[r, c]]
+      let selectedSq = null; // [r, c]
+      let legalMoves = [];  // [[r, c]]
+      let hintSq = null;    // [r, c]
+      let puzzleSolved = false;
+      let currentSpeakText = "";
+
+      let stats = { score: 0, streak: 0, bestStreak: 0, solved: 0, captures: 0, mates: 0, dojoMoves: 0, knightUsed: false };
+      let audioCtx = null;
+      let speechTimer = null;
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      function playTone(freqs, dur, type) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * 0.085);
+            gain.gain.setValueAtTime(0.11, audioCtx.currentTime + i * 0.085);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.085 + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + i * 0.085);
+            osc.stop(audioCtx.currentTime + i * 0.085 + dur);
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._chessUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function pieceAt(r, c) {
+        return boardPieces.find(function (p) { return p.r === r && p.c === c; }) || null;
+      }
+
+      function hasCoord(list, r, c) {
+        return list.some(function (x) { return x[0] === r && x[1] === c; });
+      }
+
+      function getLegalMoves(piece) {
+        const moves = [];
+        const r = piece.r, c = piece.c;
+        const kind = piece.type[1];
+        const color = piece.type[0];
+
+        function inBounds(nr, nc) { return nr >= 0 && nr < 8 && nc >= 0 && nc < 8; }
+
+        if (kind === "P") {
+          const dir = color === "w" ? -1 : 1;
+          if (inBounds(r + dir, c) && !pieceAt(r + dir, c)) {
+            moves.push([r + dir, c]);
+            if (color === "w" && r === 6 && !pieceAt(r + dir * 2, c)) {
+              moves.push([r + dir * 2, c]);
+            }
+          }
+          // Diagonal captures if target or enemy piece is there
+          [-1, 1].forEach(function (dc) {
+            const nr = r + dir, nc = c + dc;
+            if (inBounds(nr, nc)) {
+              const occ = pieceAt(nr, nc);
+              if ((occ && occ.type[0] !== color) || hasCoord(targets, nr, nc)) {
+                moves.push([nr, nc]);
+              }
+            }
+          });
+        } else if (kind === "N") {
+          const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+          jumps.forEach(function (j) {
+            const nr = r + j[0], nc = c + j[1];
+            if (inBounds(nr, nc)) {
+              const occ = pieceAt(nr, nc);
+              if (!occ || occ.type[0] !== color) moves.push([nr, nc]);
+            }
+          });
+        } else if (kind === "K") {
+          for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              if (dr === 0 && dc === 0) continue;
+              const nr = r + dr, nc = c + dc;
+              if (inBounds(nr, nc)) {
+                const occ = pieceAt(nr, nc);
+                if (!occ || occ.type[0] !== color) moves.push([nr, nc]);
+              }
+            }
+          }
+        } else {
+          const dirs = [];
+          if (kind === "R" || kind === "Q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+          if (kind === "B" || kind === "Q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+          dirs.forEach(function (d) {
+            let nr = r + d[0], nc = c + d[1];
+            while (inBounds(nr, nc)) {
+              const occ = pieceAt(nr, nc);
+              if (!occ) {
+                moves.push([nr, nc]);
+                if (hasCoord(targets, nr, nc)) break;
+              } else {
+                if (occ.type[0] !== color) moves.push([nr, nc]);
+                break;
+              }
+              nr += d[0];
+              nc += d[1];
+            }
+          });
+        }
+        return moves;
+      }
+
+      function renderBoard() {
+        const boardEl = document.getElementById("chessBoard");
+        boardEl.innerHTML = "";
+        const files = ["a","b","c","d","e","f","g","h"];
+
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const isLight = (r + c) % 2 === 0;
+            btn.className = "sq " + (isLight ? "light" : "dark");
+
+            if (selectedSq && selectedSq[0] === r && selectedSq[1] === c) {
+              btn.classList.add("selected");
+            }
+            if (hasCoord(legalMoves, r, c)) {
+              btn.classList.add("legal");
+              if (hasCoord(targets, r, c) || (pieceAt(r, c) && pieceAt(r, c).type[0] === "b")) {
+                btn.classList.add("has-target");
+              }
+            }
+            if (hasCoord(dangers, r, c)) {
+              btn.classList.add("danger");
+            }
+            if (hintSq && hintSq[0] === r && hintSq[1] === c) {
+              btn.classList.add("hint-pulse");
+            }
+
+            if (c === 0) {
+              const rk = document.createElement("span");
+              rk.className = "coord-rank";
+              rk.textContent = String(8 - r);
+              btn.appendChild(rk);
+            }
+            if (r === 7) {
+              const fl = document.createElement("span");
+              fl.className = "coord-file";
+              fl.textContent = files[c];
+              btn.appendChild(fl);
+            }
+
+            const p = pieceAt(r, c);
+            if (p) {
+              const span = document.createElement("span");
+              span.className = "piece-glyph " + (p.type[0] === "w" ? "piece-white" : "piece-black");
+              span.textContent = PIECE_GLYPHS[p.type];
+              btn.appendChild(span);
+            } else if (hasCoord(targets, r, c)) {
+              const span = document.createElement("span");
+              span.className = "piece-glyph";
+              span.textContent = PIECE_GLYPHS.BALL;
+              btn.appendChild(span);
+            }
+
+            (function (row, col) {
+              btn.addEventListener("click", function () { handleSquareTap(row, col); });
+            })(r, c);
+
+            boardEl.appendChild(btn);
+          }
+        }
+      }
+
+      function handleSquareTap(r, c) {
+        if (puzzleSolved && mode !== "dojo") return;
+
+        // If tapping a legal destination for the currently selected piece
+        if (selectedSq && hasCoord(legalMoves, r, c)) {
+          const movingPiece = pieceAt(selectedSq[0], selectedSq[1]);
+          if (!movingPiece) return;
+
+          if (mode === "dojo") {
+            movingPiece.r = r;
+            movingPiece.c = c;
+            // Reset Pawn to rank 2 if it reaches top
+            if (movingPiece.type === "wP" && r === 0) {
+              movingPiece.r = 6;
+              setFeedback("#16a34a", "👑 Your Pawn reached the end! In real chess, it can promote to a Queen!");
+            } else {
+              setFeedback("#7c3aed", "Nice move! Watch how the legal moves update.");
+            }
+            stats.dojoMoves += 1;
+            if (dojoPiece === "N") stats.knightUsed = true;
+            selectedSq = [movingPiece.r, movingPiece.c];
+            legalMoves = getLegalMoves(movingPiece);
+            playTone([523.25], 0.08);
+            saveStats();
+            renderBadges();
+            renderBoard();
+            return;
+          }
+
+          if (mode === "capture") {
+            if (hasCoord(dangers, r, c)) {
+              playTone([220, 180], 0.16, "sawtooth");
+              setFeedback("#dc2626", "⚠️ Watch out! That red square is guarded. Try a safe square!");
+              return;
+            }
+            movingPiece.r = r;
+            movingPiece.c = c;
+            hintSq = null;
+            playTone([523.25], 0.08);
+
+            if (hasCoord(targets, r, c)) {
+              targets = targets.filter(function (t) { return !(t[0] === r && t[1] === c); });
+              selectedSq = null;
+              legalMoves = [];
+              puzzleSolved = true;
+              stats.score += 10;
+              stats.solved += 1;
+              stats.captures += 1;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              if (movingPiece.type === "wN") stats.knightUsed = true;
+              updateStatsUI();
+              document.getElementById("partnerImg").classList.add("bounce");
+              setFeedback("#16a34a", "🎉 PokéBall Captured! " + partner.name + " cheers! Tap Next Puzzle.");
+              playTone([523.25, 659.25, 783.99, 1046.5], 0.22);
+              speakText("Awesome capture!");
+              saveStats();
+              renderBadges();
+            } else {
+              // 2-move puzzle intermediate step
+              selectedSq = [r, c];
+              legalMoves = getLegalMoves(movingPiece);
+              setFeedback("#2563eb", "Good first step! Now capture the PokéBall!");
+            }
+            renderBoard();
+            return;
+          }
+
+          if (mode === "mate") {
+            const puz = MATE_PUZZLES[mateIdx];
+            const isWin =
+              selectedSq[0] === puz.winMove.from[0] &&
+              selectedSq[1] === puz.winMove.from[1] &&
+              r === puz.winMove.to[0] &&
+              c === puz.winMove.to[1];
+
+            if (isWin) {
+              movingPiece.r = r;
+              movingPiece.c = c;
+              selectedSq = null;
+              legalMoves = [];
+              hintSq = null;
+              puzzleSolved = true;
+              stats.score += 20;
+              stats.solved += 1;
+              stats.mates += 1;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              updateStatsUI();
+              document.getElementById("partnerImg").classList.add("bounce");
+              setFeedback("#16a34a", "👑 CHECKMATE! The Black King has nowhere to escape! +20 Stars!");
+              playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.24);
+              speakText("Checkmate! You are a chess champion!");
+              saveStats();
+              renderBadges();
+              renderBoard();
+            } else {
+              stats.streak = 0;
+              updateStatsUI();
+              playTone([240, 190], 0.16, "sawtooth");
+              setFeedback("#dc2626", "Not quite checkmate! Tap 💡 Hint if you want to see the winning square.");
+            }
+            return;
+          }
+        }
+
+        // Otherwise, select a White piece on the tapped square
+        const tapped = pieceAt(r, c);
+        if (tapped && tapped.type[0] === "w") {
+          selectedSq = [r, c];
+          legalMoves = getLegalMoves(tapped);
+          playTone([440], 0.06);
+          renderBoard();
+        }
+      }
+
+      function setFeedback(color, text) {
+        const el = document.getElementById("feedbackBanner");
+        el.style.color = color;
+        el.textContent = text;
+      }
+
+      function loadDojo(pieceKey) {
+        dojoPiece = pieceKey;
+        puzzleSolved = false;
+        targets = [];
+        dangers = [];
+        hintSq = null;
+        document.getElementById("partnerImg").classList.remove("bounce");
+
+        const info = DOJO_RULES[pieceKey];
+        boardPieces = [{ type: "w" + pieceKey, r: info.start[0], c: info.start[1] }];
+        selectedSq = [info.start[0], info.start[1]];
+        legalMoves = getLegalMoves(boardPieces[0]);
+
+        document.getElementById("missionKicker").textContent = "🎓 Piece Dojo";
+        document.getElementById("missionTitle").textContent = "Tap any green dot to move " + info.title + "!";
+        document.getElementById("ruleHeading").textContent = info.title;
+        document.getElementById("ruleBody").textContent = info.rule;
+        currentSpeakText = info.title + ". " + info.rule;
+        setFeedback("#7c3aed", "Tap any green dot on the board to practice!");
+
+        document.querySelectorAll("#dojoBar .sub-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-piece") === pieceKey);
+        });
+        renderBoard();
+      }
+
+      function loadCapturePuzzle() {
+        puzzleSolved = false;
+        hintSq = null;
+        document.getElementById("partnerImg").classList.remove("bounce");
+
+        const list = CAPTURE_PUZZLES[captureTier];
+        const puz = list[captureIdx % list.length];
+        boardPieces = puz.pieces.map(function (p) { return { type: p.type, r: p.r, c: p.c }; });
+        targets = puz.targets.map(function (t) { return [t[0], t[1]]; });
+        dangers = puz.danger.map(function (d) { return [d[0], d[1]]; });
+
+        // Auto-select the White piece so kids immediately see legal moves
+        const wp = boardPieces.find(function (p) { return p.type[0] === "w"; });
+        selectedSq = wp ? [wp.r, wp.c] : null;
+        legalMoves = wp ? getLegalMoves(wp) : [];
+
+        document.getElementById("missionKicker").textContent = "🎯 PokéBall Capture (" + ((captureIdx % list.length) + 1) + "/" + list.length + ")";
+        document.getElementById("missionTitle").textContent = puz.title;
+        document.getElementById("ruleHeading").textContent = "🎯 Mission Goal";
+        document.getElementById("ruleBody").textContent = puz.desc;
+        currentSpeakText = puz.title + ". " + puz.desc;
+        setFeedback("#4c1d95", "Tap a highlighted square to move and catch the 🔴 PokéBall!");
+        renderBoard();
+      }
+
+      function loadMatePuzzle() {
+        puzzleSolved = false;
+        hintSq = null;
+        document.getElementById("partnerImg").classList.remove("bounce");
+
+        const puz = MATE_PUZZLES[mateIdx % MATE_PUZZLES.length];
+        boardPieces = puz.pieces.map(function (p) { return { type: p.type, r: p.r, c: p.c }; });
+        targets = [];
+        dangers = [];
+        selectedSq = null;
+        legalMoves = [];
+
+        document.getElementById("missionKicker").textContent = "👑 Mate-in-1 (" + ((mateIdx % MATE_PUZZLES.length) + 1) + "/" + MATE_PUZZLES.length + ")";
+        document.getElementById("missionTitle").textContent = puz.title;
+        document.getElementById("ruleHeading").textContent = "👑 Checkmate Challenge";
+        document.getElementById("ruleBody").textContent = puz.desc;
+        currentSpeakText = puz.title + ". " + puz.desc;
+        setFeedback("#4c1d95", "Tap your White piece, then tap the square that traps the Black King!");
+        renderBoard();
+      }
+
+      function switchMode(newMode) {
+        mode = newMode;
+        ["dojo", "capture", "mate"].forEach(function (m) {
+          document.getElementById("tab-" + m).classList.toggle("active", m === mode);
+        });
+        document.getElementById("dojoBar").classList.toggle("hidden", mode !== "dojo");
+        document.getElementById("tierBar").classList.toggle("hidden", mode !== "capture");
+        document.getElementById("puzzleActions").classList.toggle("hidden", mode === "dojo");
+
+        if (mode === "dojo") loadDojo(dojoPiece);
+        else if (mode === "capture") loadCapturePuzzle();
+        else loadMatePuzzle();
+      }
+
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === partner.id ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const span = document.createElement("span");
+          span.textContent = p.name;
+          btn.appendChild(span);
+          btn.addEventListener("click", function () {
+            partner = p;
+            setPokeImg(document.getElementById("partnerImg"), partner.id);
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), partner.id);
+      }
+
+      function renderBadges() {
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const pill = document.createElement("span");
+          pill.className = "badge-pill" + (b.check(stats) ? " unlocked" : "");
+          pill.textContent = b.label;
+          grid.appendChild(pill);
+        });
+      }
+
+      function updateStatsUI() {
+        document.getElementById("scoreVal").textContent = stats.score;
+        document.getElementById("streakVal").textContent = stats.streak;
+      }
+
+      function saveStats() {
+        try { localStorage.setItem("pkw_chess_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_chess_stats");
+          if (raw) stats = Object.assign(stats, JSON.parse(raw));
+        } catch (e) {}
+        updateStatsUI();
+      }
+
+      // Wire all controls
+      document.getElementById("tab-dojo").addEventListener("click", function () { switchMode("dojo"); });
+      document.getElementById("tab-capture").addEventListener("click", function () { switchMode("capture"); });
+      document.getElementById("tab-mate").addEventListener("click", function () { switchMode("mate"); });
+
+      document.querySelectorAll("#dojoBar .sub-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          loadDojo(btn.getAttribute("data-piece"));
+        });
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("tier-" + t).addEventListener("click", function () {
+          captureTier = t;
+          captureIdx = 0;
+          ["easy", "med", "hard"].forEach(function (k) {
+            document.getElementById("tier-" + k).classList.toggle("active", k === t);
+          });
+          loadCapturePuzzle();
+        });
+      });
+
+      document.getElementById("hintBtn").addEventListener("click", function () {
+        if (puzzleSolved) return;
+        if (mode === "capture") {
+          const puz = CAPTURE_PUZZLES[captureTier][captureIdx % CAPTURE_PUZZLES[captureTier].length];
+          hintSq = puz.hint;
+          setFeedback("#d97706", "💡 Hint: Move your piece to the glowing square!");
+          renderBoard();
+        } else if (mode === "mate") {
+          const puz = MATE_PUZZLES[mateIdx % MATE_PUZZLES.length];
+          const wp = pieceAt(puz.winMove.from[0], puz.winMove.from[1]);
+          if (wp) {
+            selectedSq = [wp.r, wp.c];
+            legalMoves = getLegalMoves(wp);
+          }
+          hintSq = puz.winMove.to;
+          setFeedback("#d97706", "💡 Hint: Move the selected piece to the glowing square for Checkmate!");
+          renderBoard();
+        }
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        if (mode === "capture") loadCapturePuzzle();
+        else if (mode === "mate") loadMatePuzzle();
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", function () {
+        if (mode === "capture") {
+          captureIdx += 1;
+          loadCapturePuzzle();
+        } else if (mode === "mate") {
+          mateIdx += 1;
+          loadMatePuzzle();
+        }
+      });
+
+      document.getElementById("speakBtn").addEventListener("click", function () {
+        speakText(currentSpeakText);
+      });
+
+      document.getElementById("nightBtn").addEventListener("click", function () {
+        const isNight = !document.body.classList.contains("night");
+        document.body.classList.toggle("night", isNight);
+        this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+        try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+      });
+
+      try {
+        if (localStorage.getItem("pkw_night") === "1") {
+          document.body.classList.add("night");
+          document.getElementById("nightBtn").textContent = "☀️ Day";
+        }
+      } catch (e) {}
+
+      loadStats();
+      renderPartners();
+      renderBadges();
+      switchMode("dojo");
+    });
+  </script>
+</body>
+</html>
