@@ -1,1 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Dialga &amp; Celebi's Time-Travel Clock Lab</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #bae6fd 0%, #c7d2fe 52%, #e0e7ff 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --gold: #f59e0b;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 36px;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .controls-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mode-btn, .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active, .lvl-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .stat-badge {
+      background: rgba(2, 132, 199, 0.12);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+
+    /* Partner Selector */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 10px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.16);
+      transform: scale(1.04);
+    }
+
+    /* Main Stage */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .mission-banner {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .mission-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .partner-stage-img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounce 0.5s ease infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    .mission-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.9;
+    }
+
+    .mission-prompt {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .btn-speak {
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Clock Workspace */
+    .clock-workspace {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      width: 100%;
+    }
+
+    .clock-wrap {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    #clockSvg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.16));
+      user-select: none;
+    }
+
+    .clock-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+      max-width: 340px;
+      flex: 1;
+    }
+
+    .digital-box {
+      background: #0f172a;
+      color: #38bdf8;
+      border: 4px solid #334155;
+      border-radius: 18px;
+      padding: 10px 24px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .digital-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .adjust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .adj-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 10px 8px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .adj-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .adj-btn:active {
+      transform: scale(0.95);
+    }
+
+    .adj-btn.hour-btn {
+      border-color: #ef4444;
+      color: #dc2626;
+    }
+
+    body.night .adj-btn.hour-btn {
+      color: #f87171;
+    }
+
+    .adj-btn.min-btn {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+
+    body.night .adj-btn.min-btn {
+      color: #60a5fa;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .choice-btn {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.5rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .choice-btn.correct {
+      background: #bbf7d0;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .choice-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px 24px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 5px 0 #15803d;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 5px 0 #1d4ed8;
+    }
+
+    .btn-hint {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 4px 0 #b45309;
+    }
+
+    .feedback-banner {
+      font-size: 1.12rem;
+      font-weight: 900;
+      min-height: 28px;
+    }
+
+    .legend-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      border: 2px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      opacity: 0.42;
+      transition: all 0.2s ease;
+    }
+
+    .badge-pill.unlocked {
+      opacity: 1;
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .clock-wrap { width: 240px; height: 240px; }
+      .mission-prompt { font-size: 1.08rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">⏰</div>
+        <div>
+          <h1>Dialga &amp; Celebi's Time-Travel Clock Lab</h1>
+          <p>Master analog clocks, digital time, and time-travel puzzles!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="pill-group">
+        <button id="mode-set" class="mode-btn active" type="button">🎯 Set the Clock</button>
+        <button id="mode-read" class="mode-btn" type="button">🔍 Read the Clock</button>
+      </div>
+      <div class="pill-group">
+        <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+        <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+        <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+      </div>
+      <div class="stats-row">
+        <span class="stat-badge">⭐ Stars: <span id="scoreVal">0</span></span>
+        <span class="stat-badge">🔥 Streak: <span id="streakVal">0</span></span>
+      </div>
+    </div>
+
+    <div class="partner-bar">
+      <span class="partner-label">⏳ Time Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </div>
+
+    <main class="stage-card">
+      <div class="mission-banner">
+        <div class="mission-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Time Partner" />
+          <div>
+            <div id="missionTitle" class="mission-title">Time-Travel Mission</div>
+            <div id="missionPrompt" class="mission-prompt">Set the clock to 3:00!</div>
+          </div>
+        </div>
+        <button id="speakBtn" class="btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <div class="clock-workspace">
+        <div class="clock-wrap">
+          <svg id="clockSvg" viewBox="0 0 260 260" aria-label="Interactive Analog Clock">
+            <circle cx="130" cy="130" r="122" fill="#0284c7" />
+            <circle cx="130" cy="130" r="113" fill="#ffffff" stroke="#e2e8f0" stroke-width="4" />
+            <g id="clockTicks"></g>
+            <g id="clockNumbers"></g>
+            <!-- Hour Hand (Red, shorter) -->
+            <line id="hourHand" x1="130" y1="130" x2="130" y2="72" stroke="#ef4444" stroke-width="9" stroke-linecap="round" />
+            <!-- Minute Hand (Blue, longer) -->
+            <line id="minHand" x1="130" y1="130" x2="130" y2="42" stroke="#2563eb" stroke-width="6" stroke-linecap="round" />
+            <circle cx="130" cy="130" r="9" fill="#0f172a" />
+            <circle cx="130" cy="130" r="4" fill="#facc15" />
+          </svg>
+        </div>
+
+        <div class="clock-side">
+          <div id="digitalWrap">
+            <div class="digital-label">Your Clock Shows</div>
+            <div id="digitalDisplay" class="digital-box">12:00</div>
+          </div>
+
+          <div id="setControls" style="width:100%; display:flex; flex-direction:column; gap:10px; align-items:center;">
+            <div class="adjust-grid">
+              <button id="btnHourMinus" class="adj-btn hour-btn" type="button">⏪ -1 Hour</button>
+              <button id="btnHourPlus" class="adj-btn hour-btn" type="button">⏩ +1 Hour</button>
+              <button id="btnMinMinus5" class="adj-btn min-btn" type="button">⏪ -5 Min</button>
+              <button id="btnMinPlus5" class="adj-btn min-btn" type="button">⏩ +5 Min</button>
+              <button id="btnMinMinus1" class="adj-btn min-btn" type="button">◀ -1 Min</button>
+              <button id="btnMinPlus1" class="adj-btn min-btn" type="button">▶ +1 Min</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="checkBtn" class="big-btn btn-check" type="button">✅ Check Time</button>
+              <button id="hintBtn" class="big-btn btn-hint" type="button">💡 Hint</button>
+            </div>
+          </div>
+
+          <div id="readControls" class="choices-grid hidden"></div>
+
+          <button id="nextBtn" class="big-btn btn-next hidden" type="button">🚀 Next Time Jump →</button>
+        </div>
+      </div>
+
+      <div id="feedbackBanner" class="feedback-banner"></div>
+
+      <div class="legend-row">
+        <span>🔴 Short Red Hand = <strong>Hour</strong></span>
+        <span>🔵 Long Blue Hand = <strong>Minute</strong></span>
+      </div>
+    </main>
+
+    <section class="badges-card">
+      <h2>🏅 Time-Traveler Badges</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      const PARTNERS = [
+        { id: 483, name: "Dialga" },
+        { id: 251, name: "Celebi" },
+        { id: 494, name: "Victini" },
+        { id: 25,  name: "Pikachu" },
+        { id: 163, name: "Hoothoot" }
+      ];
+
+      const BADGES = [
+        { id: "first", label: "⏰ First Time Jump", req: 1 },
+        { id: "five",  label: "🌟 Clock Apprentice (5)", req: 5 },
+        { id: "ten",   label: "🧭 Chronos Explorer (10)", req: 10 },
+        { id: "streak",label: "🔥 5-in-a-Row Streak", reqStreak: 5 },
+        { id: "master",label: "🏆 Dialga Time Master (20)", req: 20 }
+      ];
+
+      let mode = "set"; // "set" | "read"
+      let level = "easy"; // "easy" | "med" | "hard"
+      let partner = PARTNERS[0];
+      let userHour = 12;
+      let userMin = 0;
+      let targetHour = 3;
+      let targetMin = 0;
+      let currentPromptText = "";
+      let solved = false;
+      let score = 0;
+      let totalSolved = 0;
+      let streak = 0;
+      let bestStreak = 0;
+      let audioCtx = null;
+      let speechTimer = null;
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      function playTone(freqs, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * 0.09);
+            gain.gain.setValueAtTime(0.11, audioCtx.currentTime + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.09 + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + i * 0.09);
+            osc.stop(audioCtx.currentTime + i * 0.09 + dur);
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._clockUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.92;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function formatTime(h, m) {
+        const hh = h === 0 ? 12 : h;
+        const mm = m < 10 ? "0" + m : String(m);
+        return hh + ":" + mm;
+      }
+
+      // Draw SVG Clock Face
+      function buildClockFace() {
+        const ticksG = document.getElementById("clockTicks");
+        const numsG = document.getElementById("clockNumbers");
+        const NS = "http://www.w3.org/2000/svg";
+
+        for (let i = 0; i < 60; i++) {
+          const angle = (i * 6 - 90) * (Math.PI / 180);
+          const isHour = i % 5 === 0;
+          const r1 = isHour ? 98 : 104;
+          const r2 = 110;
+          const line = document.createElementNS(NS, "line");
+          line.setAttribute("x1", 130 + r1 * Math.cos(angle));
+          line.setAttribute("y1", 130 + r1 * Math.sin(angle));
+          line.setAttribute("x2", 130 + r2 * Math.cos(angle));
+          line.setAttribute("y2", 130 + r2 * Math.sin(angle));
+          line.setAttribute("stroke", isHour ? "#0f172a" : "#94a3b8");
+          line.setAttribute("stroke-width", isHour ? "3.5" : "1.5");
+          line.setAttribute("stroke-linecap", "round");
+          ticksG.appendChild(line);
+        }
+
+        for (let n = 1; n <= 12; n++) {
+          const angle = (n * 30 - 90) * (Math.PI / 180);
+          const r = 84;
+          const txt = document.createElementNS(NS, "text");
+          txt.setAttribute("x", 130 + r * Math.cos(angle));
+          txt.setAttribute("y", 130 + r * Math.sin(angle) + 7);
+          txt.setAttribute("text-anchor", "middle");
+          txt.setAttribute("font-size", "20");
+          txt.setAttribute("font-weight", "900");
+          txt.setAttribute("fill", "#0f172a");
+          txt.textContent = String(n);
+          numsG.appendChild(txt);
+        }
+      }
+
+      function renderClockHands(h, m) {
+        const minDeg = m * 6;
+        const hourDeg = ((h % 12) + m / 60) * 30;
+
+        const minRad = (minDeg - 90) * (Math.PI / 180);
+        const hourRad = (hourDeg - 90) * (Math.PI / 180);
+
+        const minHand = document.getElementById("minHand");
+        minHand.setAttribute("x2", 130 + 86 * Math.cos(minRad));
+        minHand.setAttribute("y2", 130 + 86 * Math.sin(minRad));
+
+        const hourHand = document.getElementById("hourHand");
+        hourHand.setAttribute("x2", 130 + 56 * Math.cos(hourRad));
+        hourHand.setAttribute("y2", 130 + 56 * Math.sin(hourRad));
+
+        document.getElementById("digitalDisplay").textContent = formatTime(h, m);
+      }
+
+      function adjustTime(deltaH, deltaM) {
+        if (solved || mode !== "set") return;
+        let total = ((userHour % 12) * 60 + userMin + deltaH * 60 + deltaM) % 720;
+        if (total < 0) total += 720;
+        userHour = Math.floor(total / 60) || 12;
+        userMin = total % 60;
+        playTone([440], 0.06);
+        renderClockHands(userHour, userMin);
+      }
+
+      function generateTarget() {
+        const h = Math.floor(Math.random() * 12) + 1;
+        let m = 0;
+        if (level === "easy") {
+          m = Math.random() < 0.5 ? 0 : 30;
+        } else if (level === "med") {
+          m = Math.floor(Math.random() * 12) * 5;
+        } else {
+          m = Math.floor(Math.random() * 60);
+        }
+        return { h: h, m: m };
+      }
+
+      function newRound(shouldSpeak) {
+        solved = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("feedbackBanner").textContent = "";
+        document.getElementById("nextBtn").classList.add("hidden");
+
+        const t = generateTarget();
+        targetHour = t.h;
+        targetMin = t.m;
+
+        const isSet = mode === "set";
+        document.getElementById("setControls").classList.toggle("hidden", !isSet);
+        document.getElementById("readControls").classList.toggle("hidden", isSet);
+        document.getElementById("digitalWrap").classList.toggle("hidden", !isSet);
+
+        if (isSet) {
+          // Reset clock to a different starting time
+          userHour = (targetHour % 12) + 1;
+          userMin = 0;
+          if (level === "hard" && Math.random() < 0.5) {
+            const addMins = [15, 20, 25, 30, 35, 45][Math.floor(Math.random() * 6)];
+            let startTotal = ((targetHour % 12) * 60 + targetMin - addMins + 720) % 720;
+            const startH = Math.floor(startTotal / 60) || 12;
+            const startM = startTotal % 60;
+            userHour = startH;
+            userMin = startM;
+            currentPromptText = "It is " + formatTime(startH, startM) + ". What time will it be in " + addMins + " minutes? Set the clock!";
+          } else {
+            currentPromptText = "Set the clock to " + formatTime(targetHour, targetMin) + "!";
+          }
+          document.getElementById("missionTitle").textContent = "🎯 Set the Clock";
+          document.getElementById("missionPrompt").textContent = currentPromptText;
+          renderClockHands(userHour, userMin);
+        } else {
+          currentPromptText = "Look at the analog clock! What time does it show?";
+          document.getElementById("missionTitle").textContent = "🔍 Read the Clock";
+          document.getElementById("missionPrompt").textContent = currentPromptText;
+          renderClockHands(targetHour, targetMin);
+          buildReadChoices();
+        }
+
+        if (shouldSpeak) speakText(currentPromptText);
+      }
+
+      function buildReadChoices() {
+        const correctStr = formatTime(targetHour, targetMin);
+        const set = new Set([correctStr]);
+        while (set.size < 4) {
+          const fake = generateTarget();
+          set.add(formatTime(fake.h, fake.m));
+        }
+        const arr = Array.from(set).sort(function () { return Math.random() - 0.5; });
+        const grid = document.getElementById("readControls");
+        grid.innerHTML = "";
+        arr.forEach(function (val) {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.type = "button";
+          btn.textContent = val;
+          btn.addEventListener("click", function () {
+            if (solved) return;
+            if (val === correctStr) {
+              btn.classList.add("correct");
+              handleWin();
+            } else {
+              btn.classList.add("wrong");
+              btn.disabled = true;
+              streak = 0;
+              document.getElementById("streakVal").textContent = streak;
+              document.getElementById("feedbackBanner").style.color = "#ef4444";
+              document.getElementById("feedbackBanner").textContent = "Not quite! Check the short red hour hand and long blue minute hand.";
+              playTone([260, 200], 0.16);
+            }
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function checkSetAnswer() {
+        if (solved) return;
+        if (userHour === targetHour && userMin === targetMin) {
+          handleWin();
+        } else {
+          streak = 0;
+          document.getElementById("streakVal").textContent = streak;
+          document.getElementById("feedbackBanner").style.color = "#ef4444";
+          document.getElementById("feedbackBanner").textContent =
+            "Your clock shows " + formatTime(userHour, userMin) + ". Keep adjusting to match " + formatTime(targetHour, targetMin) + "!";
+          playTone([260, 200], 0.16);
+        }
+      }
+
+      function handleWin() {
+        solved = true;
+        score += 10;
+        totalSolved += 1;
+        streak += 1;
+        if (streak > bestStreak) bestStreak = streak;
+        document.getElementById("scoreVal").textContent = score;
+        document.getElementById("streakVal").textContent = streak;
+        document.getElementById("partnerImg").classList.add("bounce");
+        document.getElementById("feedbackBanner").style.color = "#16a34a";
+        document.getElementById("feedbackBanner").textContent =
+          "🎉 Time Jump Success! " + partner.name + " cheers for " + formatTime(targetHour, targetMin) + "!";
+        document.getElementById("nextBtn").classList.remove("hidden");
+        playTone([523.25, 659.25, 783.99, 1046.5], 0.22);
+        speakText("Awesome! The time is " + formatTime(targetHour, targetMin) + "!");
+        saveProgress();
+        renderBadges();
+      }
+
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === partner.id ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const span = document.createElement("span");
+          span.textContent = p.name;
+          btn.appendChild(span);
+          btn.addEventListener("click", function () {
+            partner = p;
+            setPokeImg(document.getElementById("partnerImg"), partner.id);
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), partner.id);
+      }
+
+      function renderBadges() {
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = (b.req && totalSolved >= b.req) || (b.reqStreak && bestStreak >= b.reqStreak);
+          const pill = document.createElement("span");
+          pill.className = "badge-pill" + (unlocked ? " unlocked" : "");
+          pill.textContent = b.label;
+          grid.appendChild(pill);
+        });
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem("pkw_clock_stats", JSON.stringify({
+            score: score,
+            totalSolved: totalSolved,
+            bestStreak: bestStreak
+          }));
+        } catch (e) {}
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem("pkw_clock_stats");
+          if (raw) {
+            const d = JSON.parse(raw);
+            score = d.score || 0;
+            totalSolved = d.totalSolved || 0;
+            bestStreak = d.bestStreak || 0;
+            document.getElementById("scoreVal").textContent = score;
+          }
+        } catch (e) {}
+      }
+
+      // Wire buttons
+      document.getElementById("mode-set").addEventListener("click", function () {
+        mode = "set";
+        this.classList.add("active");
+        document.getElementById("mode-read").classList.remove("active");
+        newRound(true);
+      });
+
+      document.getElementById("mode-read").addEventListener("click", function () {
+        mode = "read";
+        this.classList.add("active");
+        document.getElementById("mode-set").classList.remove("active");
+        newRound(true);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () {
+          level = lvl;
+          ["easy", "med", "hard"].forEach(function (k) {
+            document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+          });
+          newRound(true);
+        });
+      });
+
+      document.getElementById("btnHourMinus").addEventListener("click", function () { adjustTime(-1, 0); });
+      document.getElementById("btnHourPlus").addEventListener("click", function () { adjustTime(1, 0); });
+      document.getElementById("btnMinMinus5").addEventListener("click", function () { adjustTime(0, -5); });
+      document.getElementById("btnMinPlus5").addEventListener("click", function () { adjustTime(0, 5); });
+      document.getElementById("btnMinMinus1").addEventListener("click", function () { adjustTime(0, -1); });
+      document.getElementById("btnMinPlus1").addEventListener("click", function () { adjustTime(0, 1); });
+
+      document.getElementById("checkBtn").addEventListener("click", checkSetAnswer);
+      document.getElementById("nextBtn").addEventListener("click", function () { newRound(true); });
+      document.getElementById("speakBtn").addEventListener("click", function () { speakText(currentPromptText); });
+
+      document.getElementById("hintBtn").addEventListener("click", function () {
+        if (solved || mode !== "set") return;
+        const hintMsg = "Hint: Point the short red hand to " + targetHour + " and the long blue hand to " + targetMin + " minutes!";
+        document.getElementById("feedbackBanner").style.color = "#d97706";
+        document.getElementById("feedbackBanner").textContent = "💡 " + hintMsg;
+        speakText(hintMsg);
+      });
+
+      document.getElementById("nightBtn").addEventListener("click", function () {
+        const isNight = !document.body.classList.contains("night");
+        document.body.classList.toggle("night", isNight);
+        this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      });
+
+      buildClockFace();
+      loadProgress();
+      renderPartners();
+      renderBadges();
+      newRound(false);
+    });
+  </script>
+</body>
+</html>
 
