@@ -1,1 +1,843 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#3b82f6" />
+  <title>Pokémon Kids World — 22 Fun Pokémon Learning Adventures</title>
+  <style>
+    /* ================= DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #38bdf8 0%, #3b82f6 42%, #6366f1 100%);
+      --card-bg: #ffffff;
+      --card-border: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --hero-text: #ffffff;
+      --pill-bg: rgba(255, 255, 255, 0.22);
+      --pill-border: rgba(255, 255, 255, 0.48);
+      --filter-bg: rgba(255, 255, 255, 0.2);
+      --filter-active-bg: #fef08a;
+      --filter-active-text: #0f172a;
+      --input-bg: rgba(255, 255, 255, 0.95);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+      --radius: 26px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --hero-text: #fef9c3;
+      --pill-bg: rgba(30, 41, 59, 0.78);
+      --pill-border: rgba(129, 140, 248, 0.5);
+      --filter-bg: rgba(30, 41, 59, 0.72);
+      --filter-active-bg: #fde047;
+      --filter-active-text: #0f172a;
+      --input-bg: #1e293b;
+      --shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 14px 52px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* ================= BACKGROUND LAYERS ================= */
+    .sky-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background-image:
+        radial-gradient(2px 2px at 10% 15%, #fef08a, transparent),
+        radial-gradient(2px 2px at 26% 8%, #ffffff, transparent),
+        radial-gradient(3px 3px at 54% 14%, #fde047, transparent),
+        radial-gradient(2px 2px at 82% 18%, #ffffff, transparent),
+        radial-gradient(2px 2px at 16% 64%, #e0e7ff, transparent),
+        radial-gradient(3px 3px at 74% 68%, #fef08a, transparent),
+        radial-gradient(2px 2px at 90% 44%, #ffffff, transparent),
+        radial-gradient(2px 2px at 42% 86%, #bae6fd, transparent);
+    }
+
+    body.night .sky-stars {
+      opacity: 0.9;
+      animation: twinkle 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.68; }
+      100% { opacity: 0.98; }
+    }
+
+    .cloud {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    body.night .cloud {
+      opacity: 0;
+    }
+
+    .cloud-1 { width: 170px; height: 52px; top: 6%; left: -20px; animation: drift 24s linear infinite; }
+    .cloud-2 { width: 210px; height: 60px; top: 18%; right: -30px; animation: driftRev 28s linear infinite; }
+    .cloud-3 { width: 145px; height: 44px; bottom: 14%; left: 10%; animation: drift 26s linear infinite; }
+
+    @keyframes drift {
+      0% { transform: translateX(-30px); }
+      50% { transform: translateX(55px); }
+      100% { transform: translateX(-30px); }
+    }
+
+    @keyframes driftRev {
+      0% { transform: translateX(35px); }
+      50% { transform: translateX(-55px); }
+      100% { transform: translateX(35px); }
+    }
+
+    /* ================= MAIN SHELL ================= */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ================= TOP HERO HEADER ================= */
+    .hero-header {
+      text-align: center;
+      color: var(--hero-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 2px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--pill-bg);
+      border: 2px solid var(--pill-border);
+      color: #ffffff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2rem, 5.4vw, 3.35rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+    }
+
+    .hero-title .gold {
+      color: #fde047;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: clamp(1rem, 2.3vw, 1.2rem);
+      font-weight: 800;
+      opacity: 0.96;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .action-btn {
+      border: 2px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(6px);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .action-btn:hover,
+    .action-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.34);
+      outline: 3px solid #fde047;
+      outline-offset: 2px;
+    }
+
+    .action-btn:active {
+      transform: scale(0.95);
+    }
+
+    .action-btn.surprise-primary {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #422006;
+      border-color: #ffffff;
+      box-shadow: 0 5px 14px rgba(245, 158, 11, 0.4);
+    }
+
+    /* ================= SEARCH & CATEGORY FILTERS ================= */
+    .discovery-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-wrap {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 3px solid var(--pill-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      outline: none;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: #fde047;
+      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.35);
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      border: 2px solid var(--pill-border);
+      background: var(--filter-bg);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .filter-pill:active {
+      transform: scale(0.95);
+    }
+
+    .filter-pill.active {
+      background: var(--filter-active-bg);
+      color: var(--filter-active-text);
+      border-color: #eab308;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35);
+    }
+
+    /* ================= SURPRISE BANNER ================= */
+    .surprise-banner {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 55%, #fbbf24 100%);
+      color: #422006;
+      border: 3px solid #ffffff;
+      border-radius: 22px;
+      padding: 13px 18px;
+      box-shadow: 0 10px 26px rgba(234, 179, 8, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: bannerDrop 0.3s ease;
+    }
+
+    @keyframes bannerDrop {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .surprise-text {
+      font-weight: 900;
+      font-size: 1.06rem;
+    }
+
+    .surprise-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .surprise-go {
+      text-decoration: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.94rem;
+      padding: 9px 16px;
+      border-radius: 14px;
+      box-shadow: 0 3px 0 #15803d;
+    }
+
+    .surprise-close {
+      border: 2px solid rgba(66, 32, 6, 0.25);
+      background: rgba(255, 255, 255, 0.65);
+      color: #422006;
+      font-weight: 900;
+      font-size: 0.86rem;
+      padding: 7px 11px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* ================= RESPONSIVE 1 / 2 / 3 COLUMN GRID ================= */
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .games-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 4px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .game-card:hover,
+    .game-card:focus-visible {
+      transform: translateY(-7px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+      border-color: #fde047;
+      outline: none;
+    }
+
+    .game-card:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    .game-card.surprise-highlight {
+      border-color: #fde047;
+      animation: goldenPulse 0.85s ease-in-out 3;
+    }
+
+    @keyframes goldenPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.7), 0 18px 40px rgba(234, 179, 8, 0.55);
+        transform: scale(1.02);
+      }
+      50% {
+        box-shadow: 0 0 0 11px rgba(250, 204, 21, 0.95), 0 24px 48px rgba(234, 179, 8, 0.75);
+        transform: scale(1.045);
+      }
+    }
+
+    .card-banner {
+      position: relative;
+      padding: 36px 14px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 158px;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 11px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-emoji {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 1.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+
+    .poke-sprite {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.26));
+      transition: transform 0.25s ease;
+    }
+
+    .game-card:hover .poke-sprite {
+      transform: translateY(-6px) scale(1.08);
+    }
+
+    .card-body {
+      padding: 15px 17px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .play-btn {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 15px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.28);
+    }
+
+    .empty-state {
+      text-align: center;
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding-top: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Visual Layers -->
+  <div class="sky-stars" aria-hidden="true"></div>
+  <div class="cloud cloud-1" aria-hidden="true"></div>
+  <div class="cloud cloud-2" aria-hidden="true"></div>
+  <div class="cloud cloud-3" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- Top Hero Header -->
+    <header class="hero-header">
+      <div class="brand-pill">⭐ pokemonkidsworld.com</div>
+      <h1 class="hero-title">✨ Pokémon <span class="gold">Kids World</span> ✨</h1>
+      <p class="hero-sub">22 Fun Pokémon Learning Adventures for Ages 5–10</p>
+      <div class="hero-actions">
+        <button id="surpriseBtn" class="action-btn surprise-primary" type="button">🎲 Surprise Game</button>
+        <button id="sayHiBtn" class="action-btn" type="button">🗣️ Say Hi!</button>
+        <button id="themeBtn" class="action-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Search & Category Filter Bar -->
+    <section class="discovery-bar" aria-label="Search and filter games">
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="🔍 Search games..." aria-label="Search games" />
+      </div>
+      <nav id="filterBar" class="filter-bar" aria-label="Category filters"></nav>
+    </section>
+
+    <!-- Surprise Game Quick-Launch Banner -->
+    <div id="surpriseBanner" class="surprise-banner hidden" role="status" aria-live="polite">
+      <span id="surpriseText" class="surprise-text">🎲 Surprise Pick!</span>
+      <div class="surprise-actions">
+        <a id="surprisePlayLink" class="surprise-go" href="./math/">Play Now! ▶</a>
+        <button id="surpriseCloseBtn" class="surprise-close" type="button" aria-label="Close surprise banner">✕</button>
+      </div>
+    </div>
+
+    <!-- 22 Live Game Cards Grid -->
+    <main id="gamesGrid" class="games-grid"></main>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="empty-state hidden">
+      🔍 No games matched your search! Try another word or tap <strong>🌟 All (22)</strong>.
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Pokémon Kids World • 22 Interactive Learning Adventures
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      // Offline inline SVG Poké Ball fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      // All 22 Live Educational Pokémon Mini-Games
+      const GAMES = [
+        { title: "Math Adventure", href: "./math/", pokeId: 494, pokeName: "Victini", cat: "math", tag: "Ages 5–10 • Math", emoji: "🧮", desc: "Solve fun math puzzles and earn stars with Victini!", grad: "linear-gradient(135deg, #facc15 0%, #fb923c 55%, #ef4444 100%)", btnGrad: "linear-gradient(135deg, #f97316, #dc2626)" },
+        { title: "Story Maker", href: "./story/", pokeId: 133, pokeName: "Eevee", cat: "reading", tag: "Ages 5–10 • Reading", emoji: "📖", desc: "Create magical read-aloud Pokémon stories together!", grad: "linear-gradient(135deg, #a78bfa 0%, #6366f1 55%, #3b82f6 100%)", btnGrad: "linear-gradient(135deg, #6366f1, #2563eb)" },
+        { title: "Spelling Bee", href: "./spelling/", pokeId: 151, pokeName: "Mew", cat: "reading", tag: "Ages 5–10 • Spelling", emoji: "🔤", desc: "Listen, spell words, and catch Pokémon badges!", grad: "linear-gradient(135deg, #bef264 0%, #22c55e 55%, #15803d 100%)", btnGrad: "linear-gradient(135deg, #22c55e, #15803d)" },
+        { title: "Science Lab", href: "./science/", pokeId: 1, pokeName: "Bulbasaur", cat: "science", tag: "Ages 5–10 • Science", emoji: "🔬", desc: "Explore plants, animals, matter, and cool experiments!", grad: "linear-gradient(135deg, #67e8f9 0%, #14b8a6 55%, #0284c7 100%)", btnGrad: "linear-gradient(135deg, #14b8a6, #0284c7)" },
+        { title: "Geography Explorer", href: "./geography/", pokeId: 131, pokeName: "Lapras", cat: "science", tag: "Ages 5–10 • World", emoji: "🌍", desc: "Travel continents, oceans, flags, and world landmarks!", grad: "linear-gradient(135deg, #7dd3fc 0%, #10b981 55%, #0d9488 100%)", btnGrad: "linear-gradient(135deg, #0ea5e9, #059669)" },
+        { title: "Coding Maze", href: "./coding/", pokeId: 137, pokeName: "Porygon", cat: "math", tag: "Ages 5–10 • Logic", emoji: "🧩", desc: "Guide Pokémon through mazes using logic & code blocks!", grad: "linear-gradient(135deg, #818cf8 0%, #8b5cf6 55%, #d946ef 100%)", btnGrad: "linear-gradient(135deg, #8b5cf6, #c026d3)" },
+        { title: "Jigglypuff's Memory & Beats", href: "./memory/", pokeId: 39, pokeName: "Jigglypuff", cat: "art", tag: "Ages 5–10 • Music", emoji: "🎵", desc: "Play musical Simon-Says beats and 3D card memory match!", grad: "linear-gradient(135deg, #f9a8d4 0%, #f43f5e 55%, #9333ea 100%)", btnGrad: "linear-gradient(135deg, #ec4899, #9333ea)" },
+        { title: "Pikachu's Typing Dash", href: "./typing/", pokeId: 25, pokeName: "Pikachu", cat: "reading", tag: "Ages 5–10 • Typing", emoji: "⌨️", desc: "Race fast Pokémon by typing letters and words!", grad: "linear-gradient(135deg, #fde68a 0%, #eab308 55%, #ea580c 100%)", btnGrad: "linear-gradient(135deg, #eab308, #ea580c)" },
+        { title: "Meowth's PokéCoin & Investing", href: "./money/", pokeId: 52, pokeName: "Meowth", cat: "math", tag: "Ages 5–10 • Finance", emoji: "🪙", desc: "Learn Needs vs. Wants, Smart Jars, and the PokéMarket!", grad: "linear-gradient(135deg, #fde047 0%, #f59e0b 50%, #10b981 100%)", btnGrad: "linear-gradient(135deg, #f59e0b, #059669)" },
+        { title: "Chansey's Human Body Explorer", href: "./body/", pokeId: 113, pokeName: "Chansey", cat: "science", tag: "Ages 5–10 • Health", emoji: "🫀", desc: "Tap organs, play Junior PokéDoctor, and build healthy habits!", grad: "linear-gradient(135deg, #fda4af 0%, #f472b6 50%, #e11d48 100%)", btnGrad: "linear-gradient(135deg, #f43f5e, #be123c)" },
+        { title: "Jirachi & Rayquaza's Space Explorer", href: "./space/", pokeId: 385, pokeName: "Jirachi", cat: "science", tag: "Ages 5–10 • Space", emoji: "🚀", desc: "Tour the Solar System, sort planets, and take space quizzes!", grad: "linear-gradient(135deg, #1e1b4b 0%, #4338ca 52%, #7c3aed 100%)", btnGrad: "linear-gradient(135deg, #4f46e5, #7c3aed)" },
+        { title: "Lucario's Taekwondo Dojo", href: "./taekwondo/", pokeId: 448, pokeName: "Lucario", cat: "wellness", tag: "Ages 5–10 • Martial Arts", emoji: "🥋", desc: "Train White to Black Belt forms, Korean moves & board breaks!", grad: "linear-gradient(135deg, #334155 0%, #dc2626 55%, #eab308 100%)", btnGrad: "linear-gradient(135deg, #dc2626, #b45309)" },
+        { title: "Dialga & Celebi's Time-Travel Clock Lab", href: "./clock/", pokeId: 483, pokeName: "Dialga", cat: "math", tag: "Ages 5–10 • Time", emoji: "⏰", desc: "Master analog & digital clocks and time-travel puzzles!", grad: "linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #4f46e5 100%)", btnGrad: "linear-gradient(135deg, #0284c7, #4338ca)" },
+        { title: "Alakazam's Chess Academy", href: "./chess/", pokeId: 65, pokeName: "Alakazam", cat: "math", tag: "Ages 5–10 • Strategy", emoji: "♟️", desc: "Learn how pieces move, capture PokéBalls & checkmate!", grad: "linear-gradient(135deg, #c084fc 0%, #7c3aed 55%, #4c1d95 100%)", btnGrad: "linear-gradient(135deg, #7c3aed, #4c1d95)" },
+        { title: "Alcremie's Kitchen Fractions", href: "./fractions/", pokeId: 869, pokeName: "Alcremie", cat: "math", tag: "Ages 5–10 • Fractions", emoji: "🧁", desc: "Slice PokéPuffs and measure cups to master fractions!", grad: "linear-gradient(135deg, #fbcfe8 0%, #ec4899 55%, #f59e0b 100%)", btnGrad: "linear-gradient(135deg, #ec4899, #db2777)" },
+        { title: "Unown's Grammar & Sentence Builder", href: "./grammar/", pokeId: 201, pokeName: "Unown", cat: "reading", tag: "Ages 5–10 • Grammar", emoji: "📚", desc: "Unscramble sentences, spot parts of speech & fix punctuation!", grad: "linear-gradient(135deg, #93c5fd 0%, #4f46e5 55%, #7c3aed 100%)", btnGrad: "linear-gradient(135deg, #4f46e5, #6d28d9)" },
+        { title: "Smeargle's Art & Color Mixing Studio", href: "./art/", pokeId: 235, pokeName: "Smeargle", cat: "art", tag: "Ages 5–10 • Art", emoji: "🎨", desc: "Mix colors, paint pixel art, and draw glowing mandalas!", grad: "linear-gradient(135deg, #f472b6 0%, #fb923c 50%, #facc15 100%)", btnGrad: "linear-gradient(135deg, #ec4899, #f59e0b)" },
+        { title: "Meloetta's Piano & Melody Maker", href: "./piano/", pokeId: 648, pokeName: "Meloetta", cat: "art", tag: "Ages 5–10 • Piano", emoji: "🎹", desc: "Play a rainbow piano, follow glowing songs & record beats!", grad: "linear-gradient(135deg, #a78bfa 0%, #ec4899 55%, #f59e0b 100%)", btnGrad: "linear-gradient(135deg, #7c3aed, #db2777)" },
+        { title: "Mime Jr.'s Language Passport", href: "./language/", pokeId: 439, pokeName: "Mime Jr.", cat: "reading", tag: "Ages 5–10 • Languages", emoji: "🌍", desc: "Learn Spanish, French & Japanese words and earn stamps!", grad: "linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #ec4899 100%)", btnGrad: "linear-gradient(135deg, #0284c7, #2563eb)" },
+        { title: "Tyrunt's Dino & Fossil Dig", href: "./dino/", pokeId: 696, pokeName: "Tyrunt", cat: "science", tag: "Ages 5–10 • Dinosaurs", emoji: "🦕", desc: "Dig up dinosaur fossils, sort eras & build your museum!", grad: "linear-gradient(135deg, #fcd34d 0%, #d97706 55%, #15803d 100%)", btnGrad: "linear-gradient(135deg, #d97706, #9a3412)" },
+        { title: "Castform's Weather & Climate Lab", href: "./weather/", pokeId: 351, pokeName: "Castform", cat: "science", tag: "Ages 5–10 • Weather", emoji: "🌦️", desc: "Explore the water cycle, simulate weather & safety gear!", grad: "linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 55%, #0d9488 100%)", btnGrad: "linear-gradient(135deg, #0284c7, #0d9488)" },
+        { title: "Snorlax's Calm & Kindness Corner", href: "./calm/", pokeId: 143, pokeName: "Snorlax", cat: "wellness", tag: "Ages 5–10 • Mindfulness", emoji: "🧘", desc: "Breathe with glowing bubbles, spot feelings & fill a gratitude jar!", grad: "linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #14b8a6 100%)", btnGrad: "linear-gradient(135deg, #6366f1, #0d9488)" }
+      ];
+
+      const CATEGORIES = [
+        { id: "all",      label: "🌟 All" },
+        { id: "math",     label: "🧮 Math & Logic" },
+        { id: "reading",  label: "📚 Reading & Words" },
+        { id: "science",  label: "🔬 Science & World" },
+        { id: "art",      label: "🎨 Art & Music" },
+        { id: "wellness", label: "🥋 Body & Mind" }
+      ];
+
+      // State
+      let activeCat = "all";
+      let searchQuery = "";
+      let lastSurpriseHref = "";
+      let audioCtx = null;
+      let speechTimer = null;
+      window._hubUtterance = null;
+
+      // DOM Refs
+      const filterBar = document.getElementById("filterBar");
+      const searchInput = document.getElementById("searchInput");
+      const gamesGrid = document.getElementById("gamesGrid");
+      const emptyState = document.getElementById("emptyState");
+      const surpriseBtn = document.getElementById("surpriseBtn");
+      const sayHiBtn = document.getElementById("sayHiBtn");
+      const themeBtn = document.getElementById("themeBtn");
+      const surpriseBanner = document.getElementById("surpriseBanner");
+      const surpriseText = document.getElementById("surpriseText");
+      const surprisePlayLink = document.getElementById("surprisePlayLink");
+      const surpriseCloseBtn = document.getElementById("surpriseCloseBtn");
+
+      // Safe Web Audio Chime
+      function playChime(freqs, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const notes = freqs || [587.33, 880];
+          notes.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            const t = audioCtx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      // Safe Web Speech API Wrapper
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._hubUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.95;
+            u.pitch = 1.07;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // Render Category Filter Pills with Live Counts
+      function renderFilters() {
+        filterBar.innerHTML = "";
+        CATEGORIES.forEach(function (cat) {
+          const count = cat.id === "all"
+            ? GAMES.length
+            : GAMES.filter(function (g) { return g.cat === cat.id; }).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-pill" + (activeCat === cat.id ? " active" : "");
+          btn.textContent = cat.label + " (" + count + ")";
+          btn.addEventListener("click", function () {
+            activeCat = cat.id;
+            playChime([659.25], 0.12);
+            renderFilters();
+            renderGames();
+          });
+          filterBar.appendChild(btn);
+        });
+      }
+
+      function getFilteredGames() {
+        const q = searchQuery.trim().toLowerCase();
+        return GAMES.filter(function (g) {
+          const catMatch = activeCat === "all" || g.cat === activeCat;
+          const qMatch = !q ||
+            g.title.toLowerCase().indexOf(q) !== -1 ||
+            g.desc.toLowerCase().indexOf(q) !== -1 ||
+            g.pokeName.toLowerCase().indexOf(q) !== -1 ||
+            g.tag.toLowerCase().indexOf(q) !== -1;
+          return catMatch && qMatch;
+        });
+      }
+
+      // Render Game Cards Grid
+      function renderGames() {
+        const list = getFilteredGames();
+        gamesGrid.innerHTML = "";
+        emptyState.classList.toggle("hidden", list.length > 0);
+
+        list.forEach(function (g) {
+          const card = document.createElement("a");
+          card.className = "game-card";
+          card.href = g.href;
+          card.dataset.href = g.href;
+
+          const banner = document.createElement("div");
+          banner.className = "card-banner";
+          banner.style.background = g.grad;
+
+          const tag = document.createElement("span");
+          tag.className = "card-tag";
+          tag.textContent = g.tag;
+          banner.appendChild(tag);
+
+          const em = document.createElement("span");
+          em.className = "card-emoji";
+          em.textContent = g.emoji;
+          banner.appendChild(em);
+
+          const img = document.createElement("img");
+          img.className = "poke-sprite";
+          img.alt = g.pokeName;
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = POKEBALL_SVG;
+          };
+          img.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + g.pokeId + ".png";
+          banner.appendChild(img);
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+          body.innerHTML =
+            '<h2 class="card-title">' + g.emoji + ' ' + g.title + '</h2>' +
+            '<p class="card-desc">' + g.desc + '</p>' +
+            '<div class="play-btn" style="background:' + g.btnGrad + '">Play ▶</div>';
+
+          card.appendChild(banner);
+          card.appendChild(body);
+          card.addEventListener("click", function () {
+            playChime([587.33, 880], 0.16);
+          });
+          gamesGrid.appendChild(card);
+        });
+      }
+
+      // Surprise Game Picker
+      surpriseBtn.addEventListener("click", function () {
+        const list = getFilteredGames();
+        if (list.length === 0) return;
+
+        let chosen = list[Math.floor(Math.random() * list.length)];
+        if (list.length > 1 && chosen.href === lastSurpriseHref) {
+          chosen = list[(list.indexOf(chosen) + 1) % list.length];
+        }
+        lastSurpriseHref = chosen.href;
+
+        const cards = Array.from(gamesGrid.querySelectorAll(".game-card"));
+        cards.forEach(function (c) { c.classList.remove("surprise-highlight"); });
+        const targetCard = cards.find(function (c) { return c.dataset.href === chosen.href; });
+        if (targetCard) {
+          void targetCard.offsetWidth;
+          targetCard.classList.add("surprise-highlight");
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        surpriseText.textContent = "🎲 Surprise Pick: " + chosen.emoji + " " + chosen.title + "!";
+        surprisePlayLink.href = chosen.href;
+        surpriseBanner.classList.remove("hidden");
+
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.22);
+        speakText("Surprise pick! " + chosen.title);
+      });
+
+      surpriseCloseBtn.addEventListener("click", function () {
+        surpriseBanner.classList.add("hidden");
+        gamesGrid.querySelectorAll(".game-card").forEach(function (c) {
+          c.classList.remove("surprise-highlight");
+        });
+      });
+
+      // Say Hi! Welcome Button
+      sayHiBtn.addEventListener("click", function () {
+        playChime([523.25, 659.25, 783.99], 0.2);
+        speakText("Hi there! Welcome to Pokemon Kids World! We have 22 fun learning adventures waiting for you—from math, coding, and chess to space, dinosaurs, piano, and calm breathing. Tap any card to start playing!");
+      });
+
+      // Live Search Input
+      searchInput.addEventListener("input", function () {
+        searchQuery = this.value;
+        renderGames();
+      });
+
+      // Day / Night Theme Toggle
+      function applyTheme(isNight) {
+        document.body.classList.toggle("night", isNight);
+        themeBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      themeBtn.addEventListener("click", function () {
+        playChime([523.25], 0.12);
+        const next = !document.body.classList.contains("night");
+        applyTheme(next);
+        try { localStorage.setItem("pkw_night", next ? "1" : "0"); } catch (e) {}
+      });
+
+      try {
+        if (localStorage.getItem("pkw_night") === "1") {
+          applyTheme(true);
+        }
+      } catch (e) {}
+
+      // Initial Render
+      renderFilters();
+      renderGames();
+    });
+  </script>
+</body>
+</html>
