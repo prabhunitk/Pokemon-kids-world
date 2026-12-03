@@ -1,1 +1,2045 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#ec4899" />
+  <title>Smeargle's Art &amp; Color Mixing Studio — Pokémon Kids World</title>
+  <style>
+    /* ================= STUDIO DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #fce7f3 0%, #fef3c7 48%, #e0f2fe 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #ec4899;
+      --accent-dark: #be185d;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #312e81 0%, #1e1b4b 50%, #0f172a 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f472b6;
+      --accent-dark: #db2777;
+      --purple: #a78bfa;
+      --purple-dark: #7c3aed;
+      --teal: #2dd4bf;
+      --teal-dark: #0d9488;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 46px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.42rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--accent);
+      background: rgba(236, 72, 153, 0.15);
+      transform: scale(1.04);
+    }
+
+    /* ================= 3 MAIN STUDIO TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-mix {
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
+      color: #ffffff;
+      border-color: #be185d;
+      box-shadow: 0 5px 0 #9d174d;
+    }
+
+    .mode-tab.active-pixel {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      border-color: #4338ca;
+      box-shadow: 0 5px 0 #3730a3;
+    }
+
+    .mode-tab.active-sym {
+      background: linear-gradient(135deg, #10b981, #7c3aed);
+      color: #ffffff;
+      border-color: #5b21b6;
+      box-shadow: 0 5px 0 #4c1d95;
+    }
+
+    /* ================= SHARED STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .studio-banner {
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 55%, #3b82f6 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounce 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px) scale(1.06); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.06rem, 2.5vw, 1.3rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read  { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.55); }
+    .btn-mix   { background: linear-gradient(135deg, #ec4899, #f59e0b); box-shadow: 0 5px 0 #be185d; font-size: 1.08rem; padding: 13px 24px; }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-blue  { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-gold  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-gray  { background: #64748b; box-shadow: 0 4px 0 #475569; }
+
+    .sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn, .tool-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 3px 0 #9a3412;
+    }
+
+    .tool-btn.active {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 3px 0 #312e81;
+    }
+
+    /* ================= TAB 1: COLOR MIXING LAB ================= */
+    .mix-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .mix-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mixing-station {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .paint-slot {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      border: 3px dashed var(--card-border);
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .paint-slot.filled {
+      border-style: solid;
+      border-color: var(--text-main);
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    .plus-sign {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .cauldron-svg {
+      width: 170px;
+      height: 120px;
+      display: block;
+    }
+
+    .cauldron-svg.swirl {
+      animation: swirlPop 0.55s ease;
+    }
+
+    @keyframes swirlPop {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.1) rotate(-6deg); }
+      70% { transform: scale(1.08) rotate(6deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .tubes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .tube-btn {
+      border: 3px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px 6px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: var(--card-bg);
+      color: var(--text-main);
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.12);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .tube-btn:active {
+      transform: translateY(2px);
+    }
+
+    .tube-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+    }
+
+    .result-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-swatch {
+      width: 100%;
+      height: 92px;
+      border-radius: 18px;
+      border: 3px solid rgba(15, 23, 42, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      transition: background 0.35s ease;
+    }
+
+    .result-fact {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.48;
+      font-weight: 700;
+    }
+
+    /* Color Challenge Box */
+    .challenge-box {
+      background: var(--gold-soft);
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .challenge-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 900;
+      color: #78350f;
+    }
+
+    body.night .challenge-head {
+      color: #fde68a;
+    }
+
+    .challenge-q {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 900;
+    }
+
+    .theory-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .theory-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .theory-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .theory-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .theory-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .challenge-fb {
+      font-weight: 900;
+      font-size: 0.96rem;
+      min-height: 22px;
+    }
+
+    /* Discovery Tray */
+    .discovery-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .discovery-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 900;
+    }
+
+    .discovery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+    }
+
+    .disc-swatch {
+      border: 2px dashed var(--card-border);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 900;
+      opacity: 0.45;
+      background: var(--card-bg);
+      transition: all 0.25s ease;
+    }
+
+    .disc-swatch.found {
+      border-style: solid;
+      border-color: var(--gold);
+      opacity: 1;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .disc-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin: 0 auto 4px;
+      border: 2px solid rgba(15, 23, 42, 0.2);
+    }
+
+    /* ================= TAB 2: PIXEL ART CANVAS ================= */
+    .pixel-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .pixel-board-wrap {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border: 4px solid var(--purple);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      touch-action: none;
+    }
+
+    .pixel-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .px-cell {
+      position: relative;
+      background: #ffffff;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .pixel-grid.show-lines .px-cell {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .px-ghost {
+      position: absolute;
+      inset: 0;
+      opacity: 0.26;
+      pointer-events: none;
+    }
+
+    .palette-side {
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 7px;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 10px;
+    }
+
+    .swatch-btn {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.14);
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 0 3px #facc15;
+    }
+
+    .template-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* ================= TAB 3: SYMMETRY MIRROR DRAW ================= */
+    .sym-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border: 4px solid var(--teal);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      touch-action: none;
+    }
+
+    #symCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .sym-guides {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.56;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.24);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🎨</div>
+        <div>
+          <h1>Smeargle's Art &amp; Color Mixing Studio</h1>
+          <p>Mix magic colors, paint Pokémon pixel art, and draw glowing mandalas!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Partner Selector Bar -->
+    <section class="partner-bar">
+      <span class="partner-label">🖌️ Art Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </section>
+
+    <!-- 3 Studio Tabs -->
+    <nav class="mode-tabs" aria-label="Art Studio Modes">
+      <button id="tab-mix" class="mode-tab active-mix" type="button">🧪 Color Mixing Lab</button>
+      <button id="tab-pixel" class="mode-tab" type="button">👾 Pixel Art Canvas</button>
+      <button id="tab-sym" class="mode-tab" type="button">🦋 Symmetry Mirror Draw</button>
+    </nav>
+
+    <!-- Main Studio Stage -->
+    <main class="stage-card">
+      <!-- Studio Banner -->
+      <div class="studio-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Art Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🧪 Color Mixing Lab</div>
+            <p id="bannerPrompt" class="banner-prompt">Tap two paint tubes below and press Mix Colors to discover new shades!</p>
+          </div>
+        </div>
+        <button id="speakBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: COLOR MIXING LAB ================= -->
+      <section id="panel-mix" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-controls">
+          <div class="pill-group">
+            <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6 (Primary → Secondary)</button>
+            <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8 (Tints &amp; Shades)</button>
+            <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10 (Color Theory)</button>
+          </div>
+        </div>
+
+        <!-- Color Challenge Box -->
+        <div class="challenge-box">
+          <div class="challenge-head">
+            <span>🎯 Color Challenge (+10 ⭐)</span>
+            <button id="nextChallengeBtn" class="pill-btn" type="button">⏭️ New Challenge</button>
+          </div>
+          <p id="challengeText" class="challenge-q">Loading color challenge...</p>
+          <div id="theoryOpts" class="theory-opts hidden"></div>
+          <div id="challengeFb" class="challenge-fb"></div>
+        </div>
+
+        <div class="mix-workspace">
+          <!-- Mixing Station -->
+          <div class="mixing-station">
+            <div class="slots-row">
+              <button id="slotA" class="paint-slot" type="button">Color A<br/>(Tap Tube)</button>
+              <span class="plus-sign">+</span>
+              <button id="slotB" class="paint-slot" type="button">Color B<br/>(Tap Tube)</button>
+            </div>
+
+            <!-- Visual SVG Mixing Cauldron -->
+            <svg id="cauldronSvg" class="cauldron-svg" viewBox="0 0 180 120" role="img" aria-label="Paint Mixing Bowl">
+              <ellipse cx="90" cy="40" rx="68" ry="18" fill="#cbd5e1" stroke="#475569" stroke-width="4" />
+              <ellipse id="bowlLiquid" cx="90" cy="40" rx="58" ry="13" fill="#e2e8f0" />
+              <path d="M22,40 C22,95 45,112 90,112 C135,112 158,95 158,40 Z" fill="#475569" stroke="#1e293b" stroke-width="4" />
+              <path d="M36,54 C40,86 58,98 84,100" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round" />
+            </svg>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="mixBtn" class="big-btn btn-mix" type="button">✨ Mix Colors!</button>
+              <button id="clearMixBtn" class="big-btn btn-gray" type="button">🧹 Clear</button>
+            </div>
+
+            <!-- 8 Paint Tubes -->
+            <div id="tubesGrid" class="tubes-grid"></div>
+          </div>
+
+          <!-- Result & Discovery Side -->
+          <div class="result-card">
+            <div id="resultSwatch" class="result-swatch" style="background:#94a3b8;">Mix 2 Paints!</div>
+            <p id="resultFact" class="result-fact">Tap any two paint tubes on the left, then tap ✨ Mix Colors! to see what shade Smeargle creates.</p>
+
+            <div class="discovery-card">
+              <h3>🌈 Color Discovery Tray (<span id="discCountVal">0</span> / 12 Found)</h3>
+              <div id="discoveryGrid" class="discovery-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: PIXEL ART CANVAS ================= -->
+      <section id="panel-pixel" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-controls">
+          <div class="pill-group">
+            <button id="pxSize8" class="tool-btn active" type="button">🟦 8×8 Easy</button>
+            <button id="pxSize12" class="tool-btn" type="button">🟪 12×12 Pro</button>
+          </div>
+          <div class="pill-group">
+            <button id="pxToolBrush" class="tool-btn active" type="button">🖌️ Brush</button>
+            <button id="pxToolFill" class="tool-btn" type="button">🪣 Fill</button>
+            <button id="pxToolErase" class="tool-btn" type="button">🧽 Eraser</button>
+            <button id="pxUndoBtn" class="tool-btn" type="button">↩️ Undo</button>
+            <button id="pxGridBtn" class="tool-btn active" type="button">▦ Grid</button>
+            <button id="pxClearBtn" class="tool-btn" type="button">🧹 Clear</button>
+            <button id="pxSaveBtn" class="big-btn btn-green" style="padding:8px 13px; font-size:0.84rem;" type="button">💾 Save PNG</button>
+          </div>
+        </div>
+
+        <div class="pixel-layout">
+          <div class="pixel-board-wrap">
+            <div id="pixelGrid" class="pixel-grid show-lines"></div>
+          </div>
+
+          <div class="palette-side">
+            <div style="font-weight:900; font-size:0.9rem;">🎨 16-Color Palette</div>
+            <div id="pixelSwatches" class="swatch-grid"></div>
+
+            <div style="font-weight:900; font-size:0.9rem; margin-top:4px;">👻 Ghost Trace Templates (Color Over!)</div>
+            <div id="templateRow" class="template-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: SYMMETRY MIRROR DRAW ================= -->
+      <section id="panel-sym" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-controls">
+          <div class="pill-group">
+            <button id="sym-free" class="tool-btn" type="button">✏️ Free Draw</button>
+            <button id="sym-2" class="tool-btn active" type="button">🦋 2-Way Mirror</button>
+            <button id="sym-4" class="tool-btn" type="button">❄️ 4-Way Mirror</button>
+            <button id="sym-8" class="tool-btn" type="button">🌸 8-Way Mandala</button>
+          </div>
+          <div class="pill-group">
+            <button id="symRainbowBtn" class="tool-btn" type="button">🌈 Rainbow Brush</button>
+            <button id="symEraseBtn" class="tool-btn" type="button">🧽 Eraser</button>
+            <button id="symUndoBtn" class="tool-btn" type="button">↩️ Undo</button>
+            <button id="symClearBtn" class="tool-btn" type="button">🧹 Clear</button>
+            <button id="symSaveBtn" class="big-btn btn-green" style="padding:8px 13px; font-size:0.84rem;" type="button">💾 Save PNG</button>
+          </div>
+        </div>
+
+        <div class="sym-layout">
+          <div class="canvas-frame">
+            <canvas id="symCanvas" width="460" height="460"></canvas>
+            <svg id="symGuides" class="sym-guides" viewBox="0 0 460 460"></svg>
+          </div>
+
+          <div class="palette-side">
+            <div style="font-weight:900; font-size:0.9rem;">🖌️ Brush Size</div>
+            <div class="pill-group">
+              <button id="brushSm" class="tool-btn" type="button">● Small</button>
+              <button id="brushMd" class="tool-btn active" type="button">⬤ Medium</button>
+              <button id="brushLg" class="tool-btn" type="button">⬤ Large</button>
+            </div>
+
+            <div style="font-weight:900; font-size:0.9rem; margin-top:4px;">🎨 Draw Colors</div>
+            <div id="symSwatches" class="swatch-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Art Studio Badges -->
+    <section class="badges-card">
+      <h2>🏅 Smeargle Art Studio Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      const PARTNERS = [
+        { id: 235, name: "Smeargle" },
+        { id: 494, name: "Victini" },
+        { id: 25,  name: "Pikachu" },
+        { id: 133, name: "Eevee" },
+        { id: 39,  name: "Jigglypuff" }
+      ];
+
+      const TUBES = [
+        { id: "red",    name: "Red",    hex: "#ef4444" },
+        { id: "yellow", name: "Yellow", hex: "#facc15" },
+        { id: "blue",   name: "Blue",   hex: "#2563eb" },
+        { id: "white",  name: "White",  hex: "#ffffff" },
+        { id: "black",  name: "Black",  hex: "#1e293b" },
+        { id: "orange", name: "Orange", hex: "#f97316" },
+        { id: "green",  name: "Green",  hex: "#22c55e" },
+        { id: "purple", name: "Purple", hex: "#9333ea" }
+      ];
+
+      // 12 Unlockable Mixed Colors
+      const DISCOVERABLES = [
+        { id: "orange",   name: "Orange",   hex: "#f97316", fact: "Red + Yellow makes bright Orange—just like Charmander's tail flame!" },
+        { id: "green",    name: "Green",    hex: "#22c55e", fact: "Yellow + Blue makes leafy Green—Bulbasaur's favorite color!" },
+        { id: "purple",   name: "Purple",   hex: "#9333ea", fact: "Red + Blue makes royal Purple—just like Gengar and Mewtwo's aura!" },
+        { id: "pink",     name: "Pink",     hex: "#f472b6", fact: "Adding White to Red creates a soft Pink tint—just like Jigglypuff!" },
+        { id: "skyblue",  name: "Sky Blue", hex: "#38bdf8", fact: "Blue + White makes breezy Sky Blue—just like Squirtle and Altaria!" },
+        { id: "mint",     name: "Mint",     hex: "#6ee7b7", fact: "Green + White makes refreshing Mint—like Leafeon's fresh leaves!" },
+        { id: "lavender", name: "Lavender", hex: "#c4b5fd", fact: "Purple + White makes dreamy Lavender—like Espeon's silky fur!" },
+        { id: "brown",    name: "Brown",    hex: "#92400e", fact: "Mixing warm and cool colors like Red + Green or Orange + Blue makes cozy Eevee Brown!" },
+        { id: "gray",     name: "Gray",     hex: "#94a3b8", fact: "Black + White makes sleek Steel Gray—just like Magnemite and Onix!" },
+        { id: "teal",     name: "Teal",     hex: "#0d9488", fact: "Blue + Green makes ocean Teal—a cool tertiary color like Lapras's sea!" },
+        { id: "coral",    name: "Coral",    hex: "#fb7185", fact: "Red + Orange makes sunny Coral—a warm tertiary color like Corsola!" },
+        { id: "gold",     name: "Gold",     hex: "#eab308", fact: "Yellow + Orange makes glowing Gold—just like Victini's victory star!" }
+      ];
+
+      // Recipe Lookup Map (sorted pair key)
+      const MIX_RECIPES = {
+        "red+yellow": "orange",
+        "blue+yellow": "green",
+        "blue+red": "purple",
+        "red+white": "pink",
+        "blue+white": "skyblue",
+        "green+white": "mint",
+        "purple+white": "lavender",
+        "black+white": "gray",
+        "blue+green": "teal",
+        "orange+red": "coral",
+        "orange+yellow": "gold",
+        "green+red": "brown",
+        "blue+orange": "brown",
+        "purple+yellow": "brown",
+        "black+orange": "brown"
+      };
+
+      // Age-Scaled Color Challenges
+      const CHALLENGES = {
+        easy: [
+          { kind: "mix", target: "orange", prompt: "Mix two primary colors to make ORANGE for Charmander!" },
+          { kind: "mix", target: "green",  prompt: "Mix two primary colors to make GREEN for Bulbasaur!" },
+          { kind: "mix", target: "purple", prompt: "Mix two primary colors to make PURPLE for Gengar!" },
+          { kind: "mix", target: "pink",   prompt: "Add White to Red to make PINK for Jigglypuff!" }
+        ],
+        med: [
+          { kind: "mix", target: "skyblue",  prompt: "Mix a tint of Blue to make SKY BLUE for Squirtle!" },
+          { kind: "mix", target: "mint",     prompt: "Mix Green and White to make MINT!" },
+          { kind: "mix", target: "lavender", prompt: "Mix Purple and White to make LAVENDER for Espeon!" },
+          { kind: "mix", target: "gray",     prompt: "Mix Black and White to make GRAY for Magnemite!" },
+          { kind: "theory", prompt: "Which group of colors are WARM colors (like fire and sunshine)?", opts: ["Red, Orange, Yellow", "Blue, Green, Purple", "Black, White, Gray", "Blue, Teal, Mint"], ans: 0, exp: "Red, Orange, and Yellow are Warm colors!" }
+        ],
+        hard: [
+          { kind: "mix", target: "teal",  prompt: "Mix Blue + Green to create the tertiary color TEAL!" },
+          { kind: "mix", target: "coral", prompt: "Mix Red + Orange to create the tertiary color CORAL!" },
+          { kind: "mix", target: "gold",  prompt: "Mix Yellow + Orange to create glowing GOLD for Victini!" },
+          { kind: "theory", prompt: "On the color wheel, which color is COMPLEMENTARY (opposite) to Blue?", opts: ["Orange", "Green", "Purple", "Teal"], ans: 0, exp: "Blue and Orange sit opposite each other—making them vibrant complementary colors!" },
+          { kind: "theory", prompt: "What do artists call a color mixed with WHITE to make it lighter?", opts: ["A Tint", "A Shade", "A Primary", "A Neutral"], ans: 0, exp: "Adding White makes a lighter Tint; adding Black makes a darker Shade!" },
+          { kind: "theory", prompt: "Which pair of colors are COMPLEMENTARY opposites on the color wheel?", opts: ["Red and Green", "Red and Orange", "Blue and Green", "Yellow and Orange"], ans: 0, exp: "Red and Green sit directly across from each other on the color wheel!" }
+        ]
+      };
+
+      const PIXEL_PALETTE = [
+        "#0f172a", "#ffffff", "#ef4444", "#f97316", "#facc15", "#22c55e", "#0d9488", "#38bdf8",
+        "#2563eb", "#7c3aed", "#ec4899", "#f472b6", "#92400e", "#fde68a", "#94a3b8", "#fb7185"
+      ];
+
+      // 8x8 Ghost Trace Templates (scaled to 12x12 automatically if Pro grid is selected)
+      const GHOST_TEMPLATES = {
+        none: { name: "None", grid: null },
+        pokeball: {
+          name: "🔴 Poké Ball",
+          grid: [
+            "..RRRR..",
+            ".RRRRRR.",
+            "RRRRRRRR",
+            "KKKWWKKK",
+            "KKKWWKKK",
+            "WWWWWWWW",
+            ".WWWWWW.",
+            "..WWWW.."
+          ]
+        },
+        pikachu: {
+          name: "⚡ Pikachu",
+          grid: [
+            "K......K",
+            "Y......Y",
+            ".YYYYYY.",
+            ".YKYYKY.",
+            ".YYYYYY.",
+            ".RYKKYR.",
+            "..YYYY..",
+            "........"
+          ]
+        },
+        star: {
+          name: "⭐ Star",
+          grid: [
+            "...YY...",
+            "...YY...",
+            "YYYYYYYY",
+            ".YYYYYY.",
+            "..YYYY..",
+            ".YY..YY.",
+            "YY....YY",
+            "........"
+          ]
+        },
+        victini: {
+          name: "✨ Victini V",
+          grid: [
+            "O......O",
+            "OO....OO",
+            ".OO..OO.",
+            "..OOOO..",
+            "..YYYY..",
+            "..YBBY..",
+            "...YY...",
+            "........"
+          ]
+        }
+      };
+
+      const GHOST_COLORS = { R: "#ef4444", W: "#cbd5e1", K: "#0f172a", Y: "#facc15", O: "#f97316", B: "#2563eb" };
+
+      const BADGES = [
+        { id: "first_mix",     icon: "🧪", name: "First Color Mix",      desc: "Mix your first 2 paints" },
+        { id: "alchemist",     icon: "🌈", name: "Rainbow Alchemist",    desc: "Discover 6 mixed colors" },
+        { id: "quiz_whiz",     icon: "🎯", name: "Color Quiz Whiz",      desc: "Complete 5 Color Challenges" },
+        { id: "pixel_painter", icon: "👾", name: "Pixel Painter",        desc: "Paint 20+ pixel cells" },
+        { id: "symmetry_star", icon: "🦋", name: "Symmetry Star",        desc: "Draw in Symmetry Mirror mode" },
+        { id: "grand_master",  icon: "🏆", name: "Smeargle Grand Master",desc: "Earn 100+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 235,
+        stars: 0,
+        streak: 0,
+        mixCount: 0,
+        challengesWon: 0,
+        pixelsPainted: 0,
+        symmetryUsed: false,
+        discovered: [],
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "mix"; // "mix" | "pixel" | "sym"
+      let mixLevel = "easy";
+      let slotAId = null;
+      let slotBId = null;
+      let challengeIdx = { easy: 0, med: 0, hard: 0 };
+      let currentChallenge = null;
+      let challengeSolved = false;
+      let currentSpeakText = "Tap two paint tubes and press Mix Colors to discover new shades!";
+
+      // Pixel Art State
+      let pxSize = 8;
+      let pxCells = [];
+      let pxUndoStack = [];
+      let pxColor = "#ef4444";
+      let pxTool = "brush"; // "brush" | "fill" | "erase"
+      let pxTemplate = "pokeball";
+      let pxPainting = false;
+
+      // Symmetry Draw State
+      let symMode = 2; // 1 (free), 2, 4, 8
+      let symColor = "#ec4899";
+      let symBrushSize = 8;
+      let symRainbow = false;
+      let symErase = false;
+      let symHue = 0;
+      let symDrawing = false;
+      let symLastPt = null;
+      let symUndoStack = [];
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._artUtterance = null;
+
+      // ================= AUDIO & SPEECH =================
+      function playTone(freqs, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.08;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.1, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.16));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.16));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._artUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.06;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_art_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_art_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.discovered)) stats.discovered = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.mixCount >= 1) stats.badges.first_mix = true;
+        if (stats.discovered.length >= 6) stats.badges.alchemist = true;
+        if (stats.challengesWon >= 5) stats.badges.quiz_whiz = true;
+        if (stats.pixelsPainted >= 20) stats.badges.pixel_painter = true;
+        if (stats.symmetryUsed) stats.badges.symmetry_star = true;
+        if (stats.stars >= 100) stats.badges.grand_master = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playTone([587.33], "triangle", 0.1);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= TAB 1: COLOR MIXING LAB =================
+      function getTube(id) {
+        return TUBES.find(function (t) { return t.id === id; });
+      }
+
+      function hexToRgb(hex) {
+        const h = hex.replace("#", "");
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+
+      function averageHex(h1, h2) {
+        const a = hexToRgb(h1), b = hexToRgb(h2);
+        const r = Math.round((a[0] + b[0]) / 2);
+        const g = Math.round((a[1] + b[1]) / 2);
+        const bl = Math.round((a[2] + b[2]) / 2);
+        return "#" + [r, g, bl].map(function (v) { return v.toString(16).padStart(2, "0"); }).join("");
+      }
+
+      function renderSlots() {
+        const sA = document.getElementById("slotA");
+        const sB = document.getElementById("slotB");
+        if (slotAId) {
+          const t = getTube(slotAId);
+          sA.className = "paint-slot filled";
+          sA.style.background = t.hex;
+          sA.textContent = t.name;
+        } else {
+          sA.className = "paint-slot";
+          sA.style.background = "";
+          sA.innerHTML = "Color A<br/>(Tap Tube)";
+        }
+        if (slotBId) {
+          const t = getTube(slotBId);
+          sB.className = "paint-slot filled";
+          sB.style.background = t.hex;
+          sB.textContent = t.name;
+        } else {
+          sB.className = "paint-slot";
+          sB.style.background = "";
+          sB.innerHTML = "Color B<br/>(Tap Tube)";
+        }
+      }
+
+      function renderTubes() {
+        const grid = document.getElementById("tubesGrid");
+        grid.innerHTML = "";
+        TUBES.forEach(function (t) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tube-btn";
+          btn.innerHTML = '<span class="tube-dot" style="background:' + t.hex + '"></span><span>' + t.name + '</span>';
+          btn.addEventListener("click", function () {
+            if (!slotAId) slotAId = t.id;
+            else if (!slotBId) slotBId = t.id;
+            else { slotAId = slotBId; slotBId = t.id; }
+            playTone([520], "sine", 0.08);
+            renderSlots();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderDiscoveryTray() {
+        const grid = document.getElementById("discoveryGrid");
+        grid.innerHTML = "";
+        DISCOVERABLES.forEach(function (c) {
+          const found = stats.discovered.indexOf(c.id) !== -1;
+          const div = document.createElement("div");
+          div.className = "disc-swatch" + (found ? " found" : "");
+          div.innerHTML =
+            '<div class="disc-dot" style="background:' + (found ? c.hex : "#cbd5e1") + '"></div>' +
+            '<span>' + (found ? c.name : "???") + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("discCountVal").textContent = stats.discovered.length;
+      }
+
+      function mixColors() {
+        if (!slotAId || !slotBId) {
+          document.getElementById("resultFact").textContent = "Pick TWO paint tubes first, then tap ✨ Mix Colors!";
+          return;
+        }
+        const pairKey = [slotAId, slotBId].sort().join("+");
+        const matchedId = MIX_RECIPES[pairKey];
+        const cauldron = document.getElementById("cauldronSvg");
+        cauldron.classList.remove("swirl");
+        void cauldron.offsetWidth;
+        cauldron.classList.add("swirl");
+
+        stats.mixCount += 1;
+        let resHex, resName, resFact;
+
+        if (matchedId) {
+          const obj = DISCOVERABLES.find(function (d) { return d.id === matchedId; });
+          resHex = obj.hex;
+          resName = obj.name;
+          resFact = obj.fact;
+          if (stats.discovered.indexOf(obj.id) === -1) {
+            stats.discovered.push(obj.id);
+            stats.stars += 5;
+            resFact = "✨ NEW COLOR DISCOVERED (+5 ⭐)! " + obj.fact;
+          }
+        } else if (slotAId === slotBId) {
+          const t = getTube(slotAId);
+          resHex = t.hex;
+          resName = "Extra " + t.name;
+          resFact = "Mixing " + t.name + " with " + t.name + " keeps it pure " + t.name + "! Try two different tubes.";
+        } else {
+          const tA = getTube(slotAId), tB = getTube(slotBId);
+          resHex = averageHex(tA.hex, tB.hex);
+          resName = "Custom " + tA.name + "-" + tB.name;
+          resFact = "Cool custom shade! Try mixing primary colors (Red, Yellow, Blue) or adding White/Black to unlock all 12 Discovery colors!";
+        }
+
+        document.getElementById("bowlLiquid").setAttribute("fill", resHex);
+        const swatch = document.getElementById("resultSwatch");
+        swatch.style.background = resHex;
+        swatch.textContent = resName;
+        document.getElementById("resultFact").textContent = resFact;
+        playTone([523.25, 659.25, 783.99], "triangle", 0.2);
+
+        // Check if active mix challenge was solved
+        if (currentChallenge && currentChallenge.kind === "mix" && !challengeSolved) {
+          if (matchedId === currentChallenge.target) {
+            challengeSolved = true;
+            stats.stars += 10;
+            stats.streak += 1;
+            stats.challengesWon += 1;
+            document.getElementById("challengeFb").style.color = "#16a34a";
+            document.getElementById("challengeFb").textContent = "🎉 Challenge Complete! You mixed " + resName + "! +10 ⭐";
+            document.getElementById("partnerImg").classList.add("bounce");
+            playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.24);
+            speakText("Awesome! You mixed " + resName + "!");
+          }
+        }
+
+        saveStats();
+        renderDiscoveryTray();
+        renderStatsAndBadges();
+      }
+
+      function loadChallenge() {
+        challengeSolved = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("challengeFb").textContent = "";
+        const pool = CHALLENGES[mixLevel];
+        const idx = challengeIdx[mixLevel] % pool.length;
+        currentChallenge = pool[idx];
+
+        document.getElementById("challengeText").textContent = currentChallenge.prompt;
+        currentSpeakText = currentChallenge.prompt;
+
+        const optsWrap = document.getElementById("theoryOpts");
+        if (currentChallenge.kind === "theory") {
+          optsWrap.classList.remove("hidden");
+          optsWrap.innerHTML = "";
+          const correctText = currentChallenge.opts[currentChallenge.ans];
+          const shuffled = currentChallenge.opts.slice().sort(function () { return Math.random() - 0.5; });
+          shuffled.forEach(function (txt) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "theory-btn";
+            btn.textContent = txt;
+            btn.dataset.correct = txt === correctText ? "1" : "0";
+            btn.addEventListener("click", function () {
+              if (challengeSolved) return;
+              challengeSolved = true;
+              optsWrap.querySelectorAll(".theory-btn").forEach(function (b) {
+                b.disabled = true;
+                if (b.dataset.correct === "1") b.classList.add("correct");
+              });
+              if (txt === correctText) {
+                stats.stars += 10;
+                stats.streak += 1;
+                stats.challengesWon += 1;
+                document.getElementById("challengeFb").style.color = "#16a34a";
+                document.getElementById("challengeFb").textContent = "🎉 Correct! +10 ⭐ — " + currentChallenge.exp;
+                document.getElementById("partnerImg").classList.add("bounce");
+                playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+              } else {
+                btn.classList.add("wrong");
+                stats.streak = 0;
+                document.getElementById("challengeFb").style.color = "#dc2626";
+                document.getElementById("challengeFb").textContent = "🎨 Good try! " + currentChallenge.exp;
+                playTone([240, 190], "sawtooth", 0.16);
+              }
+              saveStats();
+              renderStatsAndBadges();
+            });
+            optsWrap.appendChild(btn);
+          });
+        } else {
+          optsWrap.classList.add("hidden");
+        }
+      }
+
+      // ================= TAB 2: PIXEL ART CANVAS =================
+      function initPixelBoard(size) {
+        pxSize = size;
+        pxCells = new Array(size * size).fill("#ffffff");
+        pxUndoStack = [];
+        document.getElementById("pxSize8").classList.toggle("active", size === 8);
+        document.getElementById("pxSize12").classList.toggle("active", size === 12);
+        renderPixelGrid();
+      }
+
+      function getGhostColor(r, c) {
+        const tpl = GHOST_TEMPLATES[pxTemplate];
+        if (!tpl || !tpl.grid) return null;
+        const gr = Math.floor((r / pxSize) * 8);
+        const gc = Math.floor((c / pxSize) * 8);
+        const ch = tpl.grid[gr][gc];
+        return GHOST_COLORS[ch] || null;
+      }
+
+      function pushPixelUndo() {
+        pxUndoStack.push(pxCells.slice());
+        if (pxUndoStack.length > 20) pxUndoStack.shift();
+      }
+
+      function floodFill(startIdx, targetCol, replaceCol) {
+        if (targetCol === replaceCol) return;
+        const q = [startIdx];
+        const visited = new Set([startIdx]);
+        while (q.length > 0) {
+          const cur = q.shift();
+          pxCells[cur] = replaceCol;
+          const r = Math.floor(cur / pxSize), c = cur % pxSize;
+          [[-1,0],[1,0],[0,-1],[0,1]].forEach(function (d) {
+            const nr = r + d[0], nc = c + d[1];
+            if (nr >= 0 && nr < pxSize && nc >= 0 && nc < pxSize) {
+              const ni = nr * pxSize + nc;
+              if (!visited.has(ni) && pxCells[ni] === targetCol) {
+                visited.add(ni);
+                q.push(ni);
+              }
+            }
+          });
+        }
+      }
+
+      function applyPixelCell(idx) {
+        if (idx < 0 || idx >= pxCells.length) return;
+        const newCol = pxTool === "erase" ? "#ffffff" : pxColor;
+        if (pxTool === "fill") {
+          if (pxCells[idx] === newCol) return;
+          pushPixelUndo();
+          floodFill(idx, pxCells[idx], newCol);
+          stats.pixelsPainted += 5;
+          playTone([587.33], "triangle", 0.1);
+          renderPixelGrid();
+        } else {
+          if (pxCells[idx] === newCol) return;
+          pxCells[idx] = newCol;
+          stats.pixelsPainted += 1;
+          const cellEl = document.getElementById("pixelGrid").children[idx];
+          if (cellEl) cellEl.style.background = newCol;
+        }
+        saveStats();
+        renderStatsAndBadges();
+      }
+
+      function renderPixelGrid() {
+        const grid = document.getElementById("pixelGrid");
+        grid.style.gridTemplateColumns = "repeat(" + pxSize + ", 1fr)";
+        grid.style.gridTemplateRows = "repeat(" + pxSize + ", 1fr)";
+        grid.innerHTML = "";
+
+        for (let i = 0; i < pxSize * pxSize; i++) {
+          const cell = document.createElement("div");
+          cell.className = "px-cell";
+          cell.dataset.idx = String(i);
+          cell.style.background = pxCells[i];
+
+          const r = Math.floor(i / pxSize), c = i % pxSize;
+          const ghost = getGhostColor(r, c);
+          if (ghost && pxCells[i] === "#ffffff") {
+            const gDiv = document.createElement("div");
+            gDiv.className = "px-ghost";
+            gDiv.style.background = ghost;
+            cell.appendChild(gDiv);
+          }
+
+          grid.appendChild(cell);
+        }
+      }
+
+      function renderPixelSwatches() {
+        const wrap = document.getElementById("pixelSwatches");
+        wrap.innerHTML = "";
+        PIXEL_PALETTE.forEach(function (hex) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch-btn" + (hex === pxColor ? " active" : "");
+          btn.style.background = hex;
+          btn.addEventListener("click", function () {
+            pxColor = hex;
+            if (pxTool === "erase") setPixelTool("brush");
+            renderPixelSwatches();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderTemplates() {
+        const row = document.getElementById("templateRow");
+        row.innerHTML = "";
+        Object.keys(GHOST_TEMPLATES).forEach(function (key) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tool-btn" + (pxTemplate === key ? " active" : "");
+          btn.textContent = GHOST_TEMPLATES[key].name;
+          btn.addEventListener("click", function () {
+            pxTemplate = key;
+            renderTemplates();
+            renderPixelGrid();
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function setPixelTool(tool) {
+        pxTool = tool;
+        document.getElementById("pxToolBrush").classList.toggle("active", tool === "brush");
+        document.getElementById("pxToolFill").classList.toggle("active", tool === "fill");
+        document.getElementById("pxToolErase").classList.toggle("active", tool === "erase");
+      }
+
+      function exportPixelPng() {
+        const c = document.createElement("canvas");
+        const scale = 40;
+        c.width = pxSize * scale;
+        c.height = pxSize * scale;
+        const ctx = c.getContext("2d");
+        for (let i = 0; i < pxCells.length; i++) {
+          const r = Math.floor(i / pxSize), col = i % pxSize;
+          ctx.fillStyle = pxCells[i];
+          ctx.fillRect(col * scale, r * scale, scale, scale);
+        }
+        const a = document.createElement("a");
+        a.download = "pokemon-pixel-art.png";
+        a.href = c.toDataURL("image/png");
+        a.click();
+        playTone([659.25, 880], "triangle", 0.16);
+      }
+
+      // ================= TAB 3: SYMMETRY MIRROR DRAW =================
+      let symCanvas, symCtx;
+
+      function initSymCanvas() {
+        symCanvas = document.getElementById("symCanvas");
+        symCtx = symCanvas.getContext("2d");
+        symCtx.fillStyle = "#ffffff";
+        symCtx.fillRect(0, 0, symCanvas.width, symCanvas.height);
+        symUndoStack = [];
+        renderSymGuides();
+        renderSymSwatches();
+      }
+
+      function renderSymGuides() {
+        const svg = document.getElementById("symGuides");
+        let html = "";
+        if (symMode >= 2) {
+          html += '<line x1="230" y1="0" x2="230" y2="460" stroke="rgba(148,163,184,0.45)" stroke-width="2" stroke-dasharray="6 6" />';
+        }
+        if (symMode >= 4) {
+          html += '<line x1="0" y1="230" x2="460" y2="230" stroke="rgba(148,163,184,0.45)" stroke-width="2" stroke-dasharray="6 6" />';
+        }
+        if (symMode === 8) {
+          html += '<line x1="0" y1="0" x2="460" y2="460" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="6 6" />';
+          html += '<line x1="460" y1="0" x2="0" y2="460" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="6 6" />';
+        }
+        svg.innerHTML = html;
+      }
+
+      function renderSymSwatches() {
+        const wrap = document.getElementById("symSwatches");
+        wrap.innerHTML = "";
+        PIXEL_PALETTE.forEach(function (hex) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch-btn" + (hex === symColor && !symRainbow && !symErase ? " active" : "");
+          btn.style.background = hex;
+          btn.addEventListener("click", function () {
+            symColor = hex;
+            symRainbow = false;
+            symErase = false;
+            document.getElementById("symRainbowBtn").classList.remove("active");
+            document.getElementById("symEraseBtn").classList.remove("active");
+            renderSymSwatches();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function getCanvasPoint(e) {
+        const rect = symCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * symCanvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * symCanvas.height
+        };
+      }
+
+      function drawSymSegment(p1, p2) {
+        const cx = symCanvas.width / 2;
+        const cy = symCanvas.height / 2;
+        symCtx.lineCap = "round";
+        symCtx.lineJoin = "round";
+        symCtx.lineWidth = symErase ? symBrushSize * 2 : symBrushSize;
+
+        if (symErase) {
+          symCtx.strokeStyle = "#ffffff";
+        } else if (symRainbow) {
+          symHue = (symHue + 4) % 360;
+          symCtx.strokeStyle = "hsl(" + symHue + ", 92%, 55%)";
+        } else {
+          symCtx.strokeStyle = symColor;
+        }
+
+        function strokeLine(ax, ay, bx, by) {
+          symCtx.beginPath();
+          symCtx.moveTo(ax, ay);
+          symCtx.lineTo(bx, by);
+          symCtx.stroke();
+        }
+
+        if (symMode === 1) {
+          strokeLine(p1.x, p1.y, p2.x, p2.y);
+        } else if (symMode === 2) {
+          strokeLine(p1.x, p1.y, p2.x, p2.y);
+          strokeLine(symCanvas.width - p1.x, p1.y, symCanvas.width - p2.x, p2.y);
+        } else if (symMode === 4) {
+          const dx1 = p1.x - cx, dy1 = p1.y - cy;
+          const dx2 = p2.x - cx, dy2 = p2.y - cy;
+          strokeLine(cx + dx1, cy + dy1, cx + dx2, cy + dy2);
+          strokeLine(cx - dx1, cy + dy1, cx - dx2, cy + dy2);
+          strokeLine(cx + dx1, cy - dy1, cx + dx2, cy - dy2);
+          strokeLine(cx - dx1, cy - dy1, cx - dx2, cy - dy2);
+        } else if (symMode === 8) {
+          const dx1 = p1.x - cx, dy1 = p1.y - cy;
+          const dx2 = p2.x - cx, dy2 = p2.y - cy;
+          const pairs = [
+            [dx1, dy1, dx2, dy2], [-dx1, dy1, -dx2, dy2],
+            [dx1, -dy1, dx2, -dy2], [-dx1, -dy1, -dx2, -dy2],
+            [dy1, dx1, dy2, dx2], [-dy1, dx1, -dy2, dx2],
+            [dy1, -dx1, dy2, -dx2], [-dy1, -dx1, -dy2, -dx2]
+          ];
+          pairs.forEach(function (pr) {
+            strokeLine(cx + pr[0], cy + pr[1], cx + pr[2], cy + pr[3]);
+          });
+        }
+      }
+
+      // ================= TAB SWITCHING =================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("panel-mix").classList.toggle("hidden", tab !== "mix");
+        document.getElementById("panel-pixel").classList.toggle("hidden", tab !== "pixel");
+        document.getElementById("panel-sym").classList.toggle("hidden", tab !== "sym");
+
+        document.getElementById("tab-mix").className = "mode-tab" + (tab === "mix" ? " active-mix" : "");
+        document.getElementById("tab-pixel").className = "mode-tab" + (tab === "pixel" ? " active-pixel" : "");
+        document.getElementById("tab-sym").className = "mode-tab" + (tab === "sym" ? " active-sym" : "");
+
+        if (tab === "mix") {
+          document.getElementById("bannerKicker").textContent = "🧪 Color Mixing Lab";
+          document.getElementById("bannerPrompt").textContent = "Tap two paint tubes below and press Mix Colors to discover new shades!";
+          currentSpeakText = currentChallenge ? currentChallenge.prompt : "Tap two paint tubes and press Mix Colors!";
+        } else if (tab === "pixel") {
+          document.getElementById("bannerKicker").textContent = "👾 Pixel Art Canvas";
+          document.getElementById("bannerPrompt").textContent = "Pick a color and tap or drag across the squares to paint Pokémon pixel art!";
+          currentSpeakText = "Pick a color and tap or drag across the squares to paint Pokemon pixel art!";
+        } else {
+          document.getElementById("bannerKicker").textContent = "🦋 Symmetry Mirror Draw";
+          document.getElementById("bannerPrompt").textContent = "Draw on one side and watch the magic mirror create glowing symmetrical art!";
+          currentSpeakText = "Draw on one side and watch the magic mirror create glowing symmetrical art!";
+        }
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            document.body.classList.add("night");
+            document.getElementById("nightBtn").textContent = "☀️ Day";
+          }
+        } catch (e) {}
+
+        document.getElementById("nightBtn").addEventListener("click", function () {
+          const isNight = !document.body.classList.contains("night");
+          document.body.classList.toggle("night", isNight);
+          this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+          try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+        });
+
+        document.getElementById("speakBtn").addEventListener("click", function () {
+          if (currentSpeakText) speakText(currentSpeakText);
+        });
+
+        document.getElementById("tab-mix").addEventListener("click", function () { switchTab("mix"); });
+        document.getElementById("tab-pixel").addEventListener("click", function () { switchTab("pixel"); });
+        document.getElementById("tab-sym").addEventListener("click", function () { switchTab("sym"); });
+
+        // Tab 1 listeners
+        ["easy", "med", "hard"].forEach(function (lvl) {
+          document.getElementById("lvl-" + lvl).addEventListener("click", function () {
+            mixLevel = lvl;
+            ["easy", "med", "hard"].forEach(function (k) {
+              document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+            });
+            loadChallenge();
+          });
+        });
+
+        document.getElementById("slotA").addEventListener("click", function () { slotAId = null; renderSlots(); });
+        document.getElementById("slotB").addEventListener("click", function () { slotBId = null; renderSlots(); });
+        document.getElementById("mixBtn").addEventListener("click", mixColors);
+        document.getElementById("clearMixBtn").addEventListener("click", function () {
+          slotAId = null; slotBId = null;
+          renderSlots();
+          document.getElementById("bowlLiquid").setAttribute("fill", "#e2e8f0");
+        });
+        document.getElementById("nextChallengeBtn").addEventListener("click", function () {
+          challengeIdx[mixLevel] += 1;
+          loadChallenge();
+        });
+
+        // Tab 2 Pixel Art listeners
+        const pxGrid = document.getElementById("pixelGrid");
+        pxGrid.addEventListener("pointerdown", function (e) {
+          const cell = e.target.closest(".px-cell");
+          if (!cell) return;
+          e.preventDefault();
+          pxPainting = true;
+          if (pxTool !== "fill") pushPixelUndo();
+          applyPixelCell(parseInt(cell.dataset.idx, 10));
+        });
+        pxGrid.addEventListener("pointermove", function (e) {
+          if (!pxPainting || pxTool === "fill") return;
+          const el = document.elementFromPoint(e.clientX, e.clientY);
+          const cell = el ? el.closest(".px-cell") : null;
+          if (cell) applyPixelCell(parseInt(cell.dataset.idx, 10));
+        });
+        window.addEventListener("pointerup", function () { pxPainting = false; });
+
+        document.getElementById("pxSize8").addEventListener("click", function () { initPixelBoard(8); });
+        document.getElementById("pxSize12").addEventListener("click", function () { initPixelBoard(12); });
+        document.getElementById("pxToolBrush").addEventListener("click", function () { setPixelTool("brush"); });
+        document.getElementById("pxToolFill").addEventListener("click", function () { setPixelTool("fill"); });
+        document.getElementById("pxToolErase").addEventListener("click", function () { setPixelTool("erase"); });
+        document.getElementById("pxUndoBtn").addEventListener("click", function () {
+          if (pxUndoStack.length === 0) return;
+          pxCells = pxUndoStack.pop();
+          renderPixelGrid();
+        });
+        document.getElementById("pxGridBtn").addEventListener("click", function () {
+          const on = pxGrid.classList.toggle("show-lines");
+          this.classList.toggle("active", on);
+        });
+        document.getElementById("pxClearBtn").addEventListener("click", function () {
+          pushPixelUndo();
+          pxCells = new Array(pxSize * pxSize).fill("#ffffff");
+          renderPixelGrid();
+        });
+        document.getElementById("pxSaveBtn").addEventListener("click", exportPixelPng);
+
+        // Tab 3 Symmetry Draw listeners
+        initSymCanvas();
+        symCanvas.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          symDrawing = true;
+          symUndoStack.push(symCtx.getImageData(0, 0, symCanvas.width, symCanvas.height));
+          if (symUndoStack.length > 15) symUndoStack.shift();
+          symLastPt = getCanvasPoint(e);
+          drawSymSegment(symLastPt, { x: symLastPt.x + 0.1, y: symLastPt.y + 0.1 });
+          if (symMode >= 2 && !stats.symmetryUsed) {
+            stats.symmetryUsed = true;
+            stats.stars += 10;
+            saveStats();
+            renderStatsAndBadges();
+          }
+        });
+        symCanvas.addEventListener("pointermove", function (e) {
+          if (!symDrawing) return;
+          e.preventDefault();
+          const pt = getCanvasPoint(e);
+          drawSymSegment(symLastPt, pt);
+          symLastPt = pt;
+        });
+        window.addEventListener("pointerup", function () { symDrawing = false; });
+
+        [
+          ["sym-free", 1], ["sym-2", 2], ["sym-4", 4], ["sym-8", 8]
+        ].forEach(function (pair) {
+          document.getElementById(pair[0]).addEventListener("click", function () {
+            symMode = pair[1];
+            ["sym-free", "sym-2", "sym-4", "sym-8"].forEach(function (id) {
+              document.getElementById(id).classList.toggle("active", id === pair[0]);
+            });
+            renderSymGuides();
+          });
+        });
+
+        [["brushSm", 4], ["brushMd", 9], ["brushLg", 18]].forEach(function (pair) {
+          document.getElementById(pair[0]).addEventListener("click", function () {
+            symBrushSize = pair[1];
+            ["brushSm", "brushMd", "brushLg"].forEach(function (id) {
+              document.getElementById(id).classList.toggle("active", id === pair[0]);
+            });
+          });
+        });
+
+        document.getElementById("symRainbowBtn").addEventListener("click", function () {
+          symRainbow = !symRainbow;
+          symErase = false;
+          this.classList.toggle("active", symRainbow);
+          document.getElementById("symEraseBtn").classList.remove("active");
+          renderSymSwatches();
+        });
+        document.getElementById("symEraseBtn").addEventListener("click", function () {
+          symErase = !symErase;
+          symRainbow = false;
+          this.classList.toggle("active", symErase);
+          document.getElementById("symRainbowBtn").classList.remove("active");
+          renderSymSwatches();
+        });
+        document.getElementById("symUndoBtn").addEventListener("click", function () {
+          if (symUndoStack.length === 0) return;
+          symCtx.putImageData(symUndoStack.pop(), 0, 0);
+        });
+        document.getElementById("symClearBtn").addEventListener("click", function () {
+          symUndoStack.push(symCtx.getImageData(0, 0, symCanvas.width, symCanvas.height));
+          symCtx.fillStyle = "#ffffff";
+          symCtx.fillRect(0, 0, symCanvas.width, symCanvas.height);
+        });
+        document.getElementById("symSaveBtn").addEventListener("click", function () {
+          const a = document.createElement("a");
+          a.download = "pokemon-symmetry-art.png";
+          a.href = symCanvas.toDataURL("image/png");
+          a.click();
+          playTone([659.25, 880], "triangle", 0.16);
+        });
+
+        // Initial Render
+        renderPartners();
+        renderTubes();
+        renderSlots();
+        renderDiscoveryTray();
+        loadChallenge();
+        renderPixelSwatches();
+        renderTemplates();
+        initPixelBoard(8);
+        renderStatsAndBadges();
+      });
+    })();
+  </script>
+</body>
+</html>
