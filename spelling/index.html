@@ -1,1 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#16a34a" />
+  <title>Pokémon Spelling Safari</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #7dd3fc 0%, #bbf7d0 52%, #86efac 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --slot-bg: #f1f5f9;
+      --slot-border: #94a3b8;
+      --tile-bg: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      --tile-border: #ca8a04;
+      --tile-text: #1e293b;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 60%, #052e16 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --slot-bg: #0f172a;
+      --slot-border: #475569;
+      --tile-bg: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      --tile-border: #a16207;
+      --tile-text: #0f172a;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 36px;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Age Level & Stats Bar */
+    .controls-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .stat-badge {
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    /* Main Safari Stage */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .safari-scene {
+      width: 100%;
+      background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 60%, #4ade80 100%);
+      border: 3px solid #22c55e;
+      border-radius: 20px;
+      padding: 16px 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    body.night .safari-scene {
+      background: linear-gradient(180deg, #1e1b4b 0%, #14532d 68%, #166534 100%);
+      border-color: #15803d;
+    }
+
+    .wild-label {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .scene-visuals {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .poke-stage-img {
+      width: 136px;
+      height: 136px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.25));
+      transition: transform 0.35s ease;
+    }
+
+    .poke-stage-img.bounce {
+      animation: happyBounce 0.55s ease infinite alternate;
+    }
+
+    @keyframes happyBounce {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-10px) scale(1.06); }
+    }
+
+    .word-picture-badge {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #f59e0b;
+      border-radius: 20px;
+      padding: 10px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .word-picture-badge:active {
+      transform: scale(0.95);
+    }
+
+    .word-emoji {
+      font-size: 3.3rem;
+      line-height: 1.1;
+    }
+
+    .word-pic-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #b45309;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.12s ease;
+    }
+
+    .big-btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-hear {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+
+    .btn-hint {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 4px 0 #b45309;
+    }
+
+    .btn-skip {
+      background: #64748b;
+      box-shadow: 0 4px 0 #475569;
+    }
+
+    .hint-box {
+      min-height: 28px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 2px 10px;
+    }
+
+    /* Word Slots */
+    .word-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 2px 0;
+    }
+
+    .letter-slot {
+      width: 54px;
+      height: 62px;
+      border-radius: 16px;
+      border: 3px dashed var(--slot-border);
+      background: var(--slot-bg);
+      color: var(--text-main);
+      font-size: 1.9rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .letter-slot.filled {
+      border-style: solid;
+      border-color: #3b82f6;
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .letter-slot.correct {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #bbf7d0;
+      color: #14532d;
+    }
+
+    .letter-slot.wrong {
+      border-style: solid;
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Letter Tiles Rack */
+    .tiles-rack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 620px;
+    }
+
+    .letter-tile {
+      width: 58px;
+      height: 62px;
+      border-radius: 16px;
+      border: 3px solid var(--tile-border);
+      background: var(--tile-bg);
+      color: var(--tile-text);
+      font-size: 1.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--tile-border);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+
+    .letter-tile:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--tile-border);
+    }
+
+    .letter-tile:disabled {
+      opacity: 0.25;
+      cursor: default;
+      box-shadow: none;
+      transform: translateY(4px);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-clear {
+      background: #e2e8f0;
+      color: #1e293b;
+      box-shadow: 0 4px 0 #94a3b8;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 5px 0 #15803d;
+      font-size: 1.08rem;
+      padding: 13px 26px;
+    }
+
+    .feedback-banner {
+      font-size: 1.15rem;
+      font-weight: 900;
+      min-height: 28px;
+      color: #16a34a;
+    }
+
+    /* Safari Pokédex */
+    .pokedex-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .pokedex-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .caught-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      align-items: center;
+    }
+
+    .caught-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 2px solid #22c55e;
+      border-radius: 999px;
+      padding: 4px 11px 4px 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .caught-chip img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .letter-slot { width: 44px; height: 52px; font-size: 1.55rem; }
+      .letter-tile { width: 48px; height: 54px; font-size: 1.5rem; }
+      .poke-stage-img { width: 112px; height: 112px; }
+      .word-emoji { font-size: 2.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🔤</div>
+        <div>
+          <h1>Pokémon Spelling Safari</h1>
+          <p>Listen to the word, spell it out, and catch wild Pokémon!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="nightBtn" class="pill-btn">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Age Level & Stats Bar -->
+    <div class="controls-bar">
+      <div class="level-pills">
+        <button type="button" id="lvl-easy" class="lvl-btn active" data-level="easy">🌱 Ages 5–6</button>
+        <button type="button" id="lvl-med" class="lvl-btn" data-level="med">🌿 Ages 7–8</button>
+        <button type="button" id="lvl-hard" class="lvl-btn" data-level="hard">🔥 Ages 9–10</button>
+      </div>
+      <div class="stats-row">
+        <span class="stat-badge">⭐ Stars: <span id="scoreVal">0</span></span>
+        <span class="stat-badge">🔥 Streak: <span id="streakVal">0</span></span>
+      </div>
+    </div>
+
+    <!-- Main Safari Stage -->
+    <main class="stage-card">
+      <div class="safari-scene">
+        <span id="wildLabel" class="wild-label">🌿 A wild Pikachu appeared!</span>
+        <div class="scene-visuals">
+          <img id="pokeImg" class="poke-stage-img" alt="Wild Pokémon" />
+          <button type="button" id="wordPicBtn" class="word-picture-badge" title="Tap to hear the word">
+            <span id="wordEmoji" class="word-emoji">🐱</span>
+            <span class="word-pic-label">Tap to Hear</span>
+          </button>
+        </div>
+        <div class="audio-row">
+          <button type="button" id="hearBtn" class="big-btn btn-hear">🔊 Hear Word</button>
+          <button type="button" id="hintBtn" class="big-btn btn-hint">💡 Hint (+1 Letter)</button>
+          <button type="button" id="skipBtn" class="big-btn btn-skip">⏭️ Skip</button>
+        </div>
+      </div>
+
+      <div id="hintBox" class="hint-box">Tap 🔊 Hear Word to listen, then tap the letters below!</div>
+
+      <div id="wordSlots" class="word-slots"></div>
+      <div id="feedbackBanner" class="feedback-banner"></div>
+      <div id="tilesRack" class="tiles-rack"></div>
+
+      <div class="action-row">
+        <button type="button" id="clearBtn" class="big-btn btn-clear">🧹 Clear Letters</button>
+        <button type="button" id="nextBtn" class="big-btn btn-next hidden">🎯 Next Wild Pokémon →</button>
+      </div>
+    </main>
+
+    <!-- Safari Pokédex -->
+    <section class="pokedex-card">
+      <h2>🎒 Safari Pokédex (<span id="caughtCount">0</span> Caught)</h2>
+      <div id="caughtGrid" class="caught-grid">
+        <span style="color:var(--text-muted); font-weight:700; font-size:0.9rem;">Spell a word right to catch your first Pokémon!</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Inline Poké Ball SVG fallback for offline or failed image loads
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      // 20 popular Pokémon with official PokeAPI artwork IDs
+      const SAFARI_POKEMON = [
+        { id: 494, name: "Victini" },
+        { id: 25,  name: "Pikachu" },
+        { id: 133, name: "Eevee" },
+        { id: 1,   name: "Bulbasaur" },
+        { id: 4,   name: "Charmander" },
+        { id: 7,   name: "Squirtle" },
+        { id: 39,  name: "Jigglypuff" },
+        { id: 151, name: "Mew" },
+        { id: 143, name: "Snorlax" },
+        { id: 448, name: "Lucario" },
+        { id: 906, name: "Sprigatito" },
+        { id: 909, name: "Fuecoco" },
+        { id: 912, name: "Quaxly" },
+        { id: 175, name: "Togepi" },
+        { id: 393, name: "Piplup" },
+        { id: 258, name: "Mudkip" },
+        { id: 255, name: "Torchic" },
+        { id: 700, name: "Sylveon" },
+        { id: 149, name: "Dragonite" },
+        { id: 6,   name: "Charizard" }
+      ];
+
+      // Age-scaled word banks with kid-friendly clues and emojis
+      const WORD_BANKS = {
+        easy: [
+          { word: "CAT", emoji: "🐱", clue: "A furry pet that says meow." },
+          { word: "SUN", emoji: "☀️", clue: "The bright yellow star in the daytime sky." },
+          { word: "HOP", emoji: "🐰", clue: "To jump up and down like a bunny." },
+          { word: "DOG", emoji: "🐶", clue: "A friendly pet that likes to bark." },
+          { word: "RED", emoji: "🔴", clue: "The bright color of a Poké Ball's top half." },
+          { word: "BUG", emoji: "🐞", clue: "A tiny crawling or flying insect." },
+          { word: "HAT", emoji: "🧢", clue: "Something a Pokémon Trainer wears on their head." },
+          { word: "MAP", emoji: "🗺️", clue: "Shows you where to go on an adventure." },
+          { word: "FOX", emoji: "🦊", clue: "A clever orange animal with a bushy tail." },
+          { word: "CUP", emoji: "🥤", clue: "You drink milk or water from it." },
+          { word: "BED", emoji: "🛏️", clue: "A cozy place where Snorlax loves to nap." },
+          { word: "NET", emoji: "🥅", clue: "Used to catch butterflies or fish." },
+          { word: "PIG", emoji: "🐷", clue: "A pink farm animal that says oink." },
+          { word: "JAM", emoji: "🍓", clue: "Sweet berry spread you put on toast." },
+          { word: "WEB", emoji: "🕸️", clue: "A silky home spun by a spider." }
+        ],
+        med: [
+          { word: "FROG", emoji: "🐸", clue: "A green animal that hops near ponds." },
+          { word: "STAR", emoji: "⭐", clue: "Twinkles high in the night sky." },
+          { word: "TREE", emoji: "🌳", clue: "Has a trunk, branches, and green leaves." },
+          { word: "FISH", emoji: "🐟", clue: "Swims underwater with fins and a tail." },
+          { word: "MOON", emoji: "🌙", clue: "Shines brightly in the dark night sky." },
+          { word: "RAIN", emoji: "🌧️", clue: "Drops of water falling from clouds." },
+          { word: "BLUE", emoji: "🔵", clue: "The color of the ocean and Squirtle." },
+          { word: "JUMP", emoji: "🦘", clue: "To leap high into the air." },
+          { word: "CAKE", emoji: "🎂", clue: "A sweet treat for birthdays." },
+          { word: "SHIP", emoji: "🚢", clue: "A big boat that sails across the sea." },
+          { word: "BIRD", emoji: "🐦", clue: "Has feathers, wings, and a beak." },
+          { word: "SMILE", emoji: "😊", clue: "What you make with your mouth when you are happy." },
+          { word: "CLOUD", emoji: "☁️", clue: "Fluffy and white, floating in the sky." },
+          { word: "TRAIN", emoji: "🚂", clue: "Rides along metal tracks and says choo-choo." },
+          { word: "GRASS", emoji: "🌿", clue: "Green blades where wild Pokémon hide." }
+        ],
+        hard: [
+          { word: "THUNDER", emoji: "⚡", clue: "The loud booming sound during a lightning storm." },
+          { word: "CRYSTAL", emoji: "💎", clue: "A shiny, clear gem that sparkles in the light." },
+          { word: "FOREST", emoji: "🌲", clue: "A huge area filled with tall trees and wildlife." },
+          { word: "DRAGON", emoji: "🐉", clue: "A legendary flying creature that breathes fire." },
+          { word: "PLANET", emoji: "🪐", clue: "A giant round world orbiting a star, like Earth." },
+          { word: "VICTORY", emoji: "🏆", clue: "Winning a challenge—Victini's favorite word!" },
+          { word: "SPARKLE", emoji: "✨", clue: "To shine brightly with tiny flashes of light." },
+          { word: "JOURNEY", emoji: "🧭", clue: "A long, exciting trip to new places." },
+          { word: "MYSTERY", emoji: "🔍", clue: "A secret puzzle waiting to be solved." },
+          { word: "SHIELD", emoji: "🛡️", clue: "Protects a hero in battle." },
+          { word: "SHADOW", emoji: "👤", clue: "A dark shape made when something blocks the light." },
+          { word: "GALAXY", emoji: "🌌", clue: "A giant spinning collection of billions of stars." },
+          { word: "VOLCANO", emoji: "🌋", clue: "A mountain that can erupt with hot lava." },
+          { word: "BREEZE", emoji: "🍃", clue: "A gentle, refreshing wind." }
+        ]
+      };
+
+      const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+      // Game State
+      let currentLevel = "easy";
+      let currentWordObj = null;
+      let currentPoke = null;
+      let tiles = [];
+      let slots = [];
+      let slotStates = [];
+      let roundSolved = false;
+      let score = 0;
+      let streak = 0;
+      let caughtList = [];
+      let audioCtx = null;
+      let speechTimer = null;
+      let activeUtterance = null;
+
+      // DOM References
+      let nightBtn, lvlEasyBtn, lvlMedBtn, lvlHardBtn;
+      let scoreVal, streakVal, wildLabel, pokeImg, wordPicBtn, wordEmoji;
+      let hearBtn, hintBtn, skipBtn, hintBox, wordSlots, feedbackBanner, tilesRack;
+      let clearBtn, nextBtn, caughtCount, caughtGrid;
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // Web Audio Chime Helper
+      function playTone(freqs, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * 0.1);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.1 + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + i * 0.1);
+            osc.stop(audioCtx.currentTime + i * 0.1 + dur);
+          });
+        } catch (e) {}
+      }
+
+      // Reliable Chrome/Safari Speech Synthesis Helper
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.88;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 80);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      function speakWord() {
+        if (!currentWordObj) return;
+        speakText(currentWordObj.word.toLowerCase());
+      }
+
+      // Smart Hint: reads clue & places the next missing or incorrect letter
+      function showHint() {
+        if (!currentWordObj || roundSolved) return;
+        hintBox.textContent = "💡 Clue: " + currentWordObj.clue;
+        speakText(currentWordObj.word.toLowerCase() + ". " + currentWordObj.clue);
+
+        const word = currentWordObj.word;
+        let targetIdx = -1;
+        for (let i = 0; i < word.length; i++) {
+          if (slots[i] === null || tiles[slots[i]].char !== word[i]) {
+            targetIdx = i;
+            break;
+          }
+        }
+        if (targetIdx === -1) return;
+
+        // Free any wrong letter currently in targetIdx
+        if (slots[targetIdx] !== null) {
+          tiles[slots[targetIdx]].used = false;
+          slots[targetIdx] = null;
+          slotStates[targetIdx] = "";
+        }
+
+        const neededChar = word[targetIdx];
+        let tileIdx = tiles.findIndex(function (t) { return !t.used && t.char === neededChar; });
+
+        // If the needed letter is sitting in another wrong slot, pull it from there
+        if (tileIdx === -1) {
+          for (let i = 0; i < word.length; i++) {
+            if (slots[i] !== null && tiles[slots[i]].char === neededChar && word[i] !== neededChar) {
+              tileIdx = slots[i];
+              tiles[tileIdx].used = false;
+              slots[i] = null;
+              slotStates[i] = "";
+              break;
+            }
+          }
+        }
+
+        if (tileIdx !== -1) {
+          tiles[tileIdx].used = true;
+          slots[targetIdx] = tileIdx;
+          slotStates[targetIdx] = "";
+          feedbackBanner.textContent = "";
+          playTone([587.33], 0.12);
+          renderBoard();
+          if (slots.indexOf(null) === -1) {
+            checkAnswer();
+          }
+        }
+      }
+
+      function setLevel(lvl) {
+        currentLevel = lvl;
+        lvlEasyBtn.classList.toggle("active", lvl === "easy");
+        lvlMedBtn.classList.toggle("active", lvl === "med");
+        lvlHardBtn.classList.toggle("active", lvl === "hard");
+        nextRound(true);
+      }
+
+      function nextRound(shouldSpeak) {
+        roundSolved = false;
+        const bank = WORD_BANKS[currentLevel];
+        let nextObj = bank[Math.floor(Math.random() * bank.length)];
+        if (currentWordObj && bank.length > 1 && nextObj.word === currentWordObj.word) {
+          nextObj = bank[(bank.indexOf(nextObj) + 1) % bank.length];
+        }
+        currentWordObj = nextObj;
+        currentPoke = SAFARI_POKEMON[Math.floor(Math.random() * SAFARI_POKEMON.length)];
+
+        wildLabel.textContent = "🌿 A wild " + currentPoke.name + " appeared!";
+        wordEmoji.textContent = currentWordObj.emoji;
+        pokeImg.classList.remove("bounce");
+        setPokeImg(pokeImg, currentPoke.id);
+
+        hintBox.textContent = "💡 Clue: " + currentWordObj.clue;
+        feedbackBanner.textContent = "";
+        nextBtn.classList.add("hidden");
+        clearBtn.classList.remove("hidden");
+
+        // Build letter tiles (word letters + 2–3 distinct distractors)
+        const chars = currentWordObj.word.split("");
+        const distractorsCount = currentLevel === "easy" ? 2 : 3;
+        const pool = ALPHABET.split("").filter(function (c) { return chars.indexOf(c) === -1; });
+        for (let i = 0; i < distractorsCount && pool.length > 0; i++) {
+          const pickIdx = Math.floor(Math.random() * pool.length);
+          chars.push(pool.splice(pickIdx, 1)[0]);
+        }
+
+        // Fisher-Yates shuffle
+        for (let i = chars.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = chars[i];
+          chars[i] = chars[j];
+          chars[j] = tmp;
+        }
+
+        tiles = chars.map(function (c) { return { char: c, used: false }; });
+        slots = new Array(currentWordObj.word.length).fill(null);
+        slotStates = new Array(currentWordObj.word.length).fill("");
+
+        renderBoard();
+        if (shouldSpeak) {
+          setTimeout(speakWord, 150);
+        }
+      }
+
+      function renderBoard() {
+        wordSlots.innerHTML = "";
+        slots.forEach(function (tileIdx, sIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          let cls = "letter-slot";
+          if (tileIdx !== null) cls += " filled";
+          if (slotStates[sIdx]) cls += " " + slotStates[sIdx];
+          btn.className = cls;
+          btn.textContent = tileIdx !== null ? tiles[tileIdx].char : "";
+          btn.addEventListener("click", function () {
+            removeSlot(sIdx);
+          });
+          wordSlots.appendChild(btn);
+        });
+
+        tilesRack.innerHTML = "";
+        tiles.forEach(function (t, tIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "letter-tile";
+          btn.textContent = t.char;
+          btn.disabled = t.used || roundSolved;
+          btn.addEventListener("click", function () {
+            pickTile(tIdx);
+          });
+          tilesRack.appendChild(btn);
+        });
+      }
+
+      function pickTile(tileIdx) {
+        if (roundSolved || tiles[tileIdx].used) return;
+        const emptyIdx = slots.indexOf(null);
+        if (emptyIdx === -1) return;
+        tiles[tileIdx].used = true;
+        slots[emptyIdx] = tileIdx;
+        slotStates[emptyIdx] = "";
+        feedbackBanner.textContent = "";
+        playTone([523.25], 0.12);
+        renderBoard();
+
+        if (slots.indexOf(null) === -1) {
+          checkAnswer();
+        }
+      }
+
+      function removeSlot(slotIdx) {
+        if (roundSolved || slots[slotIdx] === null) return;
+        const tileIdx = slots[slotIdx];
+        tiles[tileIdx].used = false;
+        slots[slotIdx] = null;
+        slotStates[slotIdx] = "";
+        feedbackBanner.textContent = "";
+        renderBoard();
+      }
+
+      function clearSlots() {
+        if (roundSolved) return;
+        slots = slots.map(function () { return null; });
+        slotStates = slotStates.map(function () { return ""; });
+        tiles.forEach(function (t) { t.used = false; });
+        feedbackBanner.textContent = "";
+        renderBoard();
+      }
+
+      function checkAnswer() {
+        const word = currentWordObj.word;
+        const attempt = slots.map(function (tIdx) { return tiles[tIdx].char; }).join("");
+        if (attempt === word) {
+          roundSolved = true;
+          slotStates = slotStates.map(function () { return "correct"; });
+          score += 10;
+          streak += 1;
+          scoreVal.textContent = score;
+          streakVal.textContent = streak;
+          feedbackBanner.style.color = "#16a34a";
+          feedbackBanner.textContent = "🎉 Awesome! You caught " + currentPoke.name + "!";
+          pokeImg.classList.add("bounce");
+          clearBtn.classList.add("hidden");
+          nextBtn.classList.remove("hidden");
+          playTone([523.25, 659.25, 783.99, 1046.5], 0.25);
+          speakText("Awesome! You spelled " + word.toLowerCase() + " and caught " + currentPoke.name + "!");
+          addCaught(currentPoke);
+          renderBoard();
+        } else {
+          streak = 0;
+          streakVal.textContent = streak;
+          for (let i = 0; i < word.length; i++) {
+            slotStates[i] = tiles[slots[i]].char === word[i] ? "correct" : "wrong";
+          }
+          feedbackBanner.style.color = "#ef4444";
+          feedbackBanner.textContent = "Almost! Tap any red letter to fix it, or tap 💡 Hint.";
+          playTone([280, 220], 0.18);
+          renderBoard();
+        }
+      }
+
+      function renderPokedex() {
+        caughtCount.textContent = caughtList.length;
+        if (caughtList.length === 0) {
+          caughtGrid.innerHTML = '<span style="color:var(--text-muted); font-weight:700; font-size:0.9rem;">Spell a word right to catch your first Pokémon!</span>';
+          return;
+        }
+        caughtGrid.innerHTML = "";
+        caughtList.forEach(function (p) {
+          const chip = document.createElement("span");
+          chip.className = "caught-chip";
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          chip.appendChild(img);
+          const name = document.createElement("span");
+          name.textContent = p.name;
+          chip.appendChild(name);
+          caughtGrid.appendChild(chip);
+        });
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem("pkw_spelling_caught", JSON.stringify(caughtList));
+          localStorage.setItem("pkw_spelling_score", String(score));
+        } catch (e) {}
+      }
+
+      function addCaught(poke) {
+        if (!caughtList.some(function (p) { return p.id === poke.id; })) {
+          caughtList.push(poke);
+        }
+        saveProgress();
+        renderPokedex();
+      }
+
+      function toggleNight() {
+        const isNight = !document.body.classList.contains("night");
+        document.body.classList.toggle("night", isNight);
+        nightBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      // Initialize once DOM is ready
+      document.addEventListener("DOMContentLoaded", function () {
+        nightBtn = document.getElementById("nightBtn");
+        lvlEasyBtn = document.getElementById("lvl-easy");
+        lvlMedBtn = document.getElementById("lvl-med");
+        lvlHardBtn = document.getElementById("lvl-hard");
+        scoreVal = document.getElementById("scoreVal");
+        streakVal = document.getElementById("streakVal");
+        wildLabel = document.getElementById("wildLabel");
+        pokeImg = document.getElementById("pokeImg");
+        wordPicBtn = document.getElementById("wordPicBtn");
+        wordEmoji = document.getElementById("wordEmoji");
+        hearBtn = document.getElementById("hearBtn");
+        hintBtn = document.getElementById("hintBtn");
+        skipBtn = document.getElementById("skipBtn");
+        hintBox = document.getElementById("hintBox");
+        wordSlots = document.getElementById("wordSlots");
+        feedbackBanner = document.getElementById("feedbackBanner");
+        tilesRack = document.getElementById("tilesRack");
+        clearBtn = document.getElementById("clearBtn");
+        nextBtn = document.getElementById("nextBtn");
+        caughtCount = document.getElementById("caughtCount");
+        caughtGrid = document.getElementById("caughtGrid");
+
+        // Attach all button listeners cleanly via addEventListener
+        nightBtn.addEventListener("click", toggleNight);
+        lvlEasyBtn.addEventListener("click", function () { setLevel("easy"); });
+        lvlMedBtn.addEventListener("click", function () { setLevel("med"); });
+        lvlHardBtn.addEventListener("click", function () { setLevel("hard"); });
+        wordPicBtn.addEventListener("click", speakWord);
+        hearBtn.addEventListener("click", speakWord);
+        hintBtn.addEventListener("click", showHint);
+        skipBtn.addEventListener("click", function () { nextRound(true); });
+        clearBtn.addEventListener("click", clearSlots);
+        nextBtn.addEventListener("click", function () { nextRound(true); });
+
+        // Physical keyboard support (A-Z, Backspace, Enter)
+        document.addEventListener("keydown", function (e) {
+          if (roundSolved) {
+            if (e.key === "Enter") nextRound(true);
+            return;
+          }
+          if (e.key === "Backspace") {
+            for (let i = slots.length - 1; i >= 0; i--) {
+              if (slots[i] !== null) {
+                removeSlot(i);
+                break;
+              }
+            }
+            return;
+          }
+          const key = e.key.toUpperCase();
+          if (/^[A-Z]$/.test(key)) {
+            const tIdx = tiles.findIndex(function (t) { return !t.used && t.char === key; });
+            if (tIdx !== -1) pickTile(tIdx);
+          }
+        });
+
+        // Restore saved Safari Pokédex & stars safely
+        try {
+          const savedCaught = localStorage.getItem("pkw_spelling_caught");
+          if (savedCaught) caughtList = JSON.parse(savedCaught);
+          const savedScore = localStorage.getItem("pkw_spelling_score");
+          if (savedScore) {
+            score = parseInt(savedScore, 10) || 0;
+            scoreVal.textContent = score;
+          }
+        } catch (e) {}
+
+        renderPokedex();
+        nextRound(false);
+      });
+    })();
+  </script>
+</body>
+</html>
