@@ -1,1 +1,1617 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#ec4899" />
+  <title>Alcremie's Kitchen Fractions — Pokémon Kids World</title>
+  <style>
+    /* ================= BAKERY DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #ffe4e6 0%, #fef3c7 52%, #fce7f3 100%);
+      --card-bg: #ffffff;
+      --card-border: #fbcfe8;
+      --surface-soft: #fff1f2;
+      --text-main: #4a1525;
+      --text-muted: #831843;
+      --pink: #ec4899;
+      --pink-dark: #be185d;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --berry: #e11d48;
+      --mint: #10b981;
+      --mint-dark: #047857;
+      --shadow: 0 12px 28px rgba(131, 24, 67, 0.14);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #3b0764 0%, #1e1b4b 55%, #0f172a 100%);
+      --card-bg: #1e293b;
+      --card-border: #475569;
+      --surface-soft: #0f172a;
+      --text-main: #fdf2f8;
+      --text-muted: #f9a8d4;
+      --pink: #f472b6;
+      --pink-dark: #db2777;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --berry: #fb7185;
+      --mint: #34d399;
+      --mint-dark: #059669;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 46px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.18rem, 3vw, 1.42rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--pink);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= PARTNER & AGE LEVEL BAR ================= */
+    .partner-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .partner-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .partner-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .partner-btn {
+      position: relative;
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .partner-btn img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .partner-btn.active {
+      border-color: var(--pink);
+      background: rgba(236, 72, 153, 0.16);
+      box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.25);
+    }
+
+    .partner-btn.mythical {
+      border-color: var(--gold);
+    }
+
+    .partner-btn:active {
+      transform: scale(0.95);
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 2px dashed var(--card-border);
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 3px 0 #9a3412;
+    }
+
+    /* ================= 3 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-slice {
+      background: linear-gradient(135deg, #ec4899, #e11d48);
+      color: #ffffff;
+      border-color: #be123c;
+      box-shadow: 0 5px 0 #9f1239;
+    }
+
+    .mode-tab.active-cup {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      border-color: #4338ca;
+      box-shadow: 0 5px 0 #3730a3;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 5px 0 #065f46;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .order-banner {
+      background: linear-gradient(135deg, #fce7f3 0%, #fef3c7 100%);
+      border: 3px solid var(--pink);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    body.night .order-banner {
+      background: linear-gradient(135deg, #4c0519 0%, #312e81 100%);
+      border-color: #f472b6;
+    }
+
+    .order-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 250px;
+    }
+
+    .chef-avatar {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+      flex-shrink: 0;
+    }
+
+    .chef-avatar.bounce {
+      animation: happyHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes happyHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.06); }
+    }
+
+    .order-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--pink-dark);
+    }
+
+    body.night .order-kicker {
+      color: #f9a8d4;
+    }
+
+    .order-prompt {
+      margin: 3px 0 0;
+      font-size: clamp(1.12rem, 2.7vw, 1.38rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read  { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-check { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-hint  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-clear { background: #64748b; box-shadow: 0 4px 0 #475569; }
+    .btn-next  { background: linear-gradient(135deg, #ec4899, #db2777); box-shadow: 0 4px 0 #9d174d; }
+
+    /* ================= WORKSPACE: SVG + CONTROLS ================= */
+    .kitchen-workspace {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .svg-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pokepuff-svg {
+      width: 260px;
+      height: 260px;
+      max-width: 100%;
+      filter: drop-shadow(0 10px 18px rgba(131, 24, 67, 0.2));
+      user-select: none;
+    }
+
+    .cake-slice {
+      cursor: pointer;
+      transition: transform 0.15s ease, fill 0.2s ease, filter 0.15s ease;
+      transform-origin: 130px 130px;
+    }
+
+    .cake-slice:hover {
+      filter: brightness(1.06);
+    }
+
+    .cake-slice.frosted {
+      filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.55));
+    }
+
+    /* Live Fraction Badge */
+    .fraction-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 86px;
+      padding: 8px 16px;
+      background: var(--surface-soft);
+      border: 3px solid var(--pink);
+      border-radius: 18px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .frac-num {
+      font-size: 1.75rem;
+      color: var(--berry);
+    }
+
+    .frac-bar {
+      width: 42px;
+      height: 4px;
+      background: var(--text-main);
+      border-radius: 999px;
+      margin: 3px 0;
+    }
+
+    .frac-den {
+      font-size: 1.75rem;
+      color: var(--text-main);
+    }
+
+    /* Measuring Cup SVG */
+    .cup-svg {
+      width: 240px;
+      height: 270px;
+      max-width: 100%;
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.18));
+      user-select: none;
+    }
+
+    .liquid-rect {
+      transition: y 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .controls-side {
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .scoop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .scoop-btn {
+      border: 3px solid var(--gold);
+      background: var(--gold-soft);
+      color: #78350f;
+      border-radius: 16px;
+      padding: 12px 10px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--gold-dark);
+      transition: transform 0.1s ease;
+    }
+
+    body.night .scoop-btn {
+      color: #fde68a;
+    }
+
+    .scoop-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .scoop-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .feedback-banner {
+      min-height: 28px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    /* ================= TAB 3: BAKERY QUIZ ================= */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .quiz-opt {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 16px 12px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(131, 24, 67, 0.22);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--pink);
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .quiz-opt.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.58;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🧁</div>
+        <div>
+          <h1>Alcremie's Kitchen Fractions</h1>
+          <p>Slice PokéPuffs, pour measuring cups, and master tasty fractions!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="nightBtn" class="pill-btn">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Partner & Age Level Selector -->
+    <section class="partner-card">
+      <div class="partner-row">
+        <span class="partner-label">👩‍🍳 Kitchen Partner:</span>
+        <div id="partnerChoices" class="partner-choices"></div>
+      </div>
+      <div class="level-pills">
+        <button type="button" id="lvl-easy" class="lvl-btn active">🌱 Ages 5–6 (Halves &amp; Quarters)</button>
+        <button type="button" id="lvl-med" class="lvl-btn">🌿 Ages 7–8 (Thirds, Sixths &amp; Eighths)</button>
+        <button type="button" id="lvl-hard" class="lvl-btn">🔥 Ages 9–10 (Equivalents &amp; Addition)</button>
+      </div>
+    </section>
+
+    <!-- 3 Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Bakery Modes">
+      <button type="button" id="tabSlice" class="mode-tab active-slice">🥧 Slice the PokéPuff</button>
+      <button type="button" id="tabCup" class="mode-tab">🥣 Measuring Cup Mix</button>
+      <button type="button" id="tabQuiz" class="mode-tab">🍓 Bakery Quiz</button>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Customer Order / Prompt Banner -->
+      <div class="order-banner">
+        <div class="order-left">
+          <img id="chefImg" class="chef-avatar" alt="Kitchen Partner" />
+          <div>
+            <div id="orderKicker" class="order-kicker">🥧 PokéPuff Order</div>
+            <p id="orderPrompt" class="order-prompt">Loading bakery order...</p>
+          </div>
+        </div>
+        <button type="button" id="readAloudBtn" class="big-btn btn-read">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= MODE 1: SLICE THE POKÉPUFF ================= -->
+      <section id="slicePanel" class="kitchen-workspace">
+        <div class="svg-box">
+          <svg id="pokePuffSvg" class="pokepuff-svg" viewBox="0 0 260 260" role="img" aria-label="Interactive PokéPuff Fraction Cake"></svg>
+          <div style="font-size:0.84rem; font-weight:800; color:var(--text-muted);">👆 Tap slices to add or remove berry frosting!</div>
+        </div>
+
+        <div class="controls-side">
+          <div style="font-size:0.82rem; font-weight:900; text-transform:uppercase; color:var(--text-muted);">Your Frosted Fraction</div>
+          <div class="fraction-badge" aria-live="polite">
+            <span id="sliceNum" class="frac-num">0</span>
+            <span class="frac-bar"></span>
+            <span id="sliceDen" class="frac-den">4</span>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="checkSliceBtn" class="big-btn btn-check">✅ Check Order</button>
+            <button type="button" id="clearSliceBtn" class="big-btn btn-clear">🧹 Clear</button>
+            <button type="button" id="hintSliceBtn" class="big-btn btn-hint">💡 Hint</button>
+          </div>
+          <div id="sliceFeedback" class="feedback-banner"></div>
+          <button type="button" id="nextSliceBtn" class="big-btn btn-next hidden">🧁 Next Order →</button>
+        </div>
+      </section>
+
+      <!-- ================= MODE 2: MEASURING CUP MIX ================= -->
+      <section id="cupPanel" class="kitchen-workspace hidden">
+        <div class="svg-box">
+          <svg id="cupSvg" class="cup-svg" viewBox="0 0 240 270" role="img" aria-label="Interactive Measuring Cup">
+            <defs>
+              <clipPath id="cupClip">
+                <path d="M52,36 L188,36 L176,232 Q175,244 162,244 L78,244 Q65,244 64,232 Z" />
+              </clipPath>
+              <linearGradient id="berryLiquid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f472b6" />
+                <stop offset="100%" stop-color="#e11d48" />
+              </linearGradient>
+            </defs>
+
+            <!-- Cup Handle -->
+            <path d="M185,68 Q226,68 226,125 Q226,182 178,186" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" />
+
+            <!-- Cup Glass Background -->
+            <path d="M52,36 L188,36 L176,232 Q175,244 162,244 L78,244 Q65,244 64,232 Z"
+                  fill="rgba(255,255,255,0.72)" stroke="#64748b" stroke-width="5" stroke-linejoin="round" />
+
+            <!-- Animated Liquid Fill -->
+            <g clip-path="url(#cupClip)">
+              <rect id="cupLiquid" class="liquid-rect" x="48" y="244" width="144" height="0" fill="url(#berryLiquid)" />
+            </g>
+
+            <!-- Dynamic Tick Marks & Labels -->
+            <g id="cupTicks"></g>
+
+            <!-- Top Glass Rim -->
+            <ellipse cx="120" cy="36" rx="68" ry="8" fill="rgba(255,255,255,0.6)" stroke="#64748b" stroke-width="4" />
+          </svg>
+        </div>
+
+        <div class="controls-side">
+          <div style="font-size:0.82rem; font-weight:900; text-transform:uppercase; color:var(--text-muted);">Current Cup Level</div>
+          <div class="fraction-badge" aria-live="polite">
+            <span id="cupNum" class="frac-num">0</span>
+            <span class="frac-bar"></span>
+            <span id="cupDen" class="frac-den">4</span>
+          </div>
+
+          <div id="scoopGrid" class="scoop-grid"></div>
+
+          <div class="action-row">
+            <button type="button" id="checkCupBtn" class="big-btn btn-check">✅ Check Mix</button>
+            <button type="button" id="dumpCupBtn" class="big-btn btn-clear">🗑️ Dump &amp; Reset</button>
+            <button type="button" id="hintCupBtn" class="big-btn btn-hint">💡 Hint</button>
+          </div>
+          <div id="cupFeedback" class="feedback-banner"></div>
+          <button type="button" id="nextCupBtn" class="big-btn btn-next hidden">🥣 Next Recipe →</button>
+        </div>
+      </section>
+
+      <!-- ================= MODE 3: BAKERY QUIZ ================= -->
+      <section id="quizPanel" class="hidden" style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+        <div id="quizVisualWrap" class="svg-box"></div>
+        <div id="quizOpts" class="quiz-grid"></div>
+        <div id="quizFeedback" class="feedback-banner" style="text-align:center;"></div>
+        <button type="button" id="nextQuizBtn" class="big-btn btn-next hidden">🍓 Next Question →</button>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Bakery Badges -->
+    <section class="badges-card">
+      <h2>🏅 Bakery Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Selectable Kitchen Partners
+      const PARTNERS = [
+        { id: 869, name: "Alcremie", mythical: false },
+        { id: 685, name: "Slurpuff", mythical: false },
+        { id: 926, name: "Fidough",  mythical: false },
+        { id: 494, name: "Victini",  mythical: true },
+        { id: 25,  name: "Pikachu",  mythical: false }
+      ];
+
+      // 6 Collectible Bakery Badges
+      const BADGES = [
+        { id: "first_bake",  icon: "🧁", name: "First Bake",         desc: "Complete your first puzzle" },
+        { id: "slice_pro",   icon: "🥧", name: "Half & Quarter Pro", desc: "Serve 3 PokéPuff orders" },
+        { id: "cup_master",  icon: "🥣", name: "Measuring Master",   desc: "Mix 3 measuring cup recipes" },
+        { id: "streak_5",    icon: "🔥", name: "5-in-a-Row Streak",  desc: "Reach a 5+ streak" },
+        { id: "equiv_chef",  icon: "✨", name: "Equivalent Chef",    desc: "Solve 2 Ages 9–10 challenges" },
+        { id: "grand_baker", icon: "👑", name: "Alcremie Grand Baker", desc: "Earn 100+ total stars" }
+      ];
+
+      // Persistent State
+      let state = {
+        partnerId: 869,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        totalSolved: 0,
+        sliceSolved: 0,
+        cupSolved: 0,
+        hardSolved: 0,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeMode = "slice"; // "slice" | "cup" | "quiz"
+      let currentSpeakText = "";
+
+      // Slice Mode State
+      let sliceDen = 4;
+      let sliceTargetNum = 1;
+      let sliceStates = [];
+      let sliceDone = false;
+      let sliceHintText = "";
+
+      // Measuring Cup State (tracks in 24ths internally so 1/2, 1/3, 1/4, 1/6, 1/8 are exact!)
+      let cupDen = 4;
+      let cupTargetNum = 3;
+      let cupCurrentUnits = 0; // out of 24
+      let cupDone = false;
+      let cupHintText = "";
+
+      // Quiz Mode State
+      let quizCorrectLabel = "";
+      let quizDone = false;
+      let quizExp = "";
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._activeUtterance = null;
+
+      // DOM Refs
+      let starsVal, streakVal, nightBtn, partnerChoices, chefImg, orderKicker, orderPrompt, readAloudBtn;
+      let lvlEasyBtn, lvlMedBtn, lvlHardBtn, tabSlice, tabCup, tabQuiz;
+      let slicePanel, pokePuffSvg, sliceNumEl, sliceDenEl, checkSliceBtn, clearSliceBtn, hintSliceBtn, sliceFeedback, nextSliceBtn;
+      let cupPanel, cupLiquid, cupTicks, cupNumEl, cupDenEl, scoopGrid, checkCupBtn, dumpCupBtn, hintCupBtn, cupFeedback, nextCupBtn;
+      let quizPanel, quizVisualWrap, quizOpts, quizFeedback, nextQuizBtn;
+      let badgeCountVal, badgesGrid;
+
+      // ================= AUDIO & SPEECH =================
+      function playTone(freqs, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.18));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.18));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.93;
+            u.pitch = 1.06;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= MATH HELPERS =================
+      function gcd(a, b) {
+        return b === 0 ? a : gcd(b, a % b);
+      }
+
+      function fracToWords(n, d) {
+        if (n === d) return "1 whole";
+        const names = { 2: "half", 3: "third", 4: "quarter", 6: "sixth", 8: "eighth" };
+        const base = names[d] || (d + "th");
+        return n + " " + (n === 1 ? base : base + "s");
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveState() {
+        try { localStorage.setItem("pkw_fractions_state", JSON.stringify(state)); } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("pkw_fractions_state");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign(state, parsed);
+              if (!state.badges || typeof state.badges !== "object") state.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (state.totalSolved >= 1) state.badges.first_bake = true;
+        if (state.sliceSolved >= 3) state.badges.slice_pro = true;
+        if (state.cupSolved >= 3) state.badges.cup_master = true;
+        if (state.bestStreak >= 5) state.badges.streak_5 = true;
+        if (state.hardSolved >= 2) state.badges.equiv_chef = true;
+        if (state.stars >= 100) state.badges.grand_baker = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        starsVal.textContent = state.stars;
+        streakVal.textContent = state.streak;
+
+        let count = 0;
+        badgesGrid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = !!state.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          badgesGrid.appendChild(div);
+        });
+        badgeCountVal.textContent = count;
+      }
+
+      function recordWin(modeKind) {
+        state.stars += 10;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.totalSolved += 1;
+        if (modeKind === "slice") state.sliceSolved += 1;
+        if (modeKind === "cup") state.cupSolved += 1;
+        if (state.level === "hard") state.hardSolved += 1;
+        chefImg.classList.add("bounce");
+        playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+        saveState();
+        renderStatsAndBadges();
+      }
+
+      function recordMiss() {
+        state.streak = 0;
+        playTone([240, 190], "sawtooth", 0.16);
+        saveState();
+        renderStatsAndBadges();
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        setPokeImg(chefImg, state.partnerId);
+        partnerChoices.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-btn" + (p.id === state.partnerId ? " active" : "") + (p.mythical ? " mythical" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.mythical ? "✨ " + p.name : p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            state.partnerId = p.id;
+            setPokeImg(chefImg, state.partnerId);
+            playTone([587.33, 783.99], "triangle", 0.12);
+            saveState();
+            renderPartners();
+          });
+          partnerChoices.appendChild(btn);
+        });
+      }
+
+      // ================= SVG POKEPUFF BUILDER =================
+      function buildPokePuffSvg(svgEl, denom, statesArr, interactive, onToggle) {
+        const NS = "http://www.w3.org/2000/svg";
+        svgEl.innerHTML = "";
+
+        // Golden crust outer plate
+        const plate = document.createElementNS(NS, "circle");
+        plate.setAttribute("cx", "130");
+        plate.setAttribute("cy", "130");
+        plate.setAttribute("r", "118");
+        plate.setAttribute("fill", "#fbbf24");
+        plate.setAttribute("stroke", "#d97706");
+        plate.setAttribute("stroke-width", "6");
+        svgEl.appendChild(plate);
+
+        const cx = 130, cy = 130, r = 104;
+        for (let i = 0; i < denom; i++) {
+          const startDeg = (i * 360) / denom - 90;
+          const endDeg = ((i + 1) * 360) / denom - 90;
+          const startRad = (startDeg * Math.PI) / 180;
+          const endRad = (endDeg * Math.PI) / 180;
+          const x1 = cx + r * Math.cos(startRad);
+          const y1 = cy + r * Math.sin(startRad);
+          const x2 = cx + r * Math.cos(endRad);
+          const y2 = cy + r * Math.sin(endRad);
+          const largeArc = 360 / denom > 180 ? 1 : 0;
+
+          const path = document.createElementNS(NS, "path");
+          const d = "M " + cx + " " + cy + " L " + x1 + " " + y1 + " A " + r + " " + r + " 0 " + largeArc + " 1 " + x2 + " " + y2 + " Z";
+          path.setAttribute("d", d);
+          const isFrosted = !!statesArr[i];
+          path.setAttribute("fill", isFrosted ? "#f472b6" : "#fffbeb");
+          path.setAttribute("stroke", "#9d174d");
+          path.setAttribute("stroke-width", "4");
+          path.setAttribute("stroke-linejoin", "round");
+          path.setAttribute("class", "cake-slice" + (isFrosted ? " frosted" : ""));
+
+          if (interactive) {
+            (function (idx) {
+              path.addEventListener("click", function () {
+                onToggle(idx);
+              });
+            })(i);
+          }
+          svgEl.appendChild(path);
+
+          // Cute strawberry dot on frosted slices
+          if (isFrosted) {
+            const midRad = ((startDeg + endDeg) / 2) * (Math.PI / 180);
+            const bx = cx + 62 * Math.cos(midRad);
+            const by = cy + 62 * Math.sin(midRad);
+            const berry = document.createElementNS(NS, "circle");
+            berry.setAttribute("cx", bx);
+            berry.setAttribute("cy", by);
+            berry.setAttribute("r", denom >= 8 ? "9" : "12");
+            berry.setAttribute("fill", "#e11d48");
+            berry.setAttribute("stroke", "#ffffff");
+            berry.setAttribute("stroke-width", "2.5");
+            berry.setAttribute("pointer-events", "none");
+            svgEl.appendChild(berry);
+          }
+        }
+
+        // Center cream dollop
+        const center = document.createElementNS(NS, "circle");
+        center.setAttribute("cx", "130");
+        center.setAttribute("cy", "130");
+        center.setAttribute("r", "18");
+        center.setAttribute("fill", "#ffffff");
+        center.setAttribute("stroke", "#f472b6");
+        center.setAttribute("stroke-width", "4");
+        center.setAttribute("pointer-events", "none");
+        svgEl.appendChild(center);
+      }
+
+      // ================= MODE 1: SLICE THE POKÉPUFF =================
+      function newSliceOrder() {
+        sliceDone = false;
+        chefImg.classList.remove("bounce");
+        sliceFeedback.textContent = "";
+        nextSliceBtn.classList.add("hidden");
+
+        let prompt = "";
+        if (state.level === "easy") {
+          const pool = [
+            { n: 1, d: 2 }, { n: 2, d: 2 },
+            { n: 1, d: 4 }, { n: 2, d: 4 }, { n: 3, d: 4 }, { n: 4, d: 4 }
+          ];
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          sliceTargetNum = pick.n;
+          sliceDen = pick.d;
+          const label = pick.n === pick.d ? "1 Whole (" + pick.n + "/" + pick.d + ")" : pick.n + "/" + pick.d;
+          prompt = "Frost " + label + " of this PokéPuff cake!";
+          sliceHintText = "Tap " + sliceTargetNum + " out of the " + sliceDen + " slices!";
+        } else if (state.level === "med") {
+          const pool = [
+            { n: 1, d: 3 }, { n: 2, d: 3 },
+            { n: 1, d: 4 }, { n: 3, d: 4 },
+            { n: 1, d: 6 }, { n: 3, d: 6 }, { n: 5, d: 6 },
+            { n: 1, d: 8 }, { n: 3, d: 8 }, { n: 5, d: 8 }, { n: 7, d: 8 }
+          ];
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          sliceTargetNum = pick.n;
+          sliceDen = pick.d;
+          prompt = "Customer Order: Frost " + pick.n + "/" + pick.d + " (" + fracToWords(pick.n, pick.d) + ") of the PokéPuff!";
+          sliceHintText = "Count carefully and frost " + sliceTargetNum + " of the " + sliceDen + " slices!";
+        } else {
+          // Equivalent Fractions!
+          const pool = [
+            { askN: 1, askD: 2, d: 4, ansN: 2 },
+            { askN: 1, askD: 2, d: 6, ansN: 3 },
+            { askN: 1, askD: 2, d: 8, ansN: 4 },
+            { askN: 1, askD: 3, d: 6, ansN: 2 },
+            { askN: 2, askD: 3, d: 6, ansN: 4 },
+            { askN: 1, askD: 4, d: 8, ansN: 2 },
+            { askN: 3, askD: 4, d: 8, ansN: 6 }
+          ];
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          sliceTargetNum = pick.ansN;
+          sliceDen = pick.d;
+          prompt = "Equivalent Chef Challenge: Frost a fraction EQUAL to " + pick.askN + "/" + pick.askD + " using this " + pick.d + "-slice PokéPuff!";
+          sliceHintText = "Hint: " + pick.askN + "/" + pick.askD + " is equal to " + pick.ansN + "/" + pick.d + "!";
+        }
+
+        sliceStates = new Array(sliceDen).fill(false);
+        orderKicker.textContent = "🥧 Slice the PokéPuff";
+        orderPrompt.textContent = prompt;
+        currentSpeakText = prompt;
+        renderSliceStage();
+      }
+
+      function renderSliceStage() {
+        const count = sliceStates.filter(Boolean).length;
+        sliceNumEl.textContent = count;
+        sliceDenEl.textContent = sliceDen;
+        buildPokePuffSvg(pokePuffSvg, sliceDen, sliceStates, true, function (idx) {
+          if (sliceDone) return;
+          sliceStates[idx] = !sliceStates[idx];
+          playTone([sliceStates[idx] ? 620 : 420], "sine", 0.08);
+          renderSliceStage();
+        });
+      }
+
+      function checkSliceOrder() {
+        if (sliceDone) return;
+        const count = sliceStates.filter(Boolean).length;
+        if (count === sliceTargetNum) {
+          sliceDone = true;
+          sliceFeedback.style.color = "#16a34a";
+          sliceFeedback.textContent = "🎉 Delicious! You frosted " + count + "/" + sliceDen + "! +10 ⭐";
+          nextSliceBtn.classList.remove("hidden");
+          recordWin("slice");
+          speakText("Delicious! You frosted " + fracToWords(count, sliceDen) + "!");
+        } else {
+          sliceFeedback.style.color = "#e11d48";
+          sliceFeedback.textContent = "You frosted " + count + "/" + sliceDen + ". Try adjusting the slices or tap 💡 Hint!";
+          recordMiss();
+        }
+      }
+
+      // ================= MODE 2: MEASURING CUP MIX =================
+      function renderCupTicks(denom) {
+        const NS = "http://www.w3.org/2000/svg";
+        cupTicks.innerHTML = "";
+        const topY = 56, bottomY = 240, span = bottomY - topY;
+        for (let i = 1; i <= denom; i++) {
+          const y = bottomY - (i / denom) * span;
+          const line = document.createElementNS(NS, "line");
+          line.setAttribute("x1", "72");
+          line.setAttribute("y1", y);
+          line.setAttribute("x2", i === denom ? "122" : "104");
+          line.setAttribute("y2", y);
+          line.setAttribute("stroke", "#0f172a");
+          line.setAttribute("stroke-width", i === denom ? "3.5" : "2.5");
+          line.setAttribute("stroke-linecap", "round");
+          cupTicks.appendChild(line);
+
+          const txt = document.createElementNS(NS, "text");
+          txt.setAttribute("x", "130");
+          txt.setAttribute("y", y + 5);
+          txt.setAttribute("font-size", "13");
+          txt.setAttribute("font-weight", "900");
+          txt.setAttribute("fill", "#0f172a");
+          txt.textContent = i === denom ? "1 cup" : i + "/" + denom;
+          cupTicks.appendChild(txt);
+        }
+      }
+
+      function updateCupVisual() {
+        const topY = 56, bottomY = 240, span = bottomY - topY;
+        const frac = Math.min(1, cupCurrentUnits / 24);
+        const h = frac * span;
+        cupLiquid.setAttribute("y", String(bottomY - h));
+        cupLiquid.setAttribute("height", String(h));
+
+        if (cupCurrentUnits === 0) {
+          cupNumEl.textContent = "0";
+          cupDenEl.textContent = String(cupDen);
+        } else {
+          const g = gcd(cupCurrentUnits, 24);
+          let n = cupCurrentUnits / g;
+          let d = 24 / g;
+          // Show in recipe denominator if evenly divisible
+          if ((cupCurrentUnits * cupDen) % 24 === 0) {
+            n = (cupCurrentUnits * cupDen) / 24;
+            d = cupDen;
+          }
+          cupNumEl.textContent = String(n);
+          cupDenEl.textContent = String(d);
+        }
+      }
+
+      function newCupRecipe() {
+        cupDone = false;
+        cupCurrentUnits = 0;
+        chefImg.classList.remove("bounce");
+        cupFeedback.textContent = "";
+        nextCupBtn.classList.add("hidden");
+
+        let prompt = "";
+        let scoopButtons = [];
+
+        if (state.level === "easy") {
+          const pool = [
+            { n: 1, d: 2 }, { n: 2, d: 2 },
+            { n: 1, d: 4 }, { n: 2, d: 4 }, { n: 3, d: 4 }, { n: 4, d: 4 }
+          ];
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          cupTargetNum = pick.n;
+          cupDen = pick.d;
+          const label = pick.n === pick.d ? "1 whole cup" : pick.n + "/" + pick.d + " cup";
+          prompt = "Pour " + label + " of Berry Cream into the measuring cup!";
+          cupHintText = "Pour until the berry cream reaches the " + (pick.n === pick.d ? "1 cup" : pick.n + "/" + pick.d) + " mark!";
+          scoopButtons = [{ label: "+1/4 cup", units: 6 }, { label: "+1/2 cup", units: 12 }];
+        } else if (state.level === "med") {
+          const pool = [
+            { n: 1, d: 3 }, { n: 2, d: 3 },
+            { n: 3, d: 4 }, { n: 5, d: 6 }, { n: 3, d: 8 }, { n: 5, d: 8 }, { n: 7, d: 8 }
+          ];
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          cupTargetNum = pick.n;
+          cupDen = pick.d;
+          prompt = "Recipe: Pour " + pick.n + "/" + pick.d + " cup of Strawberry Milk!";
+          cupHintText = "Use the scoop buttons to reach " + pick.n + "/" + pick.d + " cup!";
+          if (cupDen === 3 || cupDen === 6) {
+            scoopButtons = [{ label: "+1/6 cup", units: 4 }, { label: "+1/3 cup", units: 8 }];
+          } else {
+            scoopButtons = [{ label: "+1/8 cup", units: 3 }, { label: "+1/4 cup", units: 6 }];
+          }
+        } else {
+          // Fraction Addition!
+          const pool = [
+            { a: 1, b: 2, d: 4 },
+            { a: 1, b: 1, d: 3 },
+            { a: 1, b: 4, d: 6 },
+            { a: 2, b: 3, d: 8 },
+            { a: 3, b: 4, d: 8 },
+            { a: 2, b: 2, d: 6 }
+          ];
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          cupTargetNum = pick.a + pick.b;
+          cupDen = pick.d;
+          prompt = "Addition Recipe: Mix " + pick.a + "/" + pick.d + " + " + pick.b + "/" + pick.d + " cup of Berry Syrup!";
+          cupHintText = "Hint: " + pick.a + "/" + pick.d + " + " + pick.b + "/" + pick.d + " = " + cupTargetNum + "/" + pick.d + " cup!";
+          if (cupDen === 3 || cupDen === 6) {
+            scoopButtons = [{ label: "+1/6 cup", units: 4 }, { label: "+1/3 cup", units: 8 }];
+          } else {
+            scoopButtons = [{ label: "+1/8 cup", units: 3 }, { label: "+1/4 cup", units: 6 }];
+          }
+        }
+
+        orderKicker.textContent = "🥣 Measuring Cup Mix";
+        orderPrompt.textContent = prompt;
+        currentSpeakText = prompt;
+
+        renderCupTicks(cupDen);
+        updateCupVisual();
+
+        scoopGrid.innerHTML = "";
+        scoopButtons.forEach(function (sc) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scoop-btn";
+          btn.textContent = "🥄 " + sc.label;
+          btn.addEventListener("click", function () {
+            if (cupDone) return;
+            if (cupCurrentUnits + sc.units > 24) {
+              cupFeedback.style.color = "#d97706";
+              cupFeedback.textContent = "Careful! That would overflow 1 whole cup! Tap 🗑️ Dump & Reset if needed.";
+              playTone([280], "sawtooth", 0.1);
+              return;
+            }
+            cupCurrentUnits += sc.units;
+            cupFeedback.textContent = "";
+            playTone([440 + cupCurrentUnits * 18], "sine", 0.1);
+            updateCupVisual();
+          });
+          scoopGrid.appendChild(btn);
+        });
+      }
+
+      function checkCupMix() {
+        if (cupDone) return;
+        const targetUnits = Math.round((cupTargetNum / cupDen) * 24);
+        if (cupCurrentUnits === targetUnits) {
+          cupDone = true;
+          cupFeedback.style.color = "#16a34a";
+          cupFeedback.textContent = "🎉 Perfect Pour! Exactly " + cupTargetNum + "/" + cupDen + " cup! +10 ⭐";
+          nextCupBtn.classList.remove("hidden");
+          recordWin("cup");
+          speakText("Perfect pour! You measured " + fracToWords(cupTargetNum, cupDen) + " of a cup!");
+        } else if (cupCurrentUnits < targetUnits) {
+          cupFeedback.style.color = "#e11d48";
+          cupFeedback.textContent = "Almost! You need a little MORE in the measuring cup.";
+          recordMiss();
+        } else {
+          cupFeedback.style.color = "#e11d48";
+          cupFeedback.textContent = "Oops, too much! Tap 🗑️ Dump & Reset to pour again.";
+          recordMiss();
+        }
+      }
+
+      // ================= MODE 3: BAKERY QUIZ =================
+      function newQuizQuestion() {
+        quizDone = false;
+        chefImg.classList.remove("bounce");
+        quizFeedback.textContent = "";
+        nextQuizBtn.classList.add("hidden");
+        quizVisualWrap.innerHTML = "";
+
+        let choices = [];
+        let prompt = "";
+
+        if (state.level === "hard" && Math.random() < 0.5) {
+          // Equivalent fraction multiple-choice
+          const pool = [
+            { q: "Which fraction is EQUAL to 1/2?", ans: "3/6", opts: ["3/6", "2/6", "1/4", "4/6"], exp: "3/6 is equal to 1/2 because 3 is half of 6!" },
+            { q: "Which fraction is EQUAL to 1/2?", ans: "4/8", opts: ["4/8", "3/8", "2/8", "5/8"], exp: "4/8 is equal to 1/2 because 4 is half of 8!" },
+            { q: "Which fraction is EQUAL to 1/3?", ans: "2/6", opts: ["2/6", "3/6", "1/6", "4/6"], exp: "Multiply top and bottom of 1/3 by 2 to get 2/6!" },
+            { q: "Which fraction is EQUAL to 2/3?", ans: "4/6", opts: ["4/6", "2/6", "3/6", "5/6"], exp: "Multiply top and bottom of 2/3 by 2 to get 4/6!" },
+            { q: "Which fraction is EQUAL to 3/4?", ans: "6/8", opts: ["6/8", "4/8", "5/8", "2/8"], exp: "Multiply top and bottom of 3/4 by 2 to get 6/8!" }
+          ];
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          prompt = pick.q;
+          quizCorrectLabel = pick.ans;
+          quizExp = pick.exp;
+          choices = pick.opts.slice();
+        } else {
+          // Visual PokéPuff fraction identification
+          let pool = [];
+          if (state.level === "easy") {
+            pool = [{ n: 1, d: 2 }, { n: 1, d: 4 }, { n: 2, d: 4 }, { n: 3, d: 4 }, { n: 4, d: 4 }];
+          } else {
+            pool = [{ n: 1, d: 3 }, { n: 2, d: 3 }, { n: 1, d: 6 }, { n: 5, d: 6 }, { n: 3, d: 8 }, { n: 5, d: 8 }, { n: 7, d: 8 }];
+          }
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          const states = [];
+          for (let i = 0; i < pick.d; i++) states.push(i < pick.n);
+
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("viewBox", "0 0 260 260");
+          svg.setAttribute("class", "pokepuff-svg");
+          svg.style.width = "210px";
+          svg.style.height = "210px";
+          buildPokePuffSvg(svg, pick.d, states, false, null);
+          quizVisualWrap.appendChild(svg);
+
+          prompt = "What fraction of this PokéPuff has berry frosting?";
+          quizCorrectLabel = pick.n + "/" + pick.d;
+          quizExp = "There are " + pick.n + " frosted slices out of " + pick.d + " equal slices, which is " + quizCorrectLabel + "!";
+
+          const set = new Set([quizCorrectLabel]);
+          const distractors = ["1/2", "1/3", "2/3", "1/4", "2/4", "3/4", "1/6", "3/6", "5/6", "3/8", "5/8", "7/8"];
+          while (set.size < 4) {
+            set.add(distractors[Math.floor(Math.random() * distractors.length)]);
+          }
+          choices = Array.from(set);
+        }
+
+        // Shuffle choices
+        for (let i = choices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = choices[i];
+          choices[i] = choices[j];
+          choices[j] = tmp;
+        }
+
+        orderKicker.textContent = "🍓 Bakery Quiz";
+        orderPrompt.textContent = prompt;
+        currentSpeakText = prompt;
+
+        quizOpts.innerHTML = "";
+        choices.forEach(function (lbl) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = lbl;
+          btn.dataset.correct = lbl === quizCorrectLabel ? "1" : "0";
+          btn.addEventListener("click", function () {
+            if (quizDone) return;
+            quizDone = true;
+            quizOpts.querySelectorAll(".quiz-opt").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+            if (lbl === quizCorrectLabel) {
+              quizFeedback.style.color = "#16a34a";
+              quizFeedback.textContent = "🎉 Sweet! +10 ⭐ — " + quizExp;
+              recordWin("quiz");
+              speakText("Sweet! " + quizExp);
+            } else {
+              btn.classList.add("wrong");
+              quizFeedback.style.color = "#e11d48";
+              quizFeedback.textContent = "🍓 Good try! " + quizExp;
+              recordMiss();
+            }
+            nextQuizBtn.classList.remove("hidden");
+          });
+          quizOpts.appendChild(btn);
+        });
+      }
+
+      // ================= MODE, LEVEL & THEME SWITCHING =================
+      function switchMode(mode) {
+        activeMode = mode;
+        slicePanel.classList.toggle("hidden", mode !== "slice");
+        cupPanel.classList.toggle("hidden", mode !== "cup");
+        quizPanel.classList.toggle("hidden", mode !== "quiz");
+
+        tabSlice.className = "mode-tab" + (mode === "slice" ? " active-slice" : "");
+        tabCup.className = "mode-tab" + (mode === "cup" ? " active-cup" : "");
+        tabQuiz.className = "mode-tab" + (mode === "quiz" ? " active-quiz" : "");
+
+        if (mode === "slice") newSliceOrder();
+        else if (mode === "cup") newCupRecipe();
+        else newQuizQuestion();
+      }
+
+      function setLevel(lvl) {
+        state.level = lvl;
+        lvlEasyBtn.classList.toggle("active", lvl === "easy");
+        lvlMedBtn.classList.toggle("active", lvl === "med");
+        lvlHardBtn.classList.toggle("active", lvl === "hard");
+        saveState();
+        switchMode(activeMode);
+      }
+
+      function applyNight(isNight) {
+        document.body.classList.toggle("night", isNight);
+        nightBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        starsVal = document.getElementById("starsVal");
+        streakVal = document.getElementById("streakVal");
+        nightBtn = document.getElementById("nightBtn");
+        partnerChoices = document.getElementById("partnerChoices");
+        chefImg = document.getElementById("chefImg");
+        orderKicker = document.getElementById("orderKicker");
+        orderPrompt = document.getElementById("orderPrompt");
+        readAloudBtn = document.getElementById("readAloudBtn");
+        lvlEasyBtn = document.getElementById("lvl-easy");
+        lvlMedBtn = document.getElementById("lvl-med");
+        lvlHardBtn = document.getElementById("lvl-hard");
+        tabSlice = document.getElementById("tabSlice");
+        tabCup = document.getElementById("tabCup");
+        tabQuiz = document.getElementById("tabQuiz");
+        slicePanel = document.getElementById("slicePanel");
+        pokePuffSvg = document.getElementById("pokePuffSvg");
+        sliceNumEl = document.getElementById("sliceNum");
+        sliceDenEl = document.getElementById("sliceDen");
+        checkSliceBtn = document.getElementById("checkSliceBtn");
+        clearSliceBtn = document.getElementById("clearSliceBtn");
+        hintSliceBtn = document.getElementById("hintSliceBtn");
+        sliceFeedback = document.getElementById("sliceFeedback");
+        nextSliceBtn = document.getElementById("nextSliceBtn");
+        cupPanel = document.getElementById("cupPanel");
+        cupLiquid = document.getElementById("cupLiquid");
+        cupTicks = document.getElementById("cupTicks");
+        cupNumEl = document.getElementById("cupNum");
+        cupDenEl = document.getElementById("cupDen");
+        scoopGrid = document.getElementById("scoopGrid");
+        checkCupBtn = document.getElementById("checkCupBtn");
+        dumpCupBtn = document.getElementById("dumpCupBtn");
+        hintCupBtn = document.getElementById("hintCupBtn");
+        cupFeedback = document.getElementById("cupFeedback");
+        nextCupBtn = document.getElementById("nextCupBtn");
+        quizPanel = document.getElementById("quizPanel");
+        quizVisualWrap = document.getElementById("quizVisualWrap");
+        quizOpts = document.getElementById("quizOpts");
+        quizFeedback = document.getElementById("quizFeedback");
+        nextQuizBtn = document.getElementById("nextQuizBtn");
+        badgeCountVal = document.getElementById("badgeCountVal");
+        badgesGrid = document.getElementById("badgesGrid");
+
+        loadState();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") applyNight(true);
+        } catch (e) {}
+
+        nightBtn.addEventListener("click", function () {
+          const next = !document.body.classList.contains("night");
+          applyNight(next);
+          try { localStorage.setItem("pkw_night", next ? "1" : "0"); } catch (e) {}
+        });
+
+        readAloudBtn.addEventListener("click", function () {
+          if (currentSpeakText) speakText(currentSpeakText);
+        });
+
+        lvlEasyBtn.addEventListener("click", function () { setLevel("easy"); });
+        lvlMedBtn.addEventListener("click", function () { setLevel("med"); });
+        lvlHardBtn.addEventListener("click", function () { setLevel("hard"); });
+
+        tabSlice.addEventListener("click", function () { switchMode("slice"); });
+        tabCup.addEventListener("click", function () { switchMode("cup"); });
+        tabQuiz.addEventListener("click", function () { switchMode("quiz"); });
+
+        // Mode 1 listeners
+        checkSliceBtn.addEventListener("click", checkSliceOrder);
+        clearSliceBtn.addEventListener("click", function () {
+          if (sliceDone) return;
+          sliceStates = new Array(sliceDen).fill(false);
+          sliceFeedback.textContent = "";
+          playTone([360], "triangle", 0.08);
+          renderSliceStage();
+        });
+        hintSliceBtn.addEventListener("click", function () {
+          if (sliceDone) return;
+          sliceFeedback.style.color = "#d97706";
+          sliceFeedback.textContent = "💡 " + sliceHintText;
+          speakText(sliceHintText);
+        });
+        nextSliceBtn.addEventListener("click", newSliceOrder);
+
+        // Mode 2 listeners
+        checkCupBtn.addEventListener("click", checkCupMix);
+        dumpCupBtn.addEventListener("click", function () {
+          if (cupDone) return;
+          cupCurrentUnits = 0;
+          cupFeedback.textContent = "";
+          playTone([340, 280], "triangle", 0.1);
+          updateCupVisual();
+        });
+        hintCupBtn.addEventListener("click", function () {
+          if (cupDone) return;
+          cupFeedback.style.color = "#d97706";
+          cupFeedback.textContent = "💡 " + cupHintText;
+          speakText(cupHintText);
+        });
+        nextCupBtn.addEventListener("click", newCupRecipe);
+
+        // Mode 3 listener
+        nextQuizBtn.addEventListener("click", newQuizQuestion);
+
+        renderPartners();
+        renderStatsAndBadges();
+        setLevel(state.level);
+      });
+    })();
+  </script>
+</body>
+</html>
