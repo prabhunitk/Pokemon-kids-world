@@ -1,1 +1,1964 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Probopass's Magnet &amp; Forces Playground — Pokémon Kids World</title>
+  <style>
+    /* ================= MAGNET & FORCES DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #dbeafe 0%, #e0f2fe 45%, #fee2e2 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --pole-n: #ef4444;
+      --pole-n-dark: #b91c1c;
+      --pole-s: #2563eb;
+      --pole-s-dark: #1d4ed8;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP BAR ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.14rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--pole-s);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= CONTROLS BAR ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.96);
+    }
+
+    .mode-tab.active-magnet {
+      background: linear-gradient(135deg, #ef4444, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 4px 0 #1e3a8a;
+    }
+
+    .mode-tab.active-ramp {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 4px 0 #9a3412;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 4px 0 #312e81;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 3px 0 #1e3a8a;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--pole-n);
+      background: rgba(239, 68, 68, 0.14);
+      transform: scale(1.04);
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lab-banner {
+      background: linear-gradient(135deg, #b91c1c 0%, #2563eb 55%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read   { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.55); }
+    .btn-red    { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 4px 0 #991b1b; }
+    .btn-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-amber  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 4px 0 #3730a3; }
+    .btn-gray   { background: #64748b; box-shadow: 0 4px 0 #475569; }
+
+    /* ================= SUB-TABS & SHARED ================= */
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sub-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 16px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #ef4444, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 3px 0 #1e3a8a;
+    }
+
+    .svg-bench {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      background: #0f172a;
+      border: 4px solid #334155;
+      border-radius: 22px;
+      padding: 8px;
+      box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(15, 23, 42, 0.2);
+    }
+
+    .lab-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .mag-group {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+    }
+
+    body.night .feedback-box.hint {
+      color: #fde68a;
+    }
+
+    /* ================= TAB 1B: MAGNETIC OR NOT? ================= */
+    .item-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .item-emoji {
+      font-size: 3rem;
+      line-height: 1;
+      background: var(--card-bg);
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 8px 14px;
+    }
+
+    .item-info {
+      flex: 1 1 200px;
+      text-align: left;
+    }
+
+    .item-info h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 900;
+    }
+
+    .item-info p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .item-move {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes itemWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .item-wobble {
+      animation: itemWobble 0.4s ease;
+    }
+
+    .tray-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .tray-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tray-item {
+      border: 2px dashed var(--card-border);
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 900;
+      opacity: 0.45;
+    }
+
+    .tray-item.found {
+      border-style: solid;
+      border-color: var(--pole-s);
+      background: var(--gold-soft);
+      opacity: 1;
+    }
+
+    /* ================= TAB 2: FORCES & FRICTION RAMP ================= */
+    .ramp-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 10px 14px;
+    }
+
+    .ramp-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .ramp-controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ctrl-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ctrl-title {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .ctrl-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .c-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .c-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 3px 0 #9a3412;
+    }
+
+    .c-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ================= TAB 3: PHYSICS QUIZ ================= */
+    .quiz-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      max-width: 650px;
+      font-size: clamp(1.12rem, 2.7vw, 1.34rem);
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.16);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--pole-s);
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(37, 99, 235, 0.15);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🧲</div>
+        <div>
+          <h1>Probopass's Magnet &amp; Forces Playground</h1>
+          <p>Explore magnetic poles, gravity, friction, and push &amp; pull forces!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Controls Bar: 3 Main Tabs, 3 Age Levels, Live Stats -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="tab-magnet" class="mode-tab active-magnet" type="button">🧲 Magnet Lab</button>
+          <button id="tab-ramp" class="mode-tab" type="button">🎢 Forces &amp; Friction</button>
+          <button id="tab-quiz" class="mode-tab" type="button">⚡ Physics Quiz</button>
+        </div>
+        <div class="pill-group">
+          <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+          <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selectable Pokémon Partner Bar -->
+    <section class="partner-bar">
+      <span class="partner-label">🧲 Physics Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </section>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Dynamic Mission Banner -->
+      <div class="lab-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Physics Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🧲 Magnet Lab • Pole Playground</div>
+            <p id="bannerPrompt" class="banner-prompt">Loading physics mission...</p>
+          </div>
+        </div>
+        <button id="readAloudBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: MAGNET LAB ================= -->
+      <section id="panel-magnet" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-poles" class="sub-btn active" type="button">🔄 Pole Playground</button>
+          <button id="sub-sorter" class="sub-btn" type="button">🔎 Magnetic or Not?</button>
+        </div>
+
+        <!-- Sub-tab A: Pole Playground -->
+        <div id="view-poles" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="svg-bench">
+            <svg id="polesSvg" class="lab-svg" viewBox="0 0 600 220" role="img" aria-label="Interactive Bar Magnets Lab Bench">
+              <!-- Lab Grid Lines -->
+              <g stroke="rgba(148,163,184,0.14)" stroke-width="1">
+                <line x1="0" y1="55" x2="600" y2="55" /><line x1="0" y1="110" x2="600" y2="110" /><line x1="0" y1="165" x2="600" y2="165" />
+                <line x1="150" y1="0" x2="150" y2="220" /><line x1="300" y1="0" x2="300" y2="220" /><line x1="450" y1="0" x2="450" y2="220" />
+              </g>
+              <!-- Magnetic Field Arcs -->
+              <g id="fieldArcs" fill="none" stroke="rgba(250,204,21,0.35)" stroke-width="3" stroke-dasharray="6 6">
+                <path d="M235,85 Q300,35 365,85" />
+                <path d="M235,135 Q300,185 365,135" />
+              </g>
+              <!-- Magnet A (Left) -->
+              <g id="magGroupA" class="mag-group" transform="translate(0,0)">
+                <rect id="magA_left" x="95" y="80" width="75" height="60" rx="8" fill="#ef4444" stroke="#ffffff" stroke-width="3" />
+                <rect id="magA_right" x="170" y="80" width="75" height="60" rx="8" fill="#2563eb" stroke="#ffffff" stroke-width="3" />
+                <text id="magA_txtL" x="132" y="119" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">N</text>
+                <text id="magA_txtR" x="208" y="119" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">S</text>
+                <text x="170" y="164" font-size="13" font-weight="900" fill="#cbd5e1" text-anchor="middle">Magnet A</text>
+              </g>
+              <!-- Magnet B (Right) -->
+              <g id="magGroupB" class="mag-group" transform="translate(0,0)">
+                <rect id="magB_left" x="355" y="80" width="75" height="60" rx="8" fill="#ef4444" stroke="#ffffff" stroke-width="3" />
+                <rect id="magB_right" x="430" y="80" width="75" height="60" rx="8" fill="#2563eb" stroke="#ffffff" stroke-width="3" />
+                <text id="magB_txtL" x="392" y="119" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">N</text>
+                <text id="magB_txtR" x="468" y="119" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">S</text>
+                <text x="430" y="164" font-size="13" font-weight="900" fill="#cbd5e1" text-anchor="middle">Magnet B</text>
+              </g>
+              <!-- Effect Overlay (Sparkles or Repel Arrows) -->
+              <g id="poleEffectLayer"></g>
+            </svg>
+          </div>
+
+          <div class="action-row">
+            <button id="flipABtn" class="big-btn btn-red" type="button">🔄 Flip Magnet A</button>
+            <button id="flipBBtn" class="big-btn btn-blue" type="button">🔄 Flip Magnet B</button>
+            <button id="testPolesBtn" class="big-btn btn-amber" type="button">⚡ Test Poles!</button>
+          </div>
+
+          <!-- Prediction buttons for Ages 7-10 prediction rounds -->
+          <div id="polePredictRow" class="action-row hidden">
+            <button id="predAttractBtn" class="big-btn btn-green" type="button">🧲 Predict: ATTRACT!</button>
+            <button id="predRepelBtn" class="big-btn btn-red" type="button">💨 Predict: REPEL!</button>
+          </div>
+
+          <div id="poleFeedback" class="feedback-box hidden"></div>
+          <div class="action-row">
+            <button id="nextPoleBtn" class="big-btn btn-green hidden" type="button">🚀 Next Pole Challenge</button>
+          </div>
+        </div>
+
+        <!-- Sub-tab B: Magnetic or Not? (12-Item Sorter) -->
+        <div id="view-sorter" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="svg-bench">
+            <svg id="sorterSvg" class="lab-svg" viewBox="0 0 600 220" role="img" aria-label="Horseshoe Magnet Test Stage">
+              <!-- Table -->
+              <rect x="40" y="182" width="520" height="18" rx="8" fill="#64748b" />
+              <!-- Big Horseshoe Magnet at Top Center -->
+              <g transform="translate(300, 18)">
+                <path d="M-44,70 L-44,36 A44,44 0 0,1 44,36 L44,70 L22,70 L22,36 A22,22 0 0,0 -22,36 L-22,70 Z" fill="#ef4444" stroke="#ffffff" stroke-width="3" />
+                <rect x="-44" y="64" width="22" height="16" fill="#cbd5e1" stroke="#ffffff" stroke-width="2" />
+                <rect x="22" y="64" width="22" height="16" fill="#cbd5e1" stroke="#ffffff" stroke-width="2" />
+                <text x="-33" y="54" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">N</text>
+                <text x="33" y="54" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">S</text>
+              </g>
+              <!-- Item on Table -->
+              <g id="sorterItemGroup" class="item-move" transform="translate(300, 162)">
+                <text id="sorterItemEmojiSvg" x="0" y="10" font-size="48" text-anchor="middle">🔩</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="item-card">
+            <div id="sorterItemEmoji" class="item-emoji">🔩</div>
+            <div class="item-info">
+              <h3 id="sorterItemName">Iron Nail</h3>
+              <p id="sorterItemDesc">A sturdy gray hardware nail made of iron.</p>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="btnIsMag" class="big-btn btn-red" type="button">🧲 Magnetic!</button>
+            <button id="btnNotMag" class="big-btn btn-blue" type="button">🚫 Not Magnetic</button>
+          </div>
+
+          <div id="sorterFeedback" class="feedback-box hidden"></div>
+          <div class="action-row">
+            <button id="sorterNextBtn" class="big-btn btn-green hidden" type="button">🔎 Next Item →</button>
+          </div>
+
+          <!-- Magnetic Discovery Tray (X/12) -->
+          <div class="tray-box">
+            <div style="font-weight:900; font-size:0.94rem;">🧲 Magnetic Discovery Tray (<span id="trayCountVal">0</span> / 12):</div>
+            <div id="trayGrid" class="tray-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: FORCES & FRICTION RAMP ================= -->
+      <section id="panel-ramp" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="ramp-header-row">
+          <span id="rampMissionTitle" style="font-weight:900; font-size:0.98rem;">🎯 Mission 1 / 6: Reach the flag on Wood!</span>
+          <div class="pill-group">
+            <button id="rampFreeBtn" class="pill-btn" type="button">🎮 Free Play: Off</button>
+            <button id="rampNextMissionBtn" class="pill-btn" type="button">⏭️ Next Mission</button>
+          </div>
+        </div>
+
+        <!-- Interactive Inline SVG Physics Track -->
+        <div class="svg-bench" style="background:#bae6fd; border-color:#0284c7;">
+          <svg id="rampSvg" class="lab-svg" viewBox="0 0 640 240" role="img" aria-label="Poké Ball Forces and Friction Ramp">
+            <!-- Sky -->
+            <rect x="0" y="0" width="640" height="240" fill="#e0f2fe" />
+            <!-- Flat Surface Track -->
+            <rect id="trackSurfaceRect" x="150" y="192" width="490" height="32" fill="#b45309" />
+            <rect x="0" y="224" width="640" height="16" fill="#475569" />
+            <!-- Distance Markers -->
+            <g font-size="11" font-weight="900" fill="#ffffff" opacity="0.9">
+              <text x="200" y="212">1m</text>
+              <text x="300" y="212">2m</text>
+              <text x="400" y="212">3m</text>
+              <text x="500" y="212">4m</text>
+              <text x="590" y="212">5m</text>
+            </g>
+            <!-- Adjustable Ramp Polygon -->
+            <polygon id="rampPoly" points="20,192 20,120 155,192" fill="#64748b" stroke="#334155" stroke-width="3" />
+            <!-- Glowing Goal Zone -->
+            <g id="goalZoneGroup">
+              <rect id="goalZoneRect" x="380" y="182" width="84" height="12" rx="4" fill="#22c55e" stroke="#14532d" stroke-width="2" />
+              <line id="goalFlagPole" x1="422" y1="182" x2="422" y2="128" stroke="#0f172a" stroke-width="4" />
+              <text id="goalFlagIcon" x="424" y="146" font-size="22">🏁</text>
+            </g>
+            <!-- Rolling Poké Ball -->
+            <g id="pokeBallGroup" transform="translate(36, 112)">
+              <g id="pokeBallSpin" transform="rotate(0)">
+                <circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+                <path d="M-16,0 A16,16 0 0,1 16,0 Z" fill="#ef4444" stroke="#0f172a" stroke-width="3" />
+                <line x1="-16" y1="0" x2="16" y2="0" stroke="#0f172a" stroke-width="3" />
+                <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 3 Physics Control Groups -->
+        <div class="ramp-controls-grid">
+          <div class="ctrl-box">
+            <span class="ctrl-title">📐 Ramp Height (Gravity)</span>
+            <div class="ctrl-pills">
+              <button class="c-btn ramp-h" data-h="low" type="button">Low</button>
+              <button class="c-btn ramp-h active" data-h="med" type="button">Medium</button>
+              <button class="c-btn ramp-h" data-h="steep" type="button">Steep</button>
+            </div>
+          </div>
+
+          <div class="ctrl-box">
+            <span class="ctrl-title">💨 Push Force</span>
+            <div class="ctrl-pills">
+              <button class="c-btn ramp-p" data-p="gentle" type="button">Gentle</button>
+              <button class="c-btn ramp-p active" data-p="med" type="button">Medium</button>
+              <button class="c-btn ramp-p" data-p="turbo" type="button">Turbo</button>
+            </div>
+          </div>
+
+          <div class="ctrl-box">
+            <span class="ctrl-title">🛤️ Track Surface (Friction)</span>
+            <div class="ctrl-pills">
+              <button class="c-btn ramp-s" data-s="ice" type="button">🧊 Ice</button>
+              <button class="c-btn ramp-s active" data-s="wood" type="button">🪵 Wood</button>
+              <button class="c-btn ramp-s" data-s="grass" type="button">🌿 Grass</button>
+              <button class="c-btn ramp-s" data-s="sand" type="button">🏜️ Sand</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="launchBallBtn" class="big-btn btn-green" type="button">🚀 Launch Poké Ball!</button>
+          <button id="resetBallBtn" class="big-btn btn-gray" type="button">🔄 Reset</button>
+        </div>
+
+        <div id="rampFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- ================= TAB 3: PHYSICS QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="quiz-stage">
+          <p id="quizQText" class="quiz-q">Loading question...</p>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div class="action-row">
+            <button id="quizHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="quizNextBtn" class="big-btn btn-indigo hidden" type="button">🚀 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Badges -->
+    <section class="badges-card">
+      <h2>🏅 Magnet &amp; Forces Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      const PARTNERS = [
+        { id: 476, name: "Probopass" },
+        { id: 299, name: "Nosepass" },
+        { id: 462, name: "Magnezone" },
+        { id: 25,  name: "Pikachu" },
+        { id: 494, name: "Victini" }
+      ];
+
+      // 12 Everyday Items for Magnetic or Not?
+      const MAG_ITEMS = [
+        { id: "nail",      emoji: "🔩", name: "Iron Nail",          desc: "A sturdy gray hardware nail made of iron.",          mag: true,  exp: "Iron is one of the 3 main magnetic metals (iron, nickel, cobalt)—SNAP!" },
+        { id: "paperclip", emoji: "📎", name: "Steel Paperclip",    desc: "A bendy silver paperclip made of steel (mostly iron).", mag: true,  exp: "Steel contains iron, so the horseshoe magnet pulls it right up!" },
+        { id: "cobalt",    emoji: "🪙", name: "Cobalt Coin",        desc: "A special shiny coin made with cobalt metal.",       mag: true,  exp: "Cobalt is strongly magnetic—just like iron and nickel!" },
+        { id: "spoon",     emoji: "🥄", name: "Nickel Spoon",       desc: "A shiny metal spoon plated with nickel.",            mag: true,  exp: "Nickel is one of the 3 magnetic metals, so it snaps to the magnet!" },
+        { id: "scissors",  emoji: "✂️", name: "Steel Scissors",     desc: "Classroom scissors with steel blades.",              mag: true,  exp: "The steel blades contain iron, making them strongly magnetic!" },
+        { id: "clip",      emoji: "🧲", name: "Fridge Magnet Clip", desc: "A steel clip used to hold artwork on a fridge.",     mag: true,  exp: "Steel clips are magnetic and stick firmly to magnets!" },
+        { id: "wood",      emoji: "🪵", name: "Wooden Block",       desc: "A smooth toy building block made of oak wood.",      mag: false, exp: "Wood is NOT magnetic—magnets only attract certain metals like iron, nickel, and cobalt." },
+        { id: "plastic",   emoji: "🔴", name: "Plastic Poké Ball",  desc: "A lightweight toy Poké Ball made of plastic.",       mag: false, exp: "Plastic is non-magnetic, so it stays right on the lab table!" },
+        { id: "can",       emoji: "🥫", name: "Aluminum Can",       desc: "A shiny lightweight soda can made of aluminum.",     mag: false, exp: "Surprise! Not all metals are magnetic—aluminum is NOT attracted to a regular magnet!" },
+        { id: "eraser",    emoji: "🧽", name: "Rubber Eraser",      desc: "A soft pink rubber pencil eraser.",                  mag: false, exp: "Rubber is non-magnetic and cannot be pulled by a magnet." },
+        { id: "marble",    emoji: "🔮", name: "Glass Marble",       desc: "A smooth, colorful round glass marble.",             mag: false, exp: "Glass is not a magnetic material, so the magnet has zero pull on it." },
+        { id: "key",       emoji: "🔑", name: "Brass Key",          desc: "A golden key made of brass (copper + zinc).",        mag: false, exp: "Brass is made of copper and zinc—neither metal is magnetic!" }
+      ];
+
+      // 6 Progressive Ramp Target Missions
+      const RAMP_MISSIONS = [
+        { title: "Mission 1 / 6: Reach the Flag on Wood!",     goalX: 390, goalW: 90, lockSurf: "wood",  prompt: "Adjust Ramp Height and Push Force to land the Poké Ball inside the green Goal Zone on Wood!" },
+        { title: "Mission 2 / 6: Don't Overshoot on Ice!",     goalX: 430, goalW: 84, lockSurf: "ice",   prompt: "Ice has super LOW friction! Use a gentle push or low ramp so the Poké Ball stops on the flag!" },
+        { title: "Mission 3 / 6: Push Through Heavy Sand!",    goalX: 300, goalW: 84, lockSurf: "sand",  prompt: "Sand has VERY HIGH friction! Use a steep ramp and strong push to reach the Goal Zone!" },
+        { title: "Mission 4 / 6: Precision Roll on Grass!",    goalX: 360, goalW: 80, lockSurf: "grass", prompt: "Grass slows the ball down quickly. Balance Gravity and Push Force to hit the flag!" },
+        { title: "Mission 5 / 6: Long Distance Launch!",       goalX: 500, goalW: 80, lockSurf: null,    prompt: "Pick ANY surface, ramp height, and push force to reach the far Goal Zone at 4.5m!" },
+        { title: "Mission 6 / 6: Short Precision Stop!",       goalX: 250, goalW: 78, lockSurf: null,    prompt: "Land gently in the close Goal Zone—use high friction or a gentle push!" }
+      ];
+
+      const SURFACES = {
+        ice:   { name: "Ice",   color: "#7dd3fc", decel: 0.032 },
+        wood:  { name: "Wood",  color: "#b45309", decel: 0.088 },
+        grass: { name: "Grass", color: "#16a34a", decel: 0.145 },
+        sand:  { name: "Sand",  color: "#eab308", decel: 0.225 }
+      };
+
+      // 24 Age-Scaled Physics Quiz Questions (8 per Tier)
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "What happens when you put a North (N) pole next to a South (S) pole?", opts: ["They ATTRACT (pull together)", "They REPEL (push apart)", "Nothing happens", "They turn green"], ans: 0, hint: "Opposites love to stick together!", exp: "Opposite magnetic poles (N and S) always attract each other!" },
+          { q: "What happens when two North (N and N) poles face each other?", opts: ["They REPEL (push apart)", "They ATTRACT (stick together)", "They melt", "They glow purple"], ans: 0, hint: "Same poles push away!", exp: "Like poles (N & N or S & S) always repel each other!" },
+          { q: "What invisible force pulls a Poké Ball DOWN a ramp toward the ground?", opts: ["Gravity", "Wind", "Glue", "Sunlight"], ans: 0, hint: "It's the same force that keeps our feet on Earth!", exp: "Gravity pulls objects toward the center of the Earth!" },
+          { q: "Which of these everyday items WILL stick to a magnet?", opts: ["Steel Paperclip", "Wooden Block", "Rubber Eraser", "Glass Marble"], ans: 0, hint: "Look for a metal made with iron!", exp: "Steel paperclips contain iron, making them magnetic!" },
+          { q: "Opening a heavy door by shoving it away from you is an example of a...", opts: ["Push", "Pull", "Magnet", "Shadow"], ans: 0, hint: "Moving something away = ___!", exp: "A push moves an object away from you; a pull brings it closer!" },
+          { q: "On which surface will a rolling Poké Ball slide the FARTHEST?", opts: ["Slippery Ice", "Thick Sand", "Tall Grass", "Sticky Mud"], ans: 0, hint: "Which surface is the smoothest?", exp: "Smooth ice has very little friction, so objects glide far!" },
+          { q: "Which of these is NOT magnetic?", opts: ["Plastic Toy", "Iron Nail", "Steel Scissors", "Nickel Spoon"], ans: 0, hint: "Magnets don't stick to plastic!", exp: "Plastic is non-magnetic—only certain metals like iron, nickel, and cobalt are magnetic!" },
+          { q: "Tugging a wagon behind you is an example of a...", opts: ["Pull", "Push", "Bounce", "Spin"], ans: 0, hint: "Bringing something toward you = ___!", exp: "A pull is a force that draws an object closer to you!" }
+        ],
+        med: [
+          { q: "What force slows down a rolling ball when it rubs against grass or sand?", opts: ["Friction", "Magnetism", "Electricity", "Light"], ans: 0, hint: "Rough surfaces have lots of this!", exp: "Friction is the rubbing force between two surfaces that opposes motion!" },
+          { q: "Which 3 metals are the main magnetic metals attracted to magnets?", opts: ["Iron, Nickel, and Cobalt", "Gold, Silver, and Copper", "Aluminum, Tin, and Lead", "Wood, Glass, and Plastic"], ans: 0, hint: "Remember our Magnetic or Not? lab!", exp: "Iron, Nickel, and Cobalt are ferromagnetic metals attracted to magnets!" },
+          { q: "Why does a compass needle always spin to point North?", opts: ["Earth acts like a giant magnet with a magnetic field", "The wind pushes the needle", "Gravity only pulls North", "Compasses have tiny motors"], ans: 0, hint: "Just like Probopass and Nosepass!", exp: "A compass needle is a tiny magnet that lines up with Earth's magnetic field!" },
+          { q: "Why does an Aluminum soda can NOT stick to a magnet even though it is metal?", opts: ["Only certain metals (like iron, nickel, cobalt) are magnetic", "It is too shiny", "It is too heavy", "Magnets only work on plastic"], ans: 0, hint: "Not all metals are magnetic!", exp: "Aluminum, copper, brass, and gold are metals, but they are NOT magnetic!" },
+          { q: "How does making a ramp STEEPER affect a rolling Poké Ball?", opts: ["Gravity speeds it up faster so it rolls farther", "It makes the ball stop at the top", "It removes all gravity", "It turns wood into ice"], ans: 0, hint: "Think of sledding down a steep hill vs. a flat hill!", exp: "A steeper ramp lets gravity accelerate the ball to a higher speed!" },
+          { q: "What is the invisible area around a magnet where its pushing or pulling force works?", opts: ["Magnetic Field", "Gravity Zone", "Friction Ring", "Sound Wave"], ans: 0, hint: "You can see its curved lines in our Pole Playground!", exp: "A magnetic field surrounds every magnet and is strongest at its N and S poles!" },
+          { q: "Why do basketball sneakers have bumpy rubber treads on the bottom?", opts: ["To INCREASE friction so players don't slip", "To remove all friction", "To make them magnetic", "To float in the air"], ans: 0, hint: "Friction can be super helpful!", exp: "Grip and traction come from helpful friction between rubber treads and the floor!" },
+          { q: "If you break a bar magnet right in half, what do you get?", opts: ["Two smaller magnets, each with its own N and S pole", "One North-only piece and one South-only piece", "Two pieces of wood", "Zero magnetism left"], ans: 0, hint: "Every magnet ALWAYS has both poles!", exp: "Every magnet has both a North and a South pole—even if you split it in two!" }
+        ],
+        hard: [
+          { q: "According to Newton's First Law (Inertia), what would a rolling Poké Ball do if there were ZERO friction or air resistance?", opts: ["Keep rolling at the same speed forever", "Stop after 1 meter", "Float straight up", "Turn around"], ans: 0, hint: "Objects in motion stay in motion unless a force acts on them!", exp: "Without friction or another unbalanced force, a moving object keeps moving at constant velocity!" },
+          { q: "What happens when two equal forces push on a box from opposite sides (Balanced Forces)?", opts: ["The box does not move (net force is zero)", "The box rockets into space", "The box spins rapidly", "Gravity doubles"], ans: 0, hint: "Like an even game of tug-of-war!", exp: "Balanced forces cancel each other out, so an object's motion does not change!" },
+          { q: "Where does Earth's giant protective magnetic field come from?", opts: ["Swirling liquid iron and nickel in Earth's Outer Core", "Giant bar magnets buried at the North Pole", "Ocean waves", "Moonlight"], ans: 0, hint: "Deep inside our planet!", exp: "Convection of molten iron in Earth's Outer Core creates a geodynamo magnetic field!" },
+          { q: "What is an ELECTROMAGNET?", opts: ["A magnet powered by electric current flowing through coiled wire", "A permanent rock magnet", "A plastic compass", "A magnet made of ice"], ans: 0, hint: "You can turn it ON and OFF with a switch!", exp: "Electromagnets use electricity to create a strong magnetic field that can be switched on and off!" },
+          { q: "If you push a light Poké Ball and a heavy bowling ball with the SAME force, which accelerates faster?", opts: ["The lighter Poké Ball (less mass = more acceleration)", "The heavy bowling ball", "Both accelerate identically", "Neither moves"], ans: 0, hint: "Newton's Second Law: Force = Mass × Acceleration!", exp: "With the same push force, an object with less mass accelerates much faster!" },
+          { q: "Why does rubbing your hands together quickly make them feel warm?", opts: ["Friction turns motion energy (kinetic) into heat energy (thermal)", "Magnetism heats your skin", "Gravity pulls heat from the sky", "Static electricity melts ice"], ans: 0, hint: "Feel the warmth when you rub your palms together!", exp: "Friction converts kinetic energy into thermal (heat) energy!" },
+          { q: "What is a 'non-contact force'—a force that works WITHOUT two objects touching?", opts: ["Both Gravity and Magnetism", "Only Friction", "Only pushing with your hand", "Only kicking a soccer ball"], ans: 0, hint: "Can a magnet pull a paperclip from a short distance away?", exp: "Gravity and magnetism both act across empty space as non-contact forces!" },
+          { q: "How does Earth's magnetic field help protect life on our planet?", opts: ["It deflects harmful charged particles from the Sun's solar wind", "It blocks all rain", "It stops gravity", "It heats the oceans"], ans: 0, hint: "It also creates glowing Northern Lights (Auroras)!", exp: "Earth's magnetosphere shields our atmosphere from solar wind—creating auroras near the poles!" }
+        ]
+      };
+
+      const BADGES = [
+        { id: "pole_exp",    icon: "🧲", name: "Pole Explorer",            desc: "Solve 3 pole challenges" },
+        { id: "metal_det",   icon: "🔎", name: "Metal Detective",          desc: "Test 6 items in sorter" },
+        { id: "ramp_eng",    icon: "🎢", name: "Ramp Engineer",            desc: "Solve 3 ramp missions" },
+        { id: "force_schol", icon: "🧠", name: "Force Scholar",            desc: "Solve 5 quiz questions" },
+        { id: "streak5",     icon: "🔥", name: "5-in-a-Row Streak",        desc: "Reach a streak of 5" },
+        { id: "phys_master", icon: "🏆", name: "Probopass Physics Master", desc: "Earn 150+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 476,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        polesSolved: 0,
+        itemsTested: [],
+        trayBonusGiven: false,
+        rampMissionsSolved: 0,
+        quizSolved: 0,
+        nightMode: false,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "magnet";
+      let activeSubTab = "poles";
+      let currentSpeakText = "";
+
+      // Pole Playground State
+      let magAFlipped = false; // false: N-S (right is S), true: S-N (right is N)
+      let magBFlipped = false; // false: N-S (left is N),  true: S-N (left is S)
+      let poleGoal = "attract"; // "attract" | "repel" | "predict"
+      let poleRoundNum = 0;
+      let poleSolved = false;
+
+      // Sorter State
+      let sorterIdx = 0;
+      let sorterAnswered = false;
+
+      // Ramp State
+      let rampMissionIdx = 0;
+      let rampFreePlay = false;
+      let rampH = "med";
+      let rampP = "med";
+      let rampS = "wood";
+      let ballAnimating = false;
+      let animFrameId = null;
+
+      // Quiz State
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._magUtterance = null;
+
+      // ================= WEB AUDIO & SPEECH =================
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSnap() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(820, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(280, ctx.currentTime + 0.06);
+          gain.gain.setValueAtTime(0.16, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        } catch (e) {}
+      }
+
+      function playBoing() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(260, ctx.currentTime + 0.28);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.32);
+        } catch (e) {}
+      }
+
+      function playTone(freqs, type, dur) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          freqs.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._magUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_magnets_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_magnets_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.itemsTested)) stats.itemsTested = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.polesSolved >= 3) stats.badges.pole_exp = true;
+        if (stats.itemsTested.length >= 6) stats.badges.metal_det = true;
+        if (stats.rampMissionsSolved >= 3) stats.badges.ramp_eng = true;
+        if (stats.quizSolved >= 5) stats.badges.force_schol = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.stars >= 150) stats.badges.phys_master = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("trayCountVal").textContent = stats.itemsTested.length;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playSnap();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= TAB 1A: POLE PLAYGROUND =================
+      function getFacingPoles() {
+        const aRight = magAFlipped ? "N" : "S";
+        const bLeft = magBFlipped ? "S" : "N";
+        return { aRight: aRight, bLeft: bLeft, attracts: aRight !== bLeft };
+      }
+
+      function renderMagnetsSvg(offsetA, offsetB, effectHtml) {
+        const aL = magAFlipped ? "S" : "N";
+        const aR = magAFlipped ? "N" : "S";
+        const bL = magBFlipped ? "S" : "N";
+        const bR = magBFlipped ? "N" : "S";
+
+        document.getElementById("magA_left").setAttribute("fill", aL === "N" ? "#ef4444" : "#2563eb");
+        document.getElementById("magA_right").setAttribute("fill", aR === "N" ? "#ef4444" : "#2563eb");
+        document.getElementById("magA_txtL").textContent = aL;
+        document.getElementById("magA_txtR").textContent = aR;
+
+        document.getElementById("magB_left").setAttribute("fill", bL === "N" ? "#ef4444" : "#2563eb");
+        document.getElementById("magB_right").setAttribute("fill", bR === "N" ? "#ef4444" : "#2563eb");
+        document.getElementById("magB_txtL").textContent = bL;
+        document.getElementById("magB_txtR").textContent = bR;
+
+        document.getElementById("magGroupA").setAttribute("transform", "translate(" + (offsetA || 0) + ", 0)");
+        document.getElementById("magGroupB").setAttribute("transform", "translate(" + (offsetB || 0) + ", 0)");
+        document.getElementById("poleEffectLayer").innerHTML = effectHtml || "";
+      }
+
+      function loadPoleChallenge() {
+        poleSolved = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("poleFeedback").classList.add("hidden");
+        document.getElementById("nextPoleBtn").classList.add("hidden");
+
+        // Prediction round every 3rd challenge for Ages 7-10
+        const isPredictMode = stats.level !== "easy" && (poleRoundNum % 3 === 2);
+        if (isPredictMode) {
+          poleGoal = "predict";
+          magAFlipped = Math.random() < 0.5;
+          magBFlipped = Math.random() < 0.5;
+          document.getElementById("flipABtn").classList.add("hidden");
+          document.getElementById("flipBBtn").classList.add("hidden");
+          document.getElementById("testPolesBtn").classList.add("hidden");
+          document.getElementById("polePredictRow").classList.remove("hidden");
+          document.getElementById("bannerKicker").textContent = "🧲 Magnet Lab • Pole Prediction";
+          document.getElementById("bannerPrompt").textContent = "Look at the facing poles! Predict: Will these magnets ATTRACT or REPEL?";
+          currentSpeakText = "Look at the facing poles! Predict: Will these magnets attract or repel?";
+        } else {
+          poleGoal = poleRoundNum % 2 === 0 ? "attract" : "repel";
+          // Start them in the opposite state so the kid has to flip at least one!
+          if (poleGoal === "attract") {
+            magAFlipped = false; // S facing
+            magBFlipped = true;  // S facing (repel)
+          } else {
+            magAFlipped = false; // S facing
+            magBFlipped = false; // N facing (attract)
+          }
+          document.getElementById("flipABtn").classList.remove("hidden");
+          document.getElementById("flipBBtn").classList.remove("hidden");
+          document.getElementById("testPolesBtn").classList.remove("hidden");
+          document.getElementById("polePredictRow").classList.add("hidden");
+          document.getElementById("bannerKicker").textContent = "🧲 Magnet Lab • Pole Playground";
+          document.getElementById("bannerPrompt").textContent = poleGoal === "attract"
+            ? "Flip the magnets so they ATTRACT (pull together), then tap ⚡ Test Poles!"
+            : "Flip the magnets so they REPEL (push apart), then tap ⚡ Test Poles!";
+          currentSpeakText = document.getElementById("bannerPrompt").textContent;
+        }
+        renderMagnetsSvg(0, 0, "");
+      }
+
+      function runPoleTest(predictedAttract) {
+        if (poleSolved) return;
+        const state = getFacingPoles();
+        const fb = document.getElementById("poleFeedback");
+
+        if (state.attracts) {
+          playSnap();
+          renderMagnetsSvg(52, -52, '<text x="300" y="68" font-size="28" text-anchor="middle">✨🧲✨</text><text x="300" y="180" font-size="15" font-weight="900" fill="#fde047" text-anchor="middle">ATTRACT! (Pull Together)</text>');
+        } else {
+          playBoing();
+          renderMagnetsSvg(-45, 45, '<text x="300" y="118" font-size="26" text-anchor="middle">⬅️💨➡️</text><text x="300" y="180" font-size="15" font-weight="900" fill="#fca5a5" text-anchor="middle">REPEL! (Push Apart)</text>');
+        }
+
+        let won = false;
+        if (poleGoal === "predict") {
+          won = predictedAttract === state.attracts;
+        } else {
+          won = (poleGoal === "attract" && state.attracts) || (poleGoal === "repel" && !state.attracts);
+        }
+
+        const scienceExp = state.attracts
+          ? "Opposite poles (" + state.aRight + " & " + state.bLeft + ") ATTRACT each other!"
+          : "Same poles (" + state.aRight + " & " + state.bLeft + ") REPEL and push apart!";
+
+        if (won) {
+          poleSolved = true;
+          stats.stars += 10;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+          stats.polesSolved += 1;
+          document.getElementById("partnerImg").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "🎉 Awesome! +10 ⭐ — " + scienceExp;
+          document.getElementById("nextPoleBtn").classList.remove("hidden");
+          setTimeout(function () { playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.2); }, 180);
+          speakText("Awesome! " + scienceExp);
+        } else {
+          stats.streak = 0;
+          fb.className = "feedback-box bad";
+          fb.textContent = "🧲 Good try! " + scienceExp + (poleGoal === "predict" ? "" : " Flip one magnet and test again!");
+          if (poleGoal === "predict") {
+            poleSolved = true;
+            document.getElementById("nextPoleBtn").classList.remove("hidden");
+          } else {
+            setTimeout(function () { if (!poleSolved) renderMagnetsSvg(0, 0, ""); }, 900);
+          }
+        }
+        fb.classList.remove("hidden");
+        saveStats();
+        renderStatsAndBadges();
+      }
+
+      // ================= TAB 1B: MAGNETIC OR NOT? =================
+      function renderTray() {
+        const grid = document.getElementById("trayGrid");
+        grid.innerHTML = "";
+        MAG_ITEMS.forEach(function (it) {
+          const found = stats.itemsTested.indexOf(it.id) !== -1;
+          const div = document.createElement("div");
+          div.className = "tray-item" + (found ? " found" : "");
+          div.innerHTML = '<div style="font-size:1.5rem;">' + (found ? it.emoji : "❔") + '</div><span>' + (found ? it.name : "???") + '</span>';
+          grid.appendChild(div);
+        });
+      }
+
+      function loadSorterItem() {
+        sorterAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("sorterFeedback").classList.add("hidden");
+        document.getElementById("sorterNextBtn").classList.add("hidden");
+        document.getElementById("btnIsMag").disabled = false;
+        document.getElementById("btnNotMag").disabled = false;
+
+        const it = MAG_ITEMS[sorterIdx % MAG_ITEMS.length];
+        document.getElementById("sorterItemEmoji").textContent = it.emoji;
+        document.getElementById("sorterItemEmojiSvg").textContent = it.emoji;
+        document.getElementById("sorterItemName").textContent = it.name;
+        document.getElementById("sorterItemDesc").textContent = it.desc;
+
+        const grp = document.getElementById("sorterItemGroup");
+        grp.classList.remove("item-wobble");
+        grp.setAttribute("transform", "translate(300, 162)");
+
+        document.getElementById("bannerKicker").textContent = "🔎 Magnetic or Not? (" + ((sorterIdx % MAG_ITEMS.length) + 1) + "/12)";
+        document.getElementById("bannerPrompt").textContent = "Will the horseshoe magnet attract " + it.name + "?";
+        currentSpeakText = "Will the horseshoe magnet attract " + it.name + "? " + it.desc;
+        renderTray();
+      }
+
+      function handleSorterGuess(predMag) {
+        if (sorterAnswered) return;
+        sorterAnswered = true;
+        document.getElementById("btnIsMag").disabled = true;
+        document.getElementById("btnNotMag").disabled = true;
+
+        const it = MAG_ITEMS[sorterIdx % MAG_ITEMS.length];
+        const grp = document.getElementById("sorterItemGroup");
+        if (it.mag) {
+          playSnap();
+          grp.setAttribute("transform", "translate(300, 108)");
+        } else {
+          playBoing();
+          grp.classList.add("item-wobble");
+        }
+
+        if (stats.itemsTested.indexOf(it.id) === -1) {
+          stats.itemsTested.push(it.id);
+          if (stats.itemsTested.length === 12 && !stats.trayBonusGiven) {
+            stats.trayBonusGiven = true;
+            stats.stars += 20;
+          }
+        }
+
+        const fb = document.getElementById("sorterFeedback");
+        if (predMag === it.mag) {
+          stats.stars += 10;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+          document.getElementById("partnerImg").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "🎉 Spot On! +10 ⭐ — " + it.exp;
+          setTimeout(function () { playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.2); }, 180);
+        } else {
+          stats.streak = 0;
+          fb.className = "feedback-box bad";
+          fb.textContent = "🔎 Great test! " + it.exp;
+        }
+        fb.classList.remove("hidden");
+        document.getElementById("sorterNextBtn").classList.remove("hidden");
+        saveStats();
+        renderTray();
+        renderStatsAndBadges();
+      }
+
+      // ================= TAB 2: FORCES & FRICTION RAMP =================
+      function getRampTopY() {
+        return rampH === "low" ? 150 : rampH === "med" ? 115 : 75;
+      }
+
+      function resetBallPosition() {
+        if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+        ballAnimating = false;
+        document.getElementById("launchBallBtn").disabled = false;
+        const topY = getRampTopY();
+        document.getElementById("rampPoly").setAttribute("points", "20,192 20," + topY + " 155,192");
+        document.getElementById("trackSurfaceRect").setAttribute("fill", SURFACES[rampS].color);
+        document.getElementById("pokeBallGroup").setAttribute("transform", "translate(32, " + (topY - 12) + ")");
+        document.getElementById("pokeBallSpin").setAttribute("transform", "rotate(0)");
+      }
+
+      function loadRampMission() {
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("rampFeedback").classList.add("hidden");
+
+        const m = RAMP_MISSIONS[rampMissionIdx % RAMP_MISSIONS.length];
+        if (rampFreePlay) {
+          document.getElementById("rampMissionTitle").textContent = "🎮 Free Play Sandbox — Experiment with Gravity, Push & Friction!";
+          document.getElementById("goalZoneGroup").setAttribute("opacity", "0.25");
+          document.getElementById("bannerPrompt").textContent = "Mix any Ramp Height, Push Force, and Surface to see how far the Poké Ball rolls!";
+        } else {
+          document.getElementById("rampMissionTitle").textContent = "🎯 " + m.title;
+          document.getElementById("goalZoneGroup").setAttribute("opacity", "1");
+          document.getElementById("goalZoneRect").setAttribute("x", String(m.goalX));
+          document.getElementById("goalZoneRect").setAttribute("width", String(m.goalW));
+          const flagX = m.goalX + m.goalW / 2;
+          document.getElementById("goalFlagPole").setAttribute("x1", String(flagX));
+          document.getElementById("goalFlagPole").setAttribute("x2", String(flagX));
+          document.getElementById("goalFlagIcon").setAttribute("x", String(flagX + 2));
+          document.getElementById("bannerPrompt").textContent = m.prompt;
+          if (m.lockSurf) rampS = m.lockSurf;
+        }
+        currentSpeakText = document.getElementById("bannerPrompt").textContent;
+
+        // Update surface buttons lock state
+        document.querySelectorAll(".ramp-s").forEach(function (btn) {
+          const s = btn.getAttribute("data-s");
+          btn.classList.toggle("active", s === rampS);
+          btn.disabled = !rampFreePlay && !!m.lockSurf && s !== m.lockSurf;
+        });
+
+        resetBallPosition();
+      }
+
+      function launchPokeBall() {
+        if (ballAnimating) return;
+        ballAnimating = true;
+        document.getElementById("launchBallBtn").disabled = true;
+        document.getElementById("rampFeedback").classList.add("hidden");
+        playTone([330, 440, 587.33], "sine", 0.14);
+
+        const startX = 32;
+        const startY = getRampTopY() - 12;
+        const flatY = 176;
+        const rampEndX = 155;
+
+        const gravBoost = rampH === "low" ? 2.4 : rampH === "med" ? 3.8 : 5.4;
+        const pushBoost = rampP === "gentle" ? 1.8 : rampP === "med" ? 3.2 : 4.9;
+        const decel = SURFACES[rampS].decel;
+
+        let x = startX;
+        let y = startY;
+        let speed = 1.6 + pushBoost * 0.45;
+        let angle = 0;
+
+        function step() {
+          if (x < rampEndX) {
+            speed += gravBoost * 0.065;
+            x += speed;
+            const t = Math.min(1, (x - startX) / (rampEndX - startX));
+            y = startY + t * (flatY - startY);
+          } else {
+            y = flatY;
+            speed = Math.max(0, speed - decel);
+            x += speed;
+          }
+
+          angle += speed * 4.5;
+          if (x > 615) {
+            x = 615;
+            speed = 0;
+          }
+
+          document.getElementById("pokeBallGroup").setAttribute("transform", "translate(" + x.toFixed(1) + ", " + y.toFixed(1) + ")");
+          document.getElementById("pokeBallSpin").setAttribute("transform", "rotate(" + angle.toFixed(1) + ")");
+
+          if (speed > 0.08) {
+            animFrameId = requestAnimationFrame(step);
+          } else {
+            ballAnimating = false;
+            document.getElementById("launchBallBtn").disabled = false;
+            finishRampRoll(x);
+          }
+        }
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      function finishRampRoll(finalX) {
+        const fb = document.getElementById("rampFeedback");
+        const m = RAMP_MISSIONS[rampMissionIdx % RAMP_MISSIONS.length];
+
+        if (rampFreePlay) {
+          const distM = ((finalX - 150) / 100).toFixed(1);
+          fb.className = "feedback-box hint";
+          fb.textContent = "🎢 Rolled " + Math.max(0, distM) + " meters on " + SURFACES[rampS].name + "! Try changing Ramp Height, Push, or Surface to compare!";
+          fb.classList.remove("hidden");
+          return;
+        }
+
+        if (finalX >= m.goalX && finalX <= m.goalX + m.goalW) {
+          stats.stars += 15;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+          stats.rampMissionsSolved += 1;
+          saveStats();
+          renderStatsAndBadges();
+
+          document.getElementById("partnerImg").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "🏁 BULLSEYE! +15 ⭐ — You balanced Gravity, Push Force, and " + SURFACES[rampS].name + " Friction perfectly! Tap ⏭️ Next Mission!";
+          playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], "triangle", 0.24);
+          speakText("Bullseye! You balanced gravity, push force, and friction perfectly!");
+        } else if (finalX < m.goalX) {
+          stats.streak = 0;
+          saveStats();
+          renderStatsAndBadges();
+          fb.className = "feedback-box bad";
+          fb.textContent = "📏 Too short! Try adding MORE Push Force, a STEEPER Ramp, or a smoother surface!";
+          playBoing();
+        } else {
+          stats.streak = 0;
+          saveStats();
+          renderStatsAndBadges();
+          fb.className = "feedback-box bad";
+          fb.textContent = "💨 Too far! Try LESS Push Force, a LOWER Ramp, or a higher-friction surface!";
+          playBoing();
+        }
+        fb.classList.remove("hidden");
+      }
+
+      // ================= TAB 3: PHYSICS QUIZ =================
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("bannerKicker").textContent = "⚡ Physics Quiz (" + (idx + 1) + "/" + pool.length + ")";
+        document.getElementById("bannerPrompt").textContent = "Answer magnet, gravity & friction questions to earn +10 ⭐ Stars!";
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = currentQuiz.opts.slice().sort(function () { return Math.random() - 0.5; });
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizSolved += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "⚡ Brilliant Physicist! +10 ⭐ — Probopass's Tip: " + currentQuiz.exp;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🧲 Good try! Probopass's Tip: " + currentQuiz.exp;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB & LEVEL SWITCHING =================
+      function switchTab(tab) {
+        if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; ballAnimating = false; }
+        activeTab = tab;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("panel-magnet").classList.toggle("hidden", tab !== "magnet");
+        document.getElementById("panel-ramp").classList.toggle("hidden", tab !== "ramp");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-magnet").className = "mode-tab" + (tab === "magnet" ? " active-magnet" : "");
+        document.getElementById("tab-ramp").className = "mode-tab" + (tab === "ramp" ? " active-ramp" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "magnet") {
+          if (activeSubTab === "poles") loadPoleChallenge();
+          else loadSorterItem();
+        } else if (tab === "ramp") {
+          document.getElementById("bannerKicker").textContent = "🎢 Forces & Friction Ramp";
+          loadRampMission();
+        } else {
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "magnet" && activeSubTab === "poles") loadPoleChallenge();
+        else if (activeTab === "quiz") loadQuizQuestion();
+      }
+
+      // ================= INITIALIZATION =================
+      loadStats();
+
+      if (stats.nightMode) {
+        document.body.classList.add("night");
+        document.getElementById("nightBtn").textContent = "☀️ Day";
+      }
+
+      document.getElementById("nightBtn").addEventListener("click", function () {
+        const isNight = !document.body.classList.contains("night");
+        document.body.classList.toggle("night", isNight);
+        this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+        stats.nightMode = isNight;
+        saveStats();
+      });
+
+      document.getElementById("readAloudBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-magnet").addEventListener("click", function () { switchTab("magnet"); });
+      document.getElementById("tab-ramp").addEventListener("click", function () { switchTab("ramp"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Sub-tabs in Magnet Lab
+      document.getElementById("sub-poles").addEventListener("click", function () {
+        activeSubTab = "poles";
+        this.classList.add("active");
+        document.getElementById("sub-sorter").classList.remove("active");
+        document.getElementById("view-poles").classList.remove("hidden");
+        document.getElementById("view-sorter").classList.add("hidden");
+        loadPoleChallenge();
+      });
+      document.getElementById("sub-sorter").addEventListener("click", function () {
+        activeSubTab = "sorter";
+        this.classList.add("active");
+        document.getElementById("sub-poles").classList.remove("active");
+        document.getElementById("view-poles").classList.add("hidden");
+        document.getElementById("view-sorter").classList.remove("hidden");
+        loadSorterItem();
+      });
+
+      // Pole Playground listeners
+      document.getElementById("flipABtn").addEventListener("click", function () {
+        if (poleSolved) return;
+        magAFlipped = !magAFlipped;
+        playSnap();
+        renderMagnetsSvg(0, 0, "");
+      });
+      document.getElementById("flipBBtn").addEventListener("click", function () {
+        if (poleSolved) return;
+        magBFlipped = !magBFlipped;
+        playSnap();
+        renderMagnetsSvg(0, 0, "");
+      });
+      document.getElementById("testPolesBtn").addEventListener("click", function () { runPoleTest(null); });
+      document.getElementById("predAttractBtn").addEventListener("click", function () { runPoleTest(true); });
+      document.getElementById("predRepelBtn").addEventListener("click", function () { runPoleTest(false); });
+      document.getElementById("nextPoleBtn").addEventListener("click", function () {
+        poleRoundNum += 1;
+        loadPoleChallenge();
+      });
+
+      // Magnetic or Not? listeners
+      document.getElementById("btnIsMag").addEventListener("click", function () { handleSorterGuess(true); });
+      document.getElementById("btnNotMag").addEventListener("click", function () { handleSorterGuess(false); });
+      document.getElementById("sorterNextBtn").addEventListener("click", function () {
+        sorterIdx += 1;
+        loadSorterItem();
+      });
+
+      // Ramp listeners
+      document.querySelectorAll(".ramp-h").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (ballAnimating) return;
+          rampH = btn.getAttribute("data-h");
+          document.querySelectorAll(".ramp-h").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          resetBallPosition();
+        });
+      });
+      document.querySelectorAll(".ramp-p").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (ballAnimating) return;
+          rampP = btn.getAttribute("data-p");
+          document.querySelectorAll(".ramp-p").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        });
+      });
+      document.querySelectorAll(".ramp-s").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (ballAnimating || btn.disabled) return;
+          rampS = btn.getAttribute("data-s");
+          document.querySelectorAll(".ramp-s").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          resetBallPosition();
+        });
+      });
+      document.getElementById("launchBallBtn").addEventListener("click", launchPokeBall);
+      document.getElementById("resetBallBtn").addEventListener("click", resetBallPosition);
+      document.getElementById("rampFreeBtn").addEventListener("click", function () {
+        rampFreePlay = !rampFreePlay;
+        this.textContent = rampFreePlay ? "🎮 Free Play: On" : "🎮 Free Play: Off";
+        loadRampMission();
+      });
+      document.getElementById("rampNextMissionBtn").addEventListener("click", function () {
+        rampFreePlay = false;
+        document.getElementById("rampFreeBtn").textContent = "🎮 Free Play: Off";
+        rampMissionIdx += 1;
+        loadRampMission();
+      });
+
+      // Quiz listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Render
+      renderPartners();
+      renderStatsAndBadges();
+      setLevel(stats.level);
+      switchTab("magnet");
+    });
+  </script>
+</body>
+</html>
