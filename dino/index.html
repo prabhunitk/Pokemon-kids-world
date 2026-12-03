@@ -1,1 +1,1778 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#b45309" />
+  <title>Tyrunt's Dino &amp; Fossil Dig — Pokémon Kids World</title>
+  <style>
+    /* ================= PREHISTORIC DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #fef3c7 0%, #fde68a 42%, #d9f99d 100%);
+      --card-bg: #ffffff;
+      --card-border: #d6c5a3;
+      --surface-soft: #fffbeb;
+      --text-main: #292524;
+      --text-muted: #57534e;
+      --amber: #d97706;
+      --amber-dark: #92400e;
+      --terra: #c2410c;
+      --terra-dark: #9a3412;
+      --jungle: #15803d;
+      --jungle-dark: #166534;
+      --sand: #f59e0b;
+      --gold-soft: #fef3c7;
+      --shadow: 0 12px 28px rgba(120, 53, 15, 0.15);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #052e16 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --amber: #fbbf24;
+      --amber-dark: #d97706;
+      --terra: #fb923c;
+      --terra-dark: #ea580c;
+      --jungle: #4ade80;
+      --jungle-dark: #16a34a;
+      --gold-soft: #451a03;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--amber);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--amber);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= PARTNER & AGE LEVEL BAR ================= */
+    .setup-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setup-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--terra);
+      background: rgba(194, 65, 12, 0.15);
+      transform: scale(1.04);
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #92400e;
+      box-shadow: 0 3px 0 #78350f;
+    }
+
+    /* ================= 3 MAIN MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-dig {
+      background: linear-gradient(135deg, #d97706, #c2410c);
+      color: #ffffff;
+      border-color: #9a3412;
+      box-shadow: 0 5px 0 #7c2d12;
+    }
+
+    .mode-tab.active-sort {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border-color: #166534;
+      box-shadow: 0 5px 0 #14532d;
+    }
+
+    .mode-tab.active-museum {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 5px 0 #312e81;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .expedition-banner {
+      background: linear-gradient(135deg, #9a3412 0%, #d97706 55%, #15803d 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read  { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.55); }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #92400e; }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-blue  { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-terra { background: linear-gradient(135deg, #ea580c, #c2410c); box-shadow: 0 4px 0 #9a3412; }
+
+    /* ================= MODE 1: FOSSIL DIG SITE ================= */
+    .dig-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 10px 14px;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tool-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #9a3412;
+      box-shadow: 0 4px 0 #7c2d12;
+      transform: translateY(-1px);
+    }
+
+    .dig-workspace {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .dig-grid-frame {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1 / 1;
+      background: #78350f;
+      padding: 10px;
+      border-radius: 20px;
+      border: 4px solid #92400e;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.4), 0 10px 24px rgba(120, 53, 15, 0.25);
+    }
+
+    .dig-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      gap: 6px;
+    }
+
+    .dig-tile {
+      position: relative;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.35rem, 4.5vw, 2rem);
+      user-select: none;
+      transition: transform 0.1s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dig-tile:active {
+      transform: scale(0.93);
+    }
+
+    /* Layer 2: Hard Rock */
+    .dig-tile.layer-2 {
+      background: linear-gradient(145deg, #94a3b8 0%, #64748b 100%);
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.3), 0 4px 0 #475569;
+      color: #f8fafc;
+    }
+
+    /* Layer 1: Sandy Dirt */
+    .dig-tile.layer-1 {
+      background: linear-gradient(145deg, #fcd34d 0%, #d97706 100%);
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), 0 3px 0 #92400e;
+      color: #78350f;
+    }
+
+    /* Visual bone glow hint when sandy dirt is over a bone */
+    .dig-tile.layer-1.bone-hint {
+      box-shadow: 0 0 14px rgba(254, 240, 138, 0.95), inset 0 0 10px rgba(255, 255, 255, 0.8);
+      animation: bonePulse 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes bonePulse {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.18); }
+    }
+
+    /* Layer 0: Cleared */
+    .dig-tile.layer-0 {
+      background: #451a03;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55);
+      cursor: default;
+    }
+
+    .dig-tile.layer-0.has-bone {
+      background: radial-gradient(circle, #fef3c7 0%, #d97706 100%);
+      box-shadow: inset 0 0 0 3px #facc15;
+    }
+
+    /* Discovery Card */
+    .discovery-card {
+      flex: 1;
+      min-width: 260px;
+      max-width: 440px;
+      background: linear-gradient(135deg, #fef3c7 0%, #dcfce7 100%);
+      border: 4px solid #f59e0b;
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.3);
+    }
+
+    body.night .discovery-card {
+      background: linear-gradient(135deg, #451a03 0%, #064e3b 100%);
+    }
+
+    .dino-svg-box {
+      width: 170px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dino-svg-box svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.22));
+    }
+
+    .dino-name {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .dino-pron {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .info-tag {
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .tag-era  { background: #0284c7; }
+    .tag-diet { background: #16a34a; }
+    .tag-size { background: #d97706; }
+
+    .dino-fact-text {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* ================= MODE 2: ERA & DIET SORTER ================= */
+    .sorter-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .sorter-opts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    @media (max-width: 560px) {
+      .sorter-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sort-opt-btn {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(120, 53, 15, 0.22);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .sort-opt-btn:hover:not(:disabled) {
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    .sort-opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .sort-opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    /* ================= MODE 3: MUSEUM & QUIZ ================= */
+    .sub-toggle-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .museum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .museum-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .museum-card.unlocked {
+      border-color: var(--amber);
+      background: linear-gradient(180deg, var(--card-bg) 0%, var(--gold-soft) 100%);
+    }
+
+    .museum-card.locked .dino-svg-box svg {
+      filter: brightness(0) opacity(0.35);
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    @media (max-width: 560px) {
+      .quiz-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-opt {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 4px 0 rgba(120, 53, 15, 0.2);
+    }
+
+    .quiz-opt.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .quiz-opt.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .q-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(217, 119, 6, 0.18);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-banner {
+      min-height: 26px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--amber);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🦕</div>
+        <div>
+          <h1>Tyrunt's Dino &amp; Fossil Dig</h1>
+          <p>Excavate hidden dinosaur fossils, sort eras &amp; diets, and fill your museum!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        <span class="stat-pill">🦴 Fossils: <span id="fossilsVal">0</span>/10</span>
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Partner & Age Level Bar -->
+    <section class="setup-card">
+      <div class="setup-row">
+        <div id="partnerList" class="partner-list">
+          <span class="partner-label">🦴 Fossil Partner:</span>
+        </div>
+        <div class="level-pills">
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Dino Dig Modes">
+      <button id="tab-dig" class="mode-tab active-dig" type="button">⛏️ Fossil Dig Site</button>
+      <button id="tab-sort" class="mode-tab" type="button">⏳ Era &amp; Diet Sorter</button>
+      <button id="tab-museum" class="mode-tab" type="button">🏛️ Museum &amp; Quiz</button>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Expedition Banner -->
+      <div class="expedition-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Fossil Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">⛏️ Fossil Dig Site</div>
+            <p id="bannerPrompt" class="banner-prompt">Use the Pickaxe on hard rocks and the Soft Brush on glowing sandy dirt to uncover fossils!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: FOSSIL DIG SITE ================= -->
+      <section id="panel-dig" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="dig-toolbar">
+          <div class="tool-group">
+            <button id="tool-pick" class="tool-btn active" type="button">⛏️ Pickaxe (Hard Rock)</button>
+            <button id="tool-brush" class="tool-btn" type="button">🖌️ Soft Brush (Sandy Dirt)</button>
+          </div>
+          <span class="stat-pill">🦴 Pieces Found: <span id="digProgVal">0 / 3</span></span>
+        </div>
+
+        <div id="digFeedback" class="feedback-banner"></div>
+
+        <div class="dig-workspace">
+          <div class="dig-grid-frame">
+            <div id="digGrid" class="dig-grid"></div>
+          </div>
+
+          <!-- Celebratory Discovery Card -->
+          <div id="discoveryCard" class="discovery-card hidden">
+            <div style="font-size:0.84rem; font-weight:900; color:#b45309; text-transform:uppercase;">🎉 Fossil Uncovered! +25 ⭐</div>
+            <div id="discSvgBox" class="dino-svg-box"></div>
+            <h3 id="discName" class="dino-name">Tyrannosaurus Rex</h3>
+            <div id="discPron" class="dino-pron">ty-RAN-oh-SOR-us reks</div>
+            <div id="discTags" class="tag-row"></div>
+            <p id="discFact" class="dino-fact-text"></p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
+              <button id="discReadBtn" class="big-btn btn-blue" type="button">🔊 Read Fact</button>
+              <button id="newDigBtn" class="big-btn btn-terra" type="button">⛏️ Dig New Site</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: ERA & DIET SORTER ================= -->
+      <section id="panel-sort" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-toggle-row">
+          <button id="sortMode-era" class="tool-btn active" type="button">⏳ Sort by Era</button>
+          <button id="sortMode-diet" class="tool-btn" type="button">🌿 Sort by Diet</button>
+        </div>
+
+        <div class="sorter-card">
+          <div id="sortSvgBox" class="dino-svg-box"></div>
+          <h3 id="sortDinoName" class="dino-name">Triceratops</h3>
+          <p id="sortClue" class="dino-fact-text" style="max-width:560px;"></p>
+          <div id="sortOpts" class="sorter-opts"></div>
+          <div id="sortFeedback" class="feedback-banner"></div>
+          <button id="sortNextBtn" class="big-btn btn-green hidden" type="button">🦕 Next Dinosaur →</button>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: MUSEUM & QUIZ ================= -->
+      <section id="panel-museum" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-toggle-row">
+          <button id="sub-museum" class="tool-btn active" type="button">🏛️ Fossil Museum</button>
+          <button id="sub-quiz" class="tool-btn" type="button">🧠 Paleontologist Quiz</button>
+        </div>
+
+        <!-- Sub-view A: Fossil Museum -->
+        <div id="museumView" class="museum-grid"></div>
+
+        <!-- Sub-view B: Paleontologist Quiz -->
+        <div id="quizView" class="sorter-card hidden">
+          <p id="quizQText" class="dino-name" style="font-size:1.22rem; max-width:620px; line-height:1.4;"></p>
+          <div id="quizOpts" class="quiz-opts"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="quizReadBtn" class="big-btn btn-blue" type="button">🔊 Read Question</button>
+          </div>
+          <div id="quizFeedback" class="feedback-banner"></div>
+          <button id="quizNextBtn" class="big-btn btn-green hidden" type="button">⏭️ Next Question →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Paleontologist Badges -->
+    <section class="badges-card">
+      <h2>🏅 Paleontologist Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      const PARTNERS = [
+        { id: 696, name: "Tyrunt" },
+        { id: 698, name: "Amaura" },
+        { id: 142, name: "Aerodactyl" },
+        { id: 138, name: "Omanyte" },
+        { id: 494, name: "Victini" }
+      ];
+
+      // ================= 10 RICH DINOSAURS WITH UNIQUE CUSTOM INLINE SVGs =================
+      const DINOS = [
+        {
+          id: "trex", name: "Tyrannosaurus Rex", pron: "ty-RAN-oh-SOR-us reks",
+          era: "Cretaceous", diet: "Carnivore", size: "40 ft long (school bus!)",
+          fact: "T. Rex had teeth as big as bananas and one of the strongest bites of any land animal ever!",
+          clueEasy: "Famous giant meat-eater with tiny arms from the late Cretaceous!",
+          clueHard: "Late Cretaceous apex theropod with banana-sized serrated teeth.",
+          svg: '<svg viewBox="0 0 180 120"><path d="M18,74 Q42,68 68,62 Q82,42 106,36 L146,30 Q158,32 156,46 L132,52 L144,58 L122,64 Q108,76 92,80 L96,108 L82,108 L78,84 L62,84 L66,108 L52,108 L50,82 Q30,82 18,74 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/><circle cx="134" cy="40" r="3.5" fill="#fef08a"/><path d="M114,68 L124,74" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "triceratops", name: "Triceratops", pron: "try-SAIR-uh-tops",
+          era: "Cretaceous", diet: "Herbivore", size: "30 ft long (2 cars!)",
+          fact: "Triceratops had 3 sharp horns and a huge bony frill to protect its neck while munching plants!",
+          clueEasy: "Three-horned plant-eater from the Cretaceous period!",
+          clueHard: "Late Cretaceous ceratopsian with a massive defensive frill and parrot-like beak.",
+          svg: '<svg viewBox="0 0 180 120"><path d="M22,78 Q46,56 84,56 Q104,34 118,32 Q126,48 124,62 L152,68 Q154,78 136,82 L120,82 L122,108 L108,108 L106,86 L68,86 L66,108 L52,108 L54,84 Q34,86 22,78 Z" fill="#16a34a" stroke="#14532d" stroke-width="3"/><path d="M124,52 L154,38 M124,60 L152,50 M144,68 L158,60" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/><circle cx="132" cy="68" r="3" fill="#0f172a"/></svg>'
+        },
+        {
+          id: "stegosaurus", name: "Stegosaurus", pron: "STEG-oh-SOR-us",
+          era: "Jurassic", diet: "Herbivore", size: "30 ft long",
+          fact: "Stegosaurus had 17 big diamond plates along its back and 4 tail spikes—and a brain the size of a walnut!",
+          clueEasy: "Jurassic plant-eater with big diamond plates along its back!",
+          clueHard: "Late Jurassic armored herbivore with dorsal plates and a spiked thagomizer tail.",
+          svg: '<svg viewBox="0 0 180 120"><path d="M56,54 L66,34 L76,54 Z M76,50 L88,26 L100,50 Z M100,54 L112,34 L122,54 Z" fill="#ea580c" stroke="#9a3412" stroke-width="2.5"/><path d="M20,82 Q44,74 58,58 Q88,46 122,60 Q140,68 154,72 Q156,82 142,84 L122,84 L124,108 L110,108 L108,88 L72,88 L70,108 L56,108 L58,84 Q36,88 20,82 Z" fill="#65a30d" stroke="#365314" stroke-width="3"/><path d="M22,78 L10,68 M28,82 L14,88" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round"/><circle cx="144" cy="76" r="2.8" fill="#0f172a"/></svg>'
+        },
+        {
+          id: "brachiosaurus", name: "Brachiosaurus", pron: "BRAK-ee-oh-SOR-us",
+          era: "Jurassic", diet: "Herbivore", size: "40 ft tall (4-story building!)",
+          fact: "Brachiosaurus had longer front legs than back legs so it could reach the highest treetops for leaves!",
+          clueEasy: "Giant long-necked Jurassic leaf-eater!",
+          clueHard: "Towering Jurassic sauropod whose longer forelimbs gave it a giraffe-like posture.",
+          svg: '<svg viewBox="0 0 180 120"><path d="M18,92 Q42,84 62,72 Q86,62 104,54 L122,20 Q128,12 142,16 Q146,24 134,28 L124,30 L114,72 L116,110 L102,110 L100,82 L68,86 L66,110 L54,110 L56,88 Q36,96 18,92 Z" fill="#0d9488" stroke="#134e4a" stroke-width="3"/><circle cx="134" cy="20" r="2.8" fill="#fef08a"/></svg>'
+        },
+        {
+          id: "velociraptor", name: "Velociraptor", pron: "veh-LOSS-ih-RAP-tor",
+          era: "Cretaceous", diet: "Carnivore", size: "6 ft long (size of a turkey!)",
+          fact: "Real Velociraptors had feathers like birds and a sharp curved claw on each foot!",
+          clueEasy: "Fast, feathered Cretaceous hunter with a curved toe claw!",
+          clueHard: "Feathered Late Cretaceous dromaeosaurid known for its sickle-shaped second toe claw.",
+          svg: '<svg viewBox="0 0 180 120"><path d="M16,66 Q56,64 88,60 Q108,52 124,42 L152,38 Q156,48 136,54 L116,64 Q104,76 92,80 L98,104 L88,104 L82,84 L74,104 L64,104 L70,78 Q42,74 16,66 Z" fill="#d97706" stroke="#78350f" stroke-width="3"/><circle cx="138" cy="43" r="2.8" fill="#fef08a"/><path d="M108,68 L122,74" stroke="#78350f" stroke-width="3" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "ankylosaurus", name: "Ankylosaurus", pron: "an-KY-loh-SOR-us",
+          era: "Cretaceous", diet: "Herbivore", size: "25 ft long",
+          fact: "Ankylosaurus was a living tank covered in bony armor—even on its eyelids—with a giant tail club!",
+          clueEasy: "Armored Cretaceous plant-eater with a heavy club on its tail!",
+          clueHard: "Late Cretaceous armored herbivore that swung a massive bony tail club for defense.",
+          svg: '<svg viewBox="0 0 180 120"><circle cx="20" cy="78" r="11" fill="#78350f" stroke="#451a03" stroke-width="3"/><path d="M28,78 L54,74 Q74,50 112,52 Q134,56 148,70 Q152,82 136,84 L124,84 L126,106 L112,106 L110,86 L72,86 L70,106 L56,106 L58,84 L28,82 Z" fill="#b45309" stroke="#451a03" stroke-width="3"/><circle cx="138" cy="72" r="2.8" fill="#fef08a"/></svg>'
+        },
+        {
+          id: "spinosaurus", name: "Spinosaurus", pron: "SPY-noh-SOR-us",
+          era: "Cretaceous", diet: "Fish-Eater", size: "50 ft long (longer than T. Rex!)",
+          fact: "Spinosaurus had a giant 6-foot sail on its back and a crocodile-like snout for catching giant fish!",
+          clueEasy: "Cretaceous fish-eater with a huge sail on its back!",
+          clueHard: "Semi-aquatic Cretaceous theropod with elongated neural spines forming a dorsal sail.",
+          svg: '<svg viewBox="0 0 180 120"><path d="M58,64 Q86,12 114,56 Z" fill="#0284c7" stroke="#0c4a6e" stroke-width="3"/><path d="M16,78 Q46,72 64,64 L112,58 Q128,48 156,48 Q162,56 140,62 L118,68 Q104,78 92,82 L96,108 L82,108 L78,86 L62,86 L66,108 L52,108 L52,84 Q32,86 16,78 Z" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="3"/><circle cx="138" cy="53" r="2.8" fill="#fef08a"/></svg>'
+        },
+        {
+          id: "coelophysis", name: "Coelophysis", pron: "SEE-loh-FY-sis",
+          era: "Triassic", diet: "Carnivore", size: "10 ft long (super light!)",
+          fact: "Coelophysis was one of the very first dinosaurs in the Triassic, with hollow bones so it could sprint fast!",
+          clueEasy: "Speedy early Triassic meat-eater with hollow bones!",
+          clueHard: "Early Late Triassic theropod whose hollow limb bones made it an agile runner.",
+          svg: '<svg viewBox="0 0 180 120"><path d="M14,72 Q52,70 84,64 Q104,54 120,42 L148,40 Q150,48 130,52 L112,66 Q98,76 86,80 L92,106 L82,106 L76,84 L68,106 L58,106 L66,78 Q38,78 14,72 Z" fill="#eab308" stroke="#854d0e" stroke-width="3"/><circle cx="136" cy="44" r="2.5" fill="#0f172a"/></svg>'
+        },
+        {
+          id: "plateosaurus", name: "Plateosaurus", pron: "PLAT-ee-oh-SOR-us",
+          era: "Triassic", diet: "Herbivore", size: "26 ft long",
+          fact: "Plateosaurus was one of the first giant plant-eating dinosaurs, walking on two legs to munch Triassic ferns!",
+          clueEasy: "Early Triassic plant-eater with a long neck!",
+          clueHard: "Large Late Triassic prosauropod that browsed on high conifers and ferns.",
+          svg: '<svg viewBox="0 0 180 120"><path d="M16,84 Q48,78 72,66 Q94,54 114,40 L138,34 Q142,42 128,48 L112,66 Q104,78 94,84 L98,108 L84,108 L80,88 L64,88 L66,108 L54,108 L54,86 Q32,90 16,84 Z" fill="#84cc16" stroke="#3f6212" stroke-width="3"/><circle cx="128" cy="39" r="2.6" fill="#0f172a"/></svg>'
+        },
+        {
+          id: "allosaurus", name: "Allosaurus", pron: "AL-oh-SOR-us",
+          era: "Jurassic", diet: "Carnivore", size: "32 ft long",
+          fact: "Allosaurus was the top predator of the Jurassic period, with two little horn crests above its eyes!",
+          clueEasy: "Fierce Jurassic meat-eater with tiny crests above its eyes!",
+          clueHard: "Dominant Late Jurassic theropod that lived millions of years before T. Rex.",
+          svg: '<svg viewBox="0 0 180 120"><path d="M16,76 Q46,70 72,62 Q88,44 112,38 L148,34 Q156,42 134,52 L144,58 L120,64 Q106,76 92,82 L96,108 L82,108 L78,86 L62,86 L66,108 L52,108 L50,84 Q30,84 16,76 Z" fill="#9333ea" stroke="#581c87" stroke-width="3"/><path d="M126,34 L132,26 L136,34 Z" fill="#facc15"/><circle cx="134" cy="42" r="3" fill="#fef08a"/></svg>'
+        }
+      ];
+
+      // ================= 30 AGE-SCALED PALEONTOLOGIST QUIZ QUESTIONS =================
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "What is a scientist who digs up and studies dinosaur fossils called?", opts: ["Paleontologist", "Astronaut", "Chef", "Firefighter"], ans: 0, hint: "It starts with 'Paleo'!", exp: "Paleontologists study fossils to learn about ancient life!" },
+          { q: "What do we call a dinosaur that ONLY eats plants?", opts: ["Herbivore", "Carnivore", "Fish-Eater", "Robot"], ans: 0, hint: "Think of 'herbs' (plants)!", exp: "Herbivores like Triceratops and Brachiosaurus munch leaves and ferns!" },
+          { q: "Which dinosaur had THREE sharp horns on its face?", opts: ["Triceratops", "T. Rex", "Velociraptor", "Spinosaurus"], ans: 0, hint: "'Tri' means three!", exp: "Triceratops means 'three-horned face'!" },
+          { q: "What do we call a dinosaur that eats meat?", opts: ["Carnivore", "Herbivore", "Leaf-Eater", "Cloud"], ans: 0, hint: "Starts with 'C'!", exp: "Carnivores like T. Rex and Allosaurus had sharp teeth for eating meat!" },
+          { q: "Which dinosaur had big diamond-shaped plates along its back?", opts: ["Stegosaurus", "Brachiosaurus", "Coelophysis", "Tyrunt"], ans: 0, hint: "It also had 4 spikes on its tail!", exp: "Stegosaurus had 17 bony plates along its back!" },
+          { q: "What is a rock-hard bone or footprint left behind from millions of years ago called?", opts: ["A Fossil", "A Cloud", "A Pebble", "A Leaf"], ans: 0, hint: "You dig them up at the Fossil Dig Site!", exp: "Fossils are preserved remains or traces of ancient plants and animals!" },
+          { q: "Which gentle giant had a super long neck to reach high tree leaves?", opts: ["Brachiosaurus", "Velociraptor", "Ankylosaurus", "T. Rex"], ans: 0, hint: "It was as tall as a 4-story building!", exp: "Brachiosaurus reached the highest treetops with its long neck!" },
+          { q: "Which tool should you use to gently sweep sandy dirt off a delicate fossil?", opts: ["Soft Brush", "Hammer", "Shovel", "Spoon"], ans: 0, hint: "A gentle tool that won't crack the bone!", exp: "Paleontologists use soft brushes so they don't damage fragile fossils!" },
+          { q: "Which dinosaur had a heavy bony club at the end of its tail?", opts: ["Ankylosaurus", "Triceratops", "Plateosaurus", "Allosaurus"], ans: 0, hint: "It was covered in armor like a tank!", exp: "Ankylosaurus could swing its tail club to stay safe!" },
+          { q: "How did baby dinosaurs come into the world?", opts: ["They hatched from eggs", "They grew on trees", "They fell from clouds", "They popped out of rocks"], ans: 0, hint: "Just like birds and turtles!", exp: "All dinosaurs laid eggs in nests!" }
+        ],
+        med: [
+          { q: "Which dinosaur had a giant sail on its back and loved catching fish?", opts: ["Spinosaurus", "Stegosaurus", "Triceratops", "Plateosaurus"], ans: 0, hint: "Its name means 'spine lizard'!", exp: "Spinosaurus was a huge Cretaceous fish-eater with a 6-foot sail!" },
+          { q: "What modern-day animals are the closest living relatives of dinosaurs?", opts: ["Birds", "Frogs", "Whales", "Bears"], ans: 0, hint: "Think of feathered Velociraptors!", exp: "Scientists proved that birds evolved directly from small feathered dinosaurs!" },
+          { q: "Which prehistoric era came FIRST—when the very first dinosaurs appeared?", opts: ["Triassic", "Jurassic", "Cretaceous", "Ice Age"], ans: 0, hint: "Starts with 'Tri'!", exp: "The Age of Dinosaurs went in order: Triassic → Jurassic → Cretaceous!" },
+          { q: "Which famous dinosaur lived during the JURASSIC period?", opts: ["Stegosaurus", "T. Rex", "Triceratops", "Ankylosaurus"], ans: 0, hint: "T. Rex and Triceratops actually lived later, in the Cretaceous!", exp: "Stegosaurus, Brachiosaurus, and Allosaurus all lived in the Jurassic!" },
+          { q: "What did real Velociraptors have covering their bodies?", opts: ["Feathers", "Metal scales", "Thick wool", "Rubber"], ans: 0, hint: "Just like modern birds!", exp: "Fossils show quill knobs on Velociraptor arm bones—proving they had feathers!" },
+          { q: "In what type of rock are almost all dinosaur fossils found?", opts: ["Sedimentary rock", "Lava rock", "Diamond", "Glass"], ans: 0, hint: "Formed by layers of mud and sand over time!", exp: "Sedimentary rock forms in gentle layers of mud and sand that preserve bones!" },
+          { q: "Which giant meat-eater was the top predator of the JURASSIC period?", opts: ["Allosaurus", "Spinosaurus", "Coelophysis", "Velociraptor"], ans: 0, hint: "It had two little crests above its eyes!", exp: "Allosaurus ruled the Jurassic millions of years before T. Rex!" },
+          { q: "What does the word 'Dinosaur' mean in ancient Greek?", opts: ["Terrible Lizard", "Giant Bird", "Stone Monster", "Fast Runner"], ans: 0, hint: "'Deinos' means terrible/mighty, 'sauros' means lizard!", exp: "Sir Richard Owen coined 'Dinosauria' meaning 'Terrible Lizard' in 1842!" },
+          { q: "Which speedy Triassic dinosaur had hollow bones like a bird?", opts: ["Coelophysis", "Ankylosaurus", "Brachiosaurus", "Triceratops"], ans: 0, hint: "Its name means 'hollow form'!", exp: "Coelophysis was light and fast thanks to its hollow bones!" },
+          { q: "About how big was a Stegosaurus's brain?", opts: ["Size of a walnut", "Size of a basketball", "Size of a car", "Size of a watermelon"], ans: 0, hint: "Surprisingly tiny for a 30-foot dino!", exp: "Even though Stegosaurus was huge, its brain was only about the size of a walnut!" }
+        ],
+        hard: [
+          { q: "What is the correct chronological order of the three Mesozoic dinosaur periods?", opts: ["Triassic → Jurassic → Cretaceous", "Jurassic → Triassic → Cretaceous", "Cretaceous → Jurassic → Triassic", "Triassic → Cretaceous → Jurassic"], ans: 0, hint: "T → J → C!", exp: "Dinosaurs first appeared in the Triassic, diversified in the Jurassic, and ended in the Cretaceous." },
+          { q: "Roughly how many millions of years ago did non-avian dinosaurs go extinct?", opts: ["66 million years ago", "6 million years ago", "500 million years ago", "1 million years ago"], ans: 0, hint: "At the end of the Cretaceous period!", exp: "An asteroid impact 66 million years ago ended the Cretaceous period!" },
+          { q: "What was the name of the single supercontinent during the Triassic period?", opts: ["Pangaea", "Atlantis", "Gondwana", "Eurasia"], ans: 0, hint: "Starts with 'Pan' meaning 'all'!", exp: "All of Earth's landmasses were joined together into Pangaea during the Triassic!" },
+          { q: "What is a 'trace fossil'?", opts: ["A preserved footprint, nest, or burrow", "A complete dinosaur skull", "A volcanic rock", "A modern bone"], ans: 0, hint: "It shows a 'trace' of what the dinosaur did!", exp: "Trace fossils like footprints tell scientists how fast dinosaurs walked and if they traveled in herds!" },
+          { q: "Which dinosaur lived closer in time to HUMANS than to Stegosaurus?", opts: ["Tyrannosaurus Rex", "Brachiosaurus", "Allosaurus", "Coelophysis"], ans: 0, hint: "Stegosaurus lived 150 million years ago; T. Rex lived 66 million years ago!", exp: "Amazingly, 84 million years separated Stegosaurus and T. Rex—more than the 66 million years between T. Rex and us!" },
+          { q: "What is the scientific name for the four defensive spikes on a Stegosaurus's tail?", opts: ["Thagomizer", "Frill", "Crest", "Beak"], ans: 0, hint: "Fun fact: It was named after a comic strip!", exp: "Paleontologists actually adopted the term 'thagomizer' for Stegosaurus's tail spikes!" },
+          { q: "Why did plant-eating sauropods like Brachiosaurus sometimes swallow smooth stones called gastroliths?", opts: ["To help grind up tough plants in their stomachs", "Because they liked shiny rocks", "To help them swim", "To sharpen their teeth"], ans: 0, hint: "They didn't chew their food well!", exp: "Gastroliths acted like a rock tumbler inside their stomachs to mash up tough pine needles and ferns!" },
+          { q: "Which Triassic dinosaur is an early relative of the giant long-necked sauropods?", opts: ["Plateosaurus", "Spinosaurus", "Triceratops", "Ankylosaurus"], ans: 0, hint: "A 26-foot Triassic herbivore!", exp: "Plateosaurus was a prosauropod—an early cousin of giants like Brachiosaurus!" },
+          { q: "What huge crater in Mexico marks the asteroid impact that ended the Cretaceous?", opts: ["Chicxulub Crater", "Grand Canyon", "Meteor Crater", "Mount Everest"], ans: 0, hint: "Located on the Yucatán Peninsula!", exp: "The Chicxulub impact kicked up dust that cooled Earth and ended the age of giant dinosaurs." },
+          { q: "What do paleontologists call fossilized tree resin that sometimes traps ancient insects?", opts: ["Amber", "Quartz", "Granite", "Chalk"], ans: 0, hint: "It's golden-orange like honey!", exp: "Amber preserves tiny prehistoric insects and even feathered dinosaur tails in amazing detail!" }
+        ]
+      };
+
+      const BADGES = [
+        { id: "first_fossil", icon: "⛏️", name: "First Fossil Found",       desc: "Uncover 1 dinosaur" },
+        { id: "dino_hunter",  icon: "🦖", name: "Dino Hunter",              desc: "Uncover 5 dinosaurs" },
+        { id: "curator",      icon: "🏛️", name: "Museum Curator",           desc: "Uncover all 10 dinosaurs" },
+        { id: "sorter_pro",   icon: "⏳", name: "Era Sorter Pro",           desc: "Get 5 Sorter answers right" },
+        { id: "streak5",      icon: "🔥", name: "5-in-a-Row Streak",        desc: "Reach a 5+ streak" },
+        { id: "grand_paleo",  icon: "🏆", name: "Tyrunt Grand Paleontologist", desc: "Earn 200+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 696,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        discoveredDinos: [],
+        sorterCorrect: 0,
+        quizCorrect: 0,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "dig"; // "dig" | "sort" | "museum"
+      let activeTool = "pick"; // "pick" | "brush"
+      let digSize = 4;
+      let digTiles = []; // { layer: 2|1|0, hasBone: bool }
+      let currentDigDino = null;
+      let digFinished = false;
+
+      let sortMode = "era"; // "era" | "diet"
+      let currentSortDino = null;
+      let sortAnswered = false;
+
+      let museumSub = "museum"; // "museum" | "quiz"
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let currentBannerSpeak = "";
+      let audioCtx = null;
+      let speechTimer = null;
+      window._dinoUtterance = null;
+
+      // ================= WEB AUDIO & SPEECH =================
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playRockChip() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(320, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.09);
+        } catch (e) {}
+      }
+
+      function playBrushSweep() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const bufLen = Math.floor(ctx.sampleRate * 0.12);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen) * 0.35;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "highpass";
+          filter.frequency.value = 1800;
+          src.connect(filter);
+          filter.connect(ctx.destination);
+          src.start();
+        } catch (e) {}
+      }
+
+      function playTone(freqs, type, dur) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          freqs.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._dinoUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_dino_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_dino_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.discoveredDinos)) stats.discoveredDinos = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.discoveredDinos.length >= 1) stats.badges.first_fossil = true;
+        if (stats.discoveredDinos.length >= 5) stats.badges.dino_hunter = true;
+        if (stats.discoveredDinos.length >= 10) stats.badges.curator = true;
+        if (stats.sorterCorrect >= 5) stats.badges.sorter_pro = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.stars >= 200) stats.badges.grand_paleo = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("fossilsVal").textContent = stats.discoveredDinos.length;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span class="partner-label">🦴 Fossil Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playTone([523.25, 659.25], "triangle", 0.14);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= MODE 1: FOSSIL DIG SITE =================
+      function pickNextDigDino() {
+        const undiscovered = DINOS.filter(function (d) {
+          return stats.discoveredDinos.indexOf(d.id) === -1;
+        });
+        const pool = undiscovered.length > 0 ? undiscovered : DINOS;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function initDigSite() {
+        digFinished = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("discoveryCard").classList.add("hidden");
+        document.getElementById("digFeedback").textContent = "";
+
+        digSize = stats.level === "hard" ? 5 : 4;
+        const boneCount = stats.level === "easy" ? 3 : 4;
+        currentDigDino = pickNextDigDino();
+
+        digTiles = [];
+        for (let i = 0; i < digSize * digSize; i++) {
+          digTiles.push({ layer: 2, hasBone: false });
+        }
+
+        // Place connected cluster of bone tiles
+        let curR = Math.floor(Math.random() * digSize);
+        let curC = Math.floor(Math.random() * digSize);
+        const boneSet = new Set([curR * digSize + curC]);
+        let guard = 0;
+        while (boneSet.size < boneCount && guard < 100) {
+          guard++;
+          const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+          const d = dirs[Math.floor(Math.random() * dirs.length)];
+          const nr = curR + d[0], nc = curC + d[1];
+          if (nr >= 0 && nr < digSize && nc >= 0 && nc < digSize) {
+            curR = nr;
+            curC = nc;
+            boneSet.add(curR * digSize + curC);
+          }
+        }
+        boneSet.forEach(function (idx) { digTiles[idx].hasBone = true; });
+
+        renderDigGrid();
+      }
+
+      function renderDigGrid() {
+        const grid = document.getElementById("digGrid");
+        grid.style.gridTemplateColumns = "repeat(" + digSize + ", 1fr)";
+        grid.style.gridTemplateRows = "repeat(" + digSize + ", 1fr)";
+        grid.innerHTML = "";
+
+        let totalBones = 0;
+        let foundBones = 0;
+        digTiles.forEach(function (t, idx) {
+          if (t.hasBone) {
+            totalBones++;
+            if (t.layer === 0) foundBones++;
+          }
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dig-tile layer-" + t.layer + (t.hasBone ? " has-bone" : "");
+          if (t.layer === 1 && t.hasBone) btn.classList.add("bone-hint");
+
+          if (t.layer === 2) {
+            btn.textContent = "🪨";
+            btn.title = "Hard Rock — use Pickaxe!";
+          } else if (t.layer === 1) {
+            btn.textContent = t.hasBone ? "✨" : "🏜️";
+            btn.title = "Sandy Dirt — use Soft Brush!";
+          } else {
+            btn.textContent = t.hasBone ? "🦴" : "";
+          }
+
+          btn.addEventListener("click", function () {
+            handleDigTap(idx);
+          });
+          grid.appendChild(btn);
+        });
+
+        document.getElementById("digProgVal").textContent = foundBones + " / " + totalBones;
+      }
+
+      function handleDigTap(idx) {
+        if (digFinished) return;
+        const tile = digTiles[idx];
+        const fb = document.getElementById("digFeedback");
+
+        if (tile.layer === 0) return;
+
+        if (tile.layer === 2) {
+          if (activeTool === "pick") {
+            tile.layer = 1;
+            playRockChip();
+            fb.style.color = tile.hasBone ? "#d97706" : "#57534e";
+            fb.textContent = tile.hasBone
+              ? "✨ Ooh! Glowing sand! Switch to the 🖌️ Soft Brush to uncover the fossil safely!"
+              : "⛏️ Cracked the hard rock! Keep searching for glowing fossil spots.";
+          } else {
+            playTone([220], "sawtooth", 0.1);
+            fb.style.color = "#c2410c";
+            fb.textContent = "🪨 Too hard for the brush! Switch to the ⛏️ Pickaxe to break hard rock!";
+            return;
+          }
+        } else if (tile.layer === 1) {
+          if (activeTool === "brush") {
+            tile.layer = 0;
+            playBrushSweep();
+            if (tile.hasBone) {
+              playTone([587.33, 783.99], "triangle", 0.16);
+              fb.style.color = "#16a34a";
+              fb.textContent = "🦴 Awesome! You gently brushed off a dinosaur fossil piece!";
+            } else {
+              fb.style.color = "#57534e";
+              fb.textContent = "🖌️ Brushed away the sand—nothing here, keep digging!";
+            }
+          } else {
+            if (tile.hasBone) {
+              playTone([240, 190], "sawtooth", 0.14);
+              fb.style.color = "#dc2626";
+              fb.textContent = "⚠️ Careful! Don't crack the fossil with the pickaxe—switch to the 🖌️ Soft Brush!";
+              return;
+            } else {
+              tile.layer = 0;
+              playRockChip();
+              fb.style.color = "#57534e";
+              fb.textContent = "Cleared empty dirt—keep looking for glowing fossil spots!";
+            }
+          }
+        }
+
+        renderDigGrid();
+
+        // Check if all bone pieces are uncovered
+        const allFound = digTiles.every(function (t) { return !t.hasBone || t.layer === 0; });
+        if (allFound) {
+          digFinished = true;
+          showDiscovery(currentDigDino);
+        }
+      }
+
+      function showDiscovery(dino) {
+        stats.stars += 25;
+        if (stats.discoveredDinos.indexOf(dino.id) === -1) {
+          stats.discoveredDinos.push(dino.id);
+        }
+        saveStats();
+        renderStatsAndBadges();
+
+        document.getElementById("partnerImg").classList.add("bounce");
+        document.getElementById("discSvgBox").innerHTML = dino.svg;
+        document.getElementById("discName").textContent = dino.name;
+        document.getElementById("discPron").textContent = "(" + dino.pron + ")";
+        document.getElementById("discTags").innerHTML =
+          '<span class="info-tag tag-era">⏳ ' + dino.era + '</span>' +
+          '<span class="info-tag tag-diet">🍽️ ' + dino.diet + '</span>' +
+          '<span class="info-tag tag-size">📏 ' + dino.size + '</span>';
+        document.getElementById("discFact").textContent = dino.fact;
+        document.getElementById("discoveryCard").classList.remove("hidden");
+
+        document.getElementById("digFeedback").style.color = "#16a34a";
+        document.getElementById("digFeedback").textContent = "🎉 Fossil Complete! You discovered " + dino.name + "! +25 ⭐";
+        playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], "triangle", 0.24);
+        speakText("Fossil discovered! " + dino.name + ". " + dino.fact);
+      }
+
+      // ================= MODE 2: ERA & DIET SORTER =================
+      function loadSorterRound() {
+        sortAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("sortFeedback").textContent = "";
+        document.getElementById("sortNextBtn").classList.add("hidden");
+
+        let nextD = DINOS[Math.floor(Math.random() * DINOS.length)];
+        if (currentSortDino && nextD.id === currentSortDino.id) {
+          nextD = DINOS[(DINOS.indexOf(nextD) + 1) % DINOS.length];
+        }
+        currentSortDino = nextD;
+
+        document.getElementById("sortSvgBox").innerHTML = currentSortDino.svg;
+        document.getElementById("sortDinoName").textContent = currentSortDino.name;
+        const clue = stats.level === "hard" ? currentSortDino.clueHard : currentSortDino.clueEasy;
+        document.getElementById("sortClue").textContent = "Clue: " + clue;
+
+        const isEra = sortMode === "era";
+        const options = isEra
+          ? [
+              { val: "Triassic",   label: "🌋 Triassic" },
+              { val: "Jurassic",   label: "🌿 Jurassic" },
+              { val: "Cretaceous", label: "☄️ Cretaceous" }
+            ]
+          : [
+              { val: "Herbivore",  label: "🌿 Herbivore" },
+              { val: "Carnivore",  label: "🥩 Carnivore" },
+              { val: "Fish-Eater", label: "🐟 Fish-Eater" }
+            ];
+
+        const correctVal = isEra ? currentSortDino.era : currentSortDino.diet;
+        currentBannerSpeak = currentSortDino.name + ". " + clue;
+
+        const wrap = document.getElementById("sortOpts");
+        wrap.innerHTML = "";
+        options.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sort-opt-btn";
+          btn.textContent = opt.label;
+          btn.dataset.correct = opt.val === correctVal ? "1" : "0";
+          btn.addEventListener("click", function () {
+            if (sortAnswered) return;
+            sortAnswered = true;
+            wrap.querySelectorAll(".sort-opt-btn").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("sortFeedback");
+            if (opt.val === correctVal) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.sorterCorrect += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.style.color = "#16a34a";
+              fb.textContent = "🎉 Correct! +10 ⭐ — " + currentSortDino.name + " is a " + currentSortDino.era + " " + currentSortDino.diet + "!";
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.2);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.style.color = "#dc2626";
+              fb.textContent = "🦕 Good try! " + currentSortDino.name + " lived in the " + currentSortDino.era + " and was a " + currentSortDino.diet + ".";
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            saveStats();
+            renderStatsAndBadges();
+            document.getElementById("sortNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= MODE 3: MUSEUM & QUIZ =================
+      function renderMuseum() {
+        const grid = document.getElementById("museumView");
+        grid.innerHTML = "";
+        DINOS.forEach(function (d) {
+          const unlocked = stats.discoveredDinos.indexOf(d.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "museum-card " + (unlocked ? "unlocked" : "locked");
+
+          if (unlocked) {
+            card.innerHTML =
+              '<div class="dino-svg-box" style="width:130px; height:92px;">' + d.svg + '</div>' +
+              '<h3 class="dino-name" style="font-size:1.12rem;">' + d.name + '</h3>' +
+              '<div class="tag-row"><span class="info-tag tag-era">' + d.era + '</span><span class="info-tag tag-diet">' + d.diet + '</span></div>' +
+              '<p class="dino-fact-text" style="font-size:0.82rem;">' + d.fact + '</p>';
+            const readBtn = document.createElement("button");
+            readBtn.type = "button";
+            readBtn.className = "pill-btn";
+            readBtn.textContent = "🔊 Read Fact";
+            readBtn.addEventListener("click", function () {
+              speakText(d.name + ". " + d.era + " " + d.diet + ". " + d.fact);
+            });
+            card.appendChild(readBtn);
+          } else {
+            card.innerHTML =
+              '<div class="dino-svg-box" style="width:130px; height:92px;">' + d.svg + '</div>' +
+              '<h3 class="dino-name" style="font-size:1.08rem; color:var(--text-muted);">??? Mystery Dino</h3>' +
+              '<p class="dino-fact-text" style="font-size:0.84rem; color:var(--text-muted);">⛏️ Dig at the Fossil Dig Site to unlock!</p>';
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("quizFeedback").textContent = "";
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentBannerSpeak = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = currentQuiz.opts.slice().sort(function () { return Math.random() - 0.5; });
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="q-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".quiz-opt").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.style.color = "#16a34a";
+              fb.textContent = "🎉 Brilliant Paleontologist! +10 ⭐ — " + currentQuiz.exp;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.style.color = "#dc2626";
+              fb.textContent = "🦴 Good try! " + currentQuiz.exp;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            saveStats();
+            renderStatsAndBadges();
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= NAVIGATION =================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("panel-dig").classList.toggle("hidden", tab !== "dig");
+        document.getElementById("panel-sort").classList.toggle("hidden", tab !== "sort");
+        document.getElementById("panel-museum").classList.toggle("hidden", tab !== "museum");
+
+        document.getElementById("tab-dig").className = "mode-tab" + (tab === "dig" ? " active-dig" : "");
+        document.getElementById("tab-sort").className = "mode-tab" + (tab === "sort" ? " active-sort" : "");
+        document.getElementById("tab-museum").className = "mode-tab" + (tab === "museum" ? " active-museum" : "");
+
+        if (tab === "dig") {
+          document.getElementById("bannerKicker").textContent = "⛏️ Fossil Dig Site";
+          document.getElementById("bannerPrompt").textContent = "Use the Pickaxe on hard rocks and the Soft Brush on glowing sandy dirt to uncover fossils!";
+          currentBannerSpeak = "Use the Pickaxe on hard rocks and the Soft Brush on glowing sandy dirt to uncover fossils!";
+        } else if (tab === "sort") {
+          document.getElementById("bannerKicker").textContent = "⏳ Era & Diet Sorter";
+          document.getElementById("bannerPrompt").textContent = "Read the dinosaur clue and sort it into the right Era or Diet for +10 Stars!";
+          loadSorterRound();
+        } else {
+          document.getElementById("bannerKicker").textContent = "🏛️ Museum & Paleontologist Quiz";
+          document.getElementById("bannerPrompt").textContent = "Explore your uncovered dinosaur fossils or test your knowledge in the Quiz!";
+          if (museumSub === "museum") renderMuseum();
+          else loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        initDigSite();
+        if (activeTab === "sort") loadSorterRound();
+        if (activeTab === "museum" && museumSub === "quiz") loadQuizQuestion();
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            document.body.classList.add("night");
+            document.getElementById("nightBtn").textContent = "☀️ Day";
+          }
+        } catch (e) {}
+
+        document.getElementById("nightBtn").addEventListener("click", function () {
+          const isNight = !document.body.classList.contains("night");
+          document.body.classList.toggle("night", isNight);
+          this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+          try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+        });
+
+        document.getElementById("readBannerBtn").addEventListener("click", function () {
+          if (currentBannerSpeak) speakText(currentBannerSpeak);
+        });
+
+        ["easy", "med", "hard"].forEach(function (lvl) {
+          document.getElementById("lvl-" + lvl).addEventListener("click", function () {
+            setLevel(lvl);
+          });
+        });
+
+        document.getElementById("tab-dig").addEventListener("click", function () { switchTab("dig"); });
+        document.getElementById("tab-sort").addEventListener("click", function () { switchTab("sort"); });
+        document.getElementById("tab-museum").addEventListener("click", function () { switchTab("museum"); });
+
+        // Dig tools
+        document.getElementById("tool-pick").addEventListener("click", function () {
+          activeTool = "pick";
+          this.classList.add("active");
+          document.getElementById("tool-brush").classList.remove("active");
+        });
+        document.getElementById("tool-brush").addEventListener("click", function () {
+          activeTool = "brush";
+          this.classList.add("active");
+          document.getElementById("tool-pick").classList.remove("active");
+        });
+
+        document.getElementById("discReadBtn").addEventListener("click", function () {
+          if (currentDigDino) speakText(currentDigDino.name + ". " + currentDigDino.fact);
+        });
+        document.getElementById("newDigBtn").addEventListener("click", initDigSite);
+
+        // Sorter toggles
+        document.getElementById("sortMode-era").addEventListener("click", function () {
+          sortMode = "era";
+          this.classList.add("active");
+          document.getElementById("sortMode-diet").classList.remove("active");
+          loadSorterRound();
+        });
+        document.getElementById("sortMode-diet").addEventListener("click", function () {
+          sortMode = "diet";
+          this.classList.add("active");
+          document.getElementById("sortMode-era").classList.remove("active");
+          loadSorterRound();
+        });
+        document.getElementById("sortNextBtn").addEventListener("click", loadSorterRound);
+
+        // Museum / Quiz sub-toggles
+        document.getElementById("sub-museum").addEventListener("click", function () {
+          museumSub = "museum";
+          this.classList.add("active");
+          document.getElementById("sub-quiz").classList.remove("active");
+          document.getElementById("museumView").classList.remove("hidden");
+          document.getElementById("quizView").classList.add("hidden");
+          renderMuseum();
+        });
+        document.getElementById("sub-quiz").addEventListener("click", function () {
+          museumSub = "quiz";
+          this.classList.add("active");
+          document.getElementById("sub-museum").classList.remove("active");
+          document.getElementById("museumView").classList.add("hidden");
+          document.getElementById("quizView").classList.remove("hidden");
+          loadQuizQuestion();
+        });
+
+        document.getElementById("quizHintBtn").addEventListener("click", function () {
+          if (quizAnswered || !currentQuiz) return;
+          const fb = document.getElementById("quizFeedback");
+          fb.style.color = "#d97706";
+          fb.textContent = "💡 Hint: " + currentQuiz.hint;
+          speakText("Hint: " + currentQuiz.hint);
+        });
+        document.getElementById("quizReadBtn").addEventListener("click", function () {
+          if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+        });
+        document.getElementById("quizNextBtn").addEventListener("click", function () {
+          quizIdx[stats.level] += 1;
+          loadQuizQuestion();
+        });
+
+        // Initial Render
+        renderPartners();
+        renderStatsAndBadges();
+        setLevel(stats.level);
+        switchTab("dig");
+      });
+    })();
+  </script>
+</body>
+</html>
