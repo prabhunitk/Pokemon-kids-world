@@ -1,1 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#3b82f6" />
+  <title>Pokémon Kids World — Play, Learn &amp; Imagine!</title>
+  <style>
+    /* ================= THEME DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #38bdf8 0%, #3b82f6 52%, #4f46e5 100%);
+      --card-bg: #ffffff;
+      --card-border: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --hero-text: #ffffff;
+      --pill-bg: rgba(255, 255, 255, 0.22);
+      --pill-border: rgba(255, 255, 255, 0.48);
+      --filter-bg: rgba(255, 255, 255, 0.18);
+      --filter-active-bg: #fef08a;
+      --filter-active-text: #0f172a;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
+      --radius: 28px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --hero-text: #fef9c3;
+      --pill-bg: rgba(30, 41, 59, 0.74);
+      --pill-border: rgba(129, 140, 248, 0.48);
+      --filter-bg: rgba(30, 41, 59, 0.65);
+      --filter-active-bg: #fde047;
+      --filter-active-text: #0f172a;
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Comic Sans MS", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 44px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* ================= BACKGROUND LAYERS ================= */
+    .sky-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background-image:
+        radial-gradient(2px 2px at 10% 16%, #fef08a, transparent),
+        radial-gradient(2px 2px at 26% 8%, #ffffff, transparent),
+        radial-gradient(3px 3px at 56% 14%, #fde047, transparent),
+        radial-gradient(2px 2px at 84% 20%, #ffffff, transparent),
+        radial-gradient(2px 2px at 16% 64%, #e0e7ff, transparent),
+        radial-gradient(3px 3px at 74% 68%, #fef08a, transparent),
+        radial-gradient(2px 2px at 92% 46%, #ffffff, transparent),
+        radial-gradient(2px 2px at 42% 86%, #bae6fd, transparent),
+        radial-gradient(2px 2px at 64% 42%, #ffffff, transparent);
+    }
+
+    body.night .sky-stars {
+      opacity: 0.88;
+    }
+
+    .cloud {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    body.night .cloud {
+      opacity: 0;
+    }
+
+    .cloud-1 { width: 170px; height: 54px; top: 7%; left: -20px; animation: drift 24s linear infinite; }
+    .cloud-2 { width: 220px; height: 64px; top: 18%; right: -40px; animation: driftReverse 30s linear infinite; }
+    .cloud-3 { width: 140px; height: 44px; bottom: 14%; left: 10%; animation: drift 28s linear infinite; }
+
+    @keyframes drift {
+      0% { transform: translateX(-40px); }
+      50% { transform: translateX(60px); }
+      100% { transform: translateX(-40px); }
+    }
+
+    @keyframes driftReverse {
+      0% { transform: translateX(40px); }
+      50% { transform: translateX(-60px); }
+      100% { transform: translateX(40px); }
+    }
+
+    /* ================= MAIN SHELL ================= */
+    .shell {
+      width: 100%;
+      max-width: 980px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pill-bg);
+      border: 2px solid var(--pill-border);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .top-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      border: 2px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(6px);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .ctrl-btn:hover,
+    .ctrl-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.34);
+      outline: 3px solid #fde047;
+      outline-offset: 2px;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      color: var(--hero-text);
+      padding: 4px 10px 2px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2rem, 5.5vw, 3.25rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+    }
+
+    .hero-title .accent-gold {
+      color: #fde047;
+    }
+
+    .hero-sub {
+      margin: 8px auto 0;
+      max-width: 600px;
+      font-size: clamp(1rem, 2.4vw, 1.2rem);
+      font-weight: 800;
+      opacity: 0.96;
+    }
+
+    /* Category Filter Pills */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      border: 2px solid var(--pill-border);
+      background: var(--filter-bg);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .filter-pill:active {
+      transform: scale(0.95);
+    }
+
+    .filter-pill.active {
+      background: var(--filter-active-bg);
+      color: var(--filter-active-text);
+      border-color: #eab308;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35);
+    }
+
+    /* Surprise Game Quick Launch Banner */
+    .surprise-banner {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 55%, #fbbf24 100%);
+      color: #422006;
+      border: 3px solid #ffffff;
+      border-radius: 22px;
+      padding: 12px 18px;
+      box-shadow: 0 10px 26px rgba(234, 179, 8, 0.42);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: bannerDrop 0.3s ease;
+    }
+
+    @keyframes bannerDrop {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .surprise-text {
+      font-weight: 900;
+      font-size: 1.02rem;
+    }
+
+    .surprise-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .surprise-go {
+      text-decoration: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 9px 16px;
+      border-radius: 14px;
+      box-shadow: 0 3px 0 #15803d;
+    }
+
+    .surprise-close {
+      border: 2px solid rgba(66, 32, 6, 0.25);
+      background: rgba(255, 255, 255, 0.6);
+      color: #422006;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 7px 11px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* ================= 2-COLUMN RESPONSIVE GRID ================= */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 659px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 4px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .app-card:hover,
+    .app-card:focus-visible {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.32);
+      border-color: #fde047;
+      outline: none;
+    }
+
+    .app-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .app-card.surprise-highlight {
+      border-color: #fde047;
+      animation: goldenPulse 0.85s ease-in-out 3;
+    }
+
+    @keyframes goldenPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.65), 0 18px 40px rgba(234, 179, 8, 0.5);
+        transform: scale(1.02);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(250, 204, 21, 0.9), 0 22px 48px rgba(234, 179, 8, 0.7);
+        transform: scale(1.04);
+      }
+    }
+
+    /* Card Banners (8 Unique Gradients) */
+    .card-banner {
+      position: relative;
+      padding: 44px 14px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 10px;
+      min-height: 175px;
+      overflow: hidden;
+    }
+
+    .banner-math      { background: linear-gradient(135deg, #fef08a 0%, #fb923c 55%, #ef4444 100%); }
+    .banner-story     { background: linear-gradient(135deg, #a78bfa 0%, #6366f1 55%, #3b82f6 100%); }
+    .banner-spelling  { background: linear-gradient(135deg, #bef264 0%, #22c55e 55%, #15803d 100%); }
+    .banner-science   { background: linear-gradient(135deg, #67e8f9 0%, #14b8a6 55%, #2563eb 100%); }
+    .banner-geography { background: linear-gradient(135deg, #7dd3fc 0%, #0284c7 55%, #10b981 100%); }
+    .banner-coding    { background: linear-gradient(135deg, #c4b5fd 0%, #7c3aed 55%, #d946ef 100%); }
+    .banner-memory    { background: linear-gradient(135deg, #f9a8d4 0%, #f43f5e 55%, #9333ea 100%); }
+    .banner-typing    { background: linear-gradient(135deg, #fde68a 0%, #eab308 55%, #ea580c 100%); }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .sprite-main {
+      width: 116px;
+      height: 116px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.24));
+      transition: transform 0.25s ease;
+      z-index: 2;
+    }
+
+    .sprite-side {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.2));
+      transition: transform 0.25s ease;
+      z-index: 1;
+    }
+
+    .app-card:hover .sprite-main {
+      transform: translateY(-6px) scale(1.06);
+    }
+
+    .app-card:hover .sprite-side {
+      transform: translateY(-3px) rotate(-4deg);
+    }
+
+    /* Card Content */
+    .card-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.46rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.97rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .f-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--text-main);
+    }
+
+    body.night .f-pill {
+      background: rgba(129, 140, 248, 0.22);
+    }
+
+    .play-cta {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .cta-math      { background: linear-gradient(135deg, #f97316, #ef4444); box-shadow: 0 5px 0 #b91c1c; }
+    .cta-story     { background: linear-gradient(135deg, #6366f1, #3b82f6); box-shadow: 0 5px 0 #1d4ed8; }
+    .cta-spelling  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 5px 0 #15803d; }
+    .cta-science   { background: linear-gradient(135deg, #14b8a6, #0284c7); box-shadow: 0 5px 0 #0369a1; }
+    .cta-geography { background: linear-gradient(135deg, #0ea5e9, #10b981); box-shadow: 0 5px 0 #047857; }
+    .cta-coding    { background: linear-gradient(135deg, #8b5cf6, #c026d3); box-shadow: 0 5px 0 #7e22ce; }
+    .cta-memory    { background: linear-gradient(135deg, #ec4899, #9333ea); box-shadow: 0 5px 0 #7e22ce; }
+    .cta-typing    { background: linear-gradient(135deg, #eab308, #ea580c); box-shadow: 0 5px 0 #c2410c; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding-top: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .sprite-main { width: 96px; height: 96px; }
+      .sprite-side { width: 66px; height: 66px; }
+      .card-title { font-size: 1.32rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Visual Layers -->
+  <div class="sky-stars" aria-hidden="true"></div>
+  <div class="cloud cloud-1" aria-hidden="true"></div>
+  <div class="cloud cloud-2" aria-hidden="true"></div>
+  <div class="cloud cloud-3" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+      <div class="brand-badge">⭐ pokemonkidsworld.com</div>
+      <div class="top-controls">
+        <button id="welcomeBtn" class="ctrl-btn" type="button">🗣️ Say Hi!</button>
+        <button id="surpriseBtn" class="ctrl-btn" type="button">🎲 Surprise Game</button>
+        <button id="themeBtn" class="ctrl-btn" type="button">🌙 Night Mode</button>
+      </div>
+    </div>
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <h1 class="hero-title">✨ Pokémon <span class="accent-gold">Kids World</span> ✨</h1>
+      <p class="hero-sub">8 fun, ad-free Pokémon learning adventures! Tap any card to play.</p>
+    </header>
+
+    <!-- Category Filter Pills -->
+    <nav class="filter-bar" aria-label="Filter games by category">
+      <button type="button" class="filter-pill active" data-filter="all">🌟 All 8 Games</button>
+      <button type="button" class="filter-pill" data-filter="stem">🧮 STEM &amp; Logic</button>
+      <button type="button" class="filter-pill" data-filter="words">📚 Words &amp; Typing</button>
+      <button type="button" class="filter-pill" data-filter="creative">🎵 Story &amp; Memory</button>
+    </nav>
+
+    <!-- Surprise Game Quick Launch Banner -->
+    <div id="surpriseBanner" class="surprise-banner hidden" role="status" aria-live="polite">
+      <span id="surpriseText" class="surprise-text">🎲 Surprise Pick!</span>
+      <div class="surprise-actions">
+        <a id="surpriseLaunchLink" class="surprise-go" href="./math/">▶️ Play Now</a>
+        <button id="surpriseCloseBtn" class="surprise-close" type="button">✕</button>
+      </div>
+    </div>
+
+    <!-- 2x4 Responsive Game Launcher Grid -->
+    <main id="appsGrid" class="apps-grid">
+      <!-- 1. Pokémon Math Adventure -->
+      <a class="app-card js-game-link" href="./math/" data-category="stem" data-title="Pokémon Math Adventure">
+        <div class="card-banner banner-math">
+          <span class="card-tag">🧮 Ages 5–10 • Math Game</span>
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu" />
+          <img class="sprite-main poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/494.png" alt="Victini" />
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="Charmander" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">⚡ Pokémon Math Adventure</h2>
+          <p class="card-desc">
+            Pick your partner—including Mythical Victini! Solve fun math puzzles, catch wild Pokémon, and earn all 8 Gym Badges.
+          </p>
+          <div class="feature-pills">
+            <span class="f-pill">Ages 5–6, 7–8, 9–10</span>
+            <span class="f-pill">✨ Victini Partner</span>
+            <span class="f-pill">🏅 8 Gym Badges</span>
+          </div>
+          <div class="play-cta cta-math">▶️ Play Math Game</div>
+        </div>
+      </a>
+
+      <!-- 2. Pokémon Storybook Studio -->
+      <a class="app-card js-game-link" href="./story/" data-category="creative" data-title="Pokémon Storybook Studio">
+        <div class="card-banner banner-story">
+          <span class="card-tag">📖 50 Pokémon • Read Aloud</span>
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="Eevee" />
+          <img class="sprite-main poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png" alt="Mew" />
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">📖 Pokémon Storybook Studio</h2>
+          <p class="card-desc">
+            Choose 1 to 50 Pokémon and listen to a custom 6-chapter adventure read aloud, complete with cozy Bedtime Mode!
+          </p>
+          <div class="feature-pills">
+            <span class="f-pill">50 Pokémon</span>
+            <span class="f-pill">🗣️ Audiobook Voice</span>
+            <span class="f-pill">🌙 Bedtime Mode</span>
+          </div>
+          <div class="play-cta cta-story">🎧 Open Storybook</div>
+        </div>
+      </a>
+
+      <!-- 3. Pokémon Spelling Safari -->
+      <a class="app-card js-game-link" href="./spelling/" data-category="words" data-title="Pokémon Spelling Safari">
+        <div class="card-banner banner-spelling">
+          <span class="card-tag">🔤 Ages 5–10 • Spelling &amp; Phonics</span>
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur" />
+          <img class="sprite-main poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/906.png" alt="Sprigatito" />
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="Squirtle" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">🔤 Pokémon Spelling Safari</h2>
+          <p class="card-desc">
+            Listen to the word, tap the letter tiles to spell it out, and catch wild Pokémon for your Safari Pokédex!
+          </p>
+          <div class="feature-pills">
+            <span class="f-pill">Ages 5–6, 7–8, 9–10</span>
+            <span class="f-pill">🔊 Hear &amp; Spell</span>
+            <span class="f-pill">🎒 Safari Pokédex</span>
+          </div>
+          <div class="play-cta cta-spelling">🌿 Play Spelling Safari</div>
+        </div>
+      </a>
+
+      <!-- 4. Professor Oak's Science Lab -->
+      <a class="app-card js-game-link" href="./science/" data-category="stem" data-title="Professor Oak's Science Lab">
+        <div class="card-banner banner-science">
+          <span class="card-tag">🧪 Ages 5–10 • Science Lab</span>
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/81.png" alt="Magnemite" />
+          <img class="sprite-main poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/385.png" alt="Jirachi" />
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/282.png" alt="Gardevoir" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">🧪 Professor Oak’s Science Lab</h2>
+          <p class="card-desc">
+            Answer fun elementary science questions across space, plants, weather, and circuits to evolve your lab partner!
+          </p>
+          <div class="feature-pills">
+            <span class="f-pill">45 Science Quizzes</span>
+            <span class="f-pill">✨ Partner Evolutions</span>
+            <span class="f-pill">🏅 5 Lab Badges</span>
+          </div>
+          <div class="play-cta cta-science">🔬 Enter Science Lab</div>
+        </div>
+      </a>
+
+      <!-- 5. World Geography Explorer -->
+      <a class="app-card js-game-link" href="./geography/" data-category="stem" data-title="World Geography Explorer">
+        <div class="card-banner banner-geography">
+          <span class="card-tag">🗺️ Ages 5–10 • World Map</span>
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/131.png" alt="Lapras" />
+          <img class="sprite-main poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png" alt="Lugia" />
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/144.png" alt="Articuno" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">🗺️ World Geography Explorer</h2>
+          <p class="card-desc">
+            Fly across all 7 continents and oceans on an interactive world map to discover hidden Pokémon and collect passport stamps!
+          </p>
+          <div class="feature-pills">
+            <span class="f-pill">Interactive World Map</span>
+            <span class="f-pill">🛂 8 Passport Stamps</span>
+            <span class="f-pill">🌍 36 Missions</span>
+          </div>
+          <div class="play-cta cta-geography">✈️ Explore the World</div>
+        </div>
+      </a>
+
+      <!-- 6. Pokémon Coding Maze -->
+      <a class="app-card js-game-link" href="./coding/" data-category="stem" data-title="Pokémon Coding Maze">
+        <div class="card-banner banner-coding">
+          <span class="card-tag">🧩 Ages 5–10 • Coding &amp; Logic</span>
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png" alt="Lucario" />
+          <img class="sprite-main poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" alt="Rayquaza" />
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png" alt="Greninja" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">🧩 Pokémon Coding Maze</h2>
+          <p class="card-desc">
+            Snap together Move, Turn, Jump, and Loop blocks to guide your Pokémon through 15 puzzle mazes and collect berries!
+          </p>
+          <div class="feature-pills">
+            <span class="f-pill">15 Solvable Mazes</span>
+            <span class="f-pill">🔁 Loops &amp; Logic</span>
+            <span class="f-pill">💡 Smart Hints</span>
+          </div>
+          <div class="play-cta cta-coding">🤖 Start Coding Maze</div>
+        </div>
+      </a>
+
+      <!-- 7. Jigglypuff's Memory & Beats -->
+      <a class="app-card js-game-link" href="./memory/" data-category="creative" data-title="Jigglypuff's Memory & Beats">
+        <div class="card-banner banner-memory">
+          <span class="card-tag">🎹 Ages 5–10 • Music &amp; Memory</span>
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/175.png" alt="Togepi" />
+          <img class="sprite-main poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png" alt="Jigglypuff" />
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png" alt="Sylveon" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">🎹 Jigglypuff’s Memory &amp; Beats</h2>
+          <p class="card-desc">
+            Play musical Simon-Says Pattern Beats with glowing Pokémon pads or flip cards in Pokémon Pairs &amp; Math Memory Match!
+          </p>
+          <div class="feature-pills">
+            <span class="f-pill">🎵 Musical Simon-Says</span>
+            <span class="f-pill">🃏 Card-Flip Match</span>
+            <span class="f-pill">🏆 6 Badges</span>
+          </div>
+          <div class="play-cta cta-memory">🎶 Play Memory &amp; Beats</div>
+        </div>
+      </a>
+
+      <!-- 8. Pikachu's Typing Dash -->
+      <a class="app-card js-game-link" href="./typing/" data-category="words" data-title="Pikachu's Typing Dash">
+        <div class="card-banner banner-typing">
+          <span class="card-tag">⌨️ Ages 5–10 • Typing Race</span>
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/813.png" alt="Scorbunny" />
+          <img class="sprite-main poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu" />
+          <img class="sprite-side poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/815.png" alt="Cinderace" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">⌨️ Pikachu’s Typing Dash</h2>
+          <p class="card-desc">
+            Race Eevee and Scorbunny across the track by typing words accurately on your keyboard or the tappable on-screen keys!
+          </p>
+          <div class="feature-pills">
+            <span class="f-pill">⚡ Live Race Track</span>
+            <span class="f-pill">⌨️ Touch &amp; Keyboard</span>
+            <span class="f-pill">🏆 6 Trophies</span>
+          </div>
+          <div class="play-cta cta-typing">🏁 Start Typing Dash</div>
+        </div>
+      </a>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Made for curious kids • Safe, ad-free &amp; works on any phone, tablet, or TV
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Inline Poké Ball SVG fallback if an image fails to load offline
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      // Attach offline fallback to every Pokémon artwork image
+      document.querySelectorAll(".poke-img").forEach(function (img) {
+        img.addEventListener("error", function () {
+          if (img.src !== POKEBALL_SVG) {
+            img.src = POKEBALL_SVG;
+          }
+        });
+        if (img.complete && img.naturalWidth === 0) {
+          img.src = POKEBALL_SVG;
+        }
+      });
+
+      // Web Audio API triangle-wave chimes
+      let audioCtx = null;
+      function playChime(freqs, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const notes = freqs || [587.33, 880];
+          notes.forEach(function (freq, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            const t = audioCtx.currentTime + i * 0.09;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      // Reliable cross-browser SpeechSynthesis helper with cancel-delay handling
+      let speechTimer = null;
+      let activeUtterance = null;
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const msg = new SpeechSynthesisUtterance(text);
+            activeUtterance = msg;
+            msg.lang = "en-US";
+            msg.rate = 0.96;
+            msg.pitch = 1.08;
+            window.speechSynthesis.speak(msg);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 75);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      // DOM References
+      const welcomeBtn = document.getElementById("welcomeBtn");
+      const surpriseBtn = document.getElementById("surpriseBtn");
+      const themeBtn = document.getElementById("themeBtn");
+      const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
+      const gameCards = Array.from(document.querySelectorAll(".js-game-link"));
+      const surpriseBanner = document.getElementById("surpriseBanner");
+      const surpriseText = document.getElementById("surpriseText");
+      const surpriseLaunchLink = document.getElementById("surpriseLaunchLink");
+      const surpriseCloseBtn = document.getElementById("surpriseCloseBtn");
+
+      // Click chime on game cards
+      gameCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          playChime([587.33, 880], 0.18);
+        });
+      });
+
+      // Say Hi! Welcome Voice
+      welcomeBtn.addEventListener("click", function () {
+        playChime([523.25, 659.25, 783.99], 0.2);
+        speakText(
+          "Welcome to Pokemon Kids World! We have 8 fun learning adventures waiting for you: Math Adventure, Storybook Studio, Spelling Safari, Professor Oak's Science Lab, World Geography Explorer, Coding Maze, Jigglypuff's Memory and Beats, and Pikachu's Typing Dash. Tap any card to play!"
+        );
+      });
+
+      // Category Filter Logic
+      function setFilter(category) {
+        filterPills.forEach(function (pill) {
+          pill.classList.toggle("active", pill.getAttribute("data-filter") === category);
+        });
+        gameCards.forEach(function (card) {
+          const match = category === "all" || card.getAttribute("data-category") === category;
+          card.classList.toggle("hidden", !match);
+        });
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          playChime([659.25], 0.12);
+          setFilter(pill.getAttribute("data-filter"));
+        });
+      });
+
+      // Surprise Game Picker
+      let lastSurpriseIdx = -1;
+      surpriseBtn.addEventListener("click", function () {
+        // Reset filter to All 8 Games so any game can be highlighted
+        setFilter("all");
+
+        let idx = Math.floor(Math.random() * gameCards.length);
+        if (gameCards.length > 1 && idx === lastSurpriseIdx) {
+          idx = (idx + 1) % gameCards.length;
+        }
+        lastSurpriseIdx = idx;
+
+        const chosen = gameCards[idx];
+        const title = chosen.getAttribute("data-title") || "a Pokémon Game";
+        const href = chosen.getAttribute("href") || "./math/";
+
+        // Clear previous highlight and trigger fresh pulse
+        gameCards.forEach(function (c) { c.classList.remove("surprise-highlight"); });
+        void chosen.offsetWidth;
+        chosen.classList.add("surprise-highlight");
+
+        // Update & show quick launch banner
+        surpriseText.textContent = "🎲 Surprise Pick: " + title + "!";
+        surpriseLaunchLink.setAttribute("href", href);
+        surpriseBanner.classList.remove("hidden");
+
+        // Play fanfare chime & smoothly scroll to the chosen card
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.24);
+        chosen.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      surpriseCloseBtn.addEventListener("click", function () {
+        surpriseBanner.classList.add("hidden");
+        gameCards.forEach(function (c) { c.classList.remove("surprise-highlight"); });
+      });
+
+      surpriseLaunchLink.addEventListener("click", function () {
+        playChime([587.33, 880], 0.18);
+      });
+
+      // Day / Night Mode toggle saved in localStorage ('pkw_night')
+      function applyTheme(isNight) {
+        document.body.classList.toggle("night", isNight);
+        themeBtn.textContent = isNight ? "☀️ Day Mode" : "🌙 Night Mode";
+      }
+
+      themeBtn.addEventListener("click", function () {
+        playChime([523.25], 0.12);
+        const next = !document.body.classList.contains("night");
+        applyTheme(next);
+        try {
+          localStorage.setItem("pkw_night", next ? "1" : "0");
+        } catch (e) {}
+      });
+
+      try {
+        if (localStorage.getItem("pkw_night") === "1") {
+          applyTheme(true);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
