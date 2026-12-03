@@ -1,1 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>Professor Oak's Science Lab — Pokémon Kids World</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #ccfbf1 0%, #e0f2fe 50%, #e0e7ff 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --fact-bg: #f0fdfa;
+      --fact-border: #14b8a6;
+      --opt-bg: #f8fafc;
+      --opt-border: #cbd5e1;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #042f2e 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-dark: #0d9488;
+      --gold: #fbbf24;
+      --gold-soft: #451a03;
+      --fact-bg: rgba(20, 184, 166, 0.14);
+      --fact-border: #2dd4bf;
+      --opt-bg: #0f172a;
+      --opt-border: #475569;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 40px;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Partner & Energy Panel */
+    .partner-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .partner-active {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-avatar-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(59, 130, 246, 0.16));
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .partner-avatar-wrap.victini-lv2 {
+      border-color: #f59e0b;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(245, 158, 11, 0.28) 100%);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.65);
+    }
+
+    .partner-avatar-wrap.victini-lv3 {
+      border-color: #f97316;
+      background: radial-gradient(circle, rgba(254, 249, 195, 0.95) 0%, rgba(249, 115, 22, 0.45) 100%);
+      box-shadow: 0 0 26px rgba(249, 115, 22, 0.85), 0 0 10px rgba(250, 204, 21, 0.9);
+    }
+
+    .partner-avatar-wrap.evolve-pop {
+      animation: evolveBurst 0.9s ease;
+    }
+
+    @keyframes evolveBurst {
+      0% { transform: scale(1); filter: brightness(1); }
+      35% { transform: scale(1.22) rotate(-6deg); filter: brightness(1.8); }
+      70% { transform: scale(1.16) rotate(6deg); filter: brightness(1.4); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    .partner-avatar-wrap img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    .partner-info {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .partner-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .partner-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .stage-pill {
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #b45309;
+      border: 1px solid var(--gold);
+    }
+
+    body.night .stage-pill {
+      color: #fde68a;
+    }
+
+    .energy-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 6px 0 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .energy-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid var(--card-border);
+    }
+
+    .energy-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14b8a6, #22c55e, #facc15);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .partner-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--opt-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 5px 9px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .partner-chip img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--accent);
+      background: rgba(20, 184, 166, 0.16);
+      box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.25);
+    }
+
+    .partner-chip.mythical {
+      border-color: #f59e0b;
+    }
+
+    .partner-chip:active {
+      transform: scale(0.95);
+    }
+
+    /* Controls: Age, Topics & Stats */
+    .controls-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .level-pills,
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+
+    .topic-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-btn.active {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4338ca;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .stat-badge {
+      background: rgba(13, 148, 136, 0.12);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    /* Main Experiment Question Card */
+    .lab-stage {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .experiment-banner {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 55%, #fef9c3 100%);
+      border: 3px solid #14b8a6;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    body.night .experiment-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #134e4a 60%, #1e293b 100%);
+      border-color: #2dd4bf;
+    }
+
+    .exp-visual {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .exp-poke-img {
+      width: 102px;
+      height: 102px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+    }
+
+    .exp-topic-emoji {
+      font-size: 3.1rem;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    body.night .exp-topic-emoji {
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .exp-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .topic-tag {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .read-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 4px 0 #1d4ed8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .read-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #1d4ed8;
+    }
+
+    .question-text {
+      margin: 2px 0;
+      font-size: clamp(1.18rem, 2.8vw, 1.45rem);
+      font-weight: 900;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* 4 Multiple Choice Buttons */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      border: 3px solid var(--opt-border);
+      background: var(--opt-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 15px 16px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(148, 163, 184, 0.45);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-btn.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    /* Professor's Lab Fact & Next Button */
+    .feedback-panel {
+      background: var(--fact-bg);
+      border: 2px solid var(--fact-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feedback-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .feedback-fact {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .evo-toast {
+      background: linear-gradient(135deg, #fef08a, #fde047);
+      color: #78350f;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .next-btn {
+      align-self: center;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 26px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      box-shadow: 0 5px 0 #0f766e;
+      cursor: pointer;
+    }
+
+    .next-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0f766e;
+    }
+
+    /* Science Lab Badges Tray */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+      background: var(--opt-bg);
+      opacity: 0.65;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: linear-gradient(145deg, rgba(254, 243, 199, 0.75), var(--card-bg));
+      opacity: 1;
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.22);
+    }
+
+    body.night .badge-item.unlocked {
+      background: linear-gradient(145deg, rgba(180, 83, 9, 0.35), var(--card-bg));
+    }
+
+    .badge-icon {
+      font-size: 1.9rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .badge-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-prog {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .exp-poke-img { width: 82px; height: 82px; }
+      .exp-topic-emoji { font-size: 2.4rem; padding: 8px 12px; }
+      .exp-meta { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🧪</div>
+        <div>
+          <h1>Professor Oak's Science Lab</h1>
+          <p>Power up your lab, evolve your Pokémon partner, and collect all 5 Science Badges!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="nightBtn" class="pill-btn">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Partner Selection & Evolution Meter -->
+    <section class="partner-card">
+      <div class="partner-active">
+        <div id="partnerAvatarWrap" class="partner-avatar-wrap">
+          <img id="partnerImg" alt="Lab Partner" />
+        </div>
+        <div class="partner-info">
+          <div class="partner-title-row">
+            <span id="partnerName" class="partner-name">Bulbasaur</span>
+            <span id="partnerStageBadge" class="stage-pill">Level 1</span>
+          </div>
+          <div class="energy-label">
+            <span>⚡ Lab Energy</span>
+            <span id="energyText">0 / 3 to Evolve</span>
+          </div>
+          <div class="energy-track">
+            <div id="energyFill" class="energy-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div id="partnerPicker" class="partner-picker" aria-label="Choose your Lab Partner"></div>
+    </section>
+
+    <!-- Age Levels, Topic Filters & Stats -->
+    <section class="controls-card">
+      <div class="controls-top">
+        <div class="level-pills">
+          <button type="button" id="lvl-easy" class="lvl-btn active">🌱 Ages 5–6</button>
+          <button type="button" id="lvl-med" class="lvl-btn">🌿 Ages 7–8</button>
+          <button type="button" id="lvl-hard" class="lvl-btn">🔥 Ages 9–10</button>
+        </div>
+        <div class="stats-row">
+          <span class="stat-badge">⭐ Score: <span id="scoreVal">0</span></span>
+          <span class="stat-badge">🔥 Streak: <span id="streakVal">0</span></span>
+        </div>
+      </div>
+      <div id="topicPills" class="topic-pills"></div>
+    </section>
+
+    <!-- Main Science Experiment Stage -->
+    <main class="lab-stage">
+      <div class="experiment-banner">
+        <div class="exp-visual">
+          <img id="expPokeImg" class="exp-poke-img" alt="Experiment Pokémon" />
+          <div id="expTopicEmoji" class="exp-topic-emoji">💧</div>
+        </div>
+        <div class="exp-meta">
+          <span id="expTopicTag" class="topic-tag">💧 Water &amp; Matter</span>
+          <button type="button" id="readAloudBtn" class="read-btn">🔊 Read Aloud</button>
+        </div>
+      </div>
+
+      <h2 id="questionText" class="question-text">Loading experiment...</h2>
+
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div id="feedbackPanel" class="feedback-panel hidden">
+        <div id="feedbackTitle" class="feedback-title">✅ Great Discovery!</div>
+        <p id="feedbackFact" class="feedback-fact"></p>
+        <div id="evoToast" class="evo-toast hidden"></div>
+        <button type="button" id="nextExpBtn" class="next-btn">Next Experiment →</button>
+      </div>
+    </main>
+
+    <!-- 5 Collectible Science Lab Badges -->
+    <section class="badges-card">
+      <h2>🏅 Science Lab Badges (<span id="badgesUnlockedCount">0</span> / 5 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function artUrl(id) {
+        return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = artUrl(id);
+      }
+
+      // 5 Lab Partners with 3 evolution / power-up stages
+      const PARTNERS = [
+        {
+          key: "bulbasaur",
+          label: "Bulbasaur",
+          mythical: false,
+          stages: [
+            { id: 1, name: "Bulbasaur", badge: "Stage 1" },
+            { id: 2, name: "Ivysaur", badge: "Stage 2" },
+            { id: 3, name: "Venusaur", badge: "Max Evolution!" }
+          ]
+        },
+        {
+          key: "charmander",
+          label: "Charmander",
+          mythical: false,
+          stages: [
+            { id: 4, name: "Charmander", badge: "Stage 1" },
+            { id: 5, name: "Charmeleon", badge: "Stage 2" },
+            { id: 6, name: "Charizard", badge: "Max Evolution!" }
+          ]
+        },
+        {
+          key: "squirtle",
+          label: "Squirtle",
+          mythical: false,
+          stages: [
+            { id: 7, name: "Squirtle", badge: "Stage 1" },
+            { id: 8, name: "Wartortle", badge: "Stage 2" },
+            { id: 9, name: "Blastoise", badge: "Max Evolution!" }
+          ]
+        },
+        {
+          key: "pichu",
+          label: "Pichu",
+          mythical: false,
+          stages: [
+            { id: 172, name: "Pichu", badge: "Stage 1" },
+            { id: 25,  name: "Pikachu", badge: "Stage 2" },
+            { id: 26,  name: "Raichu", badge: "Max Evolution!" }
+          ]
+        },
+        {
+          key: "victini",
+          label: "✨ Victini",
+          mythical: true,
+          stages: [
+            { id: 494, name: "Victini", badge: "✨ Mythical Lv.1" },
+            { id: 494, name: "Radiant Victini", badge: "✨ Golden Aura Lv.2" },
+            { id: 494, name: "Supernova Victini", badge: "🌟 Max Victory Aura!" }
+          ]
+        }
+      ];
+
+      // 5 Topics & Collectible Science Lab Badges
+      const TOPICS = [
+        { id: "all", label: "🌟 All Topics" },
+        { id: "matter", label: "💧 Water & Matter", badgeName: "Matter Badge", icon: "💧", pokes: [7, 131, 144] },
+        { id: "plants", label: "🌿 Plants & Nature", badgeName: "Botany Badge", icon: "🌿", pokes: [1, 251, 906] },
+        { id: "electricity", label: "⚡ Electricity", badgeName: "Circuit Badge", icon: "⚡", pokes: [25, 145, 172] },
+        { id: "heat", label: "🔥 Heat & Energy", badgeName: "Heat Badge", icon: "🔥", pokes: [4, 494, 146] },
+        { id: "space", label: "🌌 Space", badgeName: "Space Badge", icon: "🌌", pokes: [385, 384, 151] }
+      ];
+
+      // 45 Elementary Science Questions (15 per age level, 3 per topic per level)
+      const QUESTIONS = [
+        // ================= AGES 5–6 (easy) =================
+        // Water & Matter
+        { level: "easy", topic: "matter", poke: 144, emoji: "🧊", q: "What happens to an ice cube when Articuno leaves it in the warm sun?", opts: ["It melts into water", "It turns into sand", "It grows leaves", "It turns into wood"], ans: 0, fact: "Heat warms up solid ice and melts it into liquid water!" },
+        { level: "easy", topic: "matter", poke: 7, emoji: "💧", q: "Which of these is a liquid that Squirtle can splash?", opts: ["A rock", "Water", "A wooden block", "A metal spoon"], ans: 1, fact: "Water is a liquid—it flows and takes the shape of whatever cup or pond holds it." },
+        { level: "easy", topic: "matter", poke: 131, emoji: "❄️", q: "What do you get when you freeze liquid water in a very cold freezer?", opts: ["Steam", "Ice", "Mud", "Bubbles"], ans: 1, fact: "When liquid water gets freezing cold (0°C / 32°F), it turns into solid ice!" },
+        // Plants & Nature
+        { level: "easy", topic: "plants", poke: 1, emoji: "🌱", q: "What two things do Bulbasaur's plants need most to grow big and green?", opts: ["Sunlight and water", "Candy and soda", "Rocks and glue", "Toys and pillows"], ans: 0, fact: "Plants drink water through their roots and soak up sunlight with their leaves to grow!" },
+        { level: "easy", topic: "plants", poke: 906, emoji: "🌳", q: "Which part of a plant grows underground to drink up water?", opts: ["Flowers", "Roots", "Petals", "Apples"], ans: 1, fact: "Roots hold the plant steady in the soil and act like straws to drink water." },
+        { level: "easy", topic: "plants", poke: 251, emoji: "🐝", q: "Which buzzing insect helps flowers make new seeds by carrying pollen?", opts: ["A bee", "A goldfish", "A turtle", "A penguin"], ans: 0, fact: "Bees visit flowers for sweet nectar and carry yellow pollen from flower to flower!" },
+        // Electricity
+        { level: "easy", topic: "electricity", poke: 25, emoji: "💡", q: "Which of these uses electricity to light up a dark room?", opts: ["A lamp", "A pillow", "A wooden chair", "A banana"], ans: 0, fact: "Electricity flows through wires into a lamp to make the bulb glow brightly." },
+        { level: "easy", topic: "electricity", poke: 172, emoji: "🔋", q: "What small power pack makes a flashlight or toy car work without a wall plug?", opts: ["A battery", "A pebble", "A leaf", "A crayon"], ans: 0, fact: "Batteries store electrical energy inside so portable toys and flashlights can turn on!" },
+        { level: "easy", topic: "electricity", poke: 145, emoji: "⛈️", q: "What bright flash of electricity can Zapdos see in the sky during a storm?", opts: ["Lightning", "Snowflakes", "Rainbows", "Fog"], ans: 0, fact: "Lightning is a giant spark of natural electricity flashing inside storm clouds." },
+        // Heat & Energy
+        { level: "easy", topic: "heat", poke: 4, emoji: "☀️", q: "What giant star in the sky keeps Earth warm during the daytime?", opts: ["The Moon", "The Sun", "A cloud", "A comet"], ans: 1, fact: "The Sun sends light and heat energy across space to keep our planet warm!" },
+        { level: "easy", topic: "heat", poke: 494, emoji: "🔥", q: "When you rub your hands together fast on a cold day, what happens?", opts: ["They get warm", "They turn blue", "They freeze", "They float"], ans: 0, fact: "Rubbing things together creates friction, which makes heat energy!" },
+        { level: "easy", topic: "heat", poke: 146, emoji: "🧥", q: "Why do people wear thick coats in the winter snow?", opts: ["To trap body heat", "To make rain", "To weigh more", "To catch wind"], ans: 0, fact: "Cozy coats trap your warm body heat close to you so the cold air stays out." },
+        // Space
+        { level: "easy", topic: "space", poke: 385, emoji: "🌍", q: "What is the name of the planet where we live?", opts: ["Mars", "Earth", "Saturn", "Jupiter"], ans: 1, fact: "Earth is our home planet—it has air to breathe, oceans of water, and lots of life!" },
+        { level: "easy", topic: "space", poke: 151, emoji: "🌙", q: "What bright round object orbits Earth and shines in the night sky?", opts: ["The Moon", "An airplane", "A kite", "A volcano"], ans: 0, fact: "The Moon travels around Earth and reflects sunlight so we can see it at night." },
+        { level: "easy", topic: "space", poke: 384, emoji: "⭐", q: "What are the tiny twinkling lights Rayquaza flies past in the night sky?", opts: ["Stars", "Fireflies", "Raindrops", "Leaves"], ans: 0, fact: "Stars are huge, glowing balls of hot gas very far away in outer space!" },
+
+        // ================= AGES 7–8 (med) =================
+        // Water & Matter
+        { level: "med", topic: "matter", poke: 7, emoji: "💨", q: "What are the three main states of matter?", opts: ["Solid, liquid, and gas", "Hot, warm, and cold", "Big, medium, and small", "Rock, leaf, and cloud"], ans: 0, fact: "Everything around us is made of matter, usually as a solid (ice), liquid (water), or gas (steam)." },
+        { level: "med", topic: "matter", poke: 131, emoji: "☁️", q: "When the sun heats ocean water and turns it into invisible vapor rising into the sky, what is that called?", opts: ["Evaporation", "Freezing", "Melting", "Digestion"], ans: 0, fact: "Evaporation happens when liquid water warms up and changes into water vapor gas!" },
+        { level: "med", topic: "matter", poke: 144, emoji: "🌧️", q: "What happens when water vapor cools down high in the sky to form clouds?", opts: ["Condensation", "Magnetism", "Friction", "Germination"], ans: 0, fact: "Condensation turns cool water vapor gas back into tiny liquid droplets that make clouds." },
+        // Plants & Nature
+        { level: "med", topic: "plants", poke: 1, emoji: "🍃", q: "What gas do green plants release into the air that humans and Pokémon need to breathe?", opts: ["Oxygen", "Helium", "Smoke", "Neon"], ans: 0, fact: "Plants make their own food using sunlight and release fresh oxygen for us to breathe!" },
+        { level: "med", topic: "plants", poke: 251, emoji: "🌻", q: "Which part of a plant makes food using sunlight?", opts: ["Leaves", "Roots", "Seeds", "Bark"], ans: 0, fact: "Green leaves contain chlorophyll, which traps sunlight to make food for the plant." },
+        { level: "med", topic: "plants", poke: 906, emoji: "🐛", q: "In a food chain, what do we call animals that eat only plants?", opts: ["Herbivores", "Carnivores", "Magnets", "Comets"], ans: 0, fact: "Herbivores—like caterpillars, deer, and rabbits—get all their energy from eating plants." },
+        // Electricity
+        { level: "med", topic: "electricity", poke: 25, emoji: "🔌", q: "To make a lightbulb turn on, electricity needs to travel in a complete loop called a:", opts: ["Circuit", "Triangle", "Rainbow", "Shadow"], ans: 0, fact: "If a circuit has a break or open switch, electricity stops flowing and the light turns off!" },
+        { level: "med", topic: "electricity", poke: 145, emoji: "🧲", q: "Which material lets electricity flow through it easily?", opts: ["Copper wire", "Rubber eraser", "Wooden stick", "Plastic spoon"], ans: 0, fact: "Metals like copper are great conductors—they let electricity zip right through!" },
+        { level: "med", topic: "electricity", poke: 172, emoji: "🎈", q: "What makes a balloon stick to your hair after you rub it?", opts: ["Static electricity", "Gravity", "Glue", "Steam"], ans: 0, fact: "Rubbing a balloon builds up tiny electric charges called static electricity!" },
+        // Heat & Energy
+        { level: "med", topic: "heat", poke: 4, emoji: "🌡️", q: "What scientific tool does Professor Oak use to measure temperature?", opts: ["A thermometer", "A ruler", "A compass", "A telescope"], ans: 0, fact: "A thermometer measures how hot or cold something is in degrees Celsius or Fahrenheit." },
+        { level: "med", topic: "heat", poke: 494, emoji: "⚡", q: "What kind of energy does a rolling Poké Ball have while it is moving?", opts: ["Motion (kinetic) energy", "Sound energy", "Frozen energy", "Magnetic energy"], ans: 0, fact: "Anything that is moving—from a rolling ball to a running Pikachu—has kinetic energy!" },
+        { level: "med", topic: "heat", poke: 146, emoji: "🍲", q: "Why are cooking pot handles usually made of plastic or wood instead of bare metal?", opts: ["They block heat so you don't burn your hand", "They are heavier", "They glow in the dark", "They melt faster"], ans: 0, fact: "Wood and plastic are insulators—they slow down heat so the handle stays safe to hold." },
+        // Space
+        { level: "med", topic: "space", poke: 385, emoji: "🪐", q: "Which planet in our solar system is famous for its huge, sparkling rings?", opts: ["Saturn", "Mars", "Mercury", "Venus"], ans: 0, fact: "Saturn's dazzling rings are made of billions of chunks of ice and rock orbiting the planet!" },
+        { level: "med", topic: "space", poke: 384, emoji: "🔴", q: "Which planet is nicknamed the 'Red Planet' because of its rusty red dust?", opts: ["Mars", "Neptune", "Earth", "Jupiter"], ans: 0, fact: "Mars looks reddish-orange because its soil is full of iron oxide—the same stuff as rust!" },
+        { level: "med", topic: "space", poke: 151, emoji: "🌅", q: "What causes day and night on Earth?", opts: ["Earth spinning on its axis", "The Moon blocking the Sun", "Clouds covering the sky", "Wind blowing"], ans: 0, fact: "Earth spins like a giant top once every 24 hours—the side facing the Sun has daytime!" },
+
+        // ================= AGES 9–10 (hard) =================
+        // Water & Matter
+        { level: "hard", topic: "matter", poke: 131, emoji: "⚛️", q: "In which state of matter are particles packed tightly together and only vibrate in place?", opts: ["Solid", "Liquid", "Gas", "Plasma"], ans: 0, fact: "In solids, molecules are locked closely together, giving solids a fixed shape and volume." },
+        { level: "hard", topic: "matter", poke: 7, emoji: "🧪", q: "Which of these is a chemical change that creates a brand-new substance?", opts: ["Baking a cake", "Melting ice", "Cutting paper", "Folding foil"], ans: 0, fact: "Baking uses heat to trigger chemical reactions—you can't un-bake a cake back into batter!" },
+        { level: "hard", topic: "matter", poke: 144, emoji: "⚖️", q: "Why does a block of ice float on top of liquid water?", opts: ["Ice is less dense than liquid water", "Ice is heavier than water", "Ice has magnets inside", "Water pushes solids away"], ans: 0, fact: "Water expands when it freezes, making ice less dense than liquid water so it floats!" },
+        // Plants & Nature
+        { level: "hard", topic: "plants", poke: 1, emoji: "☀️", q: "What is the scientific name for the process plants use to turn sunlight, water, and CO₂ into food?", opts: ["Photosynthesis", "Evaporation", "Hibernation", "Metamorphosis"], ans: 0, fact: "Photosynthesis means 'putting together with light'—it powers nearly all life on Earth!" },
+        { level: "hard", topic: "plants", poke: 251, emoji: "🍄", q: "What role do fungi and mushrooms play in a forest ecosystem?", opts: ["Decomposers", "Producers", "Predators", "Pollinators"], ans: 0, fact: "Decomposers break down dead leaves and logs, recycling rich nutrients back into the soil." },
+        { level: "hard", topic: "plants", poke: 906, emoji: "🌿", q: "What green pigment inside plant cells absorbs sunlight for photosynthesis?", opts: ["Chlorophyll", "Calcium", "Nitrogen", "Keratin"], ans: 0, fact: "Chlorophyll absorbs red and blue light and reflects green light, making plants look green!" },
+        // Electricity
+        { level: "hard", topic: "electricity", poke: 25, emoji: "🔋", q: "In a series circuit with two bulbs, what happens if one bulb is unscrewed?", opts: ["Both bulbs go out", "The other bulb gets brighter", "Nothing changes", "The battery freezes"], ans: 0, fact: "A series circuit has only one path—removing one bulb breaks the path for the whole loop!" },
+        { level: "hard", topic: "electricity", poke: 145, emoji: "🛡️", q: "Which of these materials is an electrical insulator used to coat power cords safely?", opts: ["Rubber", "Aluminum", "Silver", "Salt water"], ans: 0, fact: "Rubber and plastic are insulators that keep electric current safely inside the wire." },
+        { level: "hard", topic: "electricity", poke: 172, emoji: "⚙️", q: "Wrapping a wire coil around an iron nail and connecting it to a battery creates an:", opts: ["Electromagnet", "Solar panel", "Telescope", "Barometer"], ans: 0, fact: "Electric current creates a magnetic field—turning an ordinary iron nail into a switchable magnet!" },
+        // Heat & Energy
+        { level: "hard", topic: "heat", poke: 494, emoji: "☀️", q: "Which of these is a renewable energy source that will not run out?", opts: ["Solar and wind power", "Coal", "Natural gas", "Oil"], ans: 0, fact: "Renewable energy like sunlight and wind naturally refills every single day without polluting!" },
+        { level: "hard", topic: "heat", poke: 4, emoji: "🔥", q: "How does heat travel from the Sun through the empty vacuum of space to reach Earth?", opts: ["Radiation", "Conduction", "Convection", "Friction"], ans: 0, fact: "Radiation sends energy as invisible waves through empty space—no air or touching needed!" },
+        { level: "hard", topic: "heat", poke: 146, emoji: "🎢", q: "At the very top of a roller coaster hill before it drops, the car has maximum:", opts: ["Potential energy", "Sound energy", "Electrical energy", "Magnetic energy"], ans: 0, fact: "Stored energy of height is called gravitational potential energy—it turns into speed on the way down!" },
+        // Space
+        { level: "hard", topic: "space", poke: 384, emoji: "🌌", q: "What is the name of the spiral galaxy that contains our Solar System?", opts: ["The Milky Way", "Andromeda", "Orion's Belt", "The Asteroid Belt"], ans: 0, fact: "The Milky Way is a giant spiral galaxy holding over 100 billion stars—including our Sun!" },
+        { level: "hard", topic: "space", poke: 385, emoji: "🪐", q: "Which force keeps all the planets in orbit around the Sun?", opts: ["Gravity", "Magnetism", "Friction", "Static electricity"], ans: 0, fact: "Gravity is the invisible pull between masses—the Sun's huge gravity holds our whole solar system together!" },
+        { level: "hard", topic: "space", poke: 151, emoji: "🌍", q: "Why does Earth have four different seasons (spring, summer, fall, winter)?", opts: ["Earth is tilted on its axis as it orbits the Sun", "The Sun turns off in winter", "The Moon blocks the heat", "Earth stops spinning"], ans: 0, fact: "Earth's 23.5-degree tilt means different halves lean toward or away from the Sun during the year!" }
+      ];
+
+      // App State
+      let state = {
+        level: "easy",
+        topic: "all",
+        partnerKey: "bulbasaur",
+        partnerStage: 0, // 0, 1, 2
+        energy: 0,       // 0..2 (3 triggers evolution)
+        score: 0,
+        streak: 0,
+        topicCorrect: { matter: 0, plants: 0, electricity: 0, heat: 0, space: 0 }
+      };
+
+      let currentQ = null;
+      let answered = false;
+      let audioCtx = null;
+      let speechTimer = null;
+      let activeUtterance = null;
+
+      // DOM Refs
+      let nightBtn, partnerAvatarWrap, partnerImg, partnerName, partnerStageBadge;
+      let energyText, energyFill, partnerPicker;
+      let lvlEasyBtn, lvlMedBtn, lvlHardBtn, topicPills, scoreVal, streakVal;
+      let expPokeImg, expTopicEmoji, expTopicTag, readAloudBtn, questionText;
+      let optionsGrid, feedbackPanel, feedbackTitle, feedbackFact, evoToast, nextExpBtn;
+      let badgesUnlockedCount, badgesGrid;
+
+      // Web Audio API Sound Effects
+      function playNotes(notes, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          notes.forEach(function (freq, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.1;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.25));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.25));
+          });
+        } catch (e) {}
+      }
+
+      // Reliable Web Speech API helper (75ms delay after cancel)
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.92;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 75);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem("pkw_science_state", JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("pkw_science_state");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign(state, parsed);
+              if (!state.topicCorrect) {
+                state.topicCorrect = { matter: 0, plants: 0, electricity: 0, heat: 0, space: 0 };
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getPartnerObj() {
+        return PARTNERS.find(function (p) { return p.key === state.partnerKey; }) || PARTNERS[0];
+      }
+
+      function renderPartner(triggerEvoAnim) {
+        const p = getPartnerObj();
+        const stage = p.stages[Math.min(state.partnerStage, 2)];
+
+        setPokeImg(partnerImg, stage.id);
+        partnerName.textContent = stage.name;
+        partnerStageBadge.textContent = stage.badge;
+
+        partnerAvatarWrap.classList.remove("victini-lv2", "victini-lv3", "evolve-pop");
+        if (p.mythical && state.partnerStage === 1) {
+          partnerAvatarWrap.classList.add("victini-lv2");
+        } else if (p.mythical && state.partnerStage >= 2) {
+          partnerAvatarWrap.classList.add("victini-lv3");
+        }
+
+        if (triggerEvoAnim) {
+          void partnerAvatarWrap.offsetWidth;
+          partnerAvatarWrap.classList.add("evolve-pop");
+        }
+
+        if (state.partnerStage >= 2) {
+          energyText.textContent = "MAX POWER! 🌟";
+          energyFill.style.width = "100%";
+        } else {
+          energyText.textContent = state.energy + " / 3 to " + (p.mythical ? "Power Up" : "Evolve");
+          energyFill.style.width = Math.round((state.energy / 3) * 100) + "%";
+        }
+
+        // Render partner switcher chips
+        partnerPicker.innerHTML = "";
+        PARTNERS.forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (item.key === state.partnerKey ? " active" : "") + (item.mythical ? " mythical" : "");
+          const img = document.createElement("img");
+          img.alt = item.label;
+          setPokeImg(img, item.stages[0].id);
+          btn.appendChild(img);
+          const span = document.createElement("span");
+          span.textContent = item.label;
+          btn.appendChild(span);
+          btn.addEventListener("click", function () {
+            if (state.partnerKey !== item.key) {
+              state.partnerKey = item.key;
+              state.partnerStage = 0;
+              state.energy = 0;
+              playNotes([523.25, 659.25], "triangle", 0.16);
+              saveState();
+              renderPartner(false);
+            }
+          });
+          partnerPicker.appendChild(btn);
+        });
+      }
+
+      function renderTopics() {
+        topicPills.innerHTML = "";
+        TOPICS.forEach(function (t) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "topic-btn" + (state.topic === t.id ? " active" : "");
+          btn.textContent = t.label;
+          btn.addEventListener("click", function () {
+            state.topic = t.id;
+            saveState();
+            renderTopics();
+            loadNextQuestion();
+          });
+          topicPills.appendChild(btn);
+        });
+      }
+
+      function renderBadges() {
+        badgesGrid.innerHTML = "";
+        let unlockedCount = 0;
+        TOPICS.slice(1).forEach(function (t) {
+          const count = state.topicCorrect[t.id] || 0;
+          const unlocked = count >= 2;
+          if (unlocked) unlockedCount += 1;
+
+          const card = document.createElement("div");
+          card.className = "badge-item" + (unlocked ? " unlocked" : "");
+
+          const icon = document.createElement("span");
+          icon.className = "badge-icon";
+          icon.textContent = unlocked ? t.icon : "🔒";
+          card.appendChild(icon);
+
+          const name = document.createElement("span");
+          name.className = "badge-name";
+          name.textContent = t.badgeName;
+          card.appendChild(name);
+
+          const prog = document.createElement("span");
+          prog.className = "badge-prog";
+          prog.textContent = unlocked ? "Unlocked! ⭐" : Math.min(count, 2) + " / 2 correct";
+          card.appendChild(prog);
+
+          badgesGrid.appendChild(card);
+        });
+        badgesUnlockedCount.textContent = unlockedCount;
+      }
+
+      function renderStats() {
+        scoreVal.textContent = state.score;
+        streakVal.textContent = state.streak;
+        lvlEasyBtn.classList.toggle("active", state.level === "easy");
+        lvlMedBtn.classList.toggle("active", state.level === "med");
+        lvlHardBtn.classList.toggle("active", state.level === "hard");
+      }
+
+      function loadNextQuestion() {
+        answered = false;
+        feedbackPanel.classList.add("hidden");
+        evoToast.classList.add("hidden");
+
+        let pool = QUESTIONS.filter(function (q) {
+          const matchLvl = q.level === state.level;
+          const matchTopic = state.topic === "all" || q.topic === state.topic;
+          return matchLvl && matchTopic;
+        });
+
+        if (pool.length === 0) {
+          pool = QUESTIONS.filter(function (q) { return q.level === state.level; });
+        }
+
+        let nextQ = pool[Math.floor(Math.random() * pool.length)];
+        if (currentQ && pool.length > 1 && nextQ.q === currentQ.q) {
+          nextQ = pool[(pool.indexOf(nextQ) + 1) % pool.length];
+        }
+        currentQ = nextQ;
+
+        const topicObj = TOPICS.find(function (t) { return t.id === currentQ.topic; }) || TOPICS[1];
+        setPokeImg(expPokeImg, currentQ.poke);
+        expTopicEmoji.textContent = currentQ.emoji;
+        expTopicTag.textContent = topicObj.label;
+        questionText.textContent = currentQ.q;
+
+        // Shuffle answer choices while tracking the correct answer text
+        const correctText = currentQ.opts[currentQ.ans];
+        const shuffledOpts = currentQ.opts.slice();
+        for (let i = shuffledOpts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = shuffledOpts[i];
+          shuffledOpts[i] = shuffledOpts[j];
+          shuffledOpts[j] = tmp;
+        }
+
+        const letters = ["A", "B", "C", "D"];
+        optionsGrid.innerHTML = "";
+        shuffledOpts.forEach(function (optText, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.dataset.correct = optText === correctText ? "1" : "0";
+
+          const badge = document.createElement("span");
+          badge.className = "opt-letter";
+          badge.textContent = letters[idx];
+          btn.appendChild(badge);
+
+          const txt = document.createElement("span");
+          txt.textContent = optText;
+          btn.appendChild(txt);
+
+          btn.addEventListener("click", function () {
+            handleAnswer(btn, optText === correctText);
+          });
+          optionsGrid.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(clickedBtn, isCorrect) {
+        if (answered) return;
+        answered = true;
+
+        const allBtns = optionsGrid.querySelectorAll(".opt-btn");
+        allBtns.forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "1") {
+            b.classList.add("correct");
+          }
+        });
+
+        let evolvedMsg = "";
+
+        if (isCorrect) {
+          state.score += 10;
+          state.streak += 1;
+          state.topicCorrect[currentQ.topic] = (state.topicCorrect[currentQ.topic] || 0) + 1;
+
+          // Fill Lab Energy & check for Evolution / Power-Up
+          let didEvolve = false;
+          if (state.partnerStage < 2) {
+            state.energy += 1;
+            if (state.energy >= 3) {
+              state.energy = 0;
+              state.partnerStage += 1;
+              didEvolve = true;
+            }
+          }
+
+          feedbackTitle.style.color = "#16a34a";
+          feedbackTitle.textContent = "✅ Brilliant Discovery! +10 Lab Points";
+
+          if (didEvolve) {
+            const p = getPartnerObj();
+            const newStage = p.stages[state.partnerStage];
+            evolvedMsg = p.mythical
+              ? "✨ WHOA! Victini powered up into " + newStage.name + "!"
+              : "🎉 EVOLUTION! Your partner evolved into " + newStage.name + "!";
+            evoToast.textContent = evolvedMsg;
+            evoToast.classList.remove("hidden");
+            playNotes([523.25, 659.25, 783.99, 1046.5, 1318.5], "triangle", 0.3);
+            renderPartner(true);
+          } else {
+            playNotes([523.25, 659.25, 783.99], "triangle", 0.2);
+            renderPartner(false);
+          }
+        } else {
+          clickedBtn.classList.add("wrong");
+          state.streak = 0;
+          feedbackTitle.style.color = "#ef4444";
+          feedbackTitle.textContent = "🔬 Good Try! Check the green answer above.";
+          playNotes([260, 210], "sawtooth", 0.18);
+        }
+
+        feedbackFact.textContent = "🔬 Professor's Lab Fact: " + currentQ.fact;
+        feedbackPanel.classList.remove("hidden");
+
+        saveState();
+        renderStats();
+        renderBadges();
+      }
+
+      function setLevel(lvl) {
+        state.level = lvl;
+        saveState();
+        renderStats();
+        loadNextQuestion();
+      }
+
+      function applyNight(isNight) {
+        document.body.classList.toggle("night", isNight);
+        nightBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      function toggleNight() {
+        const next = !document.body.classList.contains("night");
+        applyNight(next);
+        try {
+          localStorage.setItem("pkw_night", next ? "1" : "0");
+        } catch (e) {}
+      }
+
+      // Initialize once DOM is ready
+      document.addEventListener("DOMContentLoaded", function () {
+        nightBtn = document.getElementById("nightBtn");
+        partnerAvatarWrap = document.getElementById("partnerAvatarWrap");
+        partnerImg = document.getElementById("partnerImg");
+        partnerName = document.getElementById("partnerName");
+        partnerStageBadge = document.getElementById("partnerStageBadge");
+        energyText = document.getElementById("energyText");
+        energyFill = document.getElementById("energyFill");
+        partnerPicker = document.getElementById("partnerPicker");
+        lvlEasyBtn = document.getElementById("lvl-easy");
+        lvlMedBtn = document.getElementById("lvl-med");
+        lvlHardBtn = document.getElementById("lvl-hard");
+        topicPills = document.getElementById("topicPills");
+        scoreVal = document.getElementById("scoreVal");
+        streakVal = document.getElementById("streakVal");
+        expPokeImg = document.getElementById("expPokeImg");
+        expTopicEmoji = document.getElementById("expTopicEmoji");
+        expTopicTag = document.getElementById("expTopicTag");
+        readAloudBtn = document.getElementById("readAloudBtn");
+        questionText = document.getElementById("questionText");
+        optionsGrid = document.getElementById("optionsGrid");
+        feedbackPanel = document.getElementById("feedbackPanel");
+        feedbackTitle = document.getElementById("feedbackTitle");
+        feedbackFact = document.getElementById("feedbackFact");
+        evoToast = document.getElementById("evoToast");
+        nextExpBtn = document.getElementById("nextExpBtn");
+        badgesUnlockedCount = document.getElementById("badgesUnlockedCount");
+        badgesGrid = document.getElementById("badgesGrid");
+
+        loadState();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            applyNight(true);
+          }
+        } catch (e) {}
+
+        nightBtn.addEventListener("click", toggleNight);
+        lvlEasyBtn.addEventListener("click", function () { setLevel("easy"); });
+        lvlMedBtn.addEventListener("click", function () { setLevel("med"); });
+        lvlHardBtn.addEventListener("click", function () { setLevel("hard"); });
+        readAloudBtn.addEventListener("click", function () {
+          if (!currentQ) return;
+          if (answered) {
+            speakText(currentQ.fact);
+          } else {
+            speakText(currentQ.q);
+          }
+        });
+        nextExpBtn.addEventListener("click", loadNextQuestion);
+
+        renderPartner(false);
+        renderTopics();
+        renderStats();
+        renderBadges();
+        loadNextQuestion();
+      });
+    })();
+  </script>
+</body>
+</html>
