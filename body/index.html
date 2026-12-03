@@ -1,1 +1,1610 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>Chansey's Human Body Explorer — Pokémon Kids World</title>
+  <style>
+    /* ================= DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #e0f2fe 0%, #ccfbf1 48%, #ffe4e6 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --coral: #f43f5e;
+      --coral-dark: #be123c;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --surface-soft: #f8fafc;
+      --fact-bg: #f0fdfa;
+      --fact-border: #14b8a6;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #042f2e 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --teal: #2dd4bf;
+      --teal-dark: #0d9488;
+      --coral: #fb7185;
+      --coral-dark: #e11d48;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --gold: #fbbf24;
+      --gold-soft: #451a03;
+      --surface-soft: #0f172a;
+      --fact-bg: rgba(20, 184, 166, 0.14);
+      --fact-border: #2dd4bf;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 46px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.18rem, 3vw, 1.42rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--teal);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .partner-active {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 250px;
+    }
+
+    .partner-avatar {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(13, 148, 136, 0.16));
+      border: 3px solid var(--coral);
+      border-radius: 20px;
+      padding: 4px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+    }
+
+    .partner-avatar.mythical-glow {
+      border-color: var(--gold);
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.9), rgba(245, 158, 11, 0.25));
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+    }
+
+    .partner-bubble {
+      background: var(--fact-bg);
+      border: 2px solid var(--fact-border);
+      border-radius: 16px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .partner-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .partner-btn {
+      position: relative;
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 5px 9px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .partner-btn img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .partner-btn.active {
+      border-color: var(--teal);
+      background: rgba(13, 148, 136, 0.14);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.25);
+    }
+
+    .partner-btn.mythical {
+      border-color: var(--gold);
+    }
+
+    .mythical-tag {
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      font-size: 0.56rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .partner-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= 3 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-map {
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      color: #ffffff;
+      border-color: #0369a1;
+      box-shadow: 0 5px 0 #075985;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      color: #ffffff;
+      border-color: #be123c;
+      box-shadow: 0 5px 0 #9f1239;
+    }
+
+    .mode-tab.active-habits {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      border-color: #15803d;
+      box-shadow: 0 5px 0 #166534;
+    }
+
+    /* ================= SHARED STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 900;
+    }
+
+    /* ================= TAB 1: INTERACTIVE BODY MAP ================= */
+    .body-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .body-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-stage {
+      background: linear-gradient(180deg, #f0f9ff 0%, #f0fdfa 100%);
+      border: 3px solid #38bdf8;
+      border-radius: 22px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    body.night .svg-stage {
+      background: linear-gradient(180deg, #0f172a 0%, #134e4a 100%);
+      border-color: #2dd4bf;
+    }
+
+    .body-svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .organ-hotspot {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .organ-hotspot:hover {
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.7));
+    }
+
+    .organ-hotspot.active .spot-ring {
+      stroke: #facc15;
+      stroke-width: 5px;
+      animation: spotPulse 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes spotPulse {
+      0% { transform: scale(0.95); }
+      100% { transform: scale(1.12); }
+    }
+
+    .organ-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .organ-pill {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .organ-pill.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal-dark);
+    }
+
+    .organ-pill.explored {
+      border-color: #22c55e;
+    }
+
+    /* Organ Info Panel */
+    .organ-info-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .organ-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .organ-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .organ-big-emoji {
+      font-size: 2.6rem;
+      line-height: 1;
+    }
+
+    .organ-title-group h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 900;
+    }
+
+    .organ-buddy-tag {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    body.night .organ-buddy-tag {
+      color: #5eead4;
+    }
+
+    .organ-poke-img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.2));
+      flex-shrink: 0;
+    }
+
+    .info-block {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 11px 14px;
+    }
+
+    .info-block.fact {
+      background: var(--fact-bg);
+      border-color: var(--fact-border);
+    }
+
+    .info-block.tip {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #78350f;
+    }
+
+    body.night .info-block.tip {
+      color: #fde68a;
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .info-text {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.48;
+      font-weight: 700;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      box-shadow: 0 4px 0 #0f766e;
+    }
+
+    /* ================= TAB 2: DOCTOR QUIZ ================= */
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: var(--coral);
+      color: #ffffff;
+      border-color: var(--coral-dark);
+      box-shadow: 0 3px 0 var(--coral-dark);
+    }
+
+    .quiz-banner {
+      background: linear-gradient(135deg, #ffe4e6 0%, #e0f2fe 100%);
+      border: 3px solid var(--coral);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    body.night .quiz-banner {
+      background: linear-gradient(135deg, #4c0519 0%, #0c4a6e 100%);
+      border-color: #fb7185;
+    }
+
+    .quiz-q {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.7vw, 1.38rem);
+      font-weight: 900;
+      line-height: 1.4;
+      flex: 1 1 260px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 15px 16px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(148, 163, 184, 0.45);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(13, 148, 136, 0.15);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-btn.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .feedback-panel {
+      background: var(--fact-bg);
+      border: 2px solid var(--fact-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .feedback-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .feedback-exp {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.48;
+    }
+
+    /* ================= TAB 3: HEALTHY HABITS & BADGES ================= */
+    .habit-box {
+      background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%);
+      border: 3px solid #22c55e;
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    body.night .habit-box {
+      background: linear-gradient(135deg, #064e3b 0%, #1e293b 100%);
+      border-color: #34d399;
+    }
+
+    .habit-emoji {
+      font-size: 3.6rem;
+      line-height: 1;
+    }
+
+    .habit-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+    }
+
+    .habit-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-healthy {
+      flex: 1 1 170px;
+      max-width: 240px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 5px 0 #15803d;
+    }
+
+    .btn-watchout {
+      flex: 1 1 170px;
+      max-width: 240px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      box-shadow: 0 5px 0 #c2410c;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.6;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.24);
+    }
+
+    .badge-icon {
+      font-size: 1.9rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .badge-name {
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🩺</div>
+        <div>
+          <h1>Chansey's Human Body Explorer</h1>
+          <p>Tap organs, answer Junior Doctor quizzes, and build healthy habits!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="nightBtn" class="pill-btn">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Health Buddy Partner Selector -->
+    <section class="partner-card">
+      <div class="partner-active">
+        <img id="partnerImg" class="partner-avatar" alt="Health Buddy" />
+        <div id="partnerBubble" class="partner-bubble">
+          Chansey says: "Welcome to the PokéCenter! Tap any glowing organ on the Body Map to see how your amazing body works!"
+        </div>
+      </div>
+      <div id="partnerChoices" class="partner-choices" aria-label="Choose Health Buddy"></div>
+    </section>
+
+    <!-- 3 Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Game Modes">
+      <button type="button" id="tabBtnMap" class="mode-tab active-map">🫀 Body Map</button>
+      <button type="button" id="tabBtnQuiz" class="mode-tab">🩺 Doctor Quiz</button>
+      <button type="button" id="tabBtnHabits" class="mode-tab">🍎 Healthy Habits &amp; Badges</button>
+    </nav>
+
+    <!-- ================= TAB 1: BODY MAP ================= -->
+    <section id="tabPanelMap" class="stage-card">
+      <div class="section-head">
+        <h2>🫀 Tap Any Glowing Organ to Explore!</h2>
+        <span class="stat-pill">🔎 Explored: <span id="exploredCountVal">0</span> / 8</span>
+      </div>
+
+      <div class="body-workspace">
+        <!-- Interactive Kid-Safe SVG Body Map -->
+        <div class="svg-stage">
+          <svg class="body-svg" viewBox="0 0 320 460" role="img" aria-label="Interactive Human Body Map">
+            <!-- Friendly Human Silhouette -->
+            <g fill="#bae6fd" stroke="#0284c7" stroke-width="4" stroke-linejoin="round">
+              <!-- Head -->
+              <circle cx="160" cy="64" r="44" />
+              <!-- Neck -->
+              <rect x="145" y="104" width="30" height="22" rx="8" />
+              <!-- Torso -->
+              <rect x="102" y="122" width="116" height="162" rx="34" />
+              <!-- Left & Right Arms -->
+              <rect x="52" y="128" width="42" height="148" rx="21" transform="rotate(10 73 145)" />
+              <rect x="226" y="128" width="42" height="148" rx="21" transform="rotate(-10 247 145)" />
+              <!-- Left & Right Legs -->
+              <rect x="110" y="274" width="44" height="162" rx="22" />
+              <rect x="166" y="274" width="44" height="162" rx="22" />
+            </g>
+
+            <!-- Friendly Smile -->
+            <path d="M146,80 Q160,92 174,80" fill="none" stroke="#0369a1" stroke-width="3.5" stroke-linecap="round" />
+
+            <!-- 1. Brain Hotspot -->
+            <g class="organ-hotspot" data-organ="brain">
+              <circle class="spot-ring" cx="160" cy="40" r="22" fill="#f472b6" stroke="#ffffff" stroke-width="3" />
+              <text x="160" y="48" font-size="22" text-anchor="middle">🧠</text>
+            </g>
+
+            <!-- 2. Eyes / 5 Senses Hotspot -->
+            <g class="organ-hotspot" data-organ="senses">
+              <circle class="spot-ring" cx="196" cy="66" r="19" fill="#a78bfa" stroke="#ffffff" stroke-width="3" />
+              <text x="196" y="73" font-size="19" text-anchor="middle">👀</text>
+            </g>
+
+            <!-- 3. Heart Hotspot -->
+            <g class="organ-hotspot" data-organ="heart">
+              <circle class="spot-ring" cx="176" cy="176" r="22" fill="#f43f5e" stroke="#ffffff" stroke-width="3" />
+              <text x="176" y="184" font-size="22" text-anchor="middle">❤️</text>
+            </g>
+
+            <!-- 4. Lungs Hotspot -->
+            <g class="organ-hotspot" data-organ="lungs">
+              <circle class="spot-ring" cx="134" cy="172" r="22" fill="#38bdf8" stroke="#ffffff" stroke-width="3" />
+              <text x="134" y="180" font-size="22" text-anchor="middle">🫁</text>
+            </g>
+
+            <!-- 5. Stomach Hotspot -->
+            <g class="organ-hotspot" data-organ="stomach">
+              <circle class="spot-ring" cx="160" cy="236" r="22" fill="#fb923c" stroke="#ffffff" stroke-width="3" />
+              <text x="160" y="244" font-size="22" text-anchor="middle">🍎</text>
+            </g>
+
+            <!-- 6. Muscles Hotspot (Left Arm) -->
+            <g class="organ-hotspot" data-organ="muscles">
+              <circle class="spot-ring" cx="68" cy="196" r="21" fill="#ef4444" stroke="#ffffff" stroke-width="3" />
+              <text x="68" y="204" font-size="21" text-anchor="middle">💪</text>
+            </g>
+
+            <!-- 7. Immune System Hotspot (Right Arm Shield) -->
+            <g class="organ-hotspot" data-organ="immune">
+              <circle class="spot-ring" cx="252" cy="196" r="21" fill="#f59e0b" stroke="#ffffff" stroke-width="3" />
+              <text x="252" y="204" font-size="21" text-anchor="middle">🛡️</text>
+            </g>
+
+            <!-- 8. Bones / Skeleton Hotspot (Leg) -->
+            <g class="organ-hotspot" data-organ="bones">
+              <circle class="spot-ring" cx="132" cy="356" r="22" fill="#e2e8f0" stroke="#475569" stroke-width="3" />
+              <text x="132" y="364" font-size="22" text-anchor="middle">🦴</text>
+            </g>
+          </svg>
+
+          <!-- Quick-Tap Organ Pills for Mobile Accessibility -->
+          <div id="organPills" class="organ-pills"></div>
+        </div>
+
+        <!-- Organ Info Panel -->
+        <div class="organ-info-card">
+          <div class="organ-banner">
+            <div class="organ-title-group">
+              <span id="organEmoji" class="organ-big-emoji">🧠</span>
+              <div>
+                <h3 id="organName">The Brain</h3>
+                <p id="organBuddyTag" class="organ-buddy-tag">Pokémon Buddy: Alakazam</p>
+              </div>
+            </div>
+            <img id="organPokeImg" class="organ-poke-img" alt="Organ Buddy Pokémon" />
+          </div>
+
+          <div class="info-block">
+            <span class="info-label">⚙️ How It Works</span>
+            <p id="organHow" class="info-text"></p>
+          </div>
+
+          <div class="info-block fact">
+            <span class="info-label">✨ Cool Body Fact</span>
+            <p id="organFact" class="info-text"></p>
+          </div>
+
+          <div class="info-block tip">
+            <span class="info-label">💚 Healthy Tip</span>
+            <p id="organTip" class="info-text"></p>
+          </div>
+
+          <button type="button" id="readOrganBtn" class="big-btn btn-read">🔊 Read Aloud</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: DOCTOR QUIZ ================= -->
+    <section id="tabPanelQuiz" class="stage-card hidden">
+      <div class="section-head">
+        <h2>🩺 Junior PokéDoctor Quiz (+10 ⭐ each!)</h2>
+        <div class="level-pills">
+          <button type="button" id="lvl-easy" class="lvl-btn active">🌱 Ages 5–6</button>
+          <button type="button" id="lvl-med" class="lvl-btn">🌿 Ages 7–8</button>
+          <button type="button" id="lvl-hard" class="lvl-btn">🔥 Ages 9–10</button>
+        </div>
+      </div>
+
+      <div class="quiz-banner">
+        <p id="quizQuestion" class="quiz-q">Loading question...</p>
+        <button type="button" id="readQuizBtn" class="big-btn btn-read">🔊 Read Question</button>
+      </div>
+
+      <div id="quizOptions" class="options-grid"></div>
+
+      <div id="quizFeedback" class="feedback-panel hidden">
+        <div id="quizFeedbackTitle" class="feedback-title">✅ Great Checkup!</div>
+        <p id="quizFeedbackExp" class="feedback-exp"></p>
+        <button type="button" id="nextQuizBtn" class="big-btn btn-next" style="align-self:center;">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: HEALTHY HABITS & BADGES ================= -->
+    <section id="tabPanelHabits" class="stage-card hidden">
+      <div class="section-head">
+        <h2>🍎 Healthy Choice or Not? (+15 ⭐ each!)</h2>
+        <span class="stat-pill">✅ Healthy Score: <span id="habitScoreVal">0</span></span>
+      </div>
+
+      <div class="habit-box">
+        <div id="habitEmoji" class="habit-emoji">💧</div>
+        <h3 id="habitTitle" class="habit-title">Drinking plenty of fresh water every day</h3>
+        <div class="habit-btns">
+          <button type="button" id="btnHealthy" class="big-btn btn-healthy">✅ Super Healthy!</button>
+          <button type="button" id="btnWatchOut" class="big-btn btn-watchout">⚠️ Watch Out!</button>
+        </div>
+        <div id="habitFeedback" class="feedback-panel hidden" style="width:100%; max-width:560px;">
+          <div id="habitFeedbackTitle" class="feedback-title"></div>
+          <p id="habitFeedbackExp" class="feedback-exp"></p>
+          <button type="button" id="nextHabitBtn" class="big-btn btn-next" style="align-self:center;">Next Scenario →</button>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:6px;">
+        <h2>🏅 Junior PokéDoctor Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Health Buddy Partners
+      const PARTNERS = [
+        { id: 113, name: "Chansey",  mythical: false, cheer: "Chansey says: 'Welcome to the PokéCenter! Let's learn how to keep your body strong and happy!'" },
+        { id: 494, name: "Victini",  mythical: true,  cheer: "Victini cheers: 'Healthy habits and curiosity bring Victory every day!'" },
+        { id: 25,  name: "Pikachu",  mythical: false, cheer: "Pikachu sparks: 'Pika-pi! Your brain and nerves use tiny electric signals just like me!'" },
+        { id: 143, name: "Snorlax",  mythical: false, cheer: "Snorlax smiles: 'Good sleep and healthy snacks help your body recharge!'" },
+        { id: 196, name: "Espeon",   mythical: false, cheer: "Espeon says: 'Your 5 senses help you explore the whole world around you!'" }
+      ];
+
+      // 8 Interactive Organs
+      const ORGANS = [
+        {
+          id: "brain", emoji: "🧠", name: "The Brain", buddyId: 65, buddyName: "Alakazam",
+          how: "Your brain is the super-computer inside your skull! It sends tiny electrical messages through nerves so you can think, remember, dream, and move.",
+          fact: "Your brain has about 86 billion nerve cells called neurons—and it stays busy even while you sleep!",
+          tip: "Get 9 to 11 hours of sleep every night and wear a helmet when riding a bike to protect your brain!"
+        },
+        {
+          id: "heart", emoji: "❤️", name: "The Heart", buddyId: 113, buddyName: "Chansey",
+          how: "Your heart is a strong muscle about the size of your fist. It pumps blood filled with oxygen and nutrients to every single part of your body!",
+          fact: "Your heart beats around 100,000 times every single day without ever taking a break!",
+          tip: "Running, dancing, swimming, and playing outside make your heart muscle super strong!"
+        },
+        {
+          id: "lungs", emoji: "🫁", name: "The Lungs", buddyId: 334, buddyName: "Altaria",
+          how: "Your two lungs sit inside your chest like spongy balloons. When you breathe in, they bring fresh oxygen into your blood; when you breathe out, they release carbon dioxide.",
+          fact: "Your left lung is slightly smaller than your right lung to leave cozy room for your heart!",
+          tip: "Take slow, deep belly breaths whenever you feel nervous, and enjoy fresh outdoor air!"
+        },
+        {
+          id: "stomach", emoji: "🍎", name: "The Stomach", buddyId: 143, buddyName: "Snorlax",
+          how: "Your stomach is a stretchy J-shaped pouch that mixes the food you eat with special juices, breaking it down into tiny fuel pieces for your body!",
+          fact: "It takes about 24 hours for a meal to travel all the way through your digestive system!",
+          tip: "Chew your food slowly and eat colorful fruits, veggies, and whole grains for awesome energy!"
+        },
+        {
+          id: "bones", emoji: "🦴", name: "Bones & Skeleton", buddyId: 104, buddyName: "Cubone",
+          how: "Your skeleton is a sturdy frame of bones that helps you stand tall, walk, and protects soft organs like your brain, heart, and lungs!",
+          fact: "Babies are born with about 300 bones, and many fuse together as you grow into 206 adult bones!",
+          tip: "Foods rich in calcium—like milk, yogurt, broccoli, and almonds—help build rock-solid bones!"
+        },
+        {
+          id: "muscles", emoji: "💪", name: "Muscles", buddyId: 68, buddyName: "Machamp",
+          how: "Muscles pull on your bones like stretchy rubber bands so you can jump, hug, smile, and even blink your eyes!",
+          fact: "You have more than 600 muscles in your body—and it takes about 17 muscles just to smile!",
+          tip: "Stretch, climb, play sports, and eat protein foods like beans, eggs, or fish to keep muscles strong!"
+        },
+        {
+          id: "senses", emoji: "👀", name: "Eyes & 5 Senses", buddyId: 196, buddyName: "Espeon",
+          how: "Your 5 senses—sight, hearing, smell, taste, and touch—gather clues from the world and send them straight to your brain!",
+          fact: "Your eyes blink about 15 to 20 times every minute to keep them clean and moist!",
+          tip: "Give your eyes screen breaks, read in good light, and protect your ears from super loud noises!"
+        },
+        {
+          id: "immune", emoji: "🛡️", name: "Immune System", buddyId: 494, buddyName: "Victini",
+          how: "Your immune system is your body's superhero defense team! Special white blood cells patrol your blood to find and defeat tiny germs.",
+          fact: "Your skin is actually the first shield of your immune system, keeping germs outside your body!",
+          tip: "Wash your hands with soap for 20 seconds (sing Happy Birthday twice!) to help your immune team win!"
+        }
+      ];
+
+      // 30 Elementary Human Body Quiz Questions (10 per age tier)
+      const QUIZ_QUESTIONS = [
+        // ================= AGES 5–6 (easy) =================
+        { level: "easy", topic: "heart", q: "Which organ inside your chest pumps blood all around your body?", opts: ["The Heart", "The Stomach", "The Ear", "The Knee"], ans: 0, exp: "Your heart beats all day and night to pump blood everywhere!" },
+        { level: "easy", topic: "lungs", q: "Which body parts help you breathe fresh air in and out?", opts: ["Your Lungs", "Your Teeth", "Your Toes", "Your Hair"], ans: 0, exp: "Your two lungs fill up with air like balloons every time you breathe in!" },
+        { level: "easy", topic: "brain", q: "Which organ inside your head helps you think, learn, and dream?", opts: ["Your Brain", "Your Elbow", "Your Stomach", "Your Heel"], ans: 0, exp: "Your brain is the boss of your body—it helps you think and remember!" },
+        { level: "easy", topic: "stomach", q: "Where does your food go right after you swallow it?", opts: ["Your Stomach", "Your Lungs", "Your Ears", "Your Brain"], ans: 0, exp: "Food travels down a tube into your stomach to be turned into energy!" },
+        { level: "easy", topic: "bones", q: "What hard parts inside your body help you stand up tall?", opts: ["Your Bones", "Your Eyebrows", "Your Nails", "Your Tongue"], ans: 0, exp: "Your skeleton of bones holds your body up and keeps soft organs safe!" },
+        { level: "easy", topic: "senses", q: "Which body part do you use to smell yummy cookies baking?", opts: ["Your Nose", "Your Knee", "Your Shoulder", "Your Chin"], ans: 0, exp: "Your nose is in charge of your sense of smell!" },
+        { level: "easy", topic: "senses", q: "How many main senses do humans have (sight, hearing, smell, taste, touch)?", opts: ["5 senses", "2 senses", "12 senses", "1 sense"], ans: 0, exp: "We have 5 main senses that help us explore the world!" },
+        { level: "easy", topic: "muscles", q: "What helps you lift a heavy backpack, run, and smile?", opts: ["Your Muscles", "Your Hair", "Your Eyebrows", "Your Teeth"], ans: 0, exp: "Muscles pull on your bones so you can move and play!" },
+        { level: "easy", topic: "immune", q: "What is the best way to wash germs off your hands before eating?", opts: ["Warm water and soap", "Wiping on your shirt", "Blowing on them", "Shaking them fast"], ans: 0, exp: "Washing with soap and water for 20 seconds washes germs right away!" },
+        { level: "easy", topic: "bones", q: "How many times a day should you brush your teeth to keep them sparkly?", opts: ["2 times a day", "Once a week", "Once a month", "Never"], ans: 0, exp: "Brushing in the morning and before bed keeps cavities away!" },
+
+        // ================= AGES 7–8 (med) =================
+        { level: "med", topic: "bones", q: "Which set of curved bones acts like a protective cage around your heart and lungs?", opts: ["Your Rib Cage", "Your Jawbone", "Your Finger Bones", "Your Ankle Bones"], ans: 0, exp: "Your rib cage wraps around your chest like armor to protect your heart and lungs!" },
+        { level: "med", topic: "lungs", q: "What important gas from the air do your lungs send into your blood?", opts: ["Oxygen", "Helium", "Smoke", "Neon"], ans: 0, exp: "Every cell in your body needs fresh oxygen to make energy!" },
+        { level: "med", topic: "brain", q: "What hard bone protects your brain like a built-in helmet?", opts: ["Your Skull", "Your Kneecap", "Your Collarbone", "Your Wrist"], ans: 0, exp: "Your skull is a strong bony dome that keeps your brain safe!" },
+        { level: "med", topic: "stomach", q: "What is the process of breaking food down into energy for your body called?", opts: ["Digestion", "Evaporation", "Hibernation", "Magnetism"], ans: 0, exp: "Digestion starts in your mouth when you chew and continues in your stomach and intestines!" },
+        { level: "med", topic: "heart", q: "Why does your heart beat faster when you run or play tag?", opts: ["Your muscles need extra oxygen-rich blood", "Your heart is scared", "You forgot to breathe", "Your bones are heavy"], ans: 0, exp: "Active muscles work harder, so your heart pumps faster to deliver more oxygen!" },
+        { level: "med", topic: "senses", q: "What is the largest organ on the OUTSIDE of your entire body?", opts: ["Your Skin", "Your Nose", "Your Ear", "Your Tongue"], ans: 0, exp: "Your skin covers your whole body, helps you feel touch, and blocks germs!" },
+        { level: "med", topic: "immune", q: "Which superhero cells in your blood fight off invading germs?", opts: ["White blood cells", "Blue blood cells", "Bone cells", "Hair cells"], ans: 0, exp: "White blood cells are the defenders of your immune system!" },
+        { level: "med", topic: "bones", q: "What mineral found in milk, yogurt, and leafy greens helps make bones strong?", opts: ["Calcium", "Sugar", "Salt", "Sand"], ans: 0, exp: "Calcium is a key building block for strong bones and healthy teeth!" },
+        { level: "med", topic: "muscles", q: "Roughly how many muscles are working inside the human body?", opts: ["Over 600 muscles", "About 10 muscles", "Exactly 25 muscles", "Only 4 muscles"], ans: 0, exp: "You have over 600 muscles helping you move, balance, and even blink!" },
+        { level: "med", topic: "senses", q: "What tiny bumps on your tongue help you taste sweet, salty, sour, and bitter foods?", opts: ["Taste buds", "Freckles", "Eyelashes", "Knuckles"], ans: 0, exp: "Your tongue has thousands of tiny taste buds that send flavor signals to your brain!" },
+
+        // ================= AGES 9–10 (hard) =================
+        { level: "hard", topic: "heart", q: "What are the blood vessels called that carry oxygen-rich blood AWAY from your heart?", opts: ["Arteries", "Veins", "Tendons", "Bronchi"], ans: 0, exp: "Arteries carry blood away from the heart (remember: 'A' for Away!), while veins bring it back." },
+        { level: "hard", topic: "brain", q: "What are the specialized nerve cells in your brain that send electrical messages called?", opts: ["Neurons", "Alveoli", "Platelets", "Cartilage"], ans: 0, exp: "Billions of neurons fire tiny electrical signals to power every thought and movement!" },
+        { level: "hard", topic: "lungs", q: "What dome-shaped muscle beneath your lungs moves down to pull air in when you inhale?", opts: ["The Diaphragm", "The Bicep", "The Femur", "The Esophagus"], ans: 0, exp: "Your diaphragm contracts and flattens when you inhale, creating space for your lungs to expand!" },
+        { level: "hard", topic: "bones", q: "How many bones are in an adult human skeleton?", opts: ["206 bones", "105 bones", "500 bones", "88 bones"], ans: 0, exp: "Adults have 206 bones—and more than half of them are in your hands and feet!" },
+        { level: "hard", topic: "bones", q: "What is the longest and strongest bone in the human body (located in your thigh)?", opts: ["The Femur", "The Humerus", "The Clavicle", "The Sternum"], ans: 0, exp: "The femur (thigh bone) supports your weight when you walk, run, and jump!" },
+        { level: "hard", topic: "muscles", q: "What tough cords of tissue attach your muscles to your bones?", opts: ["Tendons", "Arteries", "Nerves", "Valves"], ans: 0, exp: "Tendons connect muscle to bone—like the strong Achilles tendon at the back of your ankle!" },
+        { level: "hard", topic: "stomach", q: "Which long organ absorbs most of the nutrients from digested food into your bloodstream?", opts: ["The Small Intestine", "The Trachea", "The Esophagus", "The Larynx"], ans: 0, exp: "The small intestine is about 20 feet long and absorbs vitamins and nutrients into your blood!" },
+        { level: "hard", topic: "heart", q: "Which blood cells carry oxygen from your lungs to the rest of your body?", opts: ["Red blood cells", "White blood cells", "Skin cells", "Nerve cells"], ans: 0, exp: "Red blood cells contain hemoglobin, which picks up oxygen in the lungs and delivers it everywhere!" },
+        { level: "hard", topic: "immune", q: "Which tiny blood pieces clump together to form a scab and stop a scrape from bleeding?", opts: ["Platelets", "Neurons", "Ribs", "Enzymes"], ans: 0, exp: "Platelets rush to a cut like tiny repair patches to stop bleeding and help skin heal!" },
+        { level: "hard", topic: "senses", q: "Which colored part of your eye opens and closes the pupil to control how much light enters?", opts: ["The Iris", "The Eardrum", "The Cornea", "The Retina"], ans: 0, exp: "Your iris shrinks your pupil in bright sunlight and widens it in the dark so you can see clearly!" }
+      ];
+
+      // 10 Healthy Habits Scenarios
+      const HABIT_SCENARIOS = [
+        { emoji: "💧", title: "Drinking plenty of fresh water throughout the day", healthy: true, exp: "Super Healthy! Your body is over 60% water, so staying hydrated keeps your brain and muscles energized!" },
+        { emoji: "😴", title: "Getting 9 to 11 hours of cozy sleep every night", healthy: true, exp: "Super Healthy! While you sleep, your body grows, heals, and locks in everything you learned!" },
+        { emoji: "🍬", title: "Eating a giant bag of sugary candy right before bedtime", healthy: false, exp: "Watch Out! Too much sugar before bed can hurt your teeth and make it hard to fall asleep." },
+        { emoji: "🪥", title: "Brushing your teeth for 2 minutes in the morning and at night", healthy: true, exp: "Super Healthy! Brushing twice a day sweeps away plaque and keeps your smile bright!" },
+        { emoji: "🧼", title: "Washing your hands with soap for 20 seconds before meals", healthy: true, exp: "Super Healthy! Soap washes away sneaky germs so your immune system doesn't have to fight them!" },
+        { emoji: "📱", title: "Staring at a bright tablet screen late at night in the dark", healthy: false, exp: "Watch Out! Bright screens late at night trick your brain into thinking it's daytime, hurting sleep." },
+        { emoji: "🥦", title: "Eating colorful fruits and veggies like berries, carrots, and broccoli", healthy: true, exp: "Super Healthy! Different colored fruits and veggies pack different vitamins for your eyes, heart, and bones!" },
+        { emoji: "🚲", title: "Riding a bike or scooter without wearing a helmet", healthy: false, exp: "Watch Out! Always buckle a helmet to protect your amazing brain!" },
+        { emoji: "🏃", title: "Running, dancing, or playing outside for 60 minutes a day", healthy: true, exp: "Super Healthy! Moving your body makes your heart, lungs, muscles, and mood super strong!" },
+        { emoji: "🥤", title: "Drinking fizzy soda instead of water every time you're thirsty", healthy: false, exp: "Watch Out! Soda has lots of added sugar—plain water is the #1 drink for your body!" }
+      ];
+
+      // 6 Collectible Junior PokéDoctor Badges
+      const BADGES = [
+        { id: "first_checkup", icon: "🩺", name: "First Checkup",    desc: "Explore your first organ" },
+        { id: "body_explorer", icon: "🫀", name: "Body Explorer",    desc: "Explore all 8 organs" },
+        { id: "brainiac",      icon: "🧠", name: "Brainiac",         desc: "Answer 5 Doctor Quiz questions" },
+        { id: "heart_hero",    icon: "❤️", name: "Heart Hero",       desc: "Get a 3+ quiz streak" },
+        { id: "habit_pro",     icon: "🍎", name: "Healthy Habit Pro", desc: "Get 5 Healthy Choices right" },
+        { id: "master_doc",    icon: "🏆", name: "Master PokéDoctor", desc: "Earn 150+ Stars" }
+      ];
+
+      // Persistent State
+      let state = {
+        partnerId: 113,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        explored: [], // array of organ ids
+        quizCorrect: 0,
+        habitCorrect: 0,
+        badges: {}
+      };
+
+      let activeOrganId = "brain";
+      let currentQuiz = null;
+      let quizAnswered = false;
+      let habitIdx = 0;
+      let habitAnswered = false;
+      let audioCtx = null;
+      let speechTimer = null;
+      window._activeUtterance = null;
+
+      // DOM Refs
+      let starsVal, streakVal, nightBtn, partnerImg, partnerBubble, partnerChoices;
+      let tabBtnMap, tabBtnQuiz, tabBtnHabits, tabPanelMap, tabPanelQuiz, tabPanelHabits;
+      let exploredCountVal, organPills, organEmoji, organName, organBuddyTag, organPokeImg, organHow, organFact, organTip, readOrganBtn;
+      let lvlEasyBtn, lvlMedBtn, lvlHardBtn, quizQuestion, readQuizBtn, quizOptions, quizFeedback, quizFeedbackTitle, quizFeedbackExp, nextQuizBtn;
+      let habitScoreVal, habitEmoji, habitTitle, btnHealthy, btnWatchOut, habitFeedback, habitFeedbackTitle, habitFeedbackExp, nextHabitBtn;
+      let badgeCountVal, badgesGrid;
+
+      // ================= AUDIO & SPEECH =================
+      function playChime(freqs, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.08;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      // Reliable cross-browser Web Speech API helper (75ms delay after cancel)
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.06;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 75);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveState() {
+        try {
+          localStorage.setItem("pkw_body_state", JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("pkw_body_state");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign(state, parsed);
+              if (!Array.isArray(state.explored)) state.explored = [];
+              if (!state.badges || typeof state.badges !== "object") state.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (state.explored.length >= 1) state.badges.first_checkup = true;
+        if (state.explored.length >= 8) state.badges.body_explorer = true;
+        if (state.quizCorrect >= 5) state.badges.brainiac = true;
+        if (state.bestStreak >= 3) state.badges.heart_hero = true;
+        if (state.habitCorrect >= 5) state.badges.habit_pro = true;
+        if (state.stars >= 150) state.badges.master_doc = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        starsVal.textContent = state.stars;
+        streakVal.textContent = state.streak;
+        exploredCountVal.textContent = state.explored.length;
+        habitScoreVal.textContent = state.habitCorrect;
+
+        let count = 0;
+        badgesGrid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = !!state.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          badgesGrid.appendChild(div);
+        });
+        badgeCountVal.textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const cur = PARTNERS.find(function (p) { return p.id === state.partnerId; }) || PARTNERS[0];
+        setPokeImg(partnerImg, cur.id);
+        partnerImg.classList.toggle("mythical-glow", !!cur.mythical);
+
+        partnerChoices.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-btn" + (p.id === state.partnerId ? " active" : "") + (p.mythical ? " mythical" : "");
+          if (p.mythical) {
+            const tag = document.createElement("span");
+            tag.className = "mythical-tag";
+            tag.textContent = "✨ Mythical";
+            btn.appendChild(tag);
+          }
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            state.partnerId = p.id;
+            partnerBubble.textContent = p.cheer;
+            playChime([523.25, 659.25], "triangle", 0.14);
+            saveState();
+            renderPartners();
+          });
+          partnerChoices.appendChild(btn);
+        });
+      }
+
+      // ================= TAB 1: BODY MAP =================
+      function selectOrgan(organId, fromClick) {
+        const org = ORGANS.find(function (o) { return o.id === organId; }) || ORGANS[0];
+        activeOrganId = org.id;
+
+        if (fromClick) {
+          if (state.explored.indexOf(org.id) === -1) {
+            state.explored.push(org.id);
+            state.stars += 10;
+            partnerBubble.textContent = "🎉 New Discovery! You explored " + org.name + " and earned +10 ⭐!";
+            playChime([523.25, 659.25, 783.99], "triangle", 0.2);
+          } else {
+            playChime([587.33], "triangle", 0.12);
+          }
+          saveState();
+          renderStatsAndBadges();
+        }
+
+        // Update SVG hotspot active state
+        document.querySelectorAll(".organ-hotspot").forEach(function (g) {
+          g.classList.toggle("active", g.getAttribute("data-organ") === org.id);
+        });
+
+        // Update Organ Info Panel
+        organEmoji.textContent = org.emoji;
+        organName.textContent = org.name;
+        organBuddyTag.textContent = "Pokémon Buddy: " + org.buddyName;
+        setPokeImg(organPokeImg, org.buddyId);
+        organHow.textContent = org.how;
+        organFact.textContent = org.fact;
+        organTip.textContent = org.tip;
+
+        renderOrganPills();
+      }
+
+      function renderOrganPills() {
+        organPills.innerHTML = "";
+        ORGANS.forEach(function (o) {
+          const isExp = state.explored.indexOf(o.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "organ-pill" + (o.id === activeOrganId ? " active" : "") + (isExp ? " explored" : "");
+          btn.textContent = o.emoji + " " + o.name.replace("The ", "") + (isExp ? " ✓" : "");
+          btn.addEventListener("click", function () {
+            selectOrgan(o.id, true);
+          });
+          organPills.appendChild(btn);
+        });
+      }
+
+      // ================= TAB 2: DOCTOR QUIZ =================
+      function setLevel(lvl) {
+        state.level = lvl;
+        lvlEasyBtn.classList.toggle("active", lvl === "easy");
+        lvlMedBtn.classList.toggle("active", lvl === "med");
+        lvlHardBtn.classList.toggle("active", lvl === "hard");
+        saveState();
+        loadNextQuiz();
+      }
+
+      function loadNextQuiz() {
+        quizAnswered = false;
+        quizFeedback.classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS.filter(function (q) { return q.level === state.level; });
+        let nextQ = pool[Math.floor(Math.random() * pool.length)];
+        if (currentQuiz && pool.length > 1 && nextQ.q === currentQuiz.q) {
+          nextQ = pool[(pool.indexOf(nextQ) + 1) % pool.length];
+        }
+        currentQuiz = nextQ;
+        quizQuestion.textContent = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = currentQuiz.opts.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = tmp;
+        }
+
+        const letters = ["A", "B", "C", "D"];
+        quizOptions.innerHTML = "";
+        shuffled.forEach(function (txt, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[idx] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            handleQuizAnswer(btn, txt === correctText);
+          });
+          quizOptions.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(clickedBtn, isCorrect) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+
+        quizOptions.querySelectorAll(".opt-btn").forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "1") b.classList.add("correct");
+        });
+
+        if (isCorrect) {
+          state.stars += 10;
+          state.streak += 1;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          state.quizCorrect += 1;
+          quizFeedbackTitle.style.color = "#16a34a";
+          quizFeedbackTitle.textContent = "✅ Great Checkup, Junior Doctor! +10 ⭐";
+          playChime([523.25, 659.25, 783.99, 1046.5], "triangle", 0.24);
+        } else {
+          clickedBtn.classList.add("wrong");
+          state.streak = 0;
+          quizFeedbackTitle.style.color = "#ef4444";
+          quizFeedbackTitle.textContent = "🩺 Good Try! Check the green answer above.";
+          playChime([260, 210], "sawtooth", 0.18);
+        }
+
+        quizFeedbackExp.textContent = "💡 " + currentQuiz.exp;
+        quizFeedback.classList.remove("hidden");
+        saveState();
+        renderStatsAndBadges();
+      }
+
+      // ================= TAB 3: HEALTHY HABITS =================
+      function loadHabitScenario() {
+        habitAnswered = false;
+        const item = HABIT_SCENARIOS[habitIdx % HABIT_SCENARIOS.length];
+        habitEmoji.textContent = item.emoji;
+        habitTitle.textContent = item.title;
+        btnHealthy.disabled = false;
+        btnWatchOut.disabled = false;
+        habitFeedback.classList.add("hidden");
+      }
+
+      function answerHabit(choiceHealthy) {
+        if (habitAnswered) return;
+        habitAnswered = true;
+        btnHealthy.disabled = true;
+        btnWatchOut.disabled = true;
+
+        const item = HABIT_SCENARIOS[habitIdx % HABIT_SCENARIOS.length];
+        const correct = choiceHealthy === item.healthy;
+
+        if (correct) {
+          state.stars += 15;
+          state.habitCorrect += 1;
+          habitFeedbackTitle.style.color = "#16a34a";
+          habitFeedbackTitle.textContent = "🎉 Spot On! +15 ⭐";
+          playChime([523.25, 659.25, 783.99], "triangle", 0.22);
+        } else {
+          habitFeedbackTitle.style.color = "#ea580c";
+          habitFeedbackTitle.textContent = "💡 Good to Know!";
+          playChime([280, 220], "sawtooth", 0.16);
+        }
+
+        habitFeedbackExp.textContent = item.exp;
+        habitFeedback.classList.remove("hidden");
+        saveState();
+        renderStatsAndBadges();
+      }
+
+      // ================= TABS & THEME =================
+      function switchTab(tab) {
+        tabPanelMap.classList.toggle("hidden", tab !== "map");
+        tabPanelQuiz.classList.toggle("hidden", tab !== "quiz");
+        tabPanelHabits.classList.toggle("hidden", tab !== "habits");
+
+        tabBtnMap.className = "mode-tab" + (tab === "map" ? " active-map" : "");
+        tabBtnQuiz.className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+        tabBtnHabits.className = "mode-tab" + (tab === "habits" ? " active-habits" : "");
+      }
+
+      function applyNight(isNight) {
+        document.body.classList.toggle("night", isNight);
+        nightBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        starsVal = document.getElementById("starsVal");
+        streakVal = document.getElementById("streakVal");
+        nightBtn = document.getElementById("nightBtn");
+        partnerImg = document.getElementById("partnerImg");
+        partnerBubble = document.getElementById("partnerBubble");
+        partnerChoices = document.getElementById("partnerChoices");
+        tabBtnMap = document.getElementById("tabBtnMap");
+        tabBtnQuiz = document.getElementById("tabBtnQuiz");
+        tabBtnHabits = document.getElementById("tabBtnHabits");
+        tabPanelMap = document.getElementById("tabPanelMap");
+        tabPanelQuiz = document.getElementById("tabPanelQuiz");
+        tabPanelHabits = document.getElementById("tabPanelHabits");
+        exploredCountVal = document.getElementById("exploredCountVal");
+        organPills = document.getElementById("organPills");
+        organEmoji = document.getElementById("organEmoji");
+        organName = document.getElementById("organName");
+        organBuddyTag = document.getElementById("organBuddyTag");
+        organPokeImg = document.getElementById("organPokeImg");
+        organHow = document.getElementById("organHow");
+        organFact = document.getElementById("organFact");
+        organTip = document.getElementById("organTip");
+        readOrganBtn = document.getElementById("readOrganBtn");
+        lvlEasyBtn = document.getElementById("lvl-easy");
+        lvlMedBtn = document.getElementById("lvl-med");
+        lvlHardBtn = document.getElementById("lvl-hard");
+        quizQuestion = document.getElementById("quizQuestion");
+        readQuizBtn = document.getElementById("readQuizBtn");
+        quizOptions = document.getElementById("quizOptions");
+        quizFeedback = document.getElementById("quizFeedback");
+        quizFeedbackTitle = document.getElementById("quizFeedbackTitle");
+        quizFeedbackExp = document.getElementById("quizFeedbackExp");
+        nextQuizBtn = document.getElementById("nextQuizBtn");
+        habitScoreVal = document.getElementById("habitScoreVal");
+        habitEmoji = document.getElementById("habitEmoji");
+        habitTitle = document.getElementById("habitTitle");
+        btnHealthy = document.getElementById("btnHealthy");
+        btnWatchOut = document.getElementById("btnWatchOut");
+        habitFeedback = document.getElementById("habitFeedback");
+        habitFeedbackTitle = document.getElementById("habitFeedbackTitle");
+        habitFeedbackExp = document.getElementById("habitFeedbackExp");
+        nextHabitBtn = document.getElementById("nextHabitBtn");
+        badgeCountVal = document.getElementById("badgeCountVal");
+        badgesGrid = document.getElementById("badgesGrid");
+
+        loadState();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") applyNight(true);
+        } catch (e) {}
+
+        // Wire up all controls cleanly via addEventListener
+        nightBtn.addEventListener("click", function () {
+          const next = !document.body.classList.contains("night");
+          applyNight(next);
+          try { localStorage.setItem("pkw_night", next ? "1" : "0"); } catch (e) {}
+        });
+
+        tabBtnMap.addEventListener("click", function () { switchTab("map"); });
+        tabBtnQuiz.addEventListener("click", function () { switchTab("quiz"); });
+        tabBtnHabits.addEventListener("click", function () { switchTab("habits"); });
+
+        // SVG Organ Hotspot clicks
+        document.querySelectorAll(".organ-hotspot").forEach(function (g) {
+          g.addEventListener("click", function () {
+            selectOrgan(g.getAttribute("data-organ"), true);
+          });
+        });
+
+        readOrganBtn.addEventListener("click", function () {
+          const org = ORGANS.find(function (o) { return o.id === activeOrganId; });
+          if (org) {
+            speakText(org.name + ". " + org.how + " Cool body fact: " + org.fact + " Healthy tip: " + org.tip);
+          }
+        });
+
+        // Quiz listeners
+        lvlEasyBtn.addEventListener("click", function () { setLevel("easy"); });
+        lvlMedBtn.addEventListener("click", function () { setLevel("med"); });
+        lvlHardBtn.addEventListener("click", function () { setLevel("hard"); });
+        readQuizBtn.addEventListener("click", function () {
+          if (!currentQuiz) return;
+          speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+        });
+        nextQuizBtn.addEventListener("click", loadNextQuiz);
+
+        // Healthy Habits listeners
+        btnHealthy.addEventListener("click", function () { answerHabit(true); });
+        btnWatchOut.addEventListener("click", function () { answerHabit(false); });
+        nextHabitBtn.addEventListener("click", function () {
+          habitIdx = (habitIdx + 1) % HABIT_SCENARIOS.length;
+          loadHabitScenario();
+        });
+
+        // Initial Render
+        renderPartners();
+        renderStatsAndBadges();
+        selectOrgan("brain", false);
+        setLevel(state.level);
+        loadHabitScenario();
+      });
+    })();
+  </script>
+</body>
+</html>
