@@ -1,1 +1,2200 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#b91c1c" />
+  <title>Lucario's Pokémon Taekwondo Dojo — Pokémon Kids World</title>
+  <style>
+    /* ================= DOJO DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #fef3c7 0%, #fde68a 46%, #fed7aa 100%);
+      --card-bg: #ffffff;
+      --card-border: #d6c5a3;
+      --surface-soft: #fffbeb;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-soft: #fef3c7;
+      --wood: #b45309;
+      --wood-light: #f59e0b;
+      --shadow: 0 12px 28px rgba(120, 53, 15, 0.16);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #1c1917 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --crimson: #ef4444;
+      --crimson-dark: #b91c1c;
+      --gold: #fbbf24;
+      --gold-bright: #facc15;
+      --gold-soft: #451a03;
+      --wood: #92400e;
+      --wood-light: #d97706;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Night Mode Starfield */
+    .dojo-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background-image:
+        radial-gradient(2px 2px at 12% 16%, #fef08a, transparent),
+        radial-gradient(2px 2px at 32% 10%, #ffffff, transparent),
+        radial-gradient(3px 3px at 66% 18%, #fde047, transparent),
+        radial-gradient(2px 2px at 86% 14%, #ffffff, transparent),
+        radial-gradient(2px 2px at 20% 62%, #e0e7ff, transparent),
+        radial-gradient(3px 3px at 78% 68%, #fef08a, transparent);
+    }
+
+    body.night .dojo-stars {
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3vw, 1.42rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .rank-badge {
+      border: 2px solid #1c1917;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--crimson);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= PARTNER & STATS BAR ================= */
+    .partner-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .partner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .partner-active {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 250px;
+    }
+
+    .partner-avatar {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.16), rgba(245, 158, 11, 0.22));
+      border: 3px solid var(--crimson);
+      border-radius: 20px;
+      padding: 4px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+    }
+
+    .partner-avatar.bounce {
+      animation: senseiBounce 0.5s ease infinite alternate;
+    }
+
+    @keyframes senseiBounce {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-8px) scale(1.06); }
+    }
+
+    .sensei-bubble {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 16px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.38;
+      flex: 1;
+    }
+
+    body.night .sensei-bubble {
+      color: #fef08a;
+    }
+
+    .partner-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .partner-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 5px 9px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .partner-btn img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .partner-btn.active {
+      border-color: var(--crimson);
+      background: rgba(220, 38, 38, 0.14);
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+    }
+
+    .partner-btn:active {
+      transform: scale(0.95);
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 2px dashed var(--card-border);
+    }
+
+    .stat-chip {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    /* ================= 3 MAIN MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-forms {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      border-color: #991b1b;
+      box-shadow: 0 5px 0 #7f1d1d;
+    }
+
+    .mode-tab.active-test {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 5px 0 #1e3a8a;
+    }
+
+    .mode-tab.active-board {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #92400e;
+      box-shadow: 0 5px 0 #78350f;
+    }
+
+    /* ================= SHARED STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 900;
+    }
+
+    /* ================= TAB 1: BELT PATH & FORMS ================= */
+    .belt-ladder {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .belt-ladder-btn {
+      position: relative;
+      border: 3px solid #1c1917;
+      border-radius: 14px;
+      padding: 10px 10px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 0 rgba(28, 25, 23, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .belt-ladder-btn:active {
+      transform: translateY(2px);
+    }
+
+    .belt-ladder-btn.selected {
+      outline: 4px solid #facc15;
+      outline-offset: 2px;
+      transform: scale(1.03);
+    }
+
+    .belt-check {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      background: #22c55e;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Dojo Scroll */
+    .dojo-scroll {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .scroll-banner {
+      border-radius: 18px;
+      border: 3px solid #1c1917;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .scroll-title-block h3 {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 900;
+    }
+
+    .scroll-title-block p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+
+    .trigram-box {
+      background: rgba(255, 255, 255, 0.92);
+      color: #1c1917;
+      border: 2px solid #1c1917;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .trigram-svg {
+      width: 54px;
+      height: 44px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .trigram-meta {
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    /* Techniques Grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .tech-card {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .tech-card:hover {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .tech-card:active {
+      transform: scale(0.97);
+    }
+
+    .tech-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tech-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .tech-cat {
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--crimson-dark);
+    }
+
+    body.night .tech-cat {
+      color: #fca5a5;
+    }
+
+    .tech-en {
+      font-size: 0.96rem;
+      font-weight: 900;
+    }
+
+    .tech-kr {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .tech-pron {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Step-by-Step Walkthrough */
+    .walkthrough-box {
+      background: var(--card-bg);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .walk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+
+    .walk-step-text {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.45;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    .walk-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-red { background: linear-gradient(135deg, #dc2626, #b91c1c); box-shadow: 0 4px 0 #7f1d1d; }
+    .btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-gray { background: #64748b; box-shadow: 0 4px 0 #475569; }
+
+    /* ================= TAB 2: BELT PROMOTION TEST ================= */
+    .test-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .test-pill {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .test-pill.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .exam-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.92rem;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .quiz-banner {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(245, 158, 11, 0.16));
+      border: 3px solid var(--crimson);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.6vw, 1.34rem);
+      font-weight: 900;
+      line-height: 1.4;
+      flex: 1 1 250px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(120, 113, 108, 0.3);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--crimson);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(220, 38, 38, 0.15);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .opt-btn.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .feedback-panel {
+      background: var(--surface-soft);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .promotion-banner {
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f97316 100%);
+      color: #451a03;
+      border: 4px solid #ffffff;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .promotion-banner h3 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    /* ================= TAB 3: BOARD-BREAK COMBO DRILL ================= */
+    .board-stage {
+      background: linear-gradient(180deg, rgba(180, 83, 9, 0.12) 0%, rgba(245, 158, 11, 0.18) 100%);
+      border: 3px solid var(--wood);
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .board-visual {
+      position: relative;
+      width: 240px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wood-half {
+      width: 118px;
+      height: 92px;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 45%, #b45309 100%);
+      border: 3px solid #78350f;
+      box-shadow: inset 0 0 12px rgba(120, 53, 15, 0.35);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .wood-left {
+      border-radius: 12px 0 0 12px;
+      border-right: 2px dashed rgba(120, 53, 15, 0.45);
+    }
+
+    .wood-right {
+      border-radius: 0 12px 12px 0;
+      border-left: 2px dashed rgba(120, 53, 15, 0.45);
+    }
+
+    .board-visual.broken .wood-left {
+      transform: translate(-34px, 14px) rotate(-24deg);
+    }
+
+    .board-visual.broken .wood-right {
+      transform: translate(34px, 14px) rotate(24deg);
+    }
+
+    .kihap-burst {
+      position: absolute;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #dc2626;
+      background: #fef08a;
+      border: 3px solid #dc2626;
+      border-radius: 14px;
+      padding: 4px 12px;
+      transform: scale(0);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .board-visual.broken .kihap-burst {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    .combo-callout {
+      font-size: 1.08rem;
+      font-weight: 900;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .combo-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .combo-slot {
+      min-width: 125px;
+      min-height: 50px;
+      border-radius: 14px;
+      border: 3px dashed var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .combo-slot.filled {
+      border-style: solid;
+      border-color: #2563eb;
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .combo-slot.correct {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .combo-slot.wrong {
+      border-style: solid;
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .combo-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      max-width: 680px;
+    }
+
+    .combo-tile {
+      border: 3px solid var(--gold);
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      color: #422006;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #b45309;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .combo-tile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .combo-tile:disabled {
+      opacity: 0.28;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* ================= EARNED BELT RACK ================= */
+    .rack-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .rack-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .belt-rack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+    }
+
+    .rack-belt {
+      border: 2px solid #1c1917;
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+      opacity: 0.35;
+      filter: grayscale(0.8);
+      transition: all 0.25s ease;
+    }
+
+    .rack-belt.earned {
+      opacity: 1;
+      filter: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="dojo-stars" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🥋</div>
+        <div>
+          <h1>Lucario's Pokémon Taekwondo Dojo</h1>
+          <p>Master all 10 WT/Kukkiwon belts from White Belt to 1st Dan Black Belt!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="headerRankBadge" class="rank-badge">White Belt</span>
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="nightBtn" class="pill-btn">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Partner Selector & Stats Bar -->
+    <section class="partner-card">
+      <div class="partner-top">
+        <div class="partner-active">
+          <img id="partnerImg" class="partner-avatar" alt="Dojo Partner" />
+          <div id="senseiBubble" class="sensei-bubble">
+            Lucario Sensei says: "Charyeot! Gyeongnye! Welcome to the Dojo! Study your belt forms, pass promotion tests, and break boards!"
+          </div>
+        </div>
+        <div id="partnerChoices" class="partner-choices" aria-label="Choose Dojo Partner"></div>
+      </div>
+      <div class="stats-strip">
+        <span id="statsBeltPill" class="stat-chip">🥋 Rank: White Belt</span>
+        <span class="stat-chip">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-chip">🪵 Boards Broken: <span id="boardsVal">0</span></span>
+        <span class="stat-chip">🏅 Belts Earned: <span id="beltsEarnedVal">1</span> / 10</span>
+      </div>
+    </section>
+
+    <!-- 3 Interactive Game Tabs -->
+    <nav class="mode-tabs" aria-label="Dojo Modes">
+      <button type="button" id="tabBtnForms" class="mode-tab active-forms">🥋 Belt Path &amp; Forms</button>
+      <button type="button" id="tabBtnTest" class="mode-tab">📝 Belt Promotion Test</button>
+      <button type="button" id="tabBtnBoard" class="mode-tab">🪵 Board-Break Combo Drill</button>
+    </nav>
+
+    <!-- ================= TAB 1: BELT PATH & FORMS ================= -->
+    <section id="tabPanelForms" class="stage-card">
+      <div class="section-head">
+        <h2>🥋 10-Belt Path to Black Belt (Tap any belt to study!)</h2>
+      </div>
+
+      <div id="beltLadder" class="belt-ladder"></div>
+
+      <div class="dojo-scroll">
+        <div id="scrollBanner" class="scroll-banner">
+          <div class="scroll-title-block">
+            <h3 id="scrollBeltTitle">White Belt — Basic Foundations</h3>
+            <p id="scrollBeltSub">10th–9th Geup • 12 Basic Drills</p>
+          </div>
+          <div id="trigramBox" class="trigram-box"></div>
+        </div>
+
+        <div class="section-head">
+          <h3 style="margin:0; font-size:1.08rem; font-weight:900;">📚 Required Techniques (Tap any card to hear Korean!)</h3>
+          <button type="button" id="readFormGuideBtn" class="big-btn btn-blue">🔊 Read Form Guide</button>
+        </div>
+
+        <div id="techGrid" class="tech-grid"></div>
+
+        <!-- Step-by-Step Pattern Walkthrough -->
+        <div class="walkthrough-box">
+          <div class="walk-head">
+            <span>👣 Step-by-Step Pattern Walkthrough</span>
+            <span id="walkStepCounter">Step 1 of 4</span>
+          </div>
+          <p id="walkStepText" class="walk-step-text"></p>
+          <div class="walk-controls">
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="walkPrevBtn" class="big-btn btn-gray">← Prev</button>
+              <button type="button" id="walkNextBtn" class="big-btn btn-gold">Next →</button>
+            </div>
+            <button type="button" id="practiceBeltTestBtn" class="big-btn btn-red">Practice This Belt's Test →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: BELT PROMOTION TEST ================= -->
+    <section id="tabPanelTest" class="stage-card hidden">
+      <div class="section-head">
+        <h2>📝 Belt Promotion Exam (Score 4/5 to Earn Belt!)</h2>
+      </div>
+
+      <div id="testSelector" class="test-selector"></div>
+
+      <div class="exam-progress">
+        <span id="examLabel">Testing for: Yellow Belt</span>
+        <span>Question <span id="examQNum">1</span> / 5 • Score: <span id="examScore">0</span></span>
+      </div>
+
+      <div id="promotionBanner" class="promotion-banner hidden">
+        <h3 id="promoTitle">🎉 BELT PROMOTED!</h3>
+        <p id="promoDesc" style="margin:0; font-weight:800; font-size:1rem;"></p>
+        <button type="button" id="promoNextBtn" class="big-btn btn-green">🥋 Next Belt Exam →</button>
+      </div>
+
+      <div id="examQuestionArea" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="quiz-banner">
+          <p id="examQuestionText" class="quiz-q">Loading question...</p>
+          <button type="button" id="readExamQBtn" class="big-btn btn-blue">🔊 Hear</button>
+        </div>
+
+        <div id="examOptions" class="options-grid"></div>
+
+        <div id="examFeedback" class="feedback-panel hidden">
+          <div id="examFeedbackTitle" style="font-size:1.12rem; font-weight:900;"></div>
+          <p id="examFeedbackExp" style="margin:0; font-size:0.96rem; font-weight:700;"></p>
+          <button type="button" id="examNextBtn" class="big-btn btn-green" style="align-self:center;">Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: BOARD-BREAK COMBO DRILL ================= -->
+    <section id="tabPanelBoard" class="stage-card hidden">
+      <div class="section-head">
+        <h2>🪵 Board-Break Combo Drill (+15 ⭐ per Board!)</h2>
+        <div class="test-selector">
+          <button type="button" id="tier-low" class="test-pill active">🌱 White–Yellow</button>
+          <button type="button" id="tier-mid" class="test-pill">🌿 Green–Blue</button>
+          <button type="button" id="tier-high" class="test-pill">🔥 Red–Black</button>
+        </div>
+      </div>
+
+      <div class="board-stage">
+        <div id="boardVisual" class="board-visual">
+          <div class="wood-half wood-left"></div>
+          <div class="wood-half wood-right"></div>
+          <div class="kihap-burst">💥 KIHAP!</div>
+        </div>
+
+        <div id="comboCallout" class="combo-callout">Sensei's Combo: Tap the moves in exact order!</div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+          <button type="button" id="hearComboBtn" class="big-btn btn-blue">🔊 Hear Combo</button>
+          <button type="button" id="hintComboBtn" class="big-btn btn-gold">💡 Hint</button>
+          <button type="button" id="clearComboBtn" class="big-btn btn-gray">🧹 Clear</button>
+        </div>
+
+        <div id="comboSlots" class="combo-slots"></div>
+        <div id="comboFeedback" style="min-height:26px; font-weight:900; font-size:1.05rem;"></div>
+        <div id="comboTiles" class="combo-tiles"></div>
+
+        <button type="button" id="nextBoardBtn" class="big-btn btn-green hidden">🪵 Next Breaking Board →</button>
+      </div>
+    </section>
+
+    <!-- Earned Belt Rack -->
+    <section class="rack-card">
+      <h2>🏅 Earned Belt Rack (Road to Black Belt)</h2>
+      <div id="beltRackGrid" class="belt-rack-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Selectable Taekwondo Dojo Partners
+      const PARTNERS = [
+        { id: 448, name: "Lucario",  cheer: "Lucario Sensei says: 'Feel the aura! Focus your mind and strike with clean form!'" },
+        { id: 494, name: "Victini",  cheer: "Victini cheers: 'Perseverance and spirit always bring Victory on the mat!'" },
+        { id: 447, name: "Riolu",    cheer: "Riolu bows: 'Let's train hard every day until we earn our Black Belt!'" },
+        { id: 257, name: "Blaziken", cheer: "Blaziken leaps: 'High kicks and sharp blocks! Show me your strongest Kihap!'" },
+        { id: 25,  name: "Pikachu",  cheer: "Pikachu sparks: 'Pika-KIHAP! Fast feet and courteous bows make a great martial artist!'" }
+      ];
+
+      // Full 10-Belt WT / Kukkiwon Curriculum
+      const BELTS = [
+        {
+          id: "white", rank: 1, name: "White Belt", geup: "10th–9th Geup",
+          formName: "Basic Foundations", movements: "12 Basic Drills",
+          trigramName: "New Beginning", trigramMeaning: "Innocence & Pure Start", trigramBars: null, symbol: "🌱",
+          beltCss: "linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)", textColor: "#0f172a",
+          techniques: [
+            { emoji: "🧍", en: "Attention", kr: "Charyeot", pron: "cha-ryut", cat: "Etiquette" },
+            { emoji: "🙇", en: "Bow", kr: "Gyeongnye", pron: "kyung-nyeh", cat: "Etiquette" },
+            { emoji: "🥋", en: "Ready Stance", kr: "Joonbi", pron: "joon-bee", cat: "Stance" },
+            { emoji: "🚶", en: "Walking Stance", kr: "Ap Seogi", pron: "ahp suh-gee", cat: "Stance" },
+            { emoji: "🛡️", en: "Low Block", kr: "Arae Makgi", pron: "ah-reh mahk-gee", cat: "Block" },
+            { emoji: "👊", en: "Middle Punch", kr: "Momtong Jireugi", pron: "mohm-tong jee-roo-gee", cat: "Strike" },
+            { emoji: "🦵", en: "Front Kick", kr: "Ap Chagi", pron: "ahp chah-gee", cat: "Kick" }
+          ],
+          walkthrough: [
+            "Step 1: Stand tall at Attention (Charyeot) and Bow (Gyeongnye) with Courtesy.",
+            "Step 2: Step left into Ready Stance (Joonbi) with fists down in front.",
+            "Step 3: Step forward into Walking Stance (Ap Seogi) with a sharp Low Block (Arae Makgi).",
+            "Step 4: Chamber your hip and snap a Front Kick (Ap Chagi) + Middle Punch + KIHAP!"
+          ]
+        },
+        {
+          id: "yellow", rank: 2, name: "Yellow Belt", geup: "8th Geup",
+          formName: "Taegeuk Il Jang (Form 1)", movements: "18 Movements",
+          trigramName: "Keon (건)", trigramMeaning: "Heaven & Light", trigramBars: [true, true, true], symbol: "☀️",
+          beltCss: "linear-gradient(180deg, #fef08a 0%, #eab308 100%)", textColor: "#422006",
+          techniques: [
+            { emoji: "🧍", en: "Front Stance", kr: "Ap Kubi", pron: "ahp koo-bee", cat: "Stance" },
+            { emoji: "🛡️", en: "Low Block", kr: "Arae Makgi", pron: "ah-reh mahk-gee", cat: "Block" },
+            { emoji: "🛡️", en: "Middle Inside Block", kr: "Momtong An Makgi", pron: "mohm-tong ahn mahk-gee", cat: "Block" },
+            { emoji: "🛡️", en: "High Block", kr: "Eolgul Makgi", pron: "uhl-gool mahk-gee", cat: "Block" },
+            { emoji: "🦵", en: "Front Kick", kr: "Ap Chagi", pron: "ahp chah-gee", cat: "Kick" }
+          ],
+          walkthrough: [
+            "Step 1: Turn left into Walking Stance + Left Low Block, then step forward + Right Middle Punch.",
+            "Step 2: Pivot right into Walking Stance + Right Low Block, then step forward + Left Middle Punch.",
+            "Step 3: Turn left to the front in Front Stance (Ap Kubi) + Low Block and Middle Punch.",
+            "Step 4: Turn toward the back in Front Stance + Low Block, Front Kick + Middle Punch + KIHAP!"
+          ]
+        },
+        {
+          id: "yellow-green", rank: 3, name: "High Yellow Belt", geup: "7th Geup",
+          formName: "Taegeuk Ee Jang (Form 2)", movements: "18 Movements",
+          trigramName: "Tae (태)", trigramMeaning: "Joyfulness (Lake)", trigramBars: [false, true, true], symbol: "🌊",
+          beltCss: "linear-gradient(180deg, #facc15 0%, #facc15 38%, #16a34a 38%, #16a34a 62%, #facc15 62%, #facc15 100%)", textColor: "#0f172a",
+          techniques: [
+            { emoji: "👊", en: "High Punch", kr: "Eolgul Jireugi", pron: "uhl-gool jee-roo-gee", cat: "Strike" },
+            { emoji: "⚡", en: "Front Kick + High Punch", kr: "Ap Chagi + Eolgul Jireugi", pron: "ahp chah-gee combo", cat: "Kick" },
+            { emoji: "🚶", en: "Walking to Front Stance", kr: "Ap Seogi → Ap Kubi", pron: "stance transition", cat: "Stance" },
+            { emoji: "🛡️", en: "Rising High Block", kr: "Eolgul Makgi", pron: "uhl-gool mahk-gee", cat: "Block" }
+          ],
+          walkthrough: [
+            "Step 1: Turn left into Walking Stance + Low Block, then step into deep Front Stance + Middle Punch.",
+            "Step 2: Mirror on the right side: Walking Stance + Low Block, then Front Stance + Middle Punch.",
+            "Step 3: Advance forward with Rising High Blocks (Eolgul Makgi) and Front Kick + High Punch combos.",
+            "Step 4: Turn to the back line: Low Block, then three crisp Front Kick + Punch steps ending with KIHAP!"
+          ]
+        },
+        {
+          id: "green", rank: 4, name: "Green Belt", geup: "6th Geup",
+          formName: "Taegeuk Sam Jang (Form 3)", movements: "20 Movements",
+          trigramName: "Ri (리)", trigramMeaning: "Fire & Sun", trigramBars: [true, false, true], symbol: "🔥",
+          beltCss: "linear-gradient(180deg, #4ade80 0%, #16a34a 100%)", textColor: "#052e16",
+          techniques: [
+            { emoji: "🤚", en: "Knife-Hand Neck Strike", kr: "Sonnal Mok Chigi", pron: "sohn-nahl mohk chee-gee", cat: "Strike" },
+            { emoji: "🛡️", en: "Knife-Hand Block", kr: "Sonnal Makgi", pron: "sohn-nahl mahk-gee", cat: "Block" },
+            { emoji: "👊", en: "Double Middle Punch", kr: "Du Beon Jireugi", pron: "doo buhn jee-roo-gee", cat: "Strike" },
+            { emoji: "🧍", en: "Back Stance", kr: "Dwit Kubi", pron: "dweet koo-bee", cat: "Stance" }
+          ],
+          walkthrough: [
+            "Step 1: Turn left into Walking Stance + Low Block, then Front Kick into Front Stance + Double Punch!",
+            "Step 2: Pivot right and repeat: Low Block, Front Kick, and snappy Double Middle Punch.",
+            "Step 3: Step forward with Knife-Hand Neck Strikes (Sonnal Mok Chigi), then pivot into Back Stance + Knife-Hand Block.",
+            "Step 4: Finish down the center line with Front Kick + Double Punch + KIHAP!"
+          ]
+        },
+        {
+          id: "blue-green", rank: 5, name: "High Green Belt", geup: "5th Geup",
+          formName: "Taegeuk Sa Jang (Form 4)", movements: "20 Movements",
+          trigramName: "Jin (진)", trigramMeaning: "Thunder", trigramBars: [false, false, true], symbol: "⚡",
+          beltCss: "linear-gradient(180deg, #22c55e 0%, #22c55e 38%, #2563eb 38%, #2563eb 62%, #22c55e 62%, #22c55e 100%)", textColor: "#ffffff",
+          techniques: [
+            { emoji: "🛡️", en: "Double Knife-Hand Block", kr: "Sonnal Makgi", pron: "sohn-nahl mahk-gee", cat: "Block" },
+            { emoji: "🖐️", en: "Spear-Hand Thrust", kr: "Pyeonsonkeut Sewo Tzireugi", pron: "pyuhn-sohn-keut", cat: "Strike" },
+            { emoji: "🕊️", en: "Swallowform Neck Strike", kr: "Jebipoom Mok Chigi", pron: "jeh-bee-poom", cat: "Strike" },
+            { emoji: "🦵", en: "Side Kick", kr: "Yeop Chagi", pron: "yuhp chah-gee", cat: "Kick" },
+            { emoji: "✊", en: "Backfist Strike", kr: "Deung Jumeok Ap Chigi", pron: "deung joo-muhk", cat: "Strike" }
+          ],
+          walkthrough: [
+            "Step 1: Turn left into Back Stance + Double Knife-Hand Block, then Front Stance + Spear-Hand Thrust.",
+            "Step 2: Mirror on the right side with Double Knife-Hand Block and Spear-Hand Thrust.",
+            "Step 3: Advance with Swallowform Neck Strike (Jebipoom), Front Kick + Punch, and two Side Kicks (Yeop Chagi).",
+            "Step 4: Finish with Backfist Strike (Deung Jumeok) and crisp Double Middle Punch + KIHAP!"
+          ]
+        },
+        {
+          id: "blue", rank: 6, name: "Blue Belt", geup: "4th Geup",
+          formName: "Taegeuk Oh Jang (Form 5)", movements: "20 Movements",
+          trigramName: "Seon (선)", trigramMeaning: "Wind", trigramBars: [true, true, false], symbol: "🍃",
+          beltCss: "linear-gradient(180deg, #60a5fa 0%, #2563eb 100%)", textColor: "#ffffff",
+          techniques: [
+            { emoji: "🔨", en: "Hammerfist Strike", kr: "Me Jumeok Naeryeo Chigi", pron: "meh joo-muhk", cat: "Strike" },
+            { emoji: "💪", en: "Elbow Strike", kr: "Palkup Dollyeo Chigi", pron: "pahl-koop dohl-yuh", cat: "Strike" },
+            { emoji: "✖️", en: "Cross Stance", kr: "Kkoa Seogi", pron: "kkoh-ah suh-gee", cat: "Stance" },
+            { emoji: "⚡", en: "Side Kick + Elbow Smash", kr: "Yeop Chagi + Palkup", pron: "side kick combo", cat: "Kick" }
+          ],
+          walkthrough: [
+            "Step 1: Turn left into Front Stance + Low Block, pull back to Left Stance + Hammerfist Strike.",
+            "Step 2: Advance forward with Double Inside Blocks, Front Kick + Backfist Strike.",
+            "Step 3: Execute sharp Side Kicks landing into Front Stance + Elbow Smash (Palkup Pyojeok Chigi).",
+            "Step 4: Final jump/step into Cross Stance (Kkoa Seogi) + Backfist Strike + KIHAP!"
+          ]
+        },
+        {
+          id: "red-blue", rank: 7, name: "High Blue Belt", geup: "3rd Geup",
+          formName: "Taegeuk Yuk Jang (Form 6)", movements: "19 Movements",
+          trigramName: "Gam (감)", trigramMeaning: "Water", trigramBars: [false, true, false], symbol: "💧",
+          beltCss: "linear-gradient(180deg, #2563eb 0%, #2563eb 38%, #dc2626 38%, #dc2626 62%, #2563eb 62%, #2563eb 100%)", textColor: "#ffffff",
+          techniques: [
+            { emoji: "🌀", en: "Roundhouse Kick", kr: "Dollyeo Chagi", pron: "dohl-yuh chah-gee", cat: "Kick" },
+            { emoji: "🛡️", en: "Single Knife-Hand Twisting Block", kr: "Han Sonnal Biteureo Makgi", pron: "hahn sohn-nahl", cat: "Block" },
+            { emoji: "✋", en: "Palm Block", kr: "Batangson Makgi", pron: "bah-tahng-sohn", cat: "Block" },
+            { emoji: "🛡️", en: "High Outer Block", kr: "Eolgul Bakkat Makgi", pron: "uhl-gool bahk-kaht", cat: "Block" }
+          ],
+          walkthrough: [
+            "Step 1: Turn left into Front Stance + Low Block, Front Kick, then step back into Back Stance + Outer Block.",
+            "Step 2: Advance with Single Knife-Hand High Twisting Block and snap a High Roundhouse Kick (Dollyeo Chagi) + KIHAP!",
+            "Step 3: Perform steady Double Low Opening Blocks (Arae Hechyo Makgi) in Parallel Stance.",
+            "Step 4: Finish with Palm Blocks (Batangson Makgi) and crisp Middle Punches!"
+          ]
+        },
+        {
+          id: "red", rank: 8, name: "Red Belt", geup: "2nd Geup",
+          formName: "Taegeuk Chil Jang (Form 7)", movements: "25 Movements",
+          trigramName: "Gan (간)", trigramMeaning: "Mountain", trigramBars: [true, false, false], symbol: "⛰️",
+          beltCss: "linear-gradient(180deg, #f87171 0%, #dc2626 100%)", textColor: "#ffffff",
+          techniques: [
+            { emoji: "🐯", en: "Tiger Stance", kr: "Beom Seogi", pron: "buhm suh-gee", cat: "Stance" },
+            { emoji: "🦵", en: "Knee Strike", kr: "Mureup Chigi", pron: "moo-reup chee-gee", cat: "Strike" },
+            { emoji: "🐎", en: "Horse-Riding Stance", kr: "Juchum Seogi", pron: "joo-choom suh-gee", cat: "Stance" },
+            { emoji: "✂️", en: "Scissor Block", kr: "Gawi Makgi", pron: "gah-wee mahk-gee", cat: "Block" },
+            { emoji: "🎯", en: "Target Crescent Kick", kr: "Pyojeok Chagi", pron: "pyoh-juhk chah-gee", cat: "Kick" }
+          ],
+          walkthrough: [
+            "Step 1: Turn left into Tiger Stance (Beom Seogi) + Palm Block, Front Kick, and Inside Block.",
+            "Step 2: Advance with Double Scissor Blocks (Gawi Makgi) and powerful Knee Strike (Mureup Chigi) into Cross Stance.",
+            "Step 3: Pivot into sturdy Horse-Riding Stance (Juchum Seogi) with Backfist and Target Crescent Kick (Pyojeok Chagi).",
+            "Step 4: Land in Horse-Riding Stance with a strong Side Punch + KIHAP!"
+          ]
+        },
+        {
+          id: "red-black", rank: 9, name: "Bo-Dan (Red-Black)", geup: "1st Geup",
+          formName: "Taegeuk Pal Jang (Form 8)", movements: "27 Movements",
+          trigramName: "Gon (곤)", trigramMeaning: "Earth", trigramBars: [false, false, false], symbol: "🌍",
+          beltCss: "linear-gradient(180deg, #dc2626 0%, #dc2626 50%, #18181b 50%, #18181b 100%)", textColor: "#ffffff",
+          techniques: [
+            { emoji: "🛡️", en: "Assisted Block", kr: "Geodeureo Makgi", pron: "guh-doo-ruh mahk-gee", cat: "Block" },
+            { emoji: "🦘", en: "Jumping Front Kick", kr: "Dubal Dangseong Ap Chagi", pron: "doo-bahl dahng-sung", cat: "Kick" },
+            { emoji: "⛰️", en: "Single Mountain Block", kr: "Oesanteul Makgi", pron: "weh-sahn-teul", cat: "Block" },
+            { emoji: "🥊", en: "Pulling Uppercut", kr: "Danggyeo Teok Jireugi", pron: "dahng-gyuh tuhk", cat: "Strike" }
+          ],
+          walkthrough: [
+            "Step 1: Start strong with Back Stance + Assisted Outer Block, then Front Stance + Middle Punch.",
+            "Step 2: Launch a soaring Jumping Front Kick (Dubal Dangseong Ap Chagi) + KIHAP!",
+            "Step 3: Perform Single Mountain Block (Oesanteul Makgi) and Pulling Uppercut (Danggyeo Teok Jireugi).",
+            "Step 4: Finish with Tiger Stance + Front Kick + Double Punch + final KIHAP!"
+          ]
+        },
+        {
+          id: "black", rank: 10, name: "Black Belt (1st Dan)", geup: "1st Dan",
+          formName: "Poomsae Koryo", movements: "30 Movements",
+          trigramName: "Seonbae (선배)", trigramMeaning: "Scholarly Warrior Spirit", trigramBars: null, symbol: "⛰️",
+          beltCss: "linear-gradient(90deg, #18181b 0%, #18181b 78%, #facc15 78%, #facc15 86%, #18181b 86%, #18181b 100%)", textColor: "#fef08a",
+          techniques: [
+            { emoji: "✋", en: "Arc-Hand Throat Strike", kr: "Kaljebi", pron: "kahl-jeh-bee", cat: "Strike" },
+            { emoji: "🦵", en: "Double Side Kick", kr: "Geodeup Yeop Chagi", pron: "guh-deup yuhp chah-gee", cat: "Kick" },
+            { emoji: "🔄", en: "Back Kick", kr: "Dwit Chagi", pron: "dweet chah-gee", cat: "Kick" },
+            { emoji: "🛡️", en: "Pushing Block", kr: "Tongmilgi", pron: "tohng-meel-gee", cat: "Block" },
+            { emoji: "🌟", en: "5 Tenets of Taekwondo", kr: "Ye Ui • Yom Chi • In Nae • Guk Gi • Baekjul Boolgool", pron: "Courtesy, Integrity, Perseverance, Self-Control, Indomitable Spirit", cat: "Tenet" }
+          ],
+          walkthrough: [
+            "Step 1: Begin in Ready Stance, turn left into Back Stance + Knife-Hand Block, then Double Side Kick (low + high)!",
+            "Step 2: Execute Knife-Hand Strike, Low Block, and Arc-Hand Strike (Kaljebi) with total focus.",
+            "Step 3: Deliver a slow, powerful Pushing Block (Tongmilgi) showing breath control and Indomitable Spirit.",
+            "Step 4: Finish the 30-movement Koryo pattern with Front Kick + Arc-Hand Strike + final KIHAP!"
+          ]
+        }
+      ];
+
+      // Board-Break Combos by Tier
+      const BOARD_COMBOS = {
+        low: [
+          { moves: ["Low Block", "Middle Punch", "Front Kick", "Kihap!"], distractors: ["High Block", "Elbow Strike"] },
+          { moves: ["Attention", "Bow", "Ready Stance", "Front Kick"], distractors: ["Back Kick", "Knife-Hand Block"] },
+          { moves: ["Walking Stance", "High Block", "High Punch", "Kihap!"], distractors: ["Side Kick", "Tiger Stance"] }
+        ],
+        mid: [
+          { moves: ["Back Stance", "Knife-Hand Block", "Side Kick", "Elbow Strike"], distractors: ["Low Block", "Hammerfist"] },
+          { moves: ["Double Knife-Hand", "Spear-Hand Thrust", "Front Kick", "Kihap!"], distractors: ["Back Kick", "Scissor Block"] },
+          { moves: ["Front Stance", "Hammerfist", "Side Kick", "Backfist"], distractors: ["Bow", "Palm Block"] }
+        ],
+        high: [
+          { moves: ["Tiger Stance", "Palm Block", "Roundhouse Kick", "Kihap!"], distractors: ["Walking Stance", "Low Block"] },
+          { moves: ["Horse-Riding Stance", "Scissor Block", "Knee Strike", "Target Kick"], distractors: ["Ready Stance", "High Punch"] },
+          { moves: ["Assisted Block", "Jumping Front Kick", "Double Side Kick", "Kihap!"], distractors: ["Hammerfist", "Bow"] }
+        ]
+      };
+
+      // Persistent State
+      let state = {
+        partnerId: 448,
+        stars: 0,
+        boardsBroken: 0,
+        earnedBelts: ["white"] // starts with White Belt earned
+      };
+
+      // Runtime State
+      let selectedBeltIdx = 0;
+      let walkStepIdx = 0;
+
+      let examTargetId = "yellow"; // belt id or "mix"
+      let examQuestions = [];
+      let examIdx = 0;
+      let examScore = 0;
+      let examAnswered = false;
+
+      let boardTier = "low";
+      let currentCombo = null;
+      let comboTilesList = [];
+      let comboSlotsArr = [];
+      let comboSolved = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._activeUtterance = null;
+
+      // DOM Refs
+      let headerRankBadge, nightBtn, partnerImg, senseiBubble, partnerChoices;
+      let statsBeltPill, starsVal, boardsVal, beltsEarnedVal;
+      let tabBtnForms, tabBtnTest, tabBtnBoard, tabPanelForms, tabPanelTest, tabPanelBoard;
+      let beltLadder, scrollBanner, scrollBeltTitle, scrollBeltSub, trigramBox, readFormGuideBtn, techGrid;
+      let walkStepCounter, walkStepText, walkPrevBtn, walkNextBtn, practiceBeltTestBtn;
+      let testSelector, examLabel, examQNum, examScoreEl, promotionBanner, promoTitle, promoDesc, promoNextBtn;
+      let examQuestionArea, examQuestionText, readExamQBtn, examOptions, examFeedback, examFeedbackTitle, examFeedbackExp, examNextBtn;
+      let tierLowBtn, tierMidBtn, tierHighBtn, boardVisual, comboCallout, hearComboBtn, hintComboBtn, clearComboBtn;
+      let comboSlots, comboFeedback, comboTiles, nextBoardBtn, beltRackGrid;
+
+      // ================= AUDIO & SPEECH =================
+      function playNotes(freqs, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.08;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      // Crisp Wooden Board Snap Sound using Web Audio API noise burst + low punch
+      function playWoodSnap() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          // Short white-noise crack
+          const bufferSize = audioCtx.sampleRate * 0.14;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.025));
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 1400;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.14);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start();
+
+          // Victory chime right after crack
+          setTimeout(function () {
+            playNotes([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+          }, 120);
+        } catch (e) {}
+      }
+
+      // Reliable Chrome/Safari SpeechSynthesis helper (75ms delay after cancel)
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.92;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 75);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE =================
+      function saveState() {
+        try {
+          localStorage.setItem("pkw_tkd_state", JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("pkw_tkd_state");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign(state, parsed);
+              if (!Array.isArray(state.earnedBelts) || state.earnedBelts.length === 0) {
+                state.earnedBelts = ["white"];
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getHighestBelt() {
+        let highest = BELTS[0];
+        BELTS.forEach(function (b) {
+          if (state.earnedBelts.indexOf(b.id) !== -1 && b.rank >= highest.rank) {
+            highest = b;
+          }
+        });
+        return highest;
+      }
+
+      // ================= HEADER, PARTNER & BELT RACK =================
+      function renderTopAndRack() {
+        const topBelt = getHighestBelt();
+        headerRankBadge.textContent = "🥋 " + topBelt.name;
+        headerRankBadge.style.background = topBelt.beltCss;
+        headerRankBadge.style.color = topBelt.textColor;
+
+        statsBeltPill.textContent = "🥋 Rank: " + topBelt.name;
+        starsVal.textContent = state.stars;
+        boardsVal.textContent = state.boardsBroken;
+        beltsEarnedVal.textContent = state.earnedBelts.length;
+
+        beltRackGrid.innerHTML = "";
+        BELTS.forEach(function (b) {
+          const earned = state.earnedBelts.indexOf(b.id) !== -1;
+          const div = document.createElement("div");
+          div.className = "rack-belt" + (earned ? " earned" : "");
+          div.style.background = b.beltCss;
+          div.style.color = b.textColor;
+          div.textContent = (earned ? "✓ " : "🔒 ") + b.name;
+          beltRackGrid.appendChild(div);
+        });
+      }
+
+      function renderPartners() {
+        const cur = PARTNERS.find(function (p) { return p.id === state.partnerId; }) || PARTNERS[0];
+        setPokeImg(partnerImg, cur.id);
+
+        partnerChoices.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-btn" + (p.id === state.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            state.partnerId = p.id;
+            senseiBubble.textContent = p.cheer;
+            playNotes([523.25, 659.25], "triangle", 0.14);
+            saveState();
+            renderPartners();
+          });
+          partnerChoices.appendChild(btn);
+        });
+      }
+
+      // ================= TAB 1: BELT PATH & FORMS =================
+      function buildTrigramSvg(bars) {
+        if (!bars) return "";
+        let svg = '<svg class="trigram-svg" viewBox="0 0 60 46" aria-hidden="true">';
+        const ys = [4, 19, 34];
+        bars.forEach(function (isSolid, i) {
+          const y = ys[i];
+          if (isSolid) {
+            svg += '<rect x="2" y="' + y + '" width="56" height="8" rx="3" fill="#1c1917" />';
+          } else {
+            svg += '<rect x="2" y="' + y + '" width="24" height="8" rx="3" fill="#1c1917" />';
+            svg += '<rect x="34" y="' + y + '" width="24" height="8" rx="3" fill="#1c1917" />';
+          }
+        });
+        svg += '</svg>';
+        return svg;
+      }
+
+      function renderBeltLadder() {
+        beltLadder.innerHTML = "";
+        BELTS.forEach(function (b, idx) {
+          const earned = state.earnedBelts.indexOf(b.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "belt-ladder-btn" + (idx === selectedBeltIdx ? " selected" : "");
+          btn.style.background = b.beltCss;
+          btn.style.color = b.textColor;
+          btn.textContent = b.rank + ". " + b.name;
+          if (earned) {
+            const chk = document.createElement("span");
+            chk.className = "belt-check";
+            chk.textContent = "✓";
+            btn.appendChild(chk);
+          }
+          btn.addEventListener("click", function () {
+            selectedBeltIdx = idx;
+            walkStepIdx = 0;
+            playNotes([587.33], "triangle", 0.1);
+            renderBeltLadder();
+            renderDojoScroll();
+          });
+          beltLadder.appendChild(btn);
+        });
+      }
+
+      function renderDojoScroll() {
+        const b = BELTS[selectedBeltIdx];
+        scrollBanner.style.background = b.beltCss;
+        scrollBanner.style.color = b.textColor;
+        scrollBeltTitle.textContent = b.name + " — " + b.formName;
+        scrollBeltSub.textContent = b.geup + " • " + b.movements;
+
+        if (b.trigramBars) {
+          trigramBox.innerHTML =
+            buildTrigramSvg(b.trigramBars) +
+            '<div class="trigram-meta">Trigram: ' + b.trigramName + '<br/>Meaning: ' + b.symbol + ' ' + b.trigramMeaning + '</div>';
+        } else {
+          trigramBox.innerHTML =
+            '<span style="font-size:2rem;">' + b.symbol + '</span>' +
+            '<div class="trigram-meta">' + b.trigramName + '<br/>' + b.trigramMeaning + '</div>';
+        }
+
+        techGrid.innerHTML = "";
+        b.techniques.forEach(function (t) {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "tech-card";
+          card.innerHTML =
+            '<div class="tech-top"><span class="tech-emoji">' + t.emoji + '</span><span class="tech-cat">' + t.cat + '</span></div>' +
+            '<div class="tech-en">' + t.en + '</div>' +
+            '<div class="tech-kr">🇰🇷 ' + t.kr + '</div>' +
+            '<div class="tech-pron">🔊 "' + t.pron + '"</div>';
+          card.addEventListener("click", function () {
+            playNotes([659.25], "triangle", 0.1);
+            speakText(t.en + ". In Korean: " + t.kr);
+          });
+          techGrid.appendChild(card);
+        });
+
+        renderWalkthrough();
+      }
+
+      function renderWalkthrough() {
+        const b = BELTS[selectedBeltIdx];
+        const total = b.walkthrough.length;
+        walkStepCounter.textContent = "Step " + (walkStepIdx + 1) + " of " + total;
+        walkStepText.textContent = b.walkthrough[walkStepIdx];
+        walkPrevBtn.disabled = walkStepIdx === 0;
+        walkNextBtn.disabled = walkStepIdx === total - 1;
+      }
+
+      // ================= TAB 2: BELT PROMOTION TEST =================
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function buildQuestionsForBelt(beltId) {
+        const poolBelts = beltId === "mix" ? BELTS : [BELTS.find(function (b) { return b.id === beltId; }) || BELTS[1]];
+        const questions = [];
+
+        // Helper to pick 3 wrong options from other belts
+        function pickWrong(correct, allVals) {
+          const others = shuffle(allVals.filter(function (v) { return v !== correct; }));
+          return others.slice(0, 3);
+        }
+
+        const allFormNames = BELTS.map(function (b) { return b.formName; });
+        const allMeanings = BELTS.map(function (b) { return b.trigramMeaning; });
+        const allMovements = ["12 Basic Drills", "18 Movements", "19 Movements", "20 Movements", "25 Movements", "27 Movements", "30 Movements"];
+        const allTechs = [];
+        BELTS.forEach(function (b) { b.techniques.forEach(function (t) { allTechs.push(t); }); });
+        const allEn = Array.from(new Set(allTechs.map(function (t) { return t.en; })));
+        const allKr = Array.from(new Set(allTechs.map(function (t) { return t.kr; })));
+
+        if (beltId !== "mix") {
+          const b = poolBelts[0];
+          // Q1: Form Name
+          questions.push({
+            q: "Which official form (Poomsae) is required for " + b.name + " (" + b.geup + ")?",
+            correct: b.formName,
+            opts: shuffle([b.formName].concat(pickWrong(b.formName, allFormNames))),
+            exp: b.name + " learns " + b.formName + "!"
+          });
+          // Q2: Trigram / Symbol Meaning
+          questions.push({
+            q: "What does the symbol '" + b.trigramName + "' for " + b.name + " represent?",
+            correct: b.trigramMeaning,
+            opts: shuffle([b.trigramMeaning].concat(pickWrong(b.trigramMeaning, allMeanings))),
+            exp: b.trigramName + " represents " + b.trigramMeaning + "!"
+          });
+          // Q3: Movement Count
+          questions.push({
+            q: "How many movements are in " + b.formName + "?",
+            correct: b.movements,
+            opts: shuffle([b.movements].concat(pickWrong(b.movements, allMovements))),
+            exp: b.formName + " has " + b.movements + "."
+          });
+          // Q4: Korean to English technique
+          const t1 = b.techniques[0];
+          questions.push({
+            q: "What does the Korean term '" + t1.kr + "' mean in English?",
+            correct: t1.en,
+            opts: shuffle([t1.en].concat(pickWrong(t1.en, allEn))),
+            exp: t1.kr + " (" + t1.pron + ") means " + t1.en + "!"
+          });
+          // Q5: English to Korean technique (or 5 Tenets for Black Belt)
+          const t2 = b.techniques[Math.min(1, b.techniques.length - 1)];
+          questions.push({
+            q: "How do you say '" + t2.en + "' in Korean?",
+            correct: t2.kr,
+            opts: shuffle([t2.kr].concat(pickWrong(t2.kr, allKr))),
+            exp: t2.en + " is called " + t2.kr + " (" + t2.pron + ")!"
+          });
+        } else {
+          // Grand Master Mix: 5 varied questions across all belts
+          const pickedBelts = shuffle(BELTS).slice(0, 5);
+          pickedBelts.forEach(function (b, idx) {
+            if (idx % 2 === 0) {
+              const t = b.techniques[Math.floor(Math.random() * b.techniques.length)];
+              questions.push({
+                q: "[" + b.name + "] What does '" + t.kr + "' mean?",
+                correct: t.en,
+                opts: shuffle([t.en].concat(pickWrong(t.en, allEn))),
+                exp: t.kr + " means " + t.en + "!"
+              });
+            } else {
+              questions.push({
+                q: "Which belt learns " + b.formName + " (" + b.trigramMeaning + ")?",
+                correct: b.name,
+                opts: shuffle([b.name].concat(pickWrong(b.name, BELTS.map(function (x) { return x.name; })))),
+                exp: b.name + " learns " + b.formName + "!"
+              });
+            }
+          });
+        }
+        return questions;
+      }
+
+      function renderTestSelector() {
+        testSelector.innerHTML = "";
+        BELTS.forEach(function (b) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "test-pill" + (examTargetId === b.id ? " active" : "");
+          btn.textContent = b.rank + ". " + b.name.replace(" Belt", "");
+          btn.addEventListener("click", function () {
+            startExam(b.id);
+          });
+          testSelector.appendChild(btn);
+        });
+        const mixBtn = document.createElement("button");
+        mixBtn.type = "button";
+        mixBtn.className = "test-pill" + (examTargetId === "mix" ? " active" : "");
+        mixBtn.textContent = "🏆 Grand Master Mix";
+        mixBtn.addEventListener("click", function () {
+          startExam("mix");
+        });
+        testSelector.appendChild(mixBtn);
+      }
+
+      function startExam(targetId) {
+        examTargetId = targetId;
+        examQuestions = buildQuestionsForBelt(targetId);
+        examIdx = 0;
+        examScore = 0;
+        examAnswered = false;
+        partnerImg.classList.remove("bounce");
+        promotionBanner.classList.add("hidden");
+        examQuestionArea.classList.remove("hidden");
+
+        const targetBelt = BELTS.find(function (b) { return b.id === targetId; });
+        examLabel.textContent = targetId === "mix" ? "Testing: 🏆 Grand Master Mix" : "Testing for: " + targetBelt.name;
+        renderTestSelector();
+        renderExamQuestion();
+      }
+
+      function renderExamQuestion() {
+        examAnswered = false;
+        examFeedback.classList.add("hidden");
+        examQNum.textContent = examIdx + 1;
+        examScoreEl.textContent = examScore;
+
+        const qObj = examQuestions[examIdx];
+        examQuestionText.textContent = qObj.q;
+
+        const letters = ["A", "B", "C", "D"];
+        examOptions.innerHTML = "";
+        qObj.opts.forEach(function (optText, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.dataset.correct = optText === qObj.correct ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + optText + '</span>';
+          btn.addEventListener("click", function () {
+            handleExamAnswer(btn, optText === qObj.correct);
+          });
+          examOptions.appendChild(btn);
+        });
+      }
+
+      function handleExamAnswer(clickedBtn, isCorrect) {
+        if (examAnswered) return;
+        examAnswered = true;
+
+        examOptions.querySelectorAll(".opt-btn").forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "1") b.classList.add("correct");
+        });
+
+        const qObj = examQuestions[examIdx];
+        if (isCorrect) {
+          examScore += 1;
+          examScoreEl.textContent = examScore;
+          examFeedbackTitle.style.color = "#16a34a";
+          examFeedbackTitle.textContent = "✅ Crisp Technique! Correct!";
+          playNotes([523.25, 659.25, 783.99], "triangle", 0.2);
+        } else {
+          clickedBtn.classList.add("wrong");
+          examFeedbackTitle.style.color = "#dc2626";
+          examFeedbackTitle.textContent = "🥋 Good Effort! Check the green answer above.";
+          playNotes([260, 210], "sawtooth", 0.18);
+        }
+
+        examFeedbackExp.textContent = "Sensei Tip: " + qObj.exp;
+        examNextBtn.textContent = examIdx === examQuestions.length - 1 ? "Finish Exam →" : "Next Question →";
+        examFeedback.classList.remove("hidden");
+      }
+
+      function finishExam() {
+        examQuestionArea.classList.add("hidden");
+        promotionBanner.classList.remove("hidden");
+
+        if (examScore >= 4) {
+          state.stars += 50;
+          let promoName = "Grand Master Mix";
+          if (examTargetId !== "mix") {
+            const b = BELTS.find(function (x) { return x.id === examTargetId; });
+            promoName = b.name;
+            if (state.earnedBelts.indexOf(b.id) === -1) {
+              state.earnedBelts.push(b.id);
+            }
+          }
+          saveState();
+          renderTopAndRack();
+          renderBeltLadder();
+
+          promoTitle.textContent = "🎉 BELT PROMOTED! (" + examScore + " / 5)";
+          promoDesc.textContent = "Awesome Kihap! You passed " + promoName + " and earned +50 ⭐ Stars!";
+          partnerImg.classList.add("bounce");
+          senseiBubble.textContent = "🎉 KIHAP! Congratulations on passing " + promoName + "!";
+          playNotes([523.25, 659.25, 783.99, 1046.5, 1318.5], "triangle", 0.28);
+          speakText("Congratulations! You passed the " + promoName + " promotion test!");
+        } else {
+          promoTitle.textContent = "🥋 Keep Training! (" + examScore + " / 5)";
+          promoDesc.textContent = "Score 4 out of 5 to earn this belt. Review the Dojo Scroll and try again!";
+          playNotes([392, 349.23], "triangle", 0.22);
+        }
+      }
+
+      // ================= TAB 3: BOARD-BREAK COMBO DRILL =================
+      function setBoardTier(tier) {
+        boardTier = tier;
+        tierLowBtn.classList.toggle("active", tier === "low");
+        tierMidBtn.classList.toggle("active", tier === "mid");
+        tierHighBtn.classList.toggle("active", tier === "high");
+        loadNextBoard(false);
+      }
+
+      function loadNextBoard(shouldSpeak) {
+        comboSolved = false;
+        boardVisual.classList.remove("broken");
+        nextBoardBtn.classList.add("hidden");
+        comboFeedback.textContent = "";
+
+        const pool = BOARD_COMBOS[boardTier];
+        let nextC = pool[Math.floor(Math.random() * pool.length)];
+        if (currentCombo && pool.length > 1 && nextC === currentCombo) {
+          nextC = pool[(pool.indexOf(nextC) + 1) % pool.length];
+        }
+        currentCombo = nextC;
+
+        comboCallout.textContent = "🥋 Sensei's Combo: " + currentCombo.moves.join(" → ");
+        const allMoves = shuffle(currentCombo.moves.concat(currentCombo.distractors));
+        comboTilesList = allMoves.map(function (m) { return { text: m, used: false }; });
+        comboSlotsArr = new Array(currentCombo.moves.length).fill(null);
+
+        renderComboBoard("");
+        if (shouldSpeak) {
+          speakText("Execute this combo: " + currentCombo.moves.join(", "));
+        }
+      }
+
+      function renderComboBoard(stateCls) {
+        comboSlots.innerHTML = "";
+        comboSlotsArr.forEach(function (tileIdx, sIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "combo-slot" + (tileIdx !== null ? " filled" : "") + (stateCls ? " " + stateCls : "");
+          btn.textContent = tileIdx !== null ? comboTilesList[tileIdx].text : "Move " + (sIdx + 1);
+          btn.addEventListener("click", function () {
+            if (comboSolved || comboSlotsArr[sIdx] === null) return;
+            comboTilesList[comboSlotsArr[sIdx]].used = false;
+            comboSlotsArr[sIdx] = null;
+            comboFeedback.textContent = "";
+            renderComboBoard("");
+          });
+          comboSlots.appendChild(btn);
+        });
+
+        comboTiles.innerHTML = "";
+        comboTilesList.forEach(function (t, tIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "combo-tile";
+          btn.textContent = t.text;
+          btn.disabled = t.used || comboSolved;
+          btn.addEventListener("click", function () {
+            pickComboTile(tIdx);
+          });
+          comboTiles.appendChild(btn);
+        });
+      }
+
+      function pickComboTile(tIdx) {
+        if (comboSolved || comboTilesList[tIdx].used) return;
+        const emptyIdx = comboSlotsArr.indexOf(null);
+        if (emptyIdx === -1) return;
+        comboTilesList[tIdx].used = true;
+        comboSlotsArr[emptyIdx] = tIdx;
+        playNotes([523.25], "triangle", 0.09);
+        renderComboBoard("");
+
+        if (comboSlotsArr.indexOf(null) === -1) {
+          checkCombo();
+        }
+      }
+
+      function checkCombo() {
+        const attempt = comboSlotsArr.map(function (i) { return comboTilesList[i].text; });
+        const exact = attempt.every(function (val, idx) { return val === currentCombo.moves[idx]; });
+
+        if (exact) {
+          comboSolved = true;
+          boardVisual.classList.add("broken");
+          state.boardsBroken += 1;
+          state.stars += 15;
+          saveState();
+          renderTopAndRack();
+
+          comboFeedback.style.color = "#16a34a";
+          comboFeedback.textContent = "💥 KIHAP! Board Snapped! +1 🪵 Board & +15 ⭐ Stars!";
+          nextBoardBtn.classList.remove("hidden");
+          renderComboBoard("correct");
+          playWoodSnap();
+          speakText("Kihap! Awesome board break!");
+        } else {
+          comboFeedback.style.color = "#dc2626";
+          comboFeedback.textContent = "Almost! Tap a move to remove it, or tap 💡 Hint.";
+          playNotes([260, 200], "sawtooth", 0.16);
+          renderComboBoard("wrong");
+        }
+      }
+
+      function hintCombo() {
+        if (comboSolved || !currentCombo) return;
+        let targetIdx = -1;
+        for (let i = 0; i < currentCombo.moves.length; i++) {
+          if (comboSlotsArr[i] === null || comboTilesList[comboSlotsArr[i]].text !== currentCombo.moves[i]) {
+            targetIdx = i;
+            break;
+          }
+        }
+        if (targetIdx === -1) return;
+
+        if (comboSlotsArr[targetIdx] !== null) {
+          comboTilesList[comboSlotsArr[targetIdx]].used = false;
+          comboSlotsArr[targetIdx] = null;
+        }
+        const needed = currentCombo.moves[targetIdx];
+        let tileIdx = comboTilesList.findIndex(function (t) { return !t.used && t.text === needed; });
+        if (tileIdx === -1) {
+          for (let i = 0; i < currentCombo.moves.length; i++) {
+            if (comboSlotsArr[i] !== null && comboTilesList[comboSlotsArr[i]].text === needed && currentCombo.moves[i] !== needed) {
+              tileIdx = comboSlotsArr[i];
+              comboTilesList[tileIdx].used = false;
+              comboSlotsArr[i] = null;
+              break;
+            }
+          }
+        }
+        if (tileIdx !== -1) {
+          comboTilesList[tileIdx].used = true;
+          comboSlotsArr[targetIdx] = tileIdx;
+          playNotes([587.33], "triangle", 0.12);
+          renderComboBoard("");
+          if (comboSlotsArr.indexOf(null) === -1) checkCombo();
+        }
+      }
+
+      // ================= TABS & THEME =================
+      function switchTab(tab) {
+        tabPanelForms.classList.toggle("hidden", tab !== "forms");
+        tabPanelTest.classList.toggle("hidden", tab !== "test");
+        tabPanelBoard.classList.toggle("hidden", tab !== "board");
+
+        tabBtnForms.className = "mode-tab" + (tab === "forms" ? " active-forms" : "");
+        tabBtnTest.className = "mode-tab" + (tab === "test" ? " active-test" : "");
+        tabBtnBoard.className = "mode-tab" + (tab === "board" ? " active-board" : "");
+      }
+
+      function applyNight(isNight) {
+        document.body.classList.toggle("night", isNight);
+        nightBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        headerRankBadge = document.getElementById("headerRankBadge");
+        nightBtn = document.getElementById("nightBtn");
+        partnerImg = document.getElementById("partnerImg");
+        senseiBubble = document.getElementById("senseiBubble");
+        partnerChoices = document.getElementById("partnerChoices");
+        statsBeltPill = document.getElementById("statsBeltPill");
+        starsVal = document.getElementById("starsVal");
+        boardsVal = document.getElementById("boardsVal");
+        beltsEarnedVal = document.getElementById("beltsEarnedVal");
+        tabBtnForms = document.getElementById("tabBtnForms");
+        tabBtnTest = document.getElementById("tabBtnTest");
+        tabBtnBoard = document.getElementById("tabBtnBoard");
+        tabPanelForms = document.getElementById("tabPanelForms");
+        tabPanelTest = document.getElementById("tabPanelTest");
+        tabPanelBoard = document.getElementById("tabPanelBoard");
+        beltLadder = document.getElementById("beltLadder");
+        scrollBanner = document.getElementById("scrollBanner");
+        scrollBeltTitle = document.getElementById("scrollBeltTitle");
+        scrollBeltSub = document.getElementById("scrollBeltSub");
+        trigramBox = document.getElementById("trigramBox");
+        readFormGuideBtn = document.getElementById("readFormGuideBtn");
+        techGrid = document.getElementById("techGrid");
+        walkStepCounter = document.getElementById("walkStepCounter");
+        walkStepText = document.getElementById("walkStepText");
+        walkPrevBtn = document.getElementById("walkPrevBtn");
+        walkNextBtn = document.getElementById("walkNextBtn");
+        practiceBeltTestBtn = document.getElementById("practiceBeltTestBtn");
+        testSelector = document.getElementById("testSelector");
+        examLabel = document.getElementById("examLabel");
+        examQNum = document.getElementById("examQNum");
+        examScoreEl = document.getElementById("examScore");
+        promotionBanner = document.getElementById("promotionBanner");
+        promoTitle = document.getElementById("promoTitle");
+        promoDesc = document.getElementById("promoDesc");
+        promoNextBtn = document.getElementById("promoNextBtn");
+        examQuestionArea = document.getElementById("examQuestionArea");
+        examQuestionText = document.getElementById("examQuestionText");
+        readExamQBtn = document.getElementById("readExamQBtn");
+        examOptions = document.getElementById("examOptions");
+        examFeedback = document.getElementById("examFeedback");
+        examFeedbackTitle = document.getElementById("examFeedbackTitle");
+        examFeedbackExp = document.getElementById("examFeedbackExp");
+        examNextBtn = document.getElementById("examNextBtn");
+        tierLowBtn = document.getElementById("tier-low");
+        tierMidBtn = document.getElementById("tier-mid");
+        tierHighBtn = document.getElementById("tier-high");
+        boardVisual = document.getElementById("boardVisual");
+        comboCallout = document.getElementById("comboCallout");
+        hearComboBtn = document.getElementById("hearComboBtn");
+        hintComboBtn = document.getElementById("hintComboBtn");
+        clearComboBtn = document.getElementById("clearComboBtn");
+        comboSlots = document.getElementById("comboSlots");
+        comboFeedback = document.getElementById("comboFeedback");
+        comboTiles = document.getElementById("comboTiles");
+        nextBoardBtn = document.getElementById("nextBoardBtn");
+        beltRackGrid = document.getElementById("beltRackGrid");
+
+        loadState();
+
+        try {
+          if (localStorage.getItem("pkw_tkd_night") === "1") applyNight(true);
+        } catch (e) {}
+
+        // Wire up all event listeners cleanly
+        nightBtn.addEventListener("click", function () {
+          const next = !document.body.classList.contains("night");
+          applyNight(next);
+          try { localStorage.setItem("pkw_tkd_night", next ? "1" : "0"); } catch (e) {}
+        });
+
+        tabBtnForms.addEventListener("click", function () { switchTab("forms"); });
+        tabBtnTest.addEventListener("click", function () { switchTab("test"); });
+        tabBtnBoard.addEventListener("click", function () { switchTab("board"); });
+
+        // Tab 1 listeners
+        readFormGuideBtn.addEventListener("click", function () {
+          const b = BELTS[selectedBeltIdx];
+          speakText(b.name + ", " + b.formName + ". " + b.movements + ". Symbol: " + b.trigramName + ", meaning " + b.trigramMeaning + ".");
+        });
+
+        walkPrevBtn.addEventListener("click", function () {
+          if (walkStepIdx > 0) {
+            walkStepIdx -= 1;
+            renderWalkthrough();
+          }
+        });
+
+        walkNextBtn.addEventListener("click", function () {
+          const b = BELTS[selectedBeltIdx];
+          if (walkStepIdx < b.walkthrough.length - 1) {
+            walkStepIdx += 1;
+            renderWalkthrough();
+          }
+        });
+
+        practiceBeltTestBtn.addEventListener("click", function () {
+          const b = BELTS[selectedBeltIdx];
+          switchTab("test");
+          startExam(b.id);
+        });
+
+        // Tab 2 listeners
+        readExamQBtn.addEventListener("click", function () {
+          const qObj = examQuestions[examIdx];
+          if (qObj) speakText(examAnswered ? qObj.exp : qObj.q);
+        });
+
+        examNextBtn.addEventListener("click", function () {
+          if (examIdx < examQuestions.length - 1) {
+            examIdx += 1;
+            renderExamQuestion();
+          } else {
+            finishExam();
+          }
+        });
+
+        promoNextBtn.addEventListener("click", function () {
+          if (examTargetId === "mix") {
+            startExam("mix");
+          } else {
+            const curIdx = BELTS.findIndex(function (b) { return b.id === examTargetId; });
+            const nextBelt = BELTS[Math.min(BELTS.length - 1, curIdx + 1)];
+            startExam(nextBelt.id);
+          }
+        });
+
+        // Tab 3 listeners
+        tierLowBtn.addEventListener("click", function () { setBoardTier("low"); });
+        tierMidBtn.addEventListener("click", function () { setBoardTier("mid"); });
+        tierHighBtn.addEventListener("click", function () { setBoardTier("high"); });
+
+        hearComboBtn.addEventListener("click", function () {
+          if (currentCombo) speakText("Execute this combo: " + currentCombo.moves.join(", "));
+        });
+
+        hintComboBtn.addEventListener("click", hintCombo);
+
+        clearComboBtn.addEventListener("click", function () {
+          if (comboSolved) return;
+          comboSlotsArr = comboSlotsArr.map(function () { return null; });
+          comboTilesList.forEach(function (t) { t.used = false; });
+          comboFeedback.textContent = "";
+          renderComboBoard("");
+        });
+
+        nextBoardBtn.addEventListener("click", function () {
+          loadNextBoard(true);
+        });
+
+        // Initial Render
+        renderPartners();
+        renderTopAndRack();
+        renderBeltLadder();
+        renderDojoScroll();
+        startExam("yellow");
+        loadNextBoard(false);
+      });
+    })();
+  </script>
+</body>
+</html>
