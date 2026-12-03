@@ -1,1 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>Snorlax's Calm &amp; Kindness Corner — Pokémon Kids World</title>
+  <style>
+    /* ================= SOOTHING DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #e0f2fe 0%, #ede9fe 48%, #dcfce7 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #6366f1;
+      --accent-dark: #4338ca;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --pink: #ec4899;
+      --pink-dark: #be185d;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --mint-soft: #dcfce7;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #312e81 0%, #1e1b4b 54%, #0f172a 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-dark: #4f46e5;
+      --teal: #2dd4bf;
+      --teal-dark: #0d9488;
+      --pink: #f472b6;
+      --pink-dark: #db2777;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --mint-soft: #064e3b;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Cozy Night Starfield */
+    .night-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, #fef08a, transparent),
+        radial-gradient(2px 2px at 30% 10%, #ffffff, transparent),
+        radial-gradient(3px 3px at 62% 16%, #fde047, transparent),
+        radial-gradient(2px 2px at 84% 12%, #ffffff, transparent),
+        radial-gradient(2px 2px at 18% 66%, #e0e7ff, transparent),
+        radial-gradient(3px 3px at 76% 70%, #fef08a, transparent);
+    }
+
+    body.night .night-stars {
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= CONTROLS BAR ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 13px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.96);
+    }
+
+    .mode-tab.active-breath {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      border-color: #4338ca;
+      box-shadow: 0 4px 0 #3730a3;
+    }
+
+    .mode-tab.active-emotion {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #ffffff;
+      border-color: #6d28d9;
+      box-shadow: 0 4px 0 #4c1d95;
+    }
+
+    .mode-tab.active-kindness {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 4px 0 #9a3412;
+    }
+
+    .mode-tab.active-jar {
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 4px 0 #115e59;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 3px 0 #312e81;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    /* ================= CALM PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.15);
+      transform: scale(1.04);
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .calm-banner {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #14b8a6 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: gentleFloat 0.6s ease infinite alternate;
+    }
+
+    @keyframes gentleFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px) scale(1.05); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-amber  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 4px 0 #3730a3; }
+    .btn-teal   { background: linear-gradient(135deg, #14b8a6, #0d9488); box-shadow: 0 4px 0 #0f766e; }
+    .btn-gray   { background: #64748b; box-shadow: 0 4px 0 #475569; }
+
+    /* ================= TAB 1: BREATHING BUBBLE ================= */
+    .breath-stage {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .pattern-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pat-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pat-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      border-color: #4338ca;
+      box-shadow: 0 3px 0 #3730a3;
+    }
+
+    .bubble-arena {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bubble-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .bubble-orb {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #bae6fd 0%, #38bdf8 55%, #6366f1 100%);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.55), inset 0 6px 14px rgba(255, 255, 255, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
+      transition: transform 0.9s ease-in-out, background 0.8s ease, box-shadow 0.8s ease;
+    }
+
+    .bubble-phase {
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .bubble-count {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .session-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .s-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: var(--card-bg);
+      transition: all 0.25s ease;
+    }
+
+    .s-dot.done {
+      background: #22c55e;
+      border-color: #15803d;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+    }
+
+    /* ================= TAB 2: EMOTION EXPLORER ================= */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .mood-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .mood-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 12px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mood-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .mood-btn.active {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.15);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.28);
+    }
+
+    .mood-btn.explored::after {
+      content: "✓";
+      font-size: 0.72rem;
+      color: #16a34a;
+    }
+
+    .mood-emoji {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .emotion-detail {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ed-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ed-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+    }
+
+    .ed-block {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .ed-block.tip {
+      background: var(--mint-soft);
+      border-color: #22c55e;
+    }
+
+    .ed-label {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .ed-text {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* ================= TAB 3: KINDNESS QUEST ================= */
+    .quest-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .quest-emoji {
+      font-size: 3.2rem;
+      line-height: 1;
+    }
+
+    .quest-prompt {
+      margin: 0;
+      max-width: 640px;
+      font-size: clamp(1.1rem, 2.7vw, 1.32rem);
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .quest-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .quest-opt {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(148, 163, 184, 0.3);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .quest-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .quest-opt.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .quest-opt.wrong {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+
+    .q-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(99, 102, 241, 0.15);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 620px;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.gentle {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+    }
+
+    body.night .feedback-box.gentle {
+      color: #fde68a;
+    }
+
+    /* ================= TAB 4: GRATITUDE JAR ================= */
+    .jar-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .jar-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .jar-visual-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .jar-svg {
+      width: 220px;
+      height: 260px;
+      max-width: 100%;
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.16));
+    }
+
+    .jar-controls-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .starter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .starter-chip {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .starter-chip:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .jar-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jar-input {
+      flex: 1 1 180px;
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .jar-input:focus {
+      border-color: var(--teal);
+    }
+
+    .saved-notes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding-top: 4px;
+    }
+
+    .note-pill {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="night-stars" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🧘</div>
+        <div>
+          <h1>Snorlax's Calm &amp; Kindness Corner</h1>
+          <p>Breathe gently, explore your feelings, practice kindness, and fill your Gratitude Jar!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="soundBtn" class="pill-btn" type="button">🔊 Sound: On</button>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Controls Bar: 4 Tabs, 3 Age Levels, Live Stats -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="tab-breath" class="mode-tab active-breath" type="button">🫧 Breathing Bubble</button>
+          <button id="tab-emotion" class="mode-tab" type="button">🎭 Emotion Explorer</button>
+          <button id="tab-kindness" class="mode-tab" type="button">💛 Kindness Quest</button>
+          <button id="tab-jar" class="mode-tab" type="button">🌈 Gratitude Jar</button>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+        <div class="pill-group">
+          <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+          <span class="stat-pill">🌬️ Breaths: <span id="breathsVal">0</span></span>
+          <span class="stat-pill">💛 Kind Acts: <span id="kindVal">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selectable Calm Partner Bar -->
+    <section class="partner-bar">
+      <span class="partner-label">💤 Calm Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </section>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-card">
+      <!-- Calm Banner -->
+      <div class="calm-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Calm Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🫧 Breathing Bubble</div>
+            <p id="bannerPrompt" class="banner-prompt">Pick a breathing pattern and follow the glowing bubble for 3 calm cycles!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 1: BREATHING BUBBLE ================= -->
+      <section id="panel-breath" class="breath-stage">
+        <div class="pattern-pills">
+          <button id="pat-belly" class="pat-btn active" type="button">🎈 Belly Breath (4-2-4)</button>
+          <button id="pat-box" class="pat-btn" type="button">📦 Box Breathing (4-4-4-4)</button>
+          <button id="pat-star" class="pat-btn" type="button">🌙 Sleepy Star (4-7-8)</button>
+        </div>
+
+        <div class="bubble-arena">
+          <svg class="bubble-ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="120" r="106" fill="none" stroke="rgba(99,102,241,0.18)" stroke-width="10" />
+            <circle id="breathRing" cx="120" cy="120" r="106" fill="none" stroke="#38bdf8" stroke-width="10"
+                    stroke-linecap="round" stroke-dasharray="666" stroke-dashoffset="666" />
+          </svg>
+          <div id="bubbleOrb" class="bubble-orb">
+            <span id="bubblePhase" class="bubble-phase">Ready</span>
+            <span id="bubbleCount" class="bubble-count">🫧</span>
+          </div>
+        </div>
+
+        <div class="session-dots">
+          <span>3-Cycle Goal:</span>
+          <span id="sDot1" class="s-dot"></span>
+          <span id="sDot2" class="s-dot"></span>
+          <span id="sDot3" class="s-dot"></span>
+        </div>
+
+        <div class="pill-group" style="justify-content:center;">
+          <button id="breathStartBtn" class="big-btn btn-green" type="button">▶️ Start Breathing</button>
+          <button id="breathPauseBtn" class="big-btn btn-amber hidden" type="button">⏸️ Pause</button>
+          <button id="breathResetBtn" class="big-btn btn-gray" type="button">🔄 Reset</button>
+          <button id="voiceGuideBtn" class="pill-btn" type="button">🗣️ Voice Guide: On</button>
+        </div>
+
+        <div id="breathFeedback" class="feedback-box good hidden"></div>
+      </section>
+
+      <!-- ================= TAB 2: EMOTION EXPLORER ================= -->
+      <section id="panel-emotion" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div style="text-align:center; font-weight:900; font-size:1.08rem;">How are you feeling right now? Tap a feeling to explore!</div>
+        <div id="moodGrid" class="mood-grid"></div>
+
+        <div id="emotionDetail" class="emotion-detail">
+          <div class="ed-head">
+            <h2 id="edTitle" class="ed-title">😊 Happy</h2>
+            <button id="edReadBtn" class="big-btn btn-blue" type="button">🔊 Read Aloud</button>
+          </div>
+          <div class="ed-block">
+            <span class="ed-label">💛 Partner Message</span>
+            <p id="edCheer" class="ed-text"></p>
+          </div>
+          <div class="ed-block">
+            <span class="ed-label">🫀 How It Feels in Your Body</span>
+            <p id="edBody" class="ed-text"></p>
+          </div>
+          <div class="ed-block tip">
+            <span class="ed-label">🧘 Snorlax's Calm Tip</span>
+            <p id="edTip" class="ed-text"></p>
+          </div>
+          <button id="edBreathBtn" class="big-btn btn-teal hidden" style="align-self:flex-start;" type="button">🫧 Try a Calm Breath Together</button>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: KINDNESS QUEST ================= -->
+      <section id="panel-kindness" class="hidden">
+        <div class="quest-stage">
+          <div id="questEmoji" class="quest-emoji">🤝</div>
+          <p id="questPrompt" class="quest-prompt">Loading kindness quest...</p>
+          <button id="questReadBtn" class="big-btn btn-blue" type="button">🔊 Read Aloud</button>
+          <div id="questOpts" class="quest-opts"></div>
+          <div id="questFeedback" class="feedback-box hidden"></div>
+          <button id="questNextBtn" class="big-btn btn-green hidden" type="button">Next Scenario →</button>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: GRATITUDE JAR ================= -->
+      <section id="panel-jar" class="hidden">
+        <div class="jar-layout">
+          <!-- Visual Inline SVG Mason Jar -->
+          <div class="jar-visual-card">
+            <svg id="jarSvg" class="jar-svg" viewBox="0 0 220 260" role="img" aria-label="Gratitude Jar filled with glowing stars">
+              <!-- Mason Jar Lid -->
+              <rect x="64" y="16" width="92" height="22" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="4" />
+              <line x1="68" y1="27" x2="152" y2="27" stroke="#fef08a" stroke-width="3" />
+              <!-- Jar Neck -->
+              <rect x="74" y="38" width="72" height="14" fill="#e0f2fe" stroke="#64748b" stroke-width="4" />
+              <!-- Jar Body -->
+              <path d="M56,52 Q36,64 36,92 L36,220 Q36,246 64,246 L156,246 Q184,246 184,220 L184,92 Q184,64 164,52 Z"
+                    fill="rgba(224, 242, 254, 0.65)" stroke="#64748b" stroke-width="5" />
+              <!-- Glowing Star Orbs Container -->
+              <g id="jarStarsLayer"></g>
+              <!-- Glass Shine -->
+              <path d="M52,92 L52,212" stroke="rgba(255,255,255,0.65)" stroke-width="6" stroke-linecap="round" />
+            </svg>
+            <div style="font-weight:900; font-size:0.96rem;">✨ <span id="jarCountVal">0</span> Gratitude Stars in Your Jar!</div>
+            <button id="readRandomStarBtn" class="big-btn btn-indigo" type="button">🎲 Read a Happy Star</button>
+            <div id="jarRandomOut" class="feedback-box good hidden"></div>
+          </div>
+
+          <!-- Add Gratitude Controls -->
+          <div class="jar-controls-card">
+            <div style="font-weight:900; font-size:1rem;">🌈 What made you smile today? (+5 ⭐ per star!)</div>
+            <div class="starter-chips" id="starterChips"></div>
+            <div class="jar-input-row">
+              <input id="jarInput" class="jar-input" type="text" maxlength="90" placeholder="Write something you're thankful for..." />
+              <button id="dropStarBtn" class="big-btn btn-teal" type="button">✨ Drop Star in Jar</button>
+            </div>
+            <div style="font-weight:900; font-size:0.88rem; color:var(--text-muted); margin-top:4px;">Your Saved Gratitude Stars:</div>
+            <div id="savedNotesList" class="saved-notes-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Calm & Kindness Badges -->
+    <section class="badges-card">
+      <h2>🏅 Calm &amp; Kindness Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      const PARTNERS = [
+        { id: 143, name: "Snorlax" },
+        { id: 39,  name: "Jigglypuff" },
+        { id: 175, name: "Togepi" },
+        { id: 494, name: "Victini" },
+        { id: 113, name: "Chansey" }
+      ];
+
+      // 3 Guided Breathing Patterns
+      const BREATH_PATTERNS = {
+        belly: {
+          name: "Belly Breath",
+          steps: [
+            { label: "Breathe In...",  sec: 4, scale: 1.42, color: "radial-gradient(circle at 35% 30%, #bae6fd, #38bdf8 55%, #6366f1)", tone: [392, 493.88] },
+            { label: "Hold Gently...", sec: 2, scale: 1.42, color: "radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 65%, #d97706)", tone: [523.25] },
+            { label: "Breathe Out...", sec: 4, scale: 0.92, color: "radial-gradient(circle at 35% 30%, #a7f3d0, #14b8a6 60%, #0d9488)", tone: [493.88, 392] }
+          ]
+        },
+        box: {
+          name: "Box Breathing",
+          steps: [
+            { label: "Breathe In...",  sec: 4, scale: 1.42, color: "radial-gradient(circle at 35% 30%, #bae6fd, #38bdf8 55%, #6366f1)", tone: [392, 493.88] },
+            { label: "Hold Gently...", sec: 4, scale: 1.42, color: "radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 65%, #d97706)", tone: [523.25] },
+            { label: "Breathe Out...", sec: 4, scale: 0.92, color: "radial-gradient(circle at 35% 30%, #a7f3d0, #14b8a6 60%, #0d9488)", tone: [493.88, 392] },
+            { label: "Rest...",        sec: 4, scale: 0.92, color: "radial-gradient(circle at 35% 30%, #ddd6fe, #8b5cf6 60%, #6d28d9)", tone: [329.63] }
+          ]
+        },
+        star: {
+          name: "Sleepy Star",
+          steps: [
+            { label: "Breathe In...",  sec: 4, scale: 1.42, color: "radial-gradient(circle at 35% 30%, #bae6fd, #38bdf8 55%, #6366f1)", tone: [392, 493.88] },
+            { label: "Hold Gently...", sec: 7, scale: 1.42, color: "radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 65%, #d97706)", tone: [523.25] },
+            { label: "Breathe Out...", sec: 8, scale: 0.90, color: "radial-gradient(circle at 35% 30%, #c4b5fd, #6366f1 60%, #312e81)", tone: [440, 329.63] }
+          ]
+        }
+      };
+
+      // 8 Emotions for Emotion Explorer
+      const EMOTIONS = [
+        {
+          id: "happy", emoji: "😊", name: "Happy", tricky: false,
+          cheer: "loves seeing your bright smile! Sharing happiness makes it grow even bigger!",
+          body: {
+            easy: "Your cheeks feel smiley, your tummy feels light, and you feel like giggling or hopping!",
+            med:  "Your face feels relaxed with a warm smile, your energy feels bright, and your chest feels light.",
+            hard: "Your brain releases feel-good chemicals like dopamine, making your posture open and your energy upbeat."
+          },
+          tip: "Share your smile with someone else or drop what made you happy into your Gratitude Jar!"
+        },
+        {
+          id: "calm", emoji: "😌", name: "Calm", tricky: false,
+          cheer: "is relaxing right beside you! Calm minds are ready for anything.",
+          body: {
+            easy: "Your breathing is slow and soft, and your shoulders feel cozy and loose.",
+            med:  "Your heartbeat is steady, your muscles feel relaxed, and your thoughts feel peaceful.",
+            hard: "Your nervous system is in rest-and-digest mode, keeping your heart rate steady and your mind clear."
+          },
+          tip: "Notice 3 cozy things around you right now so you remember how good calm feels!"
+        },
+        {
+          id: "excited", emoji: "🤩", name: "Excited", tricky: false,
+          cheer: "is bouncing with joy for you! Big energy is awesome when we channel it!",
+          body: {
+            easy: "Your heart goes fast, your feet want to bounce, and you feel sparkly inside!",
+            med:  "You might feel butterflies in your tummy, fast energy in your hands, and a big urge to talk or move.",
+            hard: "Adrenaline gives you a burst of eager energy—great for big moments, and easy to balance with a slow breath."
+          },
+          tip: "Do 5 happy star-jumps or take 1 slow Belly Breath so your excited energy stays steady!"
+        },
+        {
+          id: "proud", emoji: "🌟", name: "Proud", tricky: false,
+          cheer: "cheers for your hard work! You should feel awesome about trying your best!",
+          body: {
+            easy: "You stand up tall with a warm, glowing feeling right inside your chest!",
+            med:  "Your shoulders lift tall, your face beams, and you feel confident about what you practiced.",
+            hard: "Feeling proud rewards perseverance and reminds your brain that effort helps you grow stronger."
+          },
+          tip: "Give yourself a high-five and tell a friend or family member what you worked hard on today!"
+        },
+        {
+          id: "shy", emoji: "🙈", name: "Shy", tricky: false,
+          cheer: "gives you a gentle wave! It's totally okay to take your time warming up.",
+          body: {
+            easy: "Your cheeks might feel a little warm, and you might want to peek from behind a grown-up.",
+            med:  "Your voice might feel quiet and your tummy might feel a tiny flutter around new people.",
+            hard: "Feeling shy is your brain being cautious in a new situation—taking one small step helps build comfort."
+          },
+          tip: "Start small! A tiny wave or a friendly smile is a wonderful way to say hello."
+        },
+        {
+          id: "sad", emoji: "😢", name: "Sad", tricky: true,
+          cheer: "gives you a big, cozy hug. Every feeling is okay, and you don't have to carry sadness alone.",
+          body: {
+            easy: "Your eyes might feel watery, your shoulders droop down, and your chest feels heavy.",
+            med:  "Your energy feels low, your throat might feel tight, and you may want a hug or quiet time.",
+            hard: "Sadness slows us down so we can process disappointment or loss—sharing it with a trusted person helps."
+          },
+          tip: "Talk to a trusted grown-up or friend, cuddle a cozy pillow, or try a gentle Belly Breath together."
+        },
+        {
+          id: "worried", emoji: "😟", name: "Worried", tricky: true,
+          cheer: "is right here with you. Let's shrink those worried thoughts one breath at a time!",
+          body: {
+            easy: "Your tummy might feel fluttery like butterflies, and your mind keeps asking 'What if?'",
+            med:  "Your heart beats faster, your hands might fidget, and your brain feels busy thinking about what could happen.",
+            hard: "Worry is your brain's alarm trying to protect you—slow breathing tells your body that you are safe right now."
+          },
+          tip: "Try the 5-4-3-2-1 check: name 3 things you can see and 2 things you can touch right now!"
+        },
+        {
+          id: "frustrated", emoji: "😤", name: "Frustrated", tricky: true,
+          cheer: "reminds you: even the strongest Pokémon need a pause when something feels tough!",
+          body: {
+            easy: "Your face feels hot, your hands want to squeeze tight, and you feel like stomping.",
+            med:  "Your jaw or fists might clench, your breathing gets fast, and a hard task feels extra annoying.",
+            hard: "Frustration happens when a goal feels blocked—pausing for 10 seconds lets your thinking brain take back control."
+          },
+          tip: "Squeeze your hands tight for 3 seconds, then shake them loose like noodles and take a slow breath!"
+        }
+      ];
+
+      // 18 Handcrafted Kindness Quest SEL Scenarios (6 per Age Level)
+      const KINDNESS_SCENARIOS = {
+        easy: [
+          { emoji: "🎨", prompt: "Your friend Togepi wants to use the same blue crayon you are holding. What would a good friend do?", opts: ["Take turns and share the crayon", "Hide the crayon behind your back", "Yell at Togepi to go away"], ans: 0, exp: "Sharing and taking turns helps everyone have fun together!" },
+          { emoji: "🛝", prompt: "A new kid is sitting all alone by the playground slide looking shy. What is the kindest choice?", opts: ["Smile and invite them to play together", "Laugh and run away", "Ignore them on purpose"], ans: 0, exp: "Inviting someone who feels left out can make their whole day!" },
+          { emoji: "🧱", prompt: "You accidentally bumped into Eevee's tall block tower and it fell down! What should you do?", opts: ["Say 'I'm sorry!' and help rebuild it", "Blame someone else", "Run out of the room"], ans: 0, exp: "Saying sorry and helping fix a mistake shows real kindness and courage!" },
+          { emoji: "🎲", prompt: "You lost a board game to Pikachu and feel a little upset. What is a good-sport choice?", opts: ["Say 'Good game!' and ask to play again", "Throw the game pieces on the floor", "Say the game is unfair and stomp away"], ans: 0, exp: "Being a good sport keeps games fun for everyone—even when we don't win!" },
+          { emoji: "🧸", prompt: "Your little sibling or friend drops their lunchbox and snacks roll everywhere. What do you do?", opts: ["Help pick everything up with a smile", "Step over it and keep walking", "Point and giggle at them"], ans: 0, exp: "Helping others when they have a tough moment is what everyday heroes do!" },
+          { emoji: "🧹", prompt: "Playtime is over and there are toys all over the living room floor. How can you help at home?", opts: ["Help put the toys back in the bin", "Pretend you didn't see the mess", "Make an even bigger mess"], ans: 0, exp: "Pitching in at home shows love and teamwork for your family!" }
+        ],
+        med: [
+          { emoji: "⚽", prompt: "During recess soccer, a classmate misses an easy goal and looks embarrassed. What would a good friend say?", opts: ["'Nice try! You'll get the next one!'", "'Why did you miss that?!'", "'You shouldn't play on our team.'"], ans: 0, exp: "Encouraging teammates builds confidence and makes everyone feel supported!" },
+          { emoji: "😤", prompt: "You are working on a tricky math puzzle and start feeling super frustrated. What is the healthiest choice?", opts: ["Take 3 deep breaths and ask for a hint", "Crumple the paper and shout", "Give up forever"], ans: 0, exp: "Pausing to breathe calms your brain so you can solve tough problems!" },
+          { emoji: "🗣️", prompt: "Two of your friends are arguing over which game to play at recess. How can you help?", opts: ["Suggest playing one game now and the other next", "Tell them to stop being friends", "Walk away without listening"], ans: 0, exp: "Finding a fair compromise helps everyone feel heard and included!" },
+          { emoji: "🎒", prompt: "You notice someone teasing Jigglypuff about her drawing in class. What should you do?", opts: ["Stand up kindly and compliment her drawing", "Join in with the teasing", "Laugh so you fit in"], ans: 0, exp: "Being an upstander—and telling a trusted adult if needed—stops teasing!" },
+          { emoji: "🎁", prompt: "Your friend forgot their snack at home and looks hungry at snack time. What is a kind choice?", opts: ["Offer to share part of your snack if allowed", "Brag about how yummy your snack is", "Eat it right in front of them"], ans: 0, exp: "Generosity and noticing when others need help makes our community stronger!" },
+          { emoji: "👂", prompt: "Your friend is excited to tell you a story about their weekend. How do you show you're a good listener?", opts: ["Look at them, listen, and ask a question", "Interrupt to talk only about yourself", "Stare at the ceiling and ignore them"], ans: 0, exp: "Active listening shows your friend that their feelings and stories matter!" }
+        ],
+        hard: [
+          { emoji: "💬", prompt: "Someone in a group chat starts posting unkind jokes about a classmate. What is the most responsible choice?", opts: ["Speak up kindly or change the topic, and tell a trusted adult", "Forward the joke to more people", "Add another mean comment"], ans: 0, exp: "Digital kindness matters just as much as in-person kindness—never pile on!" },
+          { emoji: "🤝", prompt: "You accidentally snapped at your friend when you were having a stressful day. What is the most mature next step?", opts: ["Give a sincere apology and explain you were stressed", "Pretend it never happened and avoid them", "Blame them for making you mad"], ans: 0, exp: "Owning up to our mistakes with an honest apology repairs trust and deepens friendships!" },
+          { emoji: "🏆", prompt: "Your friend won first place in the science fair—the prize you really hoped to win. How do you handle jealousy?", opts: ["Congratulate them genuinely and be proud of your own effort", "Tell everyone their project wasn't that good", "Refuse to talk to them all week"], ans: 0, exp: "Celebrating a friend's success while honoring your own hard work shows true character!" },
+          { emoji: "🧩", prompt: "In a group project, one teammate is quiet and hasn't shared an idea yet. What makes a great team leader?", opts: ["Ask them warmly what ideas they have", "Do the whole project yourself and ignore them", "Tell them they aren't helping"], ans: 0, exp: "Great leaders make space for quieter voices so everyone's strengths shine!" },
+          { emoji: "⚖️", prompt: "You see a classmate accidentally drop a $5 bill in the hallway without noticing. What shows integrity?", opts: ["Pick it up and return it to them right away", "Keep it quietly in your pocket", "Leave it on the floor"], ans: 0, exp: "Integrity means doing the right thing even when nobody is watching!" },
+          { emoji: "🌿", prompt: "A friend seems unusually quiet and sad all week, even though they say 'I'm fine.' What is a caring approach?", opts: ["Let them know you're there whenever they want to talk or sit together", "Force them to tell you immediately", "Stop hanging out with them because they're quiet"], ans: 0, exp: "Gentle patience and simply being present shows a friend they are never alone!" }
+        ]
+      };
+
+      const GRATITUDE_STARTERS = [
+        "A friend who made me smile",
+        "My family",
+        "Something fun I learned",
+        "My favorite food",
+        "A cozy bed",
+        "Playing outside"
+      ];
+
+      const STAR_COLORS = ["#facc15", "#f472b6", "#38bdf8", "#4ade80", "#a78bfa", "#fb923c"];
+
+      const BADGES = [
+        { id: "first_breath", icon: "🫧", name: "First Deep Breath",  desc: "Complete 1+ breathing cycle" },
+        { id: "zen_snorlax",  icon: "🧘", name: "Zen Snorlax",        desc: "Complete 5+ breathing cycles" },
+        { id: "feelings_exp", icon: "🎭", name: "Feelings Explorer",  desc: "Explore 4+ emotions" },
+        { id: "good_friend",  icon: "💛", name: "Good Friend",        desc: "Solve 5+ kindness scenarios" },
+        { id: "grat_keeper",  icon: "🌈", name: "Gratitude Keeper",   desc: "Add 3+ stars to the Jar" },
+        { id: "kind_champ",   icon: "🏆", name: "Kindness Champion",  desc: "Earn 100+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 143,
+        level: "easy",
+        soundOn: true,
+        voiceGuide: true,
+        stars: 0,
+        breaths: 0,
+        kindActs: 0,
+        exploredEmotions: [],
+        gratitudeNotes: [],
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "breath";
+      let activePattern = "belly";
+      let breathRunning = false;
+      let breathTimer = null;
+      let breathStepIdx = 0;
+      let breathSecLeft = 4;
+      let sessionCycles = 0;
+
+      let activeEmotionId = "happy";
+      let questIdx = { easy: 0, med: 0, hard: 0 };
+      let questAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._calmUtterance = null;
+
+      // ================= AUDIO & SPEECH =================
+      function playWarmTone(freqs, dur) {
+        if (!stats.soundOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            const t = audioCtx.currentTime + i * 0.1;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.11, t + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.35));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.35) + 0.02);
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._calmUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.88;
+            u.pitch = 1.04;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_calm_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_calm_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.exploredEmotions)) stats.exploredEmotions = [];
+              if (!Array.isArray(stats.gratitudeNotes)) stats.gratitudeNotes = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.breaths >= 1) stats.badges.first_breath = true;
+        if (stats.breaths >= 5) stats.badges.zen_snorlax = true;
+        if (stats.exploredEmotions.length >= 4) stats.badges.feelings_exp = true;
+        if (stats.kindActs >= 5) stats.badges.good_friend = true;
+        if (stats.gratitudeNotes.length >= 3) stats.badges.grat_keeper = true;
+        if (stats.stars >= 100) stats.badges.kind_champ = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("breathsVal").textContent = stats.breaths;
+        document.getElementById("kindVal").textContent = stats.kindActs;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function getPartnerObj() {
+        return PARTNERS.find(function (p) { return p.id === stats.partnerId; }) || PARTNERS[0];
+      }
+
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playWarmTone([523.25, 659.25], 0.25);
+            saveStats();
+            renderPartners();
+            if (activeTab === "emotion") renderEmotionDetail();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= TAB 1: BREATHING BUBBLE =================
+      function updateSessionDots() {
+        [1, 2, 3].forEach(function (n) {
+          document.getElementById("sDot" + n).classList.toggle("done", sessionCycles >= n);
+        });
+      }
+
+      function setRingProgress(frac) {
+        const circ = 666;
+        document.getElementById("breathRing").setAttribute("stroke-dashoffset", String(Math.round(circ * (1 - frac))));
+      }
+
+      function applyBreathVisual(stepObj, secLeft) {
+        const orb = document.getElementById("bubbleOrb");
+        orb.style.transform = "scale(" + stepObj.scale + ")";
+        orb.style.background = stepObj.color;
+        document.getElementById("bubblePhase").textContent = stepObj.label;
+        document.getElementById("bubbleCount").textContent = String(secLeft);
+        const progress = (stepObj.sec - secLeft + 1) / stepObj.sec;
+        setRingProgress(progress);
+      }
+
+      function stopBreathTimer() {
+        if (breathTimer) {
+          clearInterval(breathTimer);
+          breathTimer = null;
+        }
+        breathRunning = false;
+        document.getElementById("breathStartBtn").classList.remove("hidden");
+        document.getElementById("breathPauseBtn").classList.add("hidden");
+      }
+
+      function resetBreathing() {
+        stopBreathTimer();
+        breathStepIdx = 0;
+        sessionCycles = 0;
+        const pat = BREATH_PATTERNS[activePattern];
+        breathSecLeft = pat.steps[0].sec;
+        const orb = document.getElementById("bubbleOrb");
+        orb.style.transform = "scale(1)";
+        orb.style.background = "radial-gradient(circle at 35% 30%, #bae6fd 0%, #38bdf8 55%, #6366f1 100%)";
+        document.getElementById("bubblePhase").textContent = "Ready";
+        document.getElementById("bubbleCount").textContent = "🫧";
+        document.getElementById("breathFeedback").classList.add("hidden");
+        setRingProgress(0);
+        updateSessionDots();
+      }
+
+      function startBreathing() {
+        if (breathRunning) return;
+        breathRunning = true;
+        document.getElementById("breathStartBtn").classList.add("hidden");
+        document.getElementById("breathPauseBtn").classList.remove("hidden");
+        document.getElementById("breathFeedback").classList.add("hidden");
+
+        const pat = BREATH_PATTERNS[activePattern];
+        const curStep = pat.steps[breathStepIdx];
+        applyBreathVisual(curStep, breathSecLeft);
+        playWarmTone(curStep.tone, 0.35);
+        if (stats.voiceGuide) speakText(curStep.label.replace("...", ""));
+
+        breathTimer = setInterval(function () {
+          breathSecLeft -= 1;
+          const p = BREATH_PATTERNS[activePattern];
+          if (breathSecLeft <= 0) {
+            breathStepIdx += 1;
+            if (breathStepIdx >= p.steps.length) {
+              breathStepIdx = 0;
+              sessionCycles += 1;
+              stats.breaths += 1;
+              stats.stars += 5;
+              updateSessionDots();
+
+              if (sessionCycles >= 3) {
+                stats.stars += 15;
+                saveStats();
+                renderStatsAndBadges();
+                stopBreathTimer();
+                const fb = document.getElementById("breathFeedback");
+                fb.textContent = "🌟 Wonderful! You completed 3 calm breathing cycles! +15 ⭐ Bonus!";
+                fb.classList.remove("hidden");
+                document.getElementById("bubblePhase").textContent = "Peaceful!";
+                document.getElementById("bubbleCount").textContent = "✨";
+                document.getElementById("partnerImg").classList.add("bounce");
+                playWarmTone([523.25, 659.25, 783.99, 1046.5], 0.4);
+                if (stats.voiceGuide) speakText("Wonderful job! You completed three calm breaths!");
+                return;
+              }
+              saveStats();
+              renderStatsAndBadges();
+            }
+            const nextStep = p.steps[breathStepIdx];
+            breathSecLeft = nextStep.sec;
+            applyBreathVisual(nextStep, breathSecLeft);
+            playWarmTone(nextStep.tone, 0.35);
+            if (stats.voiceGuide) speakText(nextStep.label.replace("...", ""));
+          } else {
+            applyBreathVisual(p.steps[breathStepIdx], breathSecLeft);
+          }
+        }, 1000);
+      }
+
+      // ================= TAB 2: EMOTION EXPLORER =================
+      function renderMoodGrid() {
+        const grid = document.getElementById("moodGrid");
+        grid.innerHTML = "";
+        EMOTIONS.forEach(function (em) {
+          const explored = stats.exploredEmotions.indexOf(em.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mood-btn" + (em.id === activeEmotionId ? " active" : "") + (explored ? " explored" : "");
+          btn.innerHTML = '<span class="mood-emoji">' + em.emoji + '</span><span>' + em.name + '</span>';
+          btn.addEventListener("click", function () {
+            activeEmotionId = em.id;
+            if (stats.exploredEmotions.indexOf(em.id) === -1) {
+              stats.exploredEmotions.push(em.id);
+              stats.stars += 5;
+              saveStats();
+              renderStatsAndBadges();
+            }
+            playWarmTone([523.25, 659.25], 0.22);
+            renderMoodGrid();
+            renderEmotionDetail();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderEmotionDetail() {
+        const em = EMOTIONS.find(function (e) { return e.id === activeEmotionId; }) || EMOTIONS[0];
+        const partner = getPartnerObj();
+        document.getElementById("edTitle").textContent = em.emoji + " " + em.name;
+        document.getElementById("edCheer").textContent = partner.name + " " + em.cheer;
+        document.getElementById("edBody").textContent = em.body[stats.level];
+        document.getElementById("edTip").textContent = em.tip;
+        document.getElementById("edBreathBtn").classList.toggle("hidden", !em.tricky);
+      }
+
+      // ================= TAB 3: KINDNESS QUEST =================
+      function loadKindnessScenario() {
+        questAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("questFeedback").classList.add("hidden");
+        document.getElementById("questNextBtn").classList.add("hidden");
+
+        const pool = KINDNESS_SCENARIOS[stats.level];
+        const sc = pool[questIdx[stats.level] % pool.length];
+
+        document.getElementById("questEmoji").textContent = sc.emoji;
+        document.getElementById("questPrompt").textContent = sc.prompt;
+
+        const correctText = sc.opts[sc.ans];
+        const shuffled = sc.opts.slice().sort(function () { return Math.random() - 0.5; });
+        const letters = ["A", "B", "C"];
+        const wrap = document.getElementById("questOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quest-opt";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="q-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (questAnswered) return;
+            questAnswered = true;
+            wrap.querySelectorAll(".quest-opt").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("questFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.kindActs += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "💛 Kind Choice! +10 ⭐ — " + sc.exp;
+              playWarmTone([523.25, 659.25, 783.99, 1046.5], 0.3);
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box gentle";
+              fb.textContent = "🌱 Good try! Look at the green choice above: " + sc.exp;
+              playWarmTone([392, 349.23], 0.25);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("questNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB 4: GRATITUDE JAR =================
+      function renderGratitudeJar() {
+        const layer = document.getElementById("jarStarsLayer");
+        layer.innerHTML = "";
+        const notes = stats.gratitudeNotes;
+        document.getElementById("jarCountVal").textContent = notes.length;
+
+        // Place up to 18 glowing star orbs neatly inside the Mason Jar
+        const maxVisual = Math.min(notes.length, 18);
+        for (let i = 0; i < maxVisual; i++) {
+          const row = Math.floor(i / 4);
+          const col = i % 4;
+          const cx = 64 + col * 30 + (row % 2 === 1 ? 8 : 0);
+          const cy = 224 - row * 30;
+          const color = STAR_COLORS[i % STAR_COLORS.length];
+
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", String(cx));
+          c.setAttribute("cy", String(cy));
+          c.setAttribute("r", "12");
+          c.setAttribute("fill", color);
+          c.setAttribute("stroke", "#ffffff");
+          c.setAttribute("stroke-width", "2");
+          g.appendChild(c);
+
+          const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          txt.setAttribute("x", String(cx));
+          txt.setAttribute("y", String(cy + 4));
+          txt.setAttribute("font-size", "11");
+          txt.setAttribute("text-anchor", "middle");
+          txt.textContent = "⭐";
+          g.appendChild(txt);
+          layer.appendChild(g);
+        }
+
+        const list = document.getElementById("savedNotesList");
+        list.innerHTML = "";
+        if (notes.length === 0) {
+          list.innerHTML = '<span style="color:var(--text-muted); font-size:0.86rem; font-weight:700;">Tap a starter chip or write your own note to drop your first glowing star!</span>';
+        } else {
+          notes.slice().reverse().forEach(function (txt, idx) {
+            const sp = document.createElement("span");
+            sp.className = "note-pill";
+            sp.style.background = STAR_COLORS[idx % STAR_COLORS.length];
+            sp.textContent = "⭐ " + txt;
+            list.appendChild(sp);
+          });
+        }
+      }
+
+      function addGratitudeNote(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        stats.gratitudeNotes.push(clean);
+        stats.stars += 5;
+        saveStats();
+        renderStatsAndBadges();
+        renderGratitudeJar();
+        playWarmTone([523.25, 659.25, 783.99, 1046.5], 0.28);
+        document.getElementById("jarInput").value = "";
+      }
+
+      // ================= TAB & LEVEL SWITCHING =================
+      function switchTab(tab) {
+        stopBreathTimer();
+        document.getElementById("partnerImg").classList.remove("bounce");
+        activeTab = tab;
+
+        document.getElementById("panel-breath").classList.toggle("hidden", tab !== "breath");
+        document.getElementById("panel-emotion").classList.toggle("hidden", tab !== "emotion");
+        document.getElementById("panel-kindness").classList.toggle("hidden", tab !== "kindness");
+        document.getElementById("panel-jar").classList.toggle("hidden", tab !== "jar");
+
+        document.getElementById("tab-breath").className = "mode-tab" + (tab === "breath" ? " active-breath" : "");
+        document.getElementById("tab-emotion").className = "mode-tab" + (tab === "emotion" ? " active-emotion" : "");
+        document.getElementById("tab-kindness").className = "mode-tab" + (tab === "kindness" ? " active-kindness" : "");
+        document.getElementById("tab-jar").className = "mode-tab" + (tab === "jar" ? " active-jar" : "");
+
+        if (tab === "breath") {
+          document.getElementById("bannerKicker").textContent = "🫧 Breathing Bubble";
+          document.getElementById("bannerPrompt").textContent = "Pick a breathing pattern and follow the glowing bubble for 3 calm cycles!";
+        } else if (tab === "emotion") {
+          document.getElementById("bannerKicker").textContent = "🎭 Emotion Explorer";
+          document.getElementById("bannerPrompt").textContent = "Every feeling is okay! Tap how you feel right now to get a calm tip from your partner.";
+          renderMoodGrid();
+          renderEmotionDetail();
+        } else if (tab === "kindness") {
+          document.getElementById("bannerKicker").textContent = "💛 Kindness Quest";
+          document.getElementById("bannerPrompt").textContent = "What would a good friend do? Solve kindness stories to earn +10 ⭐ Stars!";
+          loadKindnessScenario();
+        } else {
+          document.getElementById("bannerKicker").textContent = "🌈 Gratitude Jar";
+          document.getElementById("bannerPrompt").textContent = "Fill your glowing jar with things you are thankful for, and read a Happy Star anytime!";
+          renderGratitudeJar();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "emotion") renderEmotionDetail();
+        if (activeTab === "kindness") loadKindnessScenario();
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+
+        document.getElementById("soundBtn").textContent = stats.soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        document.getElementById("voiceGuideBtn").textContent = stats.voiceGuide ? "🗣️ Voice Guide: On" : "🔇 Voice Guide: Off";
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            document.body.classList.add("night");
+            document.getElementById("nightBtn").textContent = "☀️ Day";
+          }
+        } catch (e) {}
+
+        // Header controls
+        document.getElementById("soundBtn").addEventListener("click", function () {
+          stats.soundOn = !stats.soundOn;
+          this.textContent = stats.soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+          saveStats();
+        });
+
+        document.getElementById("nightBtn").addEventListener("click", function () {
+          const isNight = !document.body.classList.contains("night");
+          document.body.classList.toggle("night", isNight);
+          this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+          try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+        });
+
+        // Tabs & Levels
+        document.getElementById("tab-breath").addEventListener("click", function () { switchTab("breath"); });
+        document.getElementById("tab-emotion").addEventListener("click", function () { switchTab("emotion"); });
+        document.getElementById("tab-kindness").addEventListener("click", function () { switchTab("kindness"); });
+        document.getElementById("tab-jar").addEventListener("click", function () { switchTab("jar"); });
+
+        ["easy", "med", "hard"].forEach(function (lvl) {
+          document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+        });
+
+        // Tab 1 Breathing listeners
+        ["belly", "box", "star"].forEach(function (key) {
+          document.getElementById("pat-" + key).addEventListener("click", function () {
+            activePattern = key;
+            ["belly", "box", "star"].forEach(function (k) {
+              document.getElementById("pat-" + k).classList.toggle("active", k === key);
+            });
+            resetBreathing();
+          });
+        });
+
+        document.getElementById("breathStartBtn").addEventListener("click", startBreathing);
+        document.getElementById("breathPauseBtn").addEventListener("click", stopBreathTimer);
+        document.getElementById("breathResetBtn").addEventListener("click", resetBreathing);
+        document.getElementById("voiceGuideBtn").addEventListener("click", function () {
+          stats.voiceGuide = !stats.voiceGuide;
+          this.textContent = stats.voiceGuide ? "🗣️ Voice Guide: On" : "🔇 Voice Guide: Off";
+          saveStats();
+        });
+
+        // Tab 2 Emotion listeners
+        document.getElementById("edReadBtn").addEventListener("click", function () {
+          const em = EMOTIONS.find(function (e) { return e.id === activeEmotionId; });
+          const partner = getPartnerObj();
+          if (em) {
+            speakText(em.name + ". " + partner.name + " " + em.cheer + " " + em.body[stats.level] + " Calm tip: " + em.tip);
+          }
+        });
+        document.getElementById("edBreathBtn").addEventListener("click", function () {
+          switchTab("breath");
+          resetBreathing();
+        });
+
+        // Tab 3 Kindness listeners
+        document.getElementById("questReadBtn").addEventListener("click", function () {
+          const pool = KINDNESS_SCENARIOS[stats.level];
+          const sc = pool[questIdx[stats.level] % pool.length];
+          if (sc) speakText(questAnswered ? sc.exp : sc.prompt);
+        });
+        document.getElementById("questNextBtn").addEventListener("click", function () {
+          questIdx[stats.level] += 1;
+          loadKindnessScenario();
+        });
+
+        // Tab 4 Gratitude Jar listeners
+        const starterWrap = document.getElementById("starterChips");
+        GRATITUDE_STARTERS.forEach(function (txt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "starter-chip";
+          btn.textContent = "+ " + txt;
+          btn.addEventListener("click", function () {
+            addGratitudeNote(txt);
+          });
+          starterWrap.appendChild(btn);
+        });
+
+        document.getElementById("dropStarBtn").addEventListener("click", function () {
+          addGratitudeNote(document.getElementById("jarInput").value);
+        });
+        document.getElementById("jarInput").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            addGratitudeNote(this.value);
+          }
+        });
+
+        document.getElementById("readRandomStarBtn").addEventListener("click", function () {
+          const out = document.getElementById("jarRandomOut");
+          if (stats.gratitudeNotes.length === 0) {
+            out.textContent = "Drop your first star into the jar first!";
+            out.classList.remove("hidden");
+            return;
+          }
+          const pick = stats.gratitudeNotes[Math.floor(Math.random() * stats.gratitudeNotes.length)];
+          out.textContent = "✨ Happy Star: \"" + pick + "\"";
+          out.classList.remove("hidden");
+          playWarmTone([523.25, 659.25, 783.99, 1046.5], 0.35);
+          speakText("Here is a happy star from your gratitude jar: " + pick);
+        });
+
+        // Initial Render
+        renderPartners();
+        renderStatsAndBadges();
+        setLevel(stats.level);
+        resetBreathing();
+      });
+    })();
+  </script>
+</body>
+</html>
