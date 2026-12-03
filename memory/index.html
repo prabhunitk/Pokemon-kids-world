@@ -1,1 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#ec4899" />
+  <title>Jigglypuff's Memory &amp; Pattern Beats — Pokémon Kids World</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #fbcfe8 0%, #e9d5ff 46%, #bae6fd 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #ec4899;
+      --accent-dark: #be185d;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --surface-soft: #f8fafc;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #312e81 0%, #1e1b4b 45%, #0f172a 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f472b6;
+      --accent-dark: #db2777;
+      --purple: #a78bfa;
+      --purple-dark: #7c3aed;
+      --gold: #fbbf24;
+      --gold-soft: #451a03;
+      --surface-soft: #0f172a;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 44px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Night Mode Starfield */
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background-image:
+        radial-gradient(2px 2px at 14% 18%, #fef08a, transparent),
+        radial-gradient(2px 2px at 32% 10%, #ffffff, transparent),
+        radial-gradient(3px 3px at 64% 20%, #f9a8d4, transparent),
+        radial-gradient(2px 2px at 84% 16%, #ffffff, transparent),
+        radial-gradient(2px 2px at 20% 60%, #e0e7ff, transparent),
+        radial-gradient(3px 3px at 78% 66%, #fef08a, transparent),
+        radial-gradient(2px 2px at 92% 44%, #ffffff, transparent),
+        radial-gradient(2px 2px at 46% 84%, #bae6fd, transparent);
+    }
+
+    body.night .stars-layer {
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Stats & Badges Strip */
+    .stats-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-chip {
+      background: rgba(236, 72, 153, 0.12);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .badge-pill {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      opacity: 0.62;
+      transition: all 0.25s ease;
+    }
+
+    .badge-pill.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: #92400e;
+      opacity: 1;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+    }
+
+    body.night .badge-pill.unlocked {
+      color: #fde68a;
+    }
+
+    /* Mode Switcher Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 20px;
+      padding: 14px 16px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-beats {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #ffffff;
+      border-color: #9d174d;
+      box-shadow: 0 5px 0 #9d174d;
+    }
+
+    .mode-tab.active-memory {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #ffffff;
+      border-color: #4338ca;
+      box-shadow: 0 5px 0 #4338ca;
+    }
+
+    /* Main Stage Card */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple-dark);
+      box-shadow: 0 3px 0 var(--purple-dark);
+    }
+
+    .submode-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .submode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+
+    /* Status Banner */
+    .status-banner {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 1.12rem;
+      font-weight: 900;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .status-banner.listen {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #713f12;
+    }
+
+    .status-banner.turn {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1e3a8a;
+    }
+
+    .status-banner.win {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .status-banner.oops {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    /* ================= PATTERN BEATS 2x2 PADS ================= */
+    .beats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .beat-pad {
+      position: relative;
+      border: 4px solid rgba(255, 255, 255, 0.75);
+      border-radius: 26px;
+      padding: 18px 12px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+      transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.14s ease;
+      user-select: none;
+    }
+
+    .beat-pad:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .beat-pad:disabled {
+      cursor: default;
+    }
+
+    .pad-0 {
+      background: linear-gradient(135deg, #f9a8d4 0%, #ec4899 55%, #db2777 100%);
+      box-shadow: 0 8px 0 #9d174d;
+    }
+
+    .pad-1 {
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+      color: #422006;
+      text-shadow: none;
+      box-shadow: 0 8px 0 #a16207;
+    }
+
+    .pad-2 {
+      background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #0284c7 100%);
+      box-shadow: 0 8px 0 #0369a1;
+    }
+
+    .pad-3 {
+      background: linear-gradient(135deg, #86efac 0%, #22c55e 55%, #16a34a 100%);
+      box-shadow: 0 8px 0 #15803d;
+    }
+
+    .beat-pad.lit {
+      transform: scale(1.06);
+      filter: brightness(1.26);
+      box-shadow: 0 0 28px rgba(254, 240, 138, 0.95), 0 0 12px #ffffff;
+      border-color: #ffffff;
+    }
+
+    .pad-key {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      font-size: 0.76rem;
+      font-weight: 900;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: none;
+    }
+
+    .pad-note {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      opacity: 0.9;
+    }
+
+    .beat-pad img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+      pointer-events: none;
+    }
+
+    .pad-name {
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .beats-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 5px 0 #15803d;
+    }
+
+    .btn-replay {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 5px 0 #1d4ed8;
+    }
+
+    /* ================= MEMORY MATCH 3D CARDS ================= */
+    .memory-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .memory-grid {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .memory-grid.grid-easy {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 520px;
+    }
+
+    .memory-grid.grid-med {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 660px;
+    }
+
+    .memory-grid.grid-hard {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 660px;
+    }
+
+    .mem-card-wrap {
+      perspective: 900px;
+      aspect-ratio: 3 / 3.4;
+      cursor: pointer;
+    }
+
+    .mem-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 20px;
+    }
+
+    .mem-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* Stylish Poké Ball Card Back */
+    .mem-back {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 48%, #1e293b 48%, #1e293b 52%, #f8fafc 52%, #e2e8f0 100%);
+      border: 3px solid #1e293b;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .mem-back-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 5px solid #1e293b;
+      box-shadow: inset 0 0 0 4px #e2e8f0;
+    }
+
+    .mem-front {
+      transform: rotateY(180deg);
+      background: var(--card-bg);
+      border: 3px solid #6366f1;
+      box-shadow: 0 6px 14px rgba(99, 102, 241, 0.2);
+      gap: 4px;
+    }
+
+    .mem-card.matched .mem-front {
+      border-color: #22c55e;
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.16) 0%, var(--card-bg) 100%);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
+    }
+
+    .mem-front img {
+      width: 68%;
+      max-width: 82px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+    }
+
+    .mem-poke-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .mem-math-text {
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      font-weight: 900;
+      color: var(--purple-dark);
+    }
+
+    body.night .mem-math-text {
+      color: #c4b5fd;
+    }
+
+    .mem-math-mini {
+      width: 36px !important;
+      height: 36px !important;
+    }
+
+    /* Victory Banner with Victini */
+    .victory-banner {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 50%, #fbbf24 100%);
+      color: #713f12;
+      border: 3px solid #d97706;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+    }
+
+    .victory-banner img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+      animation: bounceWin 0.6s ease infinite alternate;
+    }
+
+    @keyframes bounceWin {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .victory-text h3 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .victory-text p {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .beat-pad img { width: 74px; height: 74px; }
+      .mode-tab { font-size: 0.95rem; padding: 12px 10px; }
+      .memory-grid { gap: 8px; }
+      .mem-poke-name { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-layer" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🎹</div>
+        <div>
+          <h1>Jigglypuff's Memory &amp; Pattern Beats</h1>
+          <p>Repeat musical Pokémon rhythms &amp; match memory cards!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="voiceBtn" class="pill-btn">🔊 Voice On</button>
+        <button type="button" id="nightBtn" class="pill-btn">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Stats & 6 Collectible Badges -->
+    <section class="stats-card">
+      <div class="stats-row">
+        <div class="stat-group">
+          <span class="stat-chip">⭐ Stars: <span id="starsVal">0</span></span>
+          <span class="stat-chip">🔥 Best Beats: <span id="bestBeatsVal">0</span></span>
+          <span class="stat-chip">🃏 Matches Won: <span id="matchesWonVal">0</span></span>
+        </div>
+      </div>
+      <div id="badgesRow" class="badges-row" aria-label="Collectible Badges"></div>
+    </section>
+
+    <!-- 2 Big Mode Switcher Tabs -->
+    <nav class="mode-tabs" aria-label="Game Modes">
+      <button type="button" id="tabBeats" class="mode-tab active-beats">🎵 Pattern Beats</button>
+      <button type="button" id="tabMemory" class="mode-tab">🃏 Memory Match</button>
+    </nav>
+
+    <!-- ================= MODE 1: PATTERN BEATS ================= -->
+    <section id="beatsSection" class="stage-card">
+      <div class="sub-controls">
+        <div class="pill-group">
+          <button type="button" id="beats-easy" class="lvl-btn active">🌱 Ages 5–6</button>
+          <button type="button" id="beats-med" class="lvl-btn">🌿 Ages 7–8</button>
+          <button type="button" id="beats-hard" class="lvl-btn">🔥 Ages 9–10</button>
+        </div>
+        <span style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">⌨️ Keys 1–4 also play!</span>
+      </div>
+
+      <div id="beatsStatus" class="status-banner">Tap ▶️ Start to listen to the first musical pattern!</div>
+
+      <div class="beats-grid">
+        <button type="button" class="beat-pad pad-0" data-pad="0">
+          <span class="pad-key">1</span>
+          <span class="pad-note">🎵 C5</span>
+          <img class="poke-art" data-id="39" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png" alt="Jigglypuff" />
+          <span class="pad-name">Jigglypuff</span>
+        </button>
+
+        <button type="button" class="beat-pad pad-1" data-pad="1">
+          <span class="pad-key">2</span>
+          <span class="pad-note">⚡ E5</span>
+          <img class="poke-art" data-id="25" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu" />
+          <span class="pad-name">Pikachu</span>
+        </button>
+
+        <button type="button" class="beat-pad pad-2" data-pad="2">
+          <span class="pad-key">3</span>
+          <span class="pad-note">💧 G5</span>
+          <img class="poke-art" data-id="7" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="Squirtle" />
+          <span class="pad-name">Squirtle</span>
+        </button>
+
+        <button type="button" class="beat-pad pad-3" data-pad="3">
+          <span class="pad-key">4</span>
+          <span class="pad-note">🌿 C6</span>
+          <img class="poke-art" data-id="1" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur" />
+          <span class="pad-name">Bulbasaur</span>
+        </button>
+      </div>
+
+      <div class="beats-actions">
+        <button type="button" id="startBeatsBtn" class="big-btn btn-start">▶️ Start / Restart</button>
+        <button type="button" id="replayBeatsBtn" class="big-btn btn-replay" disabled>🔁 Replay Pattern</button>
+      </div>
+    </section>
+
+    <!-- ================= MODE 2: MEMORY MATCH ================= -->
+    <section id="memorySection" class="stage-card hidden">
+      <div class="sub-controls">
+        <div class="pill-group">
+          <button type="button" id="sub-poke" class="submode-btn active">🐾 Pokémon Pairs</button>
+          <button type="button" id="sub-math" class="submode-btn">🧮 Math Match</button>
+        </div>
+        <div class="pill-group">
+          <button type="button" id="mem-easy" class="lvl-btn active">🌱 Ages 5–6</button>
+          <button type="button" id="mem-med" class="lvl-btn">🌿 Ages 7–8</button>
+          <button type="button" id="mem-hard" class="lvl-btn">🔥 Ages 9–10</button>
+        </div>
+      </div>
+
+      <div class="memory-meta">
+        <span>🃏 Pairs: <span id="pairsVal">0 / 3</span></span>
+        <span>👆 Moves: <span id="movesVal">0</span></span>
+        <button type="button" id="newBoardBtn" class="pill-btn">🔄 New Board</button>
+      </div>
+
+      <div id="memoryVictory" class="victory-banner hidden">
+        <img class="poke-art" data-id="494" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/494.png" alt="Victini" />
+        <div class="victory-text">
+          <h3>🎉 Victory! You Matched Every Pair!</h3>
+          <p id="victoryStatsText">Awesome job!</p>
+          <button type="button" id="playAgainMemBtn" class="big-btn btn-start">🔄 Play Again</button>
+        </div>
+      </div>
+
+      <div id="memoryGrid" class="memory-grid grid-easy"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Inline Poké Ball SVG fallback for offline or failed image loads
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function artUrl(id) {
+        return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = artUrl(id);
+      }
+
+      // 6 Collectible Badges
+      const BADGES = [
+        { id: "first_beat",  label: "🎵 First Beat" },
+        { id: "rhythm_star", label: "🎤 Rhythm Star" },
+        { id: "encore",      label: "🎹 Encore Master" },
+        { id: "pair_finder", label: "🃏 Pair Finder" },
+        { id: "mem_champ",   label: "🧠 Memory Champ" },
+        { id: "victini",     label: "✨ Victini Maestro" }
+      ];
+
+      // Pattern Beats Pad Config
+      const PAD_FREQS = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      const BEATS_LEVELS = {
+        easy: { startLen: 1, stepMs: 700, litMs: 420 },
+        med:  { startLen: 2, stepMs: 520, litMs: 320 },
+        hard: { startLen: 3, stepMs: 380, litMs: 240 }
+      };
+
+      // Memory Match Pokémon Pool
+      const MEMORY_POKEMON = [
+        { id: 494, name: "Victini" },
+        { id: 25,  name: "Pikachu" },
+        { id: 39,  name: "Jigglypuff" },
+        { id: 133, name: "Eevee" },
+        { id: 151, name: "Mew" },
+        { id: 1,   name: "Bulbasaur" },
+        { id: 4,   name: "Charmander" },
+        { id: 7,   name: "Squirtle" },
+        { id: 143, name: "Snorlax" },
+        { id: 448, name: "Lucario" },
+        { id: 175, name: "Togepi" },
+        { id: 906, name: "Sprigatito" }
+      ];
+
+      // Persistent State
+      let state = {
+        stars: 0,
+        bestBeats: 0,
+        matchesWon: 0,
+        muted: false,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeMode = "beats"; // "beats" | "memory"
+      let beatsLevel = "easy";
+      let sequence = [];
+      let playerIdx = 0;
+      let beatsAccepting = false;
+      let beatsPlaying = false;
+      let beatsSession = 0;
+      let beatsTimeouts = [];
+
+      let memSubMode = "poke"; // "poke" | "math"
+      let memLevel = "easy";
+      let memCards = [];
+      let flippedIndices = [];
+      let memLocked = false;
+      let memMoves = 0;
+      let memPairsFound = 0;
+      let memTotalPairs = 3;
+      let memTimer = null;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._activeUtterance = null;
+
+      // DOM Refs
+      let voiceBtn, nightBtn, starsVal, bestBeatsVal, matchesWonVal, badgesRow;
+      let tabBeats, tabMemory, beatsSection, memorySection;
+      let beatsEasyBtn, beatsMedBtn, beatsHardBtn, beatsStatus, startBeatsBtn, replayBeatsBtn, beatPads;
+      let subPokeBtn, subMathBtn, memEasyBtn, memMedBtn, memHardBtn;
+      let pairsVal, movesVal, newBoardBtn, memoryVictory, victoryStatsText, playAgainMemBtn, memoryGrid;
+
+      // ================= AUDIO & SPEECH =================
+      function playSynthNote(freq, dur, type) {
+        if (state.muted) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || "triangle";
+          const now = audioCtx.currentTime;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (dur || 0.32));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + (dur || 0.32));
+        } catch (e) {}
+      }
+
+      function playArpeggio(freqs, dur) {
+        if (state.muted) return;
+        freqs.forEach(function (f, i) {
+          setTimeout(function () {
+            playSynthNote(f, dur || 0.24, "triangle");
+          }, i * 95);
+        });
+      }
+
+      // Reliable Chrome/Safari SpeechSynthesis helper (75ms delay after cancel)
+      function speakText(text) {
+        if (state.muted) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.08;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 75);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveState() {
+        try {
+          localStorage.setItem("pkw_memory_state", JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("pkw_memory_state");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign(state, parsed);
+              if (!state.badges || typeof state.badges !== "object") state.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkAndUnlockBadges() {
+        if (state.bestBeats >= 1) state.badges.first_beat = true;
+        if (state.bestBeats >= 5) state.badges.rhythm_star = true;
+        if (state.bestBeats >= 8) state.badges.encore = true;
+        if (state.matchesWon >= 1) state.badges.pair_finder = true;
+        if (state.matchesWon >= 3) state.badges.mem_champ = true;
+
+        const otherCount = ["first_beat", "rhythm_star", "encore", "pair_finder", "mem_champ"]
+          .filter(function (k) { return !!state.badges[k]; }).length;
+        if (otherCount >= 4 || state.stars >= 100) {
+          state.badges.victini = true;
+        }
+      }
+
+      function renderStatsAndBadges() {
+        checkAndUnlockBadges();
+        starsVal.textContent = state.stars;
+        bestBeatsVal.textContent = state.bestBeats;
+        matchesWonVal.textContent = state.matchesWon;
+        voiceBtn.textContent = state.muted ? "🔇 Muted" : "🔊 Voice On";
+
+        badgesRow.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const span = document.createElement("span");
+          span.className = "badge-pill" + (state.badges[b.id] ? " unlocked" : "");
+          span.textContent = b.label;
+          badgesRow.appendChild(span);
+        });
+      }
+
+      // ================= PATTERN BEATS LOGIC =================
+      function clearBeatsTimers() {
+        beatsSession += 1;
+        beatsTimeouts.forEach(function (id) { clearTimeout(id); });
+        beatsTimeouts = [];
+        beatsPlaying = false;
+        beatsAccepting = false;
+        beatPads.forEach(function (p) { p.classList.remove("lit"); });
+      }
+
+      function setBeatsStatus(cls, text) {
+        beatsStatus.className = "status-banner" + (cls ? " " + cls : "");
+        beatsStatus.textContent = text;
+      }
+
+      function flashPad(padIdx, durationMs) {
+        const pad = beatPads[padIdx];
+        if (!pad) return;
+        pad.classList.add("lit");
+        playSynthNote(PAD_FREQS[padIdx], Math.max(0.22, durationMs / 1000), "sine");
+        const t = setTimeout(function () {
+          pad.classList.remove("lit");
+        }, durationMs);
+        beatsTimeouts.push(t);
+      }
+
+      function playSequence() {
+        clearBeatsTimers();
+        if (sequence.length === 0) return;
+
+        const mySession = beatsSession;
+        const cfg = BEATS_LEVELS[beatsLevel];
+        beatsPlaying = true;
+        beatsAccepting = false;
+        replayBeatsBtn.disabled = true;
+        setBeatsStatus("listen", "👀 Watch & Listen... (" + sequence.length + " beat" + (sequence.length > 1 ? "s" : "") + ")");
+
+        sequence.forEach(function (padIdx, stepIdx) {
+          const t = setTimeout(function () {
+            if (mySession !== beatsSession) return;
+            flashPad(padIdx, cfg.litMs);
+          }, 420 + stepIdx * cfg.stepMs);
+          beatsTimeouts.push(t);
+        });
+
+        const endT = setTimeout(function () {
+          if (mySession !== beatsSession) return;
+          beatsPlaying = false;
+          beatsAccepting = true;
+          playerIdx = 0;
+          replayBeatsBtn.disabled = false;
+          setBeatsStatus("turn", "👉 Your turn! (0 / " + sequence.length + ")");
+        }, 420 + sequence.length * cfg.stepMs + 140);
+        beatsTimeouts.push(endT);
+      }
+
+      function startBeatsGame() {
+        clearBeatsTimers();
+        const cfg = BEATS_LEVELS[beatsLevel];
+        sequence = [];
+        for (let i = 0; i < cfg.startLen; i++) {
+          sequence.push(Math.floor(Math.random() * 4));
+        }
+        playSequence();
+      }
+
+      function handlePadPress(padIdx) {
+        if (!beatsAccepting || beatsPlaying) return;
+        const cfg = BEATS_LEVELS[beatsLevel];
+        flashPad(padIdx, Math.min(260, cfg.litMs));
+
+        if (padIdx === sequence[playerIdx]) {
+          playerIdx += 1;
+          if (playerIdx < sequence.length) {
+            setBeatsStatus("turn", "👉 Your turn! (" + playerIdx + " / " + sequence.length + ")");
+          } else {
+            // Round Complete!
+            beatsAccepting = false;
+            replayBeatsBtn.disabled = true;
+            const completedLen = sequence.length;
+            state.stars += 5;
+            if (completedLen > state.bestBeats) {
+              state.bestBeats = completedLen;
+            }
+            saveState();
+            renderStatsAndBadges();
+
+            setBeatsStatus("win", "🎉 Awesome! You nailed " + completedLen + " beat" + (completedLen > 1 ? "s" : "") + "! +5 ⭐");
+            playArpeggio([523.25, 659.25, 783.99, 1046.5], 0.22);
+
+            const mySession = beatsSession;
+            const nextT = setTimeout(function () {
+              if (mySession !== beatsSession) return;
+              sequence.push(Math.floor(Math.random() * 4));
+              playSequence();
+            }, 1150);
+            beatsTimeouts.push(nextT);
+          }
+        } else {
+          // Gentle oops
+          beatsAccepting = false;
+          playSynthNote(210, 0.3, "sawtooth");
+          setBeatsStatus("oops", "🎵 Oops! Tap 🔁 Replay Pattern to try again, or ▶️ Start a new beat!");
+          replayBeatsBtn.disabled = false;
+        }
+      }
+
+      function setBeatsLevel(lvl) {
+        beatsLevel = lvl;
+        beatsEasyBtn.classList.toggle("active", lvl === "easy");
+        beatsMedBtn.classList.toggle("active", lvl === "med");
+        beatsHardBtn.classList.toggle("active", lvl === "hard");
+        clearBeatsTimers();
+        sequence = [];
+        replayBeatsBtn.disabled = true;
+        setBeatsStatus("", "Tap ▶️ Start to listen to the first musical pattern!");
+      }
+
+      // ================= MEMORY MATCH LOGIC =================
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function generateMathPairs(count, lvl) {
+        const pairs = [];
+        const usedAnswers = new Set();
+        let guard = 0;
+        while (pairs.length < count && guard < 200) {
+          guard++;
+          let eq = "";
+          let ans = 0;
+          if (lvl === "easy") {
+            const a = Math.floor(Math.random() * 6) + 1;
+            const b = Math.floor(Math.random() * 5) + 1;
+            eq = a + " + " + b;
+            ans = a + b;
+          } else if (lvl === "med") {
+            if (Math.random() < 0.55) {
+              const a = Math.floor(Math.random() * 12) + 4;
+              const b = Math.floor(Math.random() * 9) + 2;
+              eq = a + " + " + b;
+              ans = a + b;
+            } else {
+              const a = Math.floor(Math.random() * 12) + 8;
+              const b = Math.floor(Math.random() * 7) + 1;
+              eq = a + " − " + b;
+              ans = a - b;
+            }
+          } else {
+            const a = Math.floor(Math.random() * 8) + 2;
+            const b = Math.floor(Math.random() * 8) + 2;
+            eq = a + " × " + b;
+            ans = a * b;
+          }
+          if (!usedAnswers.has(ans)) {
+            usedAnswers.add(ans);
+            const poke = MEMORY_POKEMON[pairs.length % MEMORY_POKEMON.length];
+            pairs.push({ eq: eq, ans: String(ans), poke: poke });
+          }
+        }
+        return pairs;
+      }
+
+      function buildMemoryBoard() {
+        if (memTimer) {
+          clearTimeout(memTimer);
+          memTimer = null;
+        }
+        memLocked = false;
+        flippedIndices = [];
+        memMoves = 0;
+        memPairsFound = 0;
+        memTotalPairs = memLevel === "easy" ? 3 : memLevel === "med" ? 6 : 8;
+
+        memoryVictory.classList.add("hidden");
+        memoryGrid.className = "memory-grid grid-" + memLevel;
+
+        const deck = [];
+        if (memSubMode === "poke") {
+          const picked = shuffleArray(MEMORY_POKEMON).slice(0, memTotalPairs);
+          picked.forEach(function (p, idx) {
+            deck.push({ pairId: idx, kind: "poke", poke: p, matched: false });
+            deck.push({ pairId: idx, kind: "poke", poke: p, matched: false });
+          });
+        } else {
+          const mathPairs = generateMathPairs(memTotalPairs, memLevel);
+          mathPairs.forEach(function (mp, idx) {
+            deck.push({ pairId: idx, kind: "math", text: mp.eq, poke: mp.poke, matched: false });
+            deck.push({ pairId: idx, kind: "math", text: mp.ans, poke: mp.poke, matched: false });
+          });
+        }
+
+        memCards = shuffleArray(deck);
+        updateMemoryMeta();
+        renderMemoryGrid();
+      }
+
+      function updateMemoryMeta() {
+        pairsVal.textContent = memPairsFound + " / " + memTotalPairs;
+        movesVal.textContent = memMoves;
+      }
+
+      function renderMemoryGrid() {
+        memoryGrid.innerHTML = "";
+        memCards.forEach(function (card, idx) {
+          const wrap = document.createElement("div");
+          wrap.className = "mem-card-wrap";
+
+          const inner = document.createElement("div");
+          inner.className = "mem-card" + (card.matched ? " flipped matched" : "");
+          inner.dataset.idx = String(idx);
+
+          // Card Back
+          const back = document.createElement("div");
+          back.className = "mem-face mem-back";
+          const dot = document.createElement("div");
+          dot.className = "mem-back-dot";
+          back.appendChild(dot);
+
+          // Card Front
+          const front = document.createElement("div");
+          front.className = "mem-face mem-front";
+
+          if (card.kind === "poke") {
+            const img = document.createElement("img");
+            img.alt = card.poke.name;
+            setPokeImg(img, card.poke.id);
+            front.appendChild(img);
+            const nm = document.createElement("span");
+            nm.className = "mem-poke-name";
+            nm.textContent = card.poke.name;
+            front.appendChild(nm);
+          } else {
+            const img = document.createElement("img");
+            img.className = "mem-math-mini";
+            img.alt = card.poke.name;
+            setPokeImg(img, card.poke.id);
+            front.appendChild(img);
+            const txt = document.createElement("span");
+            txt.className = "mem-math-text";
+            txt.textContent = card.text;
+            front.appendChild(txt);
+          }
+
+          inner.appendChild(back);
+          inner.appendChild(front);
+          wrap.appendChild(inner);
+
+          wrap.addEventListener("click", function () {
+            handleCardFlip(idx, inner);
+          });
+          memoryGrid.appendChild(wrap);
+        });
+      }
+
+      function handleCardFlip(idx, cardEl) {
+        if (memLocked) return;
+        const card = memCards[idx];
+        if (!card || card.matched || flippedIndices.indexOf(idx) !== -1) return;
+
+        cardEl.classList.add("flipped");
+        flippedIndices.push(idx);
+        playSynthNote(587.33, 0.12, "triangle");
+
+        if (flippedIndices.length === 2) {
+          memMoves += 1;
+          updateMemoryMeta();
+          memLocked = true;
+
+          const idxA = flippedIndices[0];
+          const idxB = flippedIndices[1];
+          const cardA = memCards[idxA];
+          const cardB = memCards[idxB];
+
+          if (cardA.pairId === cardB.pairId) {
+            cardA.matched = true;
+            cardB.matched = true;
+            memPairsFound += 1;
+            updateMemoryMeta();
+
+            const elA = memoryGrid.querySelector('.mem-card[data-idx="' + idxA + '"]');
+            const elB = memoryGrid.querySelector('.mem-card[data-idx="' + idxB + '"]');
+            if (elA) elA.classList.add("matched");
+            if (elB) elB.classList.add("matched");
+
+            flippedIndices = [];
+            memLocked = false;
+            playArpeggio([659.25, 880], 0.18);
+
+            if (memPairsFound === memTotalPairs) {
+              state.stars += 15;
+              state.matchesWon += 1;
+              saveState();
+              renderStatsAndBadges();
+
+              victoryStatsText.textContent = "You found all " + memTotalPairs + " pairs in " + memMoves + " moves! +15 ⭐";
+              memoryVictory.classList.remove("hidden");
+              playArpeggio([523.25, 659.25, 783.99, 1046.5], 0.28);
+              speakText("Victory! You matched all " + memTotalPairs + " pairs in " + memMoves + " moves!");
+            }
+          } else {
+            memTimer = setTimeout(function () {
+              const elA = memoryGrid.querySelector('.mem-card[data-idx="' + idxA + '"]');
+              const elB = memoryGrid.querySelector('.mem-card[data-idx="' + idxB + '"]');
+              if (elA) elA.classList.remove("flipped");
+              if (elB) elB.classList.remove("flipped");
+              flippedIndices = [];
+              memLocked = false;
+              memTimer = null;
+            }, 820);
+          }
+        }
+      }
+
+      // ================= MODE & THEME SWITCHING =================
+      function switchMode(mode) {
+        activeMode = mode;
+        clearBeatsTimers();
+        if (memTimer) {
+          clearTimeout(memTimer);
+          memTimer = null;
+        }
+
+        const isBeats = mode === "beats";
+        beatsSection.classList.toggle("hidden", !isBeats);
+        memorySection.classList.toggle("hidden", isBeats);
+
+        tabBeats.classList.toggle("active-beats", isBeats);
+        tabMemory.classList.toggle("active-memory", !isBeats);
+
+        if (!isBeats && memCards.length === 0) {
+          buildMemoryBoard();
+        }
+      }
+
+      function applyNight(isNight) {
+        document.body.classList.toggle("night", isNight);
+        nightBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        voiceBtn = document.getElementById("voiceBtn");
+        nightBtn = document.getElementById("nightBtn");
+        starsVal = document.getElementById("starsVal");
+        bestBeatsVal = document.getElementById("bestBeatsVal");
+        matchesWonVal = document.getElementById("matchesWonVal");
+        badgesRow = document.getElementById("badgesRow");
+        tabBeats = document.getElementById("tabBeats");
+        tabMemory = document.getElementById("tabMemory");
+        beatsSection = document.getElementById("beatsSection");
+        memorySection = document.getElementById("memorySection");
+        beatsEasyBtn = document.getElementById("beats-easy");
+        beatsMedBtn = document.getElementById("beats-med");
+        beatsHardBtn = document.getElementById("beats-hard");
+        beatsStatus = document.getElementById("beatsStatus");
+        startBeatsBtn = document.getElementById("startBeatsBtn");
+        replayBeatsBtn = document.getElementById("replayBeatsBtn");
+        beatPads = Array.from(document.querySelectorAll(".beat-pad"));
+        subPokeBtn = document.getElementById("sub-poke");
+        subMathBtn = document.getElementById("sub-math");
+        memEasyBtn = document.getElementById("mem-easy");
+        memMedBtn = document.getElementById("mem-med");
+        memHardBtn = document.getElementById("mem-hard");
+        pairsVal = document.getElementById("pairsVal");
+        movesVal = document.getElementById("movesVal");
+        newBoardBtn = document.getElementById("newBoardBtn");
+        memoryVictory = document.getElementById("memoryVictory");
+        victoryStatsText = document.getElementById("victoryStatsText");
+        playAgainMemBtn = document.getElementById("playAgainMemBtn");
+        memoryGrid = document.getElementById("memoryGrid");
+
+        // Attach offline Poké Ball SVG fallback to static artwork images
+        document.querySelectorAll(".poke-art").forEach(function (img) {
+          img.addEventListener("error", function () {
+            if (img.src !== POKEBALL_SVG) img.src = POKEBALL_SVG;
+          });
+          if (img.complete && img.naturalWidth === 0) img.src = POKEBALL_SVG;
+        });
+
+        loadState();
+        renderStatsAndBadges();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") applyNight(true);
+        } catch (e) {}
+
+        // Header controls
+        voiceBtn.addEventListener("click", function () {
+          state.muted = !state.muted;
+          if (state.muted && "speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          saveState();
+          renderStatsAndBadges();
+        });
+
+        nightBtn.addEventListener("click", function () {
+          const next = !document.body.classList.contains("night");
+          applyNight(next);
+          try { localStorage.setItem("pkw_night", next ? "1" : "0"); } catch (e) {}
+        });
+
+        // Mode tabs
+        tabBeats.addEventListener("click", function () { switchMode("beats"); });
+        tabMemory.addEventListener("click", function () { switchMode("memory"); });
+
+        // Pattern Beats listeners
+        beatsEasyBtn.addEventListener("click", function () { setBeatsLevel("easy"); });
+        beatsMedBtn.addEventListener("click", function () { setBeatsLevel("med"); });
+        beatsHardBtn.addEventListener("click", function () { setBeatsLevel("hard"); });
+        startBeatsBtn.addEventListener("click", startBeatsGame);
+        replayBeatsBtn.addEventListener("click", playSequence);
+
+        beatPads.forEach(function (pad) {
+          const idx = parseInt(pad.getAttribute("data-pad"), 10);
+          pad.addEventListener("click", function () {
+            handlePadPress(idx);
+          });
+        });
+
+        // Keyboard 1-4 support for Pattern Beats
+        document.addEventListener("keydown", function (e) {
+          if (activeMode !== "beats" || !beatsAccepting) return;
+          if (e.key >= "1" && e.key <= "4") {
+            handlePadPress(parseInt(e.key, 10) - 1);
+          }
+        });
+
+        // Memory Match listeners
+        subPokeBtn.addEventListener("click", function () {
+          memSubMode = "poke";
+          subPokeBtn.classList.add("active");
+          subMathBtn.classList.remove("active");
+          buildMemoryBoard();
+        });
+
+        subMathBtn.addEventListener("click", function () {
+          memSubMode = "math";
+          subMathBtn.classList.add("active");
+          subPokeBtn.classList.remove("active");
+          buildMemoryBoard();
+        });
+
+        memEasyBtn.addEventListener("click", function () {
+          memLevel = "easy";
+          memEasyBtn.classList.add("active");
+          memMedBtn.classList.remove("active");
+          memHardBtn.classList.remove("active");
+          buildMemoryBoard();
+        });
+
+        memMedBtn.addEventListener("click", function () {
+          memLevel = "med";
+          memEasyBtn.classList.remove("active");
+          memMedBtn.classList.add("active");
+          memHardBtn.classList.remove("active");
+          buildMemoryBoard();
+        });
+
+        memHardBtn.addEventListener("click", function () {
+          memLevel = "hard";
+          memEasyBtn.classList.remove("active");
+          memMedBtn.classList.remove("active");
+          memHardBtn.classList.add("active");
+          buildMemoryBoard();
+        });
+
+        newBoardBtn.addEventListener("click", buildMemoryBoard);
+        playAgainMemBtn.addEventListener("click", buildMemoryBoard);
+      });
+    })();
+  </script>
+</body>
+</html>
