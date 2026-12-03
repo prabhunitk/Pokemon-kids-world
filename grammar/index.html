@@ -1,1 +1,1481 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Unown's Grammar &amp; Sentence Builder — Pokémon Kids World</title>
+  <style>
+    /* ================= DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 48%, #ede9fe 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --surface-soft: #fffbeb;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #4f46e5;
+      --accent-dark: #3730a3;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-dark: #4f46e5;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 46px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.18rem, 3vw, 1.42rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= CONTROLS BAR ================= */
+    .controls-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mode-tab {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 3px 0 #312e81;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 3px 0 #9a3412;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .stat-badge {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+
+    body.night .stat-badge {
+      color: #fde68a;
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.18);
+      transform: scale(1.04);
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mission-banner {
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mission-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .partner-stage-img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounce 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.06); }
+    }
+
+    .mission-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fde047;
+    }
+
+    .mission-prompt {
+      font-size: 1.18rem;
+      font-weight: 900;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .btn-speak {
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* ================= MODE 1: SENTENCE SCRAMBLE ================= */
+    .answer-tray {
+      min-height: 76px;
+      background: var(--surface-soft);
+      border: 3px dashed var(--accent);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .tray-placeholder {
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 6px 2px;
+    }
+
+    .word-tile {
+      border: 3px solid var(--gold);
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      color: #422006;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #b45309;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .word-tile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .word-tile:disabled {
+      opacity: 0.25;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .placed-tile {
+      border: 3px solid #2563eb;
+      background: #dbeafe;
+      color: #1e3a8a;
+      border-radius: 14px;
+      padding: 10px 15px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1d4ed8;
+    }
+
+    .placed-tile.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 3px 0 #15803d;
+    }
+
+    .placed-tile.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+      box-shadow: 0 3px 0 #b91c1c;
+    }
+
+    /* ================= MODE 2: WORD DETECTIVE ================= */
+    .guide-toggle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      width: 100%;
+    }
+
+    .g-pill {
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .gp-noun { background: #2563eb; }
+    .gp-verb { background: #dc2626; }
+    .gp-adj  { background: #16a34a; }
+    .gp-adv  { background: #9333ea; }
+    .gp-pro  { background: #d97706; }
+
+    .sentence-display {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      font-size: clamp(1.22rem, 3.2vw, 1.6rem);
+      font-weight: 900;
+      line-height: 1.6;
+    }
+
+    .highlight-word {
+      display: inline-block;
+      background: #fef08a;
+      color: #713f12;
+      border: 3px solid #eab308;
+      border-radius: 12px;
+      padding: 2px 10px;
+      margin: 0 3px;
+      box-shadow: 0 3px 8px rgba(234, 179, 8, 0.35);
+    }
+
+    .pos-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pos-btn {
+      flex: 1 1 130px;
+      max-width: 185px;
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 14px 12px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(148, 163, 184, 0.45);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .pos-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .pos-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .pos-btn.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    /* ================= MODE 3: FIX THE SENTENCE ================= */
+    .broken-box {
+      background: #fee2e2;
+      border: 3px dashed #ef4444;
+      color: #991b1b;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    body.night .broken-box {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+    }
+
+    .fix-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fix-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(148, 163, 184, 0.35);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .fix-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .fix-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(79, 70, 229, 0.15);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fix-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .fix-btn.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* ================= SHARED BUTTONS & FEEDBACK ================= */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 12px 20px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .btn-check { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-hint  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-clear { background: #64748b; box-shadow: 0 4px 0 #475569; }
+    .btn-next  { background: linear-gradient(135deg, #4f46e5, #7c3aed); box-shadow: 0 4px 0 #3730a3; }
+
+    .feedback-panel {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .feedback-panel.good {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-panel.bad {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.56;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.24);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div>
+          <h1>Unown's Grammar &amp; Sentence Builder</h1>
+          <p>Build sentences, spot parts of speech, and fix grammar mistakes!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Controls Bar -->
+    <section class="controls-bar">
+      <div class="controls-row">
+        <div class="tab-group">
+          <button id="tab-scramble" class="mode-tab active" type="button">🧩 Sentence Scramble</button>
+          <button id="tab-detective" class="mode-tab" type="button">🏷️ Word Detective</button>
+          <button id="tab-fix" class="mode-tab" type="button">✏️ Fix the Sentence</button>
+        </div>
+        <div class="stats-row">
+          <span class="stat-badge">⭐ Stars: <span id="starsVal">0</span></span>
+          <span class="stat-badge">🔥 Streak: <span id="streakVal">0</span></span>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="tab-group">
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Partner Bar -->
+    <section class="partner-bar">
+      <span class="partner-label">📖 Study Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </section>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-card">
+      <div class="mission-banner">
+        <div class="mission-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Study Partner" />
+          <div>
+            <div id="missionKicker" class="mission-kicker">🧩 Sentence Scramble</div>
+            <div id="missionPrompt" class="mission-prompt">Tap the jumbled words in the right order to build a Pokémon sentence!</div>
+          </div>
+        </div>
+        <button id="speakBtn" class="btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- MODE 1: SENTENCE SCRAMBLE -->
+      <section id="panel-scramble" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="answerTray" class="answer-tray">
+          <span class="tray-placeholder">Tap word tiles below to build your sentence here!</span>
+        </div>
+        <div id="wordBank" class="word-bank"></div>
+        <div class="action-row">
+          <button id="checkScrambleBtn" class="big-btn btn-check" type="button">✅ Check</button>
+          <button id="hintScrambleBtn" class="big-btn btn-hint" type="button">💡 Hint</button>
+          <button id="clearScrambleBtn" class="big-btn btn-clear" type="button">🧹 Clear</button>
+        </div>
+      </section>
+
+      <!-- MODE 2: WORD DETECTIVE -->
+      <section id="panel-detective" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="guide-toggle-wrap">
+          <button id="toggleGuideBtn" class="pill-btn" type="button">📘 Show Grammar Guide</button>
+          <div id="grammarGuide" class="guide-pills hidden">
+            <span class="g-pill gp-noun">Noun = Person, Place, Thing</span>
+            <span class="g-pill gp-verb">Verb = Action Word</span>
+            <span class="g-pill gp-adj">Adjective = Describes a Noun</span>
+            <span class="g-pill gp-adv">Adverb = Describes a Verb</span>
+            <span class="g-pill gp-pro">Pronoun = Replaces a Noun (he, she, they)</span>
+          </div>
+        </div>
+        <div id="detectiveSentence" class="sentence-display"></div>
+        <div id="posGrid" class="pos-grid"></div>
+      </section>
+
+      <!-- MODE 3: FIX THE SENTENCE -->
+      <section id="panel-fix" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="brokenSentence" class="broken-box"></div>
+        <div id="fixOptions" class="fix-options"></div>
+      </section>
+
+      <!-- Shared Feedback & Next Button -->
+      <div id="feedbackPanel" class="feedback-panel hidden"></div>
+      <div class="action-row">
+        <button id="nextBtn" class="big-btn btn-next hidden" type="button">⏭️ Next Challenge →</button>
+      </div>
+    </main>
+
+    <!-- 6 Collectible Grammar Badges -->
+    <section class="badges-card">
+      <h2>🏅 Unown Grammar Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Inline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      const PARTNERS = [
+        { id: 201, name: "Unown" },
+        { id: 494, name: "Victini" },
+        { id: 25,  name: "Pikachu" },
+        { id: 133, name: "Eevee" },
+        { id: 54,  name: "Psyduck" }
+      ];
+
+      // ================= 90 HANDCRAFTED QUESTIONS (10 PER LEVEL PER MODE) =================
+      const SCRAMBLE_DATA = {
+        easy: [
+          ["Pikachu", "loves", "red", "berries."],
+          ["Eevee", "jumps", "very", "high."],
+          ["Snorlax", "sleeps", "all", "day."],
+          ["Squirtle", "swims", "in", "water."],
+          ["Bulbasaur", "likes", "warm", "sun."],
+          ["Charmander", "has", "a", "flame."],
+          ["Jigglypuff", "sings", "a", "song."],
+          ["Meowth", "finds", "gold", "coins."],
+          ["Psyduck", "walks", "by", "the", "pond."],
+          ["Victini", "brings", "happy", "smiles."]
+        ],
+        med: [
+          ["The", "fast", "Pikachu", "ran", "through", "the", "green", "forest."],
+          ["Brave", "Charmander", "lit", "a", "bright", "campfire", "at", "night."],
+          ["Happy", "Squirtle", "splashed", "in", "the", "cool", "blue", "lake."],
+          ["Fluffy", "Eevee", "chased", "a", "yellow", "butterfly", "today."],
+          ["Sleepy", "Snorlax", "ate", "six", "sweet", "oran", "berries."],
+          ["Clever", "Unown", "spelled", "a", "secret", "word", "for", "us."],
+          ["Tiny", "Jigglypuff", "sang", "a", "soft", "lullaby", "outside."],
+          ["Strong", "Lucario", "trained", "hard", "at", "the", "sunny", "dojo."],
+          ["Gentle", "Lapras", "carried", "friends", "across", "the", "calm", "sea."],
+          ["Sparkling", "Victini", "cheered", "loudly", "for", "the", "winning", "team."]
+        ],
+        hard: [
+          ["Although", "Snorlax", "was", "sleepy,", "he", "woke", "up", "for", "pancakes."],
+          ["Pikachu", "ran", "quickly", "because", "a", "storm", "was", "coming."],
+          ["Before", "the", "battle", "began,", "Lucario", "bowed", "politely", "to", "Eevee."],
+          ["Unown", "floated", "silently", "while", "Professor", "Oak", "read", "the", "book."],
+          ["Whenever", "Jigglypuff", "sings", "sweetly,", "everyone", "feels", "calm", "and", "happy."],
+          ["Rayquaza", "soared", "above", "the", "clouds", "and", "watched", "the", "stars."],
+          ["After", "Squirtle", "finished", "swimming,", "he", "shared", "berries", "with", "Bulbasaur."],
+          ["Victini", "glowed", "brightly", "so", "the", "trainers", "could", "find", "the", "path."],
+          ["Even", "though", "Psyduck", "was", "confused,", "he", "solved", "the", "tricky", "puzzle."],
+          ["Dragonite", "flew", "across", "the", "ocean", "to", "deliver", "an", "important", "letter."]
+        ]
+      };
+
+      const DETECTIVE_DATA = {
+        easy: [
+          { s: "Pikachu runs fast.", target: "Pikachu", pos: "Noun", exp: "Pikachu is a Noun because it names a Pokémon!" },
+          { s: "Eevee jumps high.", target: "jumps", pos: "Verb", exp: "'jumps' is a Verb because it is an action word!" },
+          { s: "Snorlax eats berries.", target: "berries", pos: "Noun", exp: "'berries' is a Noun because it names a thing!" },
+          { s: "Squirtle swims well.", target: "swims", pos: "Verb", exp: "'swims' is a Verb because it shows an action!" },
+          { s: "The PokéBall is round.", target: "PokéBall", pos: "Noun", exp: "PokéBall is a Noun because it names a thing!" },
+          { s: "Jigglypuff sings loud.", target: "sings", pos: "Verb", exp: "'sings' is a Verb because singing is an action!" },
+          { s: "Bulbasaur naps in the park.", target: "park", pos: "Noun", exp: "'park' is a Noun because it names a place!" },
+          { s: "Charmander plays tag.", target: "plays", pos: "Verb", exp: "'plays' is a Verb because playing is an action!" },
+          { s: "Meowth holds a coin.", target: "coin", pos: "Noun", exp: "'coin' is a Noun because it names a thing!" },
+          { s: "Victini flies up.", target: "flies", pos: "Verb", exp: "'flies' is a Verb because flying is an action!" }
+        ],
+        med: [
+          { s: "The yellow Pikachu sparked.", target: "yellow", pos: "Adjective", exp: "'yellow' is an Adjective because it describes Pikachu!" },
+          { s: "Brave Charmander climbed the hill.", target: "climbed", pos: "Verb", exp: "'climbed' is a Verb because it is an action!" },
+          { s: "Fluffy Eevee found a shiny stone.", target: "shiny", pos: "Adjective", exp: "'shiny' is an Adjective describing the stone!" },
+          { s: "Lapras glided across the calm ocean.", target: "ocean", pos: "Noun", exp: "'ocean' is a Noun because it names a place!" },
+          { s: "The sleepy Snorlax snored.", target: "sleepy", pos: "Adjective", exp: "'sleepy' is an Adjective describing Snorlax!" },
+          { s: "Unown floated near the ancient ruins.", target: "floated", pos: "Verb", exp: "'floated' is a Verb showing action!" },
+          { s: "Squirtle drank cold water.", target: "cold", pos: "Adjective", exp: "'cold' is an Adjective describing the water!" },
+          { s: "Lucario trained inside the quiet dojo.", target: "dojo", pos: "Noun", exp: "'dojo' is a Noun because it names a place!" },
+          { s: "Happy Togepi giggled at the joke.", target: "giggled", pos: "Verb", exp: "'giggled' is a Verb because giggling is an action!" },
+          { s: "Rayquaza has bright emerald scales.", target: "emerald", pos: "Adjective", exp: "'emerald' is an Adjective describing the scales!" }
+        ],
+        hard: [
+          { s: "Pikachu ran quickly to the finish line.", target: "quickly", pos: "Adverb", exp: "'quickly' is an Adverb because it describes HOW Pikachu ran!" },
+          { s: "Eevee smiled because she won the badge.", target: "she", pos: "Pronoun", exp: "'she' is a Pronoun that replaces the noun Eevee!" },
+          { s: "Jigglypuff sang softly under the moon.", target: "softly", pos: "Adverb", exp: "'softly' is an Adverb describing how Jigglypuff sang!" },
+          { s: "They explored the mysterious Unown cave.", target: "They", pos: "Pronoun", exp: "'They' is a Pronoun standing in for a group of trainers!" },
+          { s: "The ancient temple glowed with light.", target: "ancient", pos: "Adjective", exp: "'ancient' is an Adjective describing the temple!" },
+          { s: "Lucario carefully balanced on one foot.", target: "carefully", pos: "Adverb", exp: "'carefully' is an Adverb telling how Lucario balanced!" },
+          { s: "Professor Oak gave us a new Pokédex.", target: "us", pos: "Pronoun", exp: "'us' is a Pronoun referring to the speakers!" },
+          { s: "Dragonite zoomed swiftly through the clouds.", target: "swiftly", pos: "Adverb", exp: "'swiftly' is an Adverb describing how Dragonite zoomed!" },
+          { s: "Victini shared its victory energy.", target: "its", pos: "Pronoun", exp: "'its' is a possessive Pronoun referring to Victini!" },
+          { s: "Snorlax lazily stretched after lunch.", target: "lazily", pos: "Adverb", exp: "'lazily' is an Adverb describing how Snorlax stretched!" }
+        ]
+      };
+
+      const FIX_DATA = {
+        easy: [
+          { broken: "pikachu likes apples.", opts: ["Pikachu likes apples.", "pikachu Likes apples.", "Pikachu likes apples"], ans: 0, exp: "Sentences always start with a CAPITAL letter and end with a period!" },
+          { broken: "Eevee is very cute", opts: ["Eevee is very cute.", "eevee is very cute.", "Eevee is very cute,"], ans: 0, exp: "A telling sentence needs a period (.) at the end!" },
+          { broken: "snorlax took a nap.", opts: ["Snorlax took a nap.", "Snorlax took a nap", "snorlax Took a nap."], ans: 0, exp: "Always capitalize the first word and names like Snorlax!" },
+          { broken: "My friend squirtle swims.", opts: ["My friend Squirtle swims.", "my friend squirtle swims.", "My friend Squirtle swims"], ans: 0, exp: "Names of Pokémon like Squirtle always start with a capital letter!" },
+          { broken: "i love my Bulbasaur.", opts: ["I love my Bulbasaur.", "i love my bulbasaur.", "I love my Bulbasaur"], ans: 0, exp: "The word 'I' is ALWAYS a capital letter!" },
+          { broken: "charmander has a bright tail", opts: ["Charmander has a bright tail.", "charmander has a bright tail.", "Charmander has a bright tail"], ans: 0, exp: "Start with a capital 'C' and finish with a period (.)!" },
+          { broken: "mew can fly high.", opts: ["Mew can fly high.", "Mew can fly high", "mew Can fly high."], ans: 0, exp: "Capitalize 'Mew' at the beginning of the sentence!" },
+          { broken: "We saw a big lapras.", opts: ["We saw a big Lapras.", "we saw a big Lapras.", "We saw a big lapras"], ans: 0, exp: "Lapras is a name, so it needs a capital 'L'!" },
+          { broken: "unown looks like a letter", opts: ["Unown looks like a letter.", "unown looks like a letter.", "Unown looks like a letter"], ans: 0, exp: "Capitalize 'Unown' and add a period at the end!" },
+          { broken: "victini won the race.", opts: ["Victini won the race.", "Victini won the race", "victini Won the race."], ans: 0, exp: "Always start a sentence with a capital letter!" }
+        ],
+        med: [
+          { broken: "Where is Pikachu hiding.", opts: ["Where is Pikachu hiding?", "Where is Pikachu hiding.", "Where is Pikachu hiding!"], ans: 0, exp: "Asking sentences end with a question mark (?)!" },
+          { broken: "Eevee found a apple.", opts: ["Eevee found an apple.", "Eevee found a apple.", "Eevee found an berry."], ans: 0, exp: "Use 'an' before words that start with a vowel sound like 'apple'!" },
+          { broken: "Watch out for that rolling boulder.", opts: ["Watch out for that rolling boulder!", "Watch out for that rolling boulder?", "watch out for that rolling boulder."], ans: 0, exp: "Excited or warning sentences end with an exclamation point (!)!" },
+          { broken: "Two Pikachu is playing tag.", opts: ["Two Pikachus are playing tag.", "Two Pikachu is playing tag.", "Two Pikachus is playing tag."], ans: 0, exp: "Use 'are' when talking about more than one!" },
+          { broken: "Snorlax ate a orange berry.", opts: ["Snorlax ate an orange berry.", "Snorlax ate a orange berry.", "Snorlax ate an berry."], ans: 0, exp: "'orange' starts with a vowel sound, so use 'an orange'!" },
+          { broken: "Can Jigglypuff sing a song.", opts: ["Can Jigglypuff sing a song?", "Can Jigglypuff sing a song.", "can Jigglypuff sing a song?"], ans: 0, exp: "Questions starting with 'Can' end with a question mark (?)!" },
+          { broken: "Three foxs ran past Eevee.", opts: ["Three foxes ran past Eevee.", "Three foxs ran past Eevee.", "Three fox ran past Eevee."], ans: 0, exp: "Words ending in 'x' add '-es' to become plural (foxes)!" },
+          { broken: "I saw a owl named Hoothoot.", opts: ["I saw an owl named Hoothoot.", "I saw a owl named Hoothoot.", "I saw an Hoothoot."], ans: 0, exp: "'owl' starts with a vowel sound, so use 'an owl'!" },
+          { broken: "Hooray, we won the Gym Badge.", opts: ["Hooray, we won the Gym Badge!", "Hooray, we won the Gym Badge?", "hooray, we won the Gym Badge."], ans: 0, exp: "Use an exclamation point (!) to show big excitement!" },
+          { broken: "The puppyes played with Growlithe.", opts: ["The puppies played with Growlithe.", "The puppyes played with Growlithe.", "The puppys played with Growlithe."], ans: 0, exp: "Change 'y' to 'i' and add '-es' to spell 'puppies'!" }
+        ],
+        hard: [
+          { broken: "Pikachu and Eevee forgot there PokéBalls.", opts: ["Pikachu and Eevee forgot their PokéBalls.", "Pikachu and Eevee forgot there PokéBalls.", "Pikachu and Eevee forgot they're PokéBalls."], ans: 0, exp: "'their' shows ownership (belonging to them)!" },
+          { broken: "Yesterday, Charmander flys over the mountain.", opts: ["Yesterday, Charmander flew over the mountain.", "Yesterday, Charmander flys over the mountain.", "Yesterday, Charmander flyed over the mountain."], ans: 0, exp: "'flew' is the correct past tense of 'fly'!" },
+          { broken: "There going to the Pokémon Center now.", opts: ["They're going to the Pokémon Center now.", "Their going to the Pokémon Center now.", "There going to the Pokémon Center now."], ans: 0, exp: "'They're' is a contraction for 'They are'!" },
+          { broken: "Each of the trainers have a shiny badge.", opts: ["Each of the trainers has a shiny badge.", "Each of the trainers have a shiny badge.", "Each of the trainer have a shiny badge."], ans: 0, exp: "'Each' is singular, so it pairs with 'has'!" },
+          { broken: "Snorlax ate to many pancakes for breakfast.", opts: ["Snorlax ate too many pancakes for breakfast.", "Snorlax ate to many pancakes for breakfast.", "Snorlax ate two many pancakes for breakfast."], ans: 0, exp: "Use 'too' when it means 'more than enough' or 'also'!" },
+          { broken: "Your the best Pokémon trainer in town!", opts: ["You're the best Pokémon trainer in town!", "Your the best Pokémon trainer in town!", "Youre the best Pokémon trainer in town!"], ans: 0, exp: "'You're' means 'You are'!" },
+          { broken: "Neither Lucario nor Riolu were late.", opts: ["Neither Lucario nor Riolu was late.", "Neither Lucario nor Riolu were late.", "Neither Lucario nor Riolu are late."], ans: 0, exp: "With 'neither...nor' and singular subjects, use 'was'!" },
+          { broken: "The PokéBall is over their by the tree.", opts: ["The PokéBall is over there by the tree.", "The PokéBall is over their by the tree.", "The PokéBall is over they're by the tree."], ans: 0, exp: "'there' refers to a place (over there)!" },
+          { broken: "Unown has wrote a secret message.", opts: ["Unown has written a secret message.", "Unown has wrote a secret message.", "Unown have written a secret message."], ans: 0, exp: "After 'has', use the past participle 'written'!" },
+          { broken: "Its time to start the Victini adventure!", opts: ["It's time to start the Victini adventure!", "Its time to start the Victini adventure!", "Its' time to start the Victini adventure!"], ans: 0, exp: "'It's' with an apostrophe means 'It is'!" }
+        ]
+      };
+
+      const BADGES = [
+        { id: "first",     icon: "📚", name: "First Sentence",   desc: "Solve your 1st challenge" },
+        { id: "scramble",  icon: "🧩", name: "Sentence Builder", desc: "Solve 5 Scramble puzzles" },
+        { id: "detective", icon: "🏷️", name: "Word Detective",   desc: "Solve 5 Detective questions" },
+        { id: "fixer",     icon: "✏️", name: "Grammar Fixer",    desc: "Fix 5 broken sentences" },
+        { id: "streak5",   icon: "🔥", name: "5-in-a-Row Streak",desc: "Reach a 5+ streak" },
+        { id: "master",    icon: "🏆", name: "Unown Grandmaster",desc: "Earn 150+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 201,
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        totalSolved: 0,
+        scrambleSolved: 0,
+        detectiveSolved: 0,
+        fixSolved: 0,
+        badges: {}
+      };
+
+      // Runtime State
+      let mode = "scramble"; // "scramble" | "detective" | "fix"
+      let level = "easy";    // "easy" | "med" | "hard"
+      let solved = false;
+      let currentSpeakText = "";
+
+      // Scramble state
+      let scrambleWords = [];
+      let bankTiles = []; // [{ text, used }]
+      let placedIdx = []; // array of bankTiles indices
+      let scrambleIdx = { easy: 0, med: 0, hard: 0 };
+
+      // Detective state
+      let detectiveIdx = { easy: 0, med: 0, hard: 0 };
+      let currentDet = null;
+
+      // Fix state
+      let fixIdx = { easy: 0, med: 0, hard: 0 };
+      let currentFix = null;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._grammarUtterance = null;
+
+      // ================= AUDIO & SPEECH =================
+      function playTone(freqs, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.08;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.16));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.16));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._grammarUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.93;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_grammar_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_grammar_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.totalSolved >= 1) stats.badges.first = true;
+        if (stats.scrambleSolved >= 5) stats.badges.scramble = true;
+        if (stats.detectiveSolved >= 5) stats.badges.detective = true;
+        if (stats.fixSolved >= 5) stats.badges.fixer = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.stars >= 150) stats.badges.master = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      function recordWin(kind) {
+        stats.stars += 10;
+        stats.streak += 1;
+        if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+        stats.totalSolved += 1;
+        if (kind === "scramble") stats.scrambleSolved += 1;
+        if (kind === "detective") stats.detectiveSolved += 1;
+        if (kind === "fix") stats.fixSolved += 1;
+        document.getElementById("partnerImg").classList.add("bounce");
+        playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.2);
+        saveStats();
+        renderStatsAndBadges();
+      }
+
+      function recordMiss() {
+        stats.streak = 0;
+        playTone([230, 180], "sawtooth", 0.16);
+        saveStats();
+        renderStatsAndBadges();
+      }
+
+      function showFeedback(type, text) {
+        const panel = document.getElementById("feedbackPanel");
+        panel.className = "feedback-panel " + type;
+        panel.textContent = text;
+        panel.classList.remove("hidden");
+      }
+
+      function hideFeedback() {
+        document.getElementById("feedbackPanel").classList.add("hidden");
+        document.getElementById("nextBtn").classList.add("hidden");
+        document.getElementById("partnerImg").classList.remove("bounce");
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playTone([587.33], "triangle", 0.1);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= MODE 1: SENTENCE SCRAMBLE =================
+      function loadScramble() {
+        solved = false;
+        hideFeedback();
+        const pool = SCRAMBLE_DATA[level];
+        const idx = scrambleIdx[level] % pool.length;
+        scrambleWords = pool[idx].slice();
+
+        let jumbled = shuffle(scrambleWords);
+        if (jumbled.join(" ") === scrambleWords.join(" ")) {
+          jumbled = scrambleWords.slice().reverse();
+        }
+        bankTiles = jumbled.map(function (w) { return { text: w, used: false }; });
+        placedIdx = [];
+
+        document.getElementById("missionKicker").textContent = "🧩 Sentence Scramble (" + (idx + 1) + "/" + pool.length + ")";
+        document.getElementById("missionPrompt").textContent = "Tap the word tiles in order to build the Pokémon sentence!";
+        currentSpeakText = scrambleWords.join(" ");
+        renderScrambleUI("");
+      }
+
+      function renderScrambleUI(stateCls) {
+        const tray = document.getElementById("answerTray");
+        tray.innerHTML = "";
+        if (placedIdx.length === 0) {
+          tray.innerHTML = '<span class="tray-placeholder">Tap word tiles below to build your sentence here!</span>';
+        } else {
+          placedIdx.forEach(function (bIdx, pos) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "placed-tile" + (stateCls ? " " + stateCls : "");
+            btn.textContent = bankTiles[bIdx].text;
+            btn.addEventListener("click", function () {
+              if (solved) return;
+              bankTiles[bIdx].used = false;
+              placedIdx.splice(pos, 1);
+              playTone([420], "sine", 0.06);
+              renderScrambleUI("");
+            });
+            tray.appendChild(btn);
+          });
+        }
+
+        const bank = document.getElementById("wordBank");
+        bank.innerHTML = "";
+        bankTiles.forEach(function (t, bIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-tile";
+          btn.textContent = t.text;
+          btn.disabled = t.used || solved;
+          btn.addEventListener("click", function () {
+            if (solved || t.used) return;
+            t.used = true;
+            placedIdx.push(bIdx);
+            playTone([620], "sine", 0.07);
+            renderScrambleUI("");
+          });
+          bank.appendChild(btn);
+        });
+      }
+
+      function checkScramble() {
+        if (solved) return;
+        if (placedIdx.length < scrambleWords.length) {
+          showFeedback("bad", "Add all the word tiles to the tray before checking!");
+          return;
+        }
+        const attempt = placedIdx.map(function (i) { return bankTiles[i].text; }).join(" ");
+        const target = scrambleWords.join(" ");
+        if (attempt === target) {
+          solved = true;
+          renderScrambleUI("correct");
+          showFeedback("good", "🎉 Awesome sentence! \"" + target + "\" (+10 ⭐)");
+          document.getElementById("nextBtn").classList.remove("hidden");
+          recordWin("scramble");
+          speakText(target);
+        } else {
+          renderScrambleUI("wrong");
+          showFeedback("bad", "Not quite in order! Tap any tile in the tray to remove it, or tap 💡 Hint.");
+          recordMiss();
+        }
+      }
+
+      function hintScramble() {
+        if (solved) return;
+        // Find first mismatch or next empty position
+        let nextPos = 0;
+        while (nextPos < placedIdx.length && bankTiles[placedIdx[nextPos]].text === scrambleWords[nextPos]) {
+          nextPos++;
+        }
+        if (nextPos >= scrambleWords.length) return;
+
+        // Return any misplaced tiles from nextPos onward back to bank
+        while (placedIdx.length > nextPos) {
+          const removed = placedIdx.pop();
+          bankTiles[removed].used = false;
+        }
+
+        const neededWord = scrambleWords[nextPos];
+        const foundIdx = bankTiles.findIndex(function (t) { return !t.used && t.text === neededWord; });
+        if (foundIdx !== -1) {
+          bankTiles[foundIdx].used = true;
+          placedIdx.push(foundIdx);
+          playTone([680], "sine", 0.08);
+          renderScrambleUI("");
+        }
+      }
+
+      // ================= MODE 2: WORD DETECTIVE =================
+      function loadDetective() {
+        solved = false;
+        hideFeedback();
+        const pool = DETECTIVE_DATA[level];
+        const idx = detectiveIdx[level] % pool.length;
+        currentDet = pool[idx];
+
+        document.getElementById("missionKicker").textContent = "🏷️ Word Detective (" + (idx + 1) + "/" + pool.length + ")";
+        document.getElementById("missionPrompt").textContent = "What part of speech is the highlighted yellow word?";
+        currentSpeakText = currentDet.s + " What part of speech is the word " + currentDet.target + "?";
+
+        // Highlight target word in sentence
+        const escaped = currentDet.target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp("\\b(" + escaped + ")\\b");
+        const htmlSentence = currentDet.s.replace(regex, '<span class="highlight-word">$1</span>');
+        document.getElementById("detectiveSentence").innerHTML = htmlSentence;
+
+        const choices = level === "easy"
+          ? ["Noun", "Verb"]
+          : level === "med"
+            ? ["Noun", "Verb", "Adjective"]
+            : ["Noun", "Verb", "Adjective", "Adverb", "Pronoun"];
+
+        const grid = document.getElementById("posGrid");
+        grid.innerHTML = "";
+        choices.forEach(function (pos) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pos-btn";
+          btn.textContent = pos;
+          btn.dataset.correct = pos === currentDet.pos ? "1" : "0";
+          btn.addEventListener("click", function () {
+            if (solved) return;
+            solved = true;
+            grid.querySelectorAll(".pos-btn").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+            if (pos === currentDet.pos) {
+              showFeedback("good", "🎉 Spot on! +10 ⭐ — " + currentDet.exp);
+              recordWin("detective");
+              speakText("Spot on! " + currentDet.exp);
+            } else {
+              btn.classList.add("wrong");
+              showFeedback("bad", "🔍 Good try! " + currentDet.exp);
+              recordMiss();
+            }
+            document.getElementById("nextBtn").classList.remove("hidden");
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      // ================= MODE 3: FIX THE SENTENCE =================
+      function loadFix() {
+        solved = false;
+        hideFeedback();
+        const pool = FIX_DATA[level];
+        const idx = fixIdx[level] % pool.length;
+        currentFix = pool[idx];
+
+        document.getElementById("missionKicker").textContent = "✏️ Fix the Sentence (" + (idx + 1) + "/" + pool.length + ")";
+        document.getElementById("missionPrompt").textContent = "Spot the grammar or punctuation mistake and pick the correctly fixed sentence!";
+        currentSpeakText = "Fix this sentence: " + currentFix.broken;
+
+        document.getElementById("brokenSentence").textContent = "❌ " + currentFix.broken;
+
+        const correctText = currentFix.opts[currentFix.ans];
+        const shuffled = shuffle(currentFix.opts);
+        const letters = ["A", "B", "C"];
+        const container = document.getElementById("fixOptions");
+        container.innerHTML = "";
+
+        shuffled.forEach(function (optText, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fix-btn";
+          btn.dataset.correct = optText === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="fix-letter">' + letters[i] + '</span><span>' + optText + '</span>';
+          btn.addEventListener("click", function () {
+            if (solved) return;
+            solved = true;
+            container.querySelectorAll(".fix-btn").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+            if (optText === correctText) {
+              showFeedback("good", "🎉 Grammar Master! +10 ⭐ — " + currentFix.exp);
+              recordWin("fix");
+              speakText("Great fix! " + currentFix.exp);
+            } else {
+              btn.classList.add("wrong");
+              showFeedback("bad", "✏️ Good try! " + currentFix.exp);
+              recordMiss();
+            }
+            document.getElementById("nextBtn").classList.remove("hidden");
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      // ================= NAVIGATION & INIT =================
+      function loadCurrentMode() {
+        document.getElementById("panel-scramble").classList.toggle("hidden", mode !== "scramble");
+        document.getElementById("panel-detective").classList.toggle("hidden", mode !== "detective");
+        document.getElementById("panel-fix").classList.toggle("hidden", mode !== "fix");
+
+        ["scramble", "detective", "fix"].forEach(function (m) {
+          document.getElementById("tab-" + m).classList.toggle("active", m === mode);
+        });
+        ["easy", "med", "hard"].forEach(function (l) {
+          document.getElementById("lvl-" + l).classList.toggle("active", l === level);
+        });
+
+        if (mode === "scramble") loadScramble();
+        else if (mode === "detective") loadDetective();
+        else loadFix();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            document.body.classList.add("night");
+            document.getElementById("nightBtn").textContent = "☀️ Day";
+          }
+        } catch (e) {}
+
+        document.getElementById("nightBtn").addEventListener("click", function () {
+          const isNight = !document.body.classList.contains("night");
+          document.body.classList.toggle("night", isNight);
+          this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+          try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+        });
+
+        ["scramble", "detective", "fix"].forEach(function (m) {
+          document.getElementById("tab-" + m).addEventListener("click", function () {
+            mode = m;
+            loadCurrentMode();
+          });
+        });
+
+        ["easy", "med", "hard"].forEach(function (l) {
+          document.getElementById("lvl-" + l).addEventListener("click", function () {
+            level = l;
+            loadCurrentMode();
+          });
+        });
+
+        document.getElementById("speakBtn").addEventListener("click", function () {
+          if (currentSpeakText) speakText(currentSpeakText);
+        });
+
+        document.getElementById("checkScrambleBtn").addEventListener("click", checkScramble);
+        document.getElementById("hintScrambleBtn").addEventListener("click", hintScramble);
+        document.getElementById("clearScrambleBtn").addEventListener("click", function () {
+          if (solved) return;
+          placedIdx = [];
+          bankTiles.forEach(function (t) { t.used = false; });
+          hideFeedback();
+          playTone([360], "triangle", 0.08);
+          renderScrambleUI("");
+        });
+
+        document.getElementById("toggleGuideBtn").addEventListener("click", function () {
+          const guide = document.getElementById("grammarGuide");
+          const isHidden = guide.classList.toggle("hidden");
+          this.textContent = isHidden ? "📘 Show Grammar Guide" : "📕 Hide Grammar Guide";
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", function () {
+          if (mode === "scramble") scrambleIdx[level] += 1;
+          else if (mode === "detective") detectiveIdx[level] += 1;
+          else fixIdx[level] += 1;
+          loadCurrentMode();
+        });
+
+        renderPartners();
+        renderStatsAndBadges();
+        loadCurrentMode();
+      });
+    })();
+  </script>
+</body>
+</html>
