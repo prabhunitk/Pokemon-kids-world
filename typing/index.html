@@ -1,1 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#eab308" />
+  <title>Pikachu's Typing Dash — Pokémon Kids World</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #7dd3fc 0%, #fef08a 46%, #bbf7d0 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #eab308;
+      --accent-dark: #ca8a04;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --gold-soft: #fef3c7;
+      --surface-soft: #f8fafc;
+      --track-bg: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      --lane-bg: rgba(255, 255, 255, 0.2);
+      --key-bg: #ffffff;
+      --key-border: #cbd5e1;
+      --key-shadow: #94a3b8;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #052e16 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #facc15;
+      --accent-dark: #eab308;
+      --gold-soft: #451a03;
+      --surface-soft: #0f172a;
+      --track-bg: linear-gradient(180deg, #166534 0%, #14532d 100%);
+      --lane-bg: rgba(15, 23, 42, 0.35);
+      --key-bg: #334155;
+      --key-border: #475569;
+      --key-shadow: #0f172a;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 44px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background-image:
+        radial-gradient(2px 2px at 14% 18%, #fef08a, transparent),
+        radial-gradient(2px 2px at 34% 12%, #ffffff, transparent),
+        radial-gradient(3px 3px at 66% 22%, #fde047, transparent),
+        radial-gradient(2px 2px at 85% 15%, #ffffff, transparent),
+        radial-gradient(2px 2px at 22% 62%, #e0e7ff, transparent),
+        radial-gradient(3px 3px at 78% 68%, #fef08a, transparent);
+    }
+
+    body.night .stars-layer {
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Racer & Difficulty Setup Card */
+    .setup-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setup-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .racer-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .racer-btn {
+      position: relative;
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 6px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .racer-btn img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .racer-btn.active {
+      border-color: var(--accent-dark);
+      background: rgba(250, 204, 21, 0.22);
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.35);
+    }
+
+    .racer-btn.mythical {
+      border-color: #f59e0b;
+      background: linear-gradient(145deg, rgba(254, 243, 199, 0.78), var(--surface-soft));
+    }
+
+    body.night .racer-btn.mythical {
+      background: linear-gradient(145deg, rgba(180, 83, 9, 0.35), var(--surface-soft));
+    }
+
+    .mythical-tag {
+      position: absolute;
+      top: -9px;
+      right: -4px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      font-size: 0.58rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .racer-btn:active {
+      transform: scale(0.95);
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue-dark);
+      box-shadow: 0 3px 0 var(--blue-dark);
+    }
+
+    /* Live Race Track Card */
+    .track-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hud-chip {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .race-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .race-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 9px 16px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .race-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .race-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-go {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .btn-pause {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 4px 0 #b45309;
+    }
+
+    .btn-reset {
+      background: #64748b;
+      box-shadow: 0 4px 0 #475569;
+    }
+
+    /* Scenic Race Track */
+    .track-arena {
+      position: relative;
+      background: var(--track-bg);
+      border: 4px solid #15803d;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    /* Distance Marker Lines */
+    .distance-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      border-left: 2px dashed rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dist-25 { left: 26%; }
+    .dist-50 { left: 50%; }
+    .dist-75 { left: 74%; }
+
+    /* Checkered Finish Line */
+    .finish-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 18px;
+      width: 18px;
+      background-image:
+        linear-gradient(45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(-45deg, #0f172a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0f172a 75%),
+        linear-gradient(-45deg, transparent 75%, #0f172a 75%);
+      background-color: #ffffff;
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      border-left: 2px solid #0f172a;
+      border-right: 2px solid #0f172a;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .track-lane {
+      position: relative;
+      height: 76px;
+      background: var(--lane-bg);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 16px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    .lane-tag {
+      position: absolute;
+      top: 5px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .racer-runner {
+      position: absolute;
+      left: 0%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+    }
+
+    .racer-runner img {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    .racer-runner.boost img {
+      animation: boostPop 0.35s ease;
+    }
+
+    @keyframes boostPop {
+      0% { transform: scale(1) translateY(0); }
+      45% { transform: scale(1.18) translateY(-7px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .boost-flame {
+      font-size: 1.35rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      margin-right: -8px;
+    }
+
+    .racer-runner.hot .boost-flame {
+      opacity: 1;
+      animation: flamePulse 0.4s ease infinite alternate;
+    }
+
+    @keyframes flamePulse {
+      0% { transform: scale(0.9); }
+      100% { transform: scale(1.2); }
+    }
+
+    /* Countdown Overlay */
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+    }
+
+    .countdown-text {
+      font-size: clamp(2.8rem, 8vw, 4.4rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 5px 18px rgba(0, 0, 0, 0.65);
+      animation: countPop 0.45s ease;
+    }
+
+    @keyframes countPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Typing Target Box */
+    .typing-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .prompt-hint {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .word-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      min-height: 68px;
+      align-items: center;
+    }
+
+    .char-tile {
+      width: 54px;
+      height: 64px;
+      border-radius: 16px;
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .char-tile.done {
+      border-color: #16a34a;
+      background: #bbf7d0;
+      color: #14532d;
+      transform: scale(0.96);
+    }
+
+    .char-tile.active {
+      border-color: #eab308;
+      background: #fef9c3;
+      color: #713f12;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.38);
+      animation: activePulse 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes activePulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+
+    .char-tile.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+      animation: shakeWrong 0.3s ease;
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Victory / Finish Banner */
+    .finish-banner {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 50%, #fbbf24 100%);
+      color: #713f12;
+      border: 3px solid #d97706;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.35);
+    }
+
+    .finish-banner.victini-flair {
+      background: linear-gradient(135deg, #fef9c3 0%, #fbbf24 45%, #f97316 100%);
+      color: #451a03;
+      border-color: #ea580c;
+      box-shadow: 0 0 28px rgba(249, 115, 22, 0.55);
+    }
+
+    .finish-banner img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+      animation: winBounce 0.6s ease infinite alternate;
+    }
+
+    @keyframes winBounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-9px); }
+    }
+
+    .finish-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .finish-info p {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    /* On-Screen QWERTY Keyboard */
+    .kb-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .kb-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .kb-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .kb-key {
+      flex: 1 1 0;
+      max-width: 58px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--key-border);
+      background: var(--key-bg);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--key-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .kb-key:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--key-shadow);
+    }
+
+    .kb-key.next-key {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      color: #422006;
+      border-color: #ca8a04;
+      box-shadow: 0 4px 0 #a16207, 0 0 14px rgba(250, 204, 21, 0.8);
+      transform: translateY(-2px);
+    }
+
+    /* Trophies & Records Card */
+    .trophies-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trophies-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .trophies-top h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .records-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    .trophies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+
+    .trophy-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 9px 8px;
+      text-align: center;
+      opacity: 0.6;
+      transition: all 0.25s ease;
+    }
+
+    .trophy-item.unlocked {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
+    }
+
+    .trophy-icon {
+      font-size: 1.6rem;
+      display: block;
+    }
+
+    .trophy-name {
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 560px) {
+      .char-tile { width: 42px; height: 52px; font-size: 1.55rem; }
+      .kb-key { height: 42px; font-size: 0.95rem; border-radius: 9px; }
+      .racer-runner img { width: 54px; height: 54px; }
+      .track-lane { height: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-layer" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">⌨️</div>
+        <div>
+          <h1>Pikachu's Typing Dash</h1>
+          <p>Type letters &amp; words to sprint across the finish line!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="soundBtn" class="pill-btn">🔊 Sound On</button>
+        <button type="button" id="voiceBtn" class="pill-btn">🗣️ Voice On</button>
+        <button type="button" id="nightBtn" class="pill-btn">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Racer & Difficulty Setup -->
+    <section class="setup-card">
+      <div class="setup-row">
+        <div id="racerChoices" class="racer-choices" aria-label="Pick your racer"></div>
+        <div class="level-pills">
+          <button type="button" id="lvl-easy" class="lvl-btn active">🌱 Ages 5–6</button>
+          <button type="button" id="lvl-med" class="lvl-btn">🌿 Ages 7–8</button>
+          <button type="button" id="lvl-hard" class="lvl-btn">🔥 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Animated Race Track & Typing Stage -->
+    <main class="track-card">
+      <div class="hud-bar">
+        <div class="hud-stats">
+          <span class="hud-chip">⚡ WPM: <span id="wpmVal">0</span></span>
+          <span class="hud-chip">🎯 Acc: <span id="accVal">100</span>%</span>
+          <span class="hud-chip">🔥 Streak: <span id="streakVal">0</span></span>
+          <span class="hud-chip">🏁 <span id="progVal">0 / 10</span></span>
+        </div>
+        <div class="race-controls">
+          <button type="button" id="startRaceBtn" class="race-btn btn-go">🏁 Start Race</button>
+          <button type="button" id="pauseRaceBtn" class="race-btn btn-pause hidden">⏸️ Pause</button>
+          <button type="button" id="resetRaceBtn" class="race-btn btn-reset">🔄 Reset</button>
+        </div>
+      </div>
+
+      <!-- Scenic 2-Lane Race Track -->
+      <div class="track-arena">
+        <div class="distance-line dist-25" aria-hidden="true"></div>
+        <div class="distance-line dist-50" aria-hidden="true"></div>
+        <div class="distance-line dist-75" aria-hidden="true"></div>
+        <div class="finish-line" aria-hidden="true"></div>
+
+        <!-- Player Lane -->
+        <div class="track-lane">
+          <span id="playerLaneTag" class="lane-tag">⭐ YOU: Pikachu</span>
+          <div id="playerRunner" class="racer-runner">
+            <span class="boost-flame" aria-hidden="true">🔥</span>
+            <img id="playerImg" alt="Your Racer" />
+          </div>
+        </div>
+
+        <!-- Rival Lane -->
+        <div class="track-lane">
+          <span id="rivalLaneTag" class="lane-tag">🤖 RIVAL: Eevee</span>
+          <div id="rivalRunner" class="racer-runner">
+            <img id="rivalImg" alt="Rival Racer" />
+          </div>
+        </div>
+
+        <!-- Countdown Overlay -->
+        <div id="countdownOverlay" class="countdown-overlay hidden">
+          <div id="countdownText" class="countdown-text">3</div>
+        </div>
+      </div>
+
+      <!-- Victory / Finish Banner -->
+      <div id="finishBanner" class="finish-banner hidden">
+        <img id="finishImg" alt="Winning Racer" />
+        <div class="finish-info">
+          <h2 id="finishTitle">🏆 You Won the Race!</h2>
+          <p id="finishStats">Speed: 24 WPM • Accuracy: 98%</p>
+          <button type="button" id="raceAgainBtn" class="race-btn btn-go">🏁 Race Again</button>
+        </div>
+      </div>
+
+      <!-- Typing Target Box -->
+      <div class="typing-stage">
+        <div id="promptHint" class="prompt-hint">Tap 🏁 Start Race (or press Space/Enter), then type the glowing gold letter!</div>
+        <div id="wordTiles" class="word-tiles"></div>
+      </div>
+    </main>
+
+    <!-- Built-in Tappable On-Screen QWERTY Keyboard -->
+    <section class="kb-card">
+      <div class="kb-header">
+        <span class="kb-title">⌨️ On-Screen Keyboard (Tap keys or type on your keyboard!)</span>
+        <button type="button" id="toggleKbBtn" class="pill-btn">🙈 Hide Keys</button>
+      </div>
+      <div id="kbRows" class="kb-rows"></div>
+    </section>
+
+    <!-- Trophies & Records -->
+    <section class="trophies-card">
+      <div class="trophies-top">
+        <h2>🏆 Typing Trophies (<span id="trophyCountVal">0</span> / 6)</h2>
+        <div class="records-row">
+          <span class="hud-chip">🥇 Races Won: <span id="racesWonVal">0</span></span>
+          <span class="hud-chip">⚡ Best WPM: <span id="bestWpmVal">0</span></span>
+        </div>
+      </div>
+      <div id="trophiesGrid" class="trophies-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Selectable Racers
+      const RACERS = [
+        { id: 25,  name: "Pikachu",   mythical: false },
+        { id: 494, name: "Victini",   mythical: true },
+        { id: 133, name: "Eevee",     mythical: false },
+        { id: 813, name: "Scorbunny", mythical: false },
+        { id: 135, name: "Jolteon",   mythical: false }
+      ];
+
+      // 3 Age/Difficulty Levels
+      const LEVEL_CONFIG = {
+        easy: {
+          goal: 10,
+          rivalSpeed: 1.55, // % per second
+          words: ["A", "S", "D", "F", "J", "K", "L", "P", "M", "T", "GO", "UP", "HI", "SUN", "CAT", "DOG", "HOP", "RED", "BUG", "RUN", "FUN", "BIG", "HAT"]
+        },
+        med: {
+          goal: 12,
+          rivalSpeed: 2.35,
+          words: ["STAR", "BOLT", "PIKA", "JUMP", "LEAF", "WAVE", "HERO", "ZOOM", "FIRE", "MOON", "DASH", "TREE", "FAST", "GLOW", "WIND", "RAIN", "PLAY", "GOLD", "BLUE", "SYNC", "SPARK", "CLOUD"]
+        },
+        hard: {
+          goal: 14,
+          rivalSpeed: 3.15,
+          words: ["THUNDER", "VICTORY", "SPARKLE", "TRAINER", "ELECTRIC", "POKEBALL", "ADVENTURE", "CHAMPION", "DRAGON", "CRYSTAL", "GALAXY", "LIGHTNING", "MYSTERY", "EVOLUTION", "RAINBOW", "STARLIGHT"]
+        }
+      };
+
+      const QWERTY_ROWS = [
+        ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+        ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+        ["Z", "X", "C", "V", "B", "N", "M"]
+      ];
+
+      const TROPHIES = [
+        { id: "first_finish", icon: "🏁", name: "First Finish" },
+        { id: "speed_spark",  icon: "⚡", name: "Speed Spark" },
+        { id: "acc_ace",      icon: "🎯", name: "Accuracy Ace" },
+        { id: "streak_star",  icon: "🔥", name: "Streak Star" },
+        { id: "mythical_dash",icon: "✨", name: "Mythical Dash" },
+        { id: "grand_champ",  icon: "👑", name: "Grand Champion" }
+      ];
+
+      // Persistent State
+      let saved = {
+        racerId: 25,
+        level: "easy",
+        soundOn: true,
+        voiceOn: true,
+        racesWon: 0,
+        bestWpm: 0,
+        trophies: {}
+      };
+
+      // Live Race State
+      let rivalObj = RACERS[2];
+      let raceStatus = "idle"; // "idle" | "countdown" | "racing" | "paused" | "finished"
+      let wordsQueue = [];
+      let wordsCompleted = 0;
+      let currentWord = "";
+      let charIndex = 0;
+      let correctKeys = 0;
+      let totalKeys = 0;
+      let streak = 0;
+      let maxStreak = 0;
+      let rivalPct = 0;
+      let elapsedMs = 0;
+      let lastFrameTime = 0;
+      let rafId = null;
+      let countdownTimer = null;
+      let kbVisible = true;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._activeUtterance = null;
+
+      // DOM Refs
+      let soundBtn, voiceBtn, nightBtn, racerChoices, lvlEasyBtn, lvlMedBtn, lvlHardBtn;
+      let wpmVal, accVal, streakVal, progVal, startRaceBtn, pauseRaceBtn, resetRaceBtn;
+      let playerLaneTag, rivalLaneTag, playerRunner, rivalRunner, playerImg, rivalImg;
+      let countdownOverlay, countdownText, finishBanner, finishImg, finishTitle, finishStats, raceAgainBtn;
+      let promptHint, wordTiles, toggleKbBtn, kbRows;
+      let trophyCountVal, racesWonVal, bestWpmVal, trophiesGrid;
+
+      // ================= AUDIO & SPEECH =================
+      function playTone(freqs, type, dur) {
+        if (!saved.soundOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.08;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.1, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.16));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.16));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!saved.voiceOn) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.96;
+            u.pitch = 1.08;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 75);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE =================
+      function saveState() {
+        try {
+          localStorage.setItem("pkw_typing_state", JSON.stringify(saved));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("pkw_typing_state");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              saved = Object.assign(saved, parsed);
+              if (!saved.trophies || typeof saved.trophies !== "object") saved.trophies = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getPlayerRacer() {
+        return RACERS.find(function (r) { return r.id === saved.racerId; }) || RACERS[0];
+      }
+
+      function pickRival() {
+        const others = RACERS.filter(function (r) { return r.id !== saved.racerId; });
+        rivalObj = others[Math.floor(Math.random() * others.length)];
+        setPokeImg(rivalImg, rivalObj.id);
+        rivalLaneTag.textContent = "🤖 RIVAL: " + rivalObj.name;
+      }
+
+      // ================= RENDER UI =================
+      function renderRacers() {
+        const player = getPlayerRacer();
+        setPokeImg(playerImg, player.id);
+        playerLaneTag.textContent = (player.mythical ? "✨ YOU: " : "⭐ YOU: ") + player.name;
+
+        racerChoices.innerHTML = "";
+        RACERS.forEach(function (r) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "racer-btn" + (r.id === saved.racerId ? " active" : "") + (r.mythical ? " mythical" : "");
+          if (r.mythical) {
+            const tag = document.createElement("span");
+            tag.className = "mythical-tag";
+            tag.textContent = "✨ Mythical";
+            btn.appendChild(tag);
+          }
+          const img = document.createElement("img");
+          img.alt = r.name;
+          setPokeImg(img, r.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = r.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            saved.racerId = r.id;
+            playTone([523.25, 659.25], "triangle", 0.14);
+            saveState();
+            renderRacers();
+            if (rivalObj.id === saved.racerId) pickRival();
+          });
+          racerChoices.appendChild(btn);
+        });
+      }
+
+      function renderKeyboard() {
+        kbRows.innerHTML = "";
+        QWERTY_ROWS.forEach(function (row) {
+          const rowEl = document.createElement("div");
+          rowEl.className = "kb-row";
+          row.forEach(function (letter) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "kb-key";
+            btn.dataset.key = letter;
+            btn.textContent = letter;
+            btn.addEventListener("click", function () {
+              handleLetterInput(letter);
+            });
+            rowEl.appendChild(btn);
+          });
+          kbRows.appendChild(rowEl);
+        });
+      }
+
+      function highlightNextKey() {
+        kbRows.querySelectorAll(".kb-key").forEach(function (k) {
+          k.classList.remove("next-key");
+        });
+        if (raceStatus === "racing" && currentWord && charIndex < currentWord.length) {
+          const targetChar = currentWord[charIndex];
+          const keyEl = kbRows.querySelector('.kb-key[data-key="' + targetChar + '"]');
+          if (keyEl) keyEl.classList.add("next-key");
+        }
+      }
+
+      function renderWordTiles() {
+        wordTiles.innerHTML = "";
+        if (!currentWord) {
+          highlightNextKey();
+          return;
+        }
+        for (let i = 0; i < currentWord.length; i++) {
+          const div = document.createElement("div");
+          div.className = "char-tile";
+          if (i < charIndex) div.classList.add("done");
+          else if (i === charIndex && raceStatus === "racing") div.classList.add("active");
+          div.textContent = currentWord[i];
+          div.dataset.idx = String(i);
+          wordTiles.appendChild(div);
+        }
+        highlightNextKey();
+      }
+
+      function renderTrophies() {
+        let count = 0;
+        trophiesGrid.innerHTML = "";
+        TROPHIES.forEach(function (t) {
+          const unlocked = !!saved.trophies[t.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "trophy-item" + (unlocked ? " unlocked" : "");
+          const ic = document.createElement("span");
+          ic.className = "trophy-icon";
+          ic.textContent = unlocked ? t.icon : "🔒";
+          div.appendChild(ic);
+          const nm = document.createElement("span");
+          nm.className = "trophy-name";
+          nm.textContent = t.name;
+          div.appendChild(nm);
+          trophiesGrid.appendChild(div);
+        });
+        trophyCountVal.textContent = count;
+        racesWonVal.textContent = saved.racesWon;
+        bestWpmVal.textContent = saved.bestWpm;
+      }
+
+      function getCurrentWpm() {
+        const mins = elapsedMs / 60000;
+        if (mins < 0.02 || correctKeys === 0) return 0;
+        return Math.round((correctKeys / 5) / mins);
+      }
+
+      function getCurrentAcc() {
+        if (totalKeys === 0) return 100;
+        return Math.round((correctKeys / totalKeys) * 100);
+      }
+
+      function updateHud() {
+        const goal = LEVEL_CONFIG[saved.level].goal;
+        wpmVal.textContent = getCurrentWpm();
+        accVal.textContent = getCurrentAcc();
+        streakVal.textContent = streak;
+        progVal.textContent = wordsCompleted + " / " + goal;
+
+        const playerPct = Math.min(86, (wordsCompleted / goal) * 86);
+        playerRunner.style.left = playerPct + "%";
+        rivalRunner.style.left = Math.min(86, rivalPct * 0.86) + "%";
+        playerRunner.classList.toggle("hot", streak >= 3);
+      }
+
+      function updateControlsUI() {
+        soundBtn.textContent = saved.soundOn ? "🔊 Sound On" : "🔇 Sound Off";
+        voiceBtn.textContent = saved.voiceOn ? "🗣️ Voice On" : "🔇 Voice Off";
+        lvlEasyBtn.classList.toggle("active", saved.level === "easy");
+        lvlMedBtn.classList.toggle("active", saved.level === "med");
+        lvlHardBtn.classList.toggle("active", saved.level === "hard");
+
+        if (raceStatus === "racing") {
+          startRaceBtn.classList.add("hidden");
+          pauseRaceBtn.classList.remove("hidden");
+          pauseRaceBtn.textContent = "⏸️ Pause";
+        } else if (raceStatus === "paused") {
+          startRaceBtn.classList.add("hidden");
+          pauseRaceBtn.classList.remove("hidden");
+          pauseRaceBtn.textContent = "▶️ Resume";
+        } else {
+          startRaceBtn.classList.remove("hidden");
+          pauseRaceBtn.classList.add("hidden");
+        }
+      }
+
+      // ================= RACE ENGINE =================
+      function buildWordQueue() {
+        const cfg = LEVEL_CONFIG[saved.level];
+        const pool = cfg.words.slice();
+        const queue = [];
+        while (queue.length < cfg.goal) {
+          // Shuffle pool
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = pool[i];
+            pool[i] = pool[j];
+            pool[j] = tmp;
+          }
+          for (let i = 0; i < pool.length && queue.length < cfg.goal; i++) {
+            queue.push(pool[i]);
+          }
+        }
+        return queue;
+      }
+
+      function stopLoop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (countdownTimer) {
+          clearTimeout(countdownTimer);
+          countdownTimer = null;
+        }
+      }
+
+      function resetRace() {
+        stopLoop();
+        raceStatus = "idle";
+        wordsQueue = buildWordQueue();
+        wordsCompleted = 0;
+        currentWord = wordsQueue[0];
+        charIndex = 0;
+        correctKeys = 0;
+        totalKeys = 0;
+        streak = 0;
+        maxStreak = 0;
+        rivalPct = 0;
+        elapsedMs = 0;
+
+        countdownOverlay.classList.add("hidden");
+        finishBanner.classList.add("hidden");
+        promptHint.textContent = "Tap 🏁 Start Race (or press Space/Enter), then type the glowing gold letter!";
+        pickRival();
+        updateControlsUI();
+        updateHud();
+        renderWordTiles();
+      }
+
+      function startRace() {
+        if (raceStatus === "countdown" || raceStatus === "racing") return;
+        resetRace();
+        raceStatus = "countdown";
+        updateControlsUI();
+        countdownOverlay.classList.remove("hidden");
+        speakText("Ready, set, go!");
+
+        const steps = ["3", "2", "1", "GO! ⚡"];
+        let idx = 0;
+
+        function nextStep() {
+          countdownText.textContent = steps[idx];
+          countdownText.style.animation = "none";
+          void countdownText.offsetWidth;
+          countdownText.style.animation = "countPop 0.45s ease";
+
+          if (idx < 3) {
+            playTone([440], "sine", 0.14);
+          } else {
+            playTone([659.25, 880], "triangle", 0.22);
+          }
+
+          idx += 1;
+          if (idx < steps.length) {
+            countdownTimer = setTimeout(nextStep, 650);
+          } else {
+            countdownTimer = setTimeout(function () {
+              countdownOverlay.classList.add("hidden");
+              raceStatus = "racing";
+              lastFrameTime = performance.now();
+              promptHint.textContent = "Type the glowing gold letter to sprint forward!";
+              updateControlsUI();
+              renderWordTiles();
+              if (currentWord.length > 1) speakText(currentWord.toLowerCase());
+              rafId = requestAnimationFrame(raceLoop);
+            }, 450);
+          }
+        }
+        nextStep();
+      }
+
+      function togglePause() {
+        if (raceStatus === "racing") {
+          raceStatus = "paused";
+          stopLoop();
+          promptHint.textContent = "Race paused — tap ▶️ Resume when ready!";
+          updateControlsUI();
+        } else if (raceStatus === "paused") {
+          raceStatus = "racing";
+          lastFrameTime = performance.now();
+          promptHint.textContent = "Type the glowing gold letter to sprint forward!";
+          updateControlsUI();
+          rafId = requestAnimationFrame(raceLoop);
+        }
+      }
+
+      function raceLoop(now) {
+        if (raceStatus !== "racing") return;
+        const dt = Math.min(100, now - lastFrameTime);
+        lastFrameTime = now;
+        elapsedMs += dt;
+
+        const cfg = LEVEL_CONFIG[saved.level];
+        // Gentle rubber-band keeps rival exciting without feeling unfair
+        rivalPct = Math.min(100, rivalPct + (cfg.rivalSpeed * (dt / 1000)));
+        updateHud();
+
+        if (rivalPct >= 100) {
+          finishRace(false);
+          return;
+        }
+        rafId = requestAnimationFrame(raceLoop);
+      }
+
+      function handleLetterInput(letter) {
+        if (raceStatus !== "racing" || !currentWord) return;
+        const expected = currentWord[charIndex];
+        totalKeys += 1;
+
+        if (letter === expected) {
+          correctKeys += 1;
+          charIndex += 1;
+          playTone([587.33], "triangle", 0.08);
+
+          if (charIndex >= currentWord.length) {
+            // Word completed!
+            wordsCompleted += 1;
+            streak += 1;
+            if (streak > maxStreak) maxStreak = streak;
+
+            playerRunner.classList.remove("boost");
+            void playerRunner.offsetWidth;
+            playerRunner.classList.add("boost");
+            playTone([523.25, 659.25, 783.99], "triangle", 0.16);
+
+            const goal = LEVEL_CONFIG[saved.level].goal;
+            if (wordsCompleted >= goal) {
+              updateHud();
+              renderWordTiles();
+              finishRace(true);
+              return;
+            }
+
+            currentWord = wordsQueue[wordsCompleted];
+            charIndex = 0;
+            if (currentWord.length > 1) speakText(currentWord.toLowerCase());
+          }
+          updateHud();
+          renderWordTiles();
+        } else {
+          streak = 0;
+          playTone([220], "sawtooth", 0.12);
+          const activeTile = wordTiles.querySelector('.char-tile[data-idx="' + charIndex + '"]');
+          if (activeTile) {
+            activeTile.classList.remove("wrong");
+            void activeTile.offsetWidth;
+            activeTile.classList.add("wrong");
+          }
+          updateHud();
+        }
+      }
+
+      function finishRace(playerWon) {
+        stopLoop();
+        raceStatus = "finished";
+        updateControlsUI();
+        highlightNextKey();
+
+        const wpm = getCurrentWpm();
+        const acc = getCurrentAcc();
+        const player = getPlayerRacer();
+
+        // Update records & trophies
+        saved.trophies.first_finish = true;
+        if (wpm > saved.bestWpm) saved.bestWpm = wpm;
+        if (wpm >= 20) saved.trophies.speed_spark = true;
+        if (acc >= 95 && totalKeys >= 10) saved.trophies.acc_ace = true;
+        if (maxStreak >= 5) saved.trophies.streak_star = true;
+
+        if (playerWon) {
+          saved.racesWon += 1;
+          if (player.mythical) saved.trophies.mythical_dash = true;
+          if (saved.racesWon >= 5) saved.trophies.grand_champ = true;
+        }
+
+        saveState();
+        renderTrophies();
+
+        // Show Finish Banner
+        setPokeImg(finishImg, playerWon ? player.id : rivalObj.id);
+        finishBanner.classList.toggle("victini-flair", playerWon && player.mythical);
+
+        if (playerWon) {
+          finishTitle.textContent = player.mythical
+            ? "✨ VICTORY STAR! Victini Wins the Dash!"
+            : "🏆 1st Place! " + player.name + " Wins!";
+          playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.28);
+          speakText("Awesome job! " + player.name + " won the race!");
+        } else {
+          finishTitle.textContent = "🥈 Great Race! " + rivalObj.name + " Crossed First!";
+          playTone([440, 523.25, 659.25], "triangle", 0.24);
+          speakText("Great effort! Tap Race Again for a rematch!");
+        }
+
+        finishStats.textContent = "Speed: " + wpm + " WPM • Accuracy: " + acc + "% • Best Streak: " + maxStreak;
+        finishBanner.classList.remove("hidden");
+        promptHint.textContent = "Race finished! Tap 🏁 Race Again to go another round.";
+      }
+
+      function applyNight(isNight) {
+        document.body.classList.toggle("night", isNight);
+        nightBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        soundBtn = document.getElementById("soundBtn");
+        voiceBtn = document.getElementById("voiceBtn");
+        nightBtn = document.getElementById("nightBtn");
+        racerChoices = document.getElementById("racerChoices");
+        lvlEasyBtn = document.getElementById("lvl-easy");
+        lvlMedBtn = document.getElementById("lvl-med");
+        lvlHardBtn = document.getElementById("lvl-hard");
+        wpmVal = document.getElementById("wpmVal");
+        accVal = document.getElementById("accVal");
+        streakVal = document.getElementById("streakVal");
+        progVal = document.getElementById("progVal");
+        startRaceBtn = document.getElementById("startRaceBtn");
+        pauseRaceBtn = document.getElementById("pauseRaceBtn");
+        resetRaceBtn = document.getElementById("resetRaceBtn");
+        playerLaneTag = document.getElementById("playerLaneTag");
+        rivalLaneTag = document.getElementById("rivalLaneTag");
+        playerRunner = document.getElementById("playerRunner");
+        rivalRunner = document.getElementById("rivalRunner");
+        playerImg = document.getElementById("playerImg");
+        rivalImg = document.getElementById("rivalImg");
+        countdownOverlay = document.getElementById("countdownOverlay");
+        countdownText = document.getElementById("countdownText");
+        finishBanner = document.getElementById("finishBanner");
+        finishImg = document.getElementById("finishImg");
+        finishTitle = document.getElementById("finishTitle");
+        finishStats = document.getElementById("finishStats");
+        raceAgainBtn = document.getElementById("raceAgainBtn");
+        promptHint = document.getElementById("promptHint");
+        wordTiles = document.getElementById("wordTiles");
+        toggleKbBtn = document.getElementById("toggleKbBtn");
+        kbRows = document.getElementById("kbRows");
+        trophyCountVal = document.getElementById("trophyCountVal");
+        racesWonVal = document.getElementById("racesWonVal");
+        bestWpmVal = document.getElementById("bestWpmVal");
+        trophiesGrid = document.getElementById("trophiesGrid");
+
+        loadState();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") applyNight(true);
+        } catch (e) {}
+
+        // Wire up controls
+        soundBtn.addEventListener("click", function () {
+          saved.soundOn = !saved.soundOn;
+          saveState();
+          updateControlsUI();
+        });
+
+        voiceBtn.addEventListener("click", function () {
+          saved.voiceOn = !saved.voiceOn;
+          if (!saved.voiceOn && "speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          saveState();
+          updateControlsUI();
+        });
+
+        nightBtn.addEventListener("click", function () {
+          const next = !document.body.classList.contains("night");
+          applyNight(next);
+          try { localStorage.setItem("pkw_night", next ? "1" : "0"); } catch (e) {}
+        });
+
+        function setLevel(lvl) {
+          saved.level = lvl;
+          saveState();
+          resetRace();
+        }
+
+        lvlEasyBtn.addEventListener("click", function () { setLevel("easy"); });
+        lvlMedBtn.addEventListener("click", function () { setLevel("med"); });
+        lvlHardBtn.addEventListener("click", function () { setLevel("hard"); });
+
+        startRaceBtn.addEventListener("click", startRace);
+        pauseRaceBtn.addEventListener("click", togglePause);
+        resetRaceBtn.addEventListener("click", resetRace);
+        raceAgainBtn.addEventListener("click", startRace);
+
+        toggleKbBtn.addEventListener("click", function () {
+          kbVisible = !kbVisible;
+          kbRows.classList.toggle("hidden", !kbVisible);
+          toggleKbBtn.textContent = kbVisible ? "🙈 Hide Keys" : "⌨️ Show Keys";
+        });
+
+        // Physical Keyboard Listener
+        document.addEventListener("keydown", function (e) {
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          if (raceStatus === "idle" || raceStatus === "finished") {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              startRace();
+            }
+            return;
+          }
+          if (raceStatus === "racing") {
+            const key = e.key.toUpperCase();
+            if (/^[A-Z]$/.test(key)) {
+              e.preventDefault();
+              handleLetterInput(key);
+            }
+          }
+        });
+
+        renderKeyboard();
+        renderRacers();
+        renderTrophies();
+        resetRace();
+      });
+    })();
+  </script>
+</body>
+</html>
