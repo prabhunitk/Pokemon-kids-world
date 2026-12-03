@@ -1,1 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Lapras's Ocean Zones &amp; Marine Explorer — Pokémon Kids World</title>
+  <style>
+    /* ================= OCEAN EXPLORER DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 45%, #e0f2fe 100%);
+      --card-bg: #ffffff;
+      --card-border: #bae6fd;
+      --surface-soft: #f0f9ff;
+      --text-main: #0c4a6e;
+      --text-muted: #0369a1;
+      --ocean: #0284c7;
+      --ocean-dark: #0369a1;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --coral: #f43f5e;
+      --coral-dark: #be123c;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --shadow: 0 12px 28px rgba(12, 74, 110, 0.16);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --ocean: #38bdf8;
+      --ocean-dark: #0284c7;
+      --teal: #2dd4bf;
+      --teal-dark: #0d9488;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --indigo: #818cf8;
+      --indigo-dark: #4f46e5;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--ocean);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= PARTNER & AGE LEVEL BAR ================= */
+    .setup-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setup-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--ocean);
+      background: rgba(2, 132, 199, 0.16);
+      transform: scale(1.04);
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      border-color: #0369a1;
+      box-shadow: 0 3px 0 #075985;
+    }
+
+    /* ================= 3 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-dive {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 5px 0 #1e3a8a;
+    }
+
+    .mode-tab.active-reef {
+      background: linear-gradient(135deg, #0d9488, #10b981);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 5px 0 #065f46;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 5px 0 #312e81;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ocean-banner {
+      background: linear-gradient(135deg, #0369a1 0%, #0d9488 55%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read   { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.55); }
+    .btn-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-amber  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-coral  { background: linear-gradient(135deg, #f43f5e, #e11d48); box-shadow: 0 4px 0 #be123c; }
+    .btn-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 4px 0 #3730a3; }
+
+    /* ================= MODE 1: DEEP-SEA DIVE ================= */
+    .zone-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 12px 14px;
+    }
+
+    .zone-btns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .zone-btns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .zone-btn {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 9px 8px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .zone-btn.active {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 3px 0 #172554;
+      transform: translateY(-1px);
+    }
+
+    .depth-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .depth-slider-row input[type="range"] {
+      flex: 1;
+      height: 10px;
+      accent-color: #0284c7;
+      cursor: pointer;
+    }
+
+    /* Animated Underwater Viewport */
+    .ocean-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid #0369a1;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35), 0 12px 26px rgba(12, 74, 110, 0.25);
+      transition: background 0.6s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    .ocean-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @keyframes bubbleRise {
+      0%   { transform: translateY(30px); opacity: 0; }
+      25%  { opacity: 0.7; }
+      100% { transform: translateY(-180px); opacity: 0; }
+    }
+
+    .bubble-anim {
+      animation: bubbleRise 4.2s ease-in infinite;
+    }
+
+    .sub-group {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .zone-meta-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .zone-chip {
+      background: rgba(15, 23, 42, 0.62);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      backdrop-filter: blur(4px);
+    }
+
+    .creatures-stage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 90px;
+      padding-bottom: 6px;
+    }
+
+    @media (max-width: 580px) {
+      .creatures-stage {
+        grid-template-columns: 1fr;
+        margin-top: 64px;
+      }
+    }
+
+    .creature-card {
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 12px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .creature-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: #fde047;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.7);
+    }
+
+    .creature-card.discovered {
+      border-color: #22c55e;
+      background: rgba(240, 253, 244, 0.94);
+    }
+
+    .creature-card.active {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.55);
+    }
+
+    .creature-emoji {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .creature-name {
+      font-size: 0.94rem;
+      font-weight: 900;
+    }
+
+    .creature-status {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #0369a1;
+    }
+
+    /* Field Guide Progress Bar */
+    .guide-progress-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guide-prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Marine Discovery Card */
+    .discovery-card {
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+      border: 3px solid var(--ocean);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    body.night .discovery-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    .disc-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .disc-emoji {
+      font-size: 3.1rem;
+      line-height: 1;
+      background: var(--card-bg);
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 10px 14px;
+      flex-shrink: 0;
+    }
+
+    .disc-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .disc-zone-tag {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--ocean);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .disc-fact {
+      margin: 6px 0 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* ================= MODE 2: REEF RESCUE ================= */
+    .reef-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .reef-health-box {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reef-svg-frame {
+      width: 100%;
+      max-width: 680px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid var(--teal);
+      background: #0284c7;
+      box-shadow: 0 10px 22px rgba(13, 148, 136, 0.22);
+    }
+
+    .reef-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .eco-item-card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .eco-emoji {
+      font-size: 3.3rem;
+      line-height: 1;
+      background: var(--card-bg);
+      border: 3px solid var(--teal);
+      border-radius: 20px;
+      padding: 10px 18px;
+    }
+
+    .eco-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .eco-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .sort-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .sort-btn {
+      flex: 1 1 200px;
+      max-width: 260px;
+      border: none;
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .sort-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .sort-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ================= MODE 3: MARINE QUIZ ================= */
+    .quiz-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      max-width: 650px;
+      font-size: clamp(1.12rem, 2.7vw, 1.34rem);
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(12, 74, 110, 0.18);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--ocean);
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(2, 132, 199, 0.16);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+    }
+
+    body.night .feedback-box.hint {
+      color: #fde68a;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🌊</div>
+        <div>
+          <h1>Lapras's Ocean Zones &amp; Marine Explorer</h1>
+          <p>Dive through ocean zones, discover sea life, and protect coral reefs!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Partner & Age Level Bar -->
+    <section class="setup-card">
+      <div class="setup-row">
+        <div id="partnerList" class="partner-list">
+          <span class="partner-label">🌊 Water Partner:</span>
+        </div>
+        <div class="level-pills">
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Ocean Explorer Modes">
+      <button id="tab-dive" class="mode-tab active-dive" type="button">🤿 Deep-Sea Dive</button>
+      <button id="tab-reef" class="mode-tab" type="button">🪸 Reef Rescue</button>
+      <button id="tab-quiz" class="mode-tab" type="button">🌊 Marine Quiz</button>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Mission / Coach Banner -->
+      <div class="ocean-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Water Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🤿 Deep-Sea Dive</div>
+            <p id="bannerPrompt" class="banner-prompt">Choose an ocean zone below and tap floating sea creatures to add them to your Marine Field Guide!</p>
+          </div>
+        </div>
+        <button id="readAloudBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= MODE 1: DEEP-SEA DIVE ================= -->
+      <section id="panel-dive" style="display:flex; flex-direction:column; gap:14px;">
+        <!-- Depth Selector Buttons & Slider -->
+        <div class="zone-controls">
+          <div class="zone-btns">
+            <button class="zone-btn active" data-zone="0" type="button">☀️ Sunlight (0–200m)</button>
+            <button class="zone-btn" data-zone="1" type="button">🌅 Twilight (200–1,000m)</button>
+            <button class="zone-btn" data-zone="2" type="button">🌑 Midnight (1,000–4,000m)</button>
+            <button class="zone-btn" data-zone="3" type="button">🌋 Abyssal (4,000m+)</button>
+          </div>
+          <div class="depth-slider-row">
+            <span>Surface</span>
+            <input id="depthSlider" type="range" min="0" max="3" step="1" value="0" aria-label="Ocean depth slider" />
+            <span>Deep Sea</span>
+          </div>
+        </div>
+
+        <!-- Animated Inline SVG Underwater Viewport -->
+        <div id="oceanViewport" class="ocean-viewport">
+          <svg class="ocean-svg-bg" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Rising Bubbles -->
+            <g fill="rgba(255,255,255,0.45)">
+              <circle class="bubble-anim" cx="85" cy="290" r="6" style="animation-delay:0s;" />
+              <circle class="bubble-anim" cx="190" cy="300" r="4" style="animation-delay:1.1s;" />
+              <circle class="bubble-anim" cx="350" cy="295" r="7" style="animation-delay:0.6s;" />
+              <circle class="bubble-anim" cx="480" cy="305" r="5" style="animation-delay:1.8s;" />
+              <circle class="bubble-anim" cx="540" cy="290" r="4" style="animation-delay:2.5s;" />
+            </g>
+
+            <!-- Hydrothermal Vent (visible in Abyssal Zone) -->
+            <g id="abyssVent" opacity="0">
+              <path d="M470,320 L492,255 L522,255 L546,320 Z" fill="#334155" />
+              <circle cx="507" cy="242" r="14" fill="rgba(249,115,22,0.45)" />
+              <circle cx="514" cy="220" r="18" fill="rgba(148,163,184,0.35)" />
+            </g>
+
+            <!-- Cute Yellow/Blue Submarine SVG -->
+            <g id="subGroup" class="sub-group" transform="translate(55, 58)">
+              <!-- Headlight Beam (visible in Midnight & Abyssal) -->
+              <polygon id="subBeam" points="102,22 280,-16 280,68" fill="rgba(254, 240, 138, 0.26)" opacity="0" />
+              <!-- Periscope -->
+              <path d="M52,6 L52,-12 L66,-12" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" />
+              <!-- Propeller -->
+              <rect x="-12" y="14" width="12" height="16" rx="3" fill="#0284c7" />
+              <!-- Hull -->
+              <ellipse cx="52" cy="22" rx="52" ry="22" fill="#facc15" stroke="#b45309" stroke-width="3.5" />
+              <!-- Windows -->
+              <circle cx="34" cy="22" r="9" fill="#bae6fd" stroke="#0369a1" stroke-width="3" />
+              <circle cx="62" cy="22" r="9" fill="#bae6fd" stroke="#0369a1" stroke-width="3" />
+              <!-- Headlight Lens -->
+              <ellipse cx="101" cy="22" rx="4" ry="8" fill="#fef08a" />
+            </g>
+          </svg>
+
+          <!-- Zone Metadata Badges -->
+          <div class="zone-meta-bar">
+            <span id="metaDepth" class="zone-chip">📏 Depth: 0–200m</span>
+            <span id="metaLight" class="zone-chip">☀️ Sunlight: Bright</span>
+            <span id="metaTemp" class="zone-chip">🌡️ Temp: Warm</span>
+          </div>
+
+          <!-- 3 Clickable Sea Creatures for Current Zone -->
+          <div id="creaturesStage" class="creatures-stage"></div>
+        </div>
+
+        <!-- Field Guide Progress Bar -->
+        <div class="guide-progress-box">
+          <div class="guide-prog-head">
+            <span>📖 Marine Field Guide</span>
+            <span><span id="guideCountVal">0</span> / 12 Discovered</span>
+          </div>
+          <div class="prog-track">
+            <div id="guideProgFill" class="prog-fill"></div>
+          </div>
+        </div>
+
+        <!-- Marine Discovery Card -->
+        <div id="discoveryCard" class="discovery-card hidden">
+          <div class="disc-left">
+            <div id="discEmoji" class="disc-emoji">🐠</div>
+            <div>
+              <h3 id="discName" class="disc-title">Clownfish</h3>
+              <span id="discZoneTag" class="disc-zone-tag">☀️ Sunlight Zone</span>
+              <p id="discFact" class="disc-fact"></p>
+            </div>
+          </div>
+          <button id="discReadBtn" class="big-btn btn-blue" type="button">🔊 Read Fact</button>
+        </div>
+      </section>
+
+      <!-- ================= MODE 2: REEF RESCUE ================= -->
+      <section id="panel-reef" class="hidden reef-stage">
+        <!-- Coral Reef Health Meter -->
+        <div class="reef-health-box">
+          <div class="guide-prog-head">
+            <span>🪸 Coral Reef Health</span>
+            <span id="reefHealthVal">40%</span>
+          </div>
+          <div class="prog-track">
+            <div id="reefHealthFill" class="prog-fill" style="width:40%; background:linear-gradient(90deg, #f59e0b, #10b981);"></div>
+          </div>
+        </div>
+
+        <!-- Blooming Inline SVG Coral Reef -->
+        <div class="reef-svg-frame">
+          <svg id="reefSvg" class="reef-svg" viewBox="0 0 600 190" role="img" aria-label="Coral Reef Health Scene"></svg>
+        </div>
+
+        <!-- Current Conservation Item Card -->
+        <div class="eco-item-card">
+          <div id="ecoEmoji" class="eco-emoji">🥤</div>
+          <h3 id="ecoTitle" class="eco-title">Plastic Straw</h3>
+          <p id="ecoDesc" class="eco-desc">Single-use plastic left near the beach.</p>
+
+          <div class="sort-btns">
+            <button id="btnHelps" class="sort-btn btn-green" type="button">💚 Helps the Ocean</button>
+            <button id="btnHurts" class="sort-btn btn-coral" type="button">⚠️ Hurts the Ocean</button>
+          </div>
+        </div>
+
+        <div id="reefFeedback" class="feedback-box hidden"></div>
+        <button id="reefNextBtn" class="big-btn btn-blue hidden" type="button">Next Item →</button>
+      </section>
+
+      <!-- ================= MODE 3: MARINE BIOLOGIST QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="quiz-stage">
+          <p id="quizQText" class="quiz-q">Loading question...</p>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="quizNextBtn" class="big-btn btn-indigo hidden" type="button">🌊 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Ocean Explorer Badges -->
+    <section class="badges-card">
+      <h2>🏅 Ocean Explorer Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      const PARTNERS = [
+        { id: 131, name: "Lapras" },
+        { id: 7,   name: "Squirtle" },
+        { id: 393, name: "Piplup" },
+        { id: 134, name: "Vaporeon" },
+        { id: 321, name: "Wailord" }
+      ];
+
+      // ================= 4 OCEAN ZONES & 12 SEA CREATURES =================
+      const ZONES = [
+        {
+          id: "sunlight", name: "Sunlight Zone", icon: "☀️",
+          depth: "0–200m", light: "Bright & Sunny", temp: "Warm (68–80°F)",
+          bg: "linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)",
+          subY: 42, beam: false, vent: false,
+          creatures: [
+            {
+              id: "clownfish", emoji: "🐠", name: "Clownfish",
+              facts: {
+                easy: "Clownfish live safely inside stinging sea anemones like a cozy underwater house!",
+                med:  "Clownfish have a special mucus coating that protects them from their sea anemone's stings!",
+                hard: "Clownfish and sea anemones share a mutualistic symbiosis—both partners help protect and feed each other!"
+              }
+            },
+            {
+              id: "turtle", emoji: "🐢", name: "Green Sea Turtle",
+              facts: {
+                easy: "Green Sea Turtles love munching seagrass and use their flippers like wings to glide!",
+                med:  "Sea turtles breathe air just like us, but they can hold their breath underwater for hours while resting!",
+                hard: "Green Sea Turtles travel thousands of miles using Earth's magnetic field to return to the exact beach where they hatched!"
+              }
+            },
+            {
+              id: "dolphin", emoji: "🐬", name: "Bottlenose Dolphin",
+              facts: {
+                easy: "Dolphins are super smart mammals that talk to their friends using whistles and clicks!",
+                med:  "Dolphins breathe air through a blowhole on top of their head and use echolocation to find fish!",
+                hard: "Bottlenose dolphins bounce high-frequency sonar clicks off objects—reading the echoes to map their surroundings!"
+              }
+            }
+          ]
+        },
+        {
+          id: "twilight", name: "Twilight Zone", icon: "🌅",
+          depth: "200–1,000m", light: "Dim Blue Glow", temp: "Cool (40–55°F)",
+          bg: "linear-gradient(180deg, #0369a1 0%, #1e3a8a 100%)",
+          subY: 72, beam: false, vent: false,
+          creatures: [
+            {
+              id: "giantsquid", emoji: "🦑", name: "Giant Squid",
+              facts: {
+                easy: "Giant Squids have huge eyes the size of dinner plates to see in the dim blue water!",
+                med:  "With 8 arms and 2 extra-long tentacles, Giant Squids can grow longer than a school bus!",
+                hard: "Giant Squids possess the largest eyes in the animal kingdom, helping them spot faint bioluminescent flashes in the Twilight Zone!"
+              }
+            },
+            {
+              id: "octopus", emoji: "🐙", name: "Octopus",
+              facts: {
+                easy: "Octopuses have 8 bendy arms and can change colors in a blink to hide!",
+                med:  "An octopus has 3 hearts, blue blood, and can squeeze through a hole the size of a coin!",
+                hard: "Octopuses use specialized pigment cells called chromatophores to instantly match the color and texture of nearby rocks!"
+              }
+            },
+            {
+              id: "lanternfish", emoji: "✨🐟", name: "Lanternfish",
+              facts: {
+                easy: "Lanternfish glow like tiny underwater flashlights along their bellies!",
+                med:  "Lanternfish swim up near the surface at night to eat, then dive back down to hide by day!",
+                hard: "Lanternfish make up one of the largest nightly animal migrations on Earth, using bioluminescent photophores for camouflage!"
+              }
+            }
+          ]
+        },
+        {
+          id: "midnight", name: "Midnight Zone", icon: "🌑",
+          depth: "1,000–4,000m", light: "Pitch Dark", temp: "Freezing (39°F)",
+          bg: "linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%)",
+          subY: 96, beam: true, vent: false,
+          creatures: [
+            {
+              id: "anglerfish", emoji: "🐡💡", name: "Anglerfish",
+              facts: {
+                easy: "The Anglerfish dangles a glowing fishing pole right in front of its face in the dark!",
+                med:  "Friendly glowing bacteria live inside the Anglerfish's lure, attracting curious snacks in the pitch-black sea!",
+                hard: "Deep-sea Anglerfish use bioluminescent bacteria in their esca lure to hunt where zero sunlight ever reaches!"
+              }
+            },
+            {
+              id: "vampiresquid", emoji: "🧛🦑", name: "Vampire Squid",
+              facts: {
+                easy: "Don't worry—the Vampire Squid is gentle and eats tiny falling ocean snowflakes!",
+                med:  "Instead of dark ink, the Vampire Squid sprays a cloud of glowing blue sparkles to distract predators!",
+                hard: "Vampire Squids thrive in low-oxygen Midnight Zone waters, feeding on drifting 'marine snow' with two sticky filaments!"
+              }
+            },
+            {
+              id: "frilledshark", emoji: "🦈", name: "Frilled Shark",
+              facts: {
+                easy: "The Frilled Shark looks like a wavy sea ribbon and has lived in the deep ocean since dinosaur times!",
+                med:  "Called a 'living fossil,' the Frilled Shark has 300 tiny trident-shaped teeth for catching slippery squid!",
+                hard: "Frilled Sharks have changed very little over 80 million years, cruising slowly through freezing Midnight Zone waters!"
+              }
+            }
+          ]
+        },
+        {
+          id: "abyssal", name: "Abyssal Zone", icon: "🌋",
+          depth: "4,000m+", light: "Total Darkness", temp: "Near Freezing (36°F)",
+          bg: "linear-gradient(180deg, #0f172a 0%, #020617 100%)",
+          subY: 112, beam: true, vent: true,
+          creatures: [
+            {
+              id: "dumbo", emoji: "🐙👂", name: "Dumbo Octopus",
+              facts: {
+                easy: "The adorable Dumbo Octopus flaps two ear-like fins on its head to swim gently through the deep!",
+                med:  "Dumbo Octopuses are the deepest-living octopuses on Earth, gliding calmly miles below the waves!",
+                hard: "To survive crushing abyssal pressure, Dumbo Octopuses have soft, gelatinous bodies and no ink sac!"
+              }
+            },
+            {
+              id: "yeticrab", emoji: "🦀❄️", name: "Yeti Crab",
+              facts: {
+                easy: "The Yeti Crab has furry white arms that look like cozy snow mittens!",
+                med:  "Yeti Crabs wave their fuzzy claws near warm ocean vents to grow tasty bacteria gardens to eat!",
+                hard: "Yeti Crabs live near deep hydrothermal vents, farming chemosynthetic bacteria on the dense bristles of their claws!"
+              }
+            },
+            {
+              id: "tubeworms", emoji: "🌋🪱", name: "Giant Tube Worms",
+              facts: {
+                easy: "Giant Tube Worms live right beside hot underwater volcanoes with zero sunlight!",
+                med:  "Tube Worms have no mouth or stomach—helpful bacteria inside them turn vent minerals into food!",
+                hard: "Giant Tube Worms survive via chemosynthesis, converting hydrogen sulfide from hydrothermal vents into energy without sunlight!"
+              }
+            }
+          ]
+        }
+      ];
+
+      // ================= 12 REEF RESCUE CONSERVATION ITEMS =================
+      const ECO_ITEMS = [
+        { emoji: "🥤", title: "Plastic Straw",         desc: "A single-use plastic straw left near the ocean.",         helps: false, exp: "Plastic straws can wash into the sea and hurt sea turtles and fish—reusable straws are much safer!" },
+        { emoji: "💧", title: "Reusable Water Bottle", desc: "Refilling your own sturdy water bottle every day.",       helps: true,  exp: "Using a reusable bottle stops hundreds of plastic bottles from ever reaching our oceans!" },
+        { emoji: "🧹", title: "Beach Cleanup",         desc: "Picking up litter along the sand with friends & family.", helps: true,  exp: "Beach cleanups remove trash before waves can pull it out into coral reefs!" },
+        { emoji: "🎈", title: "Floating Balloon",      desc: "Letting helium balloons float away into the sky.",        helps: false, exp: "Popped balloons fall into the ocean where sea turtles mistake them for jellyfish!" },
+        { emoji: "🧴", title: "Reef-Safe Sunscreen",   desc: "Mineral sunscreen made without coral-harming chemicals.", helps: true,  exp: "Reef-safe sunscreen protects both your skin AND delicate living coral polyps!" },
+        { emoji: "🕸️", title: "Ghost Fishing Net",     desc: "Lost, tangled fishing nets drifting through the sea.",    helps: false, exp: "Abandoned nets trap dolphins, turtles, and whales—divers work hard to remove them!" },
+        { emoji: "🌿", title: "Seagrass Bed",          desc: "Healthy underwater meadows of green seagrass.",           helps: true,  exp: "Seagrass beds shelter baby fish, feed sea turtles, and keep ocean water clean!" },
+        { emoji: "🛢️", title: "Oil Spill",             desc: "Leaking oil slicks floating on top of ocean waves.",      helps: false, exp: "Oil coats seabird feathers and harms marine life—clean energy helps keep oceans oil-free!" },
+        { emoji: "♻️", title: "Recycling Bin",         desc: "Sorting paper, cans, and bottles into recycling.",        helps: true,  exp: "Recycling keeps plastic and metal out of landfills and away from rivers and seas!" },
+        { emoji: "🛡️", title: "Marine Sanctuary",      desc: "Protected ocean parks where sea life can grow safely.",   helps: true,  exp: "Marine sanctuaries give coral reefs, whales, and fish safe habitats to thrive!" },
+        { emoji: "🗑️", title: "Littering on Sand",     desc: "Leaving snack wrappers behind on the beach.",             helps: false, exp: "Wind blows beach wrappers right into the water—always pack out your trash!" },
+        { emoji: "🪸", title: "Planting Coral",        desc: "Scientists growing baby corals to restore damaged reefs.",helps: true,  exp: "Coral gardening helps damaged reefs bloom again with colorful fish and sea turtles!" }
+      ];
+
+      // ================= 24 AGE-SCALED MARINE QUIZ QUESTIONS =================
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "Which ocean zone gets the MOST bright sunlight and has the most sea plants?", opts: ["Sunlight Zone", "Midnight Zone", "Abyssal Zone", "Twilight Zone"], ans: 0, hint: "Look right at its sunny name!", exp: "The Sunlight Zone (0–200m) is bright and warm, so ocean plants and coral reefs thrive there!" },
+          { q: "Are dolphins and whales FISH or MAMMALS?", opts: ["Mammals (they breathe air!)", "Fish", "Reptiles", "Insects"], ans: 0, hint: "They come up to the surface to breathe through a blowhole!", exp: "Dolphins and whales are warm-blooded marine mammals that breathe air!" },
+          { q: "How many arms does an octopus have?", opts: ["8", "4", "10", "2"], ans: 0, hint: "'Octo' means eight!", exp: "Octopuses have 8 flexible arms covered in suction cups!" },
+          { q: "What kind of water fills Earth's oceans?", opts: ["Saltwater", "Freshwater", "Lemonade", "Milk"], ans: 0, hint: "If you've ever tasted a wave at the beach, you know!", exp: "Oceans are filled with salty water—freshwater is found in most rivers and lakes!" },
+          { q: "Which colorful fish lives safely inside a stinging sea anemone?", opts: ["Clownfish", "Anglerfish", "Frilled Shark", "Yeti Crab"], ans: 0, hint: "Orange with white stripes!", exp: "Clownfish have a special coating so sea anemones don't sting them!" },
+          { q: "What is a great way YOU can help protect sea turtles?", opts: ["Keep plastic trash off beaches", "Release balloons into the sky", "Leave wrappers on the sand", "Step on coral"], ans: 0, hint: "Clean beaches mean safe oceans!", exp: "Picking up litter and using reusable items keeps sea turtles safe!" },
+          { q: "What do fish use to breathe oxygen underwater?", opts: ["Gills", "Lungs", "Ears", "Fins"], ans: 0, hint: "They are little slits on the sides of a fish's head!", exp: "Fish pull water over their gills to absorb dissolved oxygen!" },
+          { q: "Which giant marine mammal is the LARGEST animal to ever live on Earth?", opts: ["Blue Whale", "Great White Shark", "Giant Squid", "Sea Turtle"], ans: 0, hint: "Even bigger than any dinosaur!", exp: "The Blue Whale can grow up to 100 feet long—the largest animal in Earth's history!" }
+        ],
+        med: [
+          { q: "What do scientists call it when deep-sea creatures like Anglerfish make their OWN light?", opts: ["Bioluminescence", "Photosynthesis", "Evaporation", "Hibernation"], ans: 0, hint: "'Bio' = life, 'luminescence' = glow!", exp: "Bioluminescence lets Midnight Zone creatures glow in pitch-black water!" },
+          { q: "Are coral reefs made of rocks, plants, or tiny living ANIMALS?", opts: ["Tiny living animals (coral polyps)", "Painted rocks", "Seaweed", "Sandcastles"], ans: 0, hint: "They build rocky skeletons, but the builders are alive!", exp: "Corals are colonies of tiny living animals called polyps!" },
+          { q: "What pulls on Earth's oceans to create daily high tides and low tides?", opts: ["The Moon's gravity", "Giant whales swimming", "Undersea volcanoes", "Rainstorms"], ans: 0, hint: "Look up in the night sky!", exp: "The Moon's gravitational pull tugs on ocean water, creating high and low tides!" },
+          { q: "About how much of Earth's surface is covered by oceans?", opts: ["About 71% (over two-thirds)", "About 10%", "About 25%", "About 5%"], ans: 0, hint: "That's why Earth is called the Blue Planet!", exp: "Oceans cover about 71% of Earth's surface!" },
+          { q: "Which ocean zone sits right below the Sunlight Zone where light fades to dim blue?", opts: ["Twilight Zone", "Abyssal Zone", "Midnight Zone", "Surface Zone"], ans: 0, hint: "Named after the dim light right after sunset!", exp: "The Twilight Zone (200–1,000m) has just a faint shimmer of blue light!" },
+          { q: "How do dolphins find fish in murky water using sound waves?", opts: ["Echolocation", "Telescopes", "Magnets", "Flashlights"], ans: 0, hint: "Listen for the word 'echo' inside it!", exp: "Dolphins send out clicks and listen to the echoes bouncing back!" },
+          { q: "Which sea creature sprays a cloud of GLOWING blue mucus instead of dark ink?", opts: ["Vampire Squid", "Clownfish", "Green Sea Turtle", "Dolphin"], ans: 0, hint: "It lives in the pitch-black Midnight Zone!", exp: "Dark ink wouldn't show up in the pitch-black Midnight Zone, so Vampire Squids use glowing sparkles!" },
+          { q: "Why are coral reefs called the 'Rainforests of the Sea'?", opts: ["They are home to 25% of all marine life", "It rains underwater there", "Tall oak trees grow on them", "They are always freezing cold"], ans: 0, hint: "Think of how many species live in them!", exp: "Even though reefs cover less than 1% of the ocean floor, a quarter of all ocean species depend on them!" }
+        ],
+        hard: [
+          { q: "How do Giant Tube Worms survive near deep Abyssal hydrothermal vents with ZERO sunlight?", opts: ["Chemosynthesis (bacteria turn vent chemicals into food)", "Photosynthesis", "Eating floating seaweed", "Hibernating for years"], ans: 0, hint: "'Chemo' means chemicals instead of 'Photo' (light)!", exp: "Chemosynthetic bacteria inside Tube Worms turn hydrogen sulfide from vents into energy!" },
+          { q: "Why does water pressure become so crushing in the Abyssal Zone?", opts: ["Miles of heavy ocean water are pressing down from above", "The water is frozen solid", "Fish push against the walls", "The Moon pushes down"], ans: 0, hint: "Every 10 meters deeper adds another atmosphere of pressure!", exp: "At 4,000+ meters deep, the weight of miles of water creates immense pressure!" },
+          { q: "What tiny floating ocean organisms produce over HALF of the oxygen we breathe on Earth?", opts: ["Phytoplankton", "Sharks", "Coral crabs", "Jellyfish"], ans: 0, hint: "Microscopic plant-like drifters in the Sunlight Zone!", exp: "Microscopic phytoplankton use photosynthesis to generate over 50% of Earth's oxygen!" },
+          { q: "What happens during 'coral bleaching' when ocean water gets too warm?", opts: ["Corals expel their colorful algae partners and turn white", "Corals freeze into ice", "Corals turn bright purple", "Corals swim away"], ans: 0, hint: "Without their algae, corals lose their color and main food source!", exp: "Warming oceans stress corals into expelling their symbiotic algae—protecting Earth's climate helps reefs recover!" },
+          { q: "What is the deepest known spot in Earth's oceans?", opts: ["Challenger Deep (Mariana Trench)", "The Great Barrier Reef", "The Bermuda Triangle", "The Arctic Shelf"], ans: 0, hint: "Located in the Pacific Ocean—nearly 11,000 meters deep!", exp: "Challenger Deep in the Mariana Trench plunges nearly 36,000 feet (11,000 meters) down!" },
+          { q: "How do Clownfish and Sea Anemones demonstrate 'mutualism'?", opts: ["Both species benefit from living together", "Only one species benefits while the other is harmed", "They compete for the same food", "They never interact"], ans: 0, hint: "'Mutual' means shared by both!", exp: "The anemone protects the clownfish, while the clownfish cleans the anemone and scares away predators!" },
+          { q: "What is 'marine snow' in the Midnight and Abyssal Zones?", opts: ["Drifting bits of organic food falling from upper ocean layers", "Frozen snowflakes falling from clouds", "White volcanic ash", "Tiny icebergs"], ans: 0, hint: "It's the main food delivery system for deep-sea life!", exp: "Marine snow is a steady shower of tiny organic particles sinking from the Sunlight Zone to feed deep-sea creatures!" },
+          { q: "What are the two main reasons Earth's ocean currents are so important for our planet?", opts: ["They move heat around the globe and carry nutrients for sea life", "They make waves for surfing only", "They stop rain from falling", "They turn saltwater into freshwater"], ans: 0, hint: "Think of a giant global conveyor belt!", exp: "Ocean currents regulate global climates and bring nutrient-rich water up to feed marine food webs!" }
+        ]
+      };
+
+      const BADGES = [
+        { id: "first_dive",   icon: "🤿", name: "First Dive",          desc: "Discover 1 sea creature" },
+        { id: "abyssal_exp",  icon: "🔦", name: "Abyssal Explorer",    desc: "Visit all 4 ocean zones" },
+        { id: "naturalist",   icon: "📖", name: "Marine Naturalist",   desc: "Discover all 12 sea creatures" },
+        { id: "reef_guard",   icon: "🪸", name: "Reef Guardian",       desc: "Sort 6 Reef Rescue items" },
+        { id: "streak5",      icon: "🔥", name: "5-in-a-Row Streak",   desc: "Reach a streak of 5" },
+        { id: "ocean_master", icon: "🏆", name: "Lapras Ocean Master", desc: "Earn 150+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 131,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        zonesVisited: ["sunlight"],
+        discoveredCreatures: [],
+        guideBonusGiven: false,
+        reefCorrect: 0,
+        quizCorrect: 0,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "dive";
+      let activeZoneIdx = 0;
+      let activeCreatureId = null;
+
+      let reefHealth = 40;
+      let ecoIdx = 0;
+      let ecoAnswered = false;
+
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let currentSpeakText = "";
+      let audioCtx = null;
+      let speechTimer = null;
+      window._oceanUtterance = null;
+
+      // ================= WEB AUDIO & SPEECH =================
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playBubblePop() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(340, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(860, ctx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.11);
+        } catch (e) {}
+      }
+
+      function playSonarPing() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(1180, ctx.currentTime);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.46);
+        } catch (e) {}
+      }
+
+      function playTone(freqs, type, dur) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          freqs.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._oceanUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_ocean_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_ocean_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.zonesVisited)) stats.zonesVisited = ["sunlight"];
+              if (!Array.isArray(stats.discoveredCreatures)) stats.discoveredCreatures = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.discoveredCreatures.length >= 1) stats.badges.first_dive = true;
+        if (stats.zonesVisited.length >= 4) stats.badges.abyssal_exp = true;
+        if (stats.discoveredCreatures.length >= 12) stats.badges.naturalist = true;
+        if (stats.reefCorrect >= 6) stats.badges.reef_guard = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.stars >= 150) stats.badges.ocean_master = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+
+        const discCount = stats.discoveredCreatures.length;
+        document.getElementById("guideCountVal").textContent = discCount;
+        document.getElementById("guideProgFill").style.width = Math.round((discCount / 12) * 100) + "%";
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span class="partner-label">🌊 Water Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playBubblePop();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= MODE 1: DEEP-SEA DIVE =================
+      function selectZone(idx, playSound) {
+        activeZoneIdx = idx;
+        const z = ZONES[idx];
+
+        if (stats.zonesVisited.indexOf(z.id) === -1) {
+          stats.zonesVisited.push(z.id);
+          saveStats();
+          renderStatsAndBadges();
+        }
+
+        if (playSound) playSonarPing();
+
+        document.getElementById("depthSlider").value = String(idx);
+        document.querySelectorAll(".zone-btn").forEach(function (b) {
+          b.classList.toggle("active", parseInt(b.getAttribute("data-zone"), 10) === idx);
+        });
+
+        // Update Underwater Viewport
+        const vp = document.getElementById("oceanViewport");
+        vp.style.background = z.bg;
+        document.getElementById("subGroup").setAttribute("transform", "translate(55, " + z.subY + ")");
+        document.getElementById("subBeam").setAttribute("opacity", z.beam ? "1" : "0");
+        document.getElementById("abyssVent").setAttribute("opacity", z.vent ? "1" : "0");
+
+        document.getElementById("metaDepth").textContent = "📏 Depth: " + z.depth;
+        document.getElementById("metaLight").textContent = z.icon + " Light: " + z.light;
+        document.getElementById("metaTemp").textContent = "🌡️ Temp: " + z.temp;
+
+        renderZoneCreatures();
+      }
+
+      function renderZoneCreatures() {
+        const z = ZONES[activeZoneIdx];
+        const stage = document.getElementById("creaturesStage");
+        stage.innerHTML = "";
+
+        z.creatures.forEach(function (cr) {
+          const isDisc = stats.discoveredCreatures.indexOf(cr.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "creature-card" + (isDisc ? " discovered" : "") + (cr.id === activeCreatureId ? " active" : "");
+          btn.innerHTML =
+            '<span class="creature-emoji">' + cr.emoji + '</span>' +
+            '<span class="creature-name">' + cr.name + '</span>' +
+            '<span class="creature-status">' + (isDisc ? "✅ Discovered" : "🔎 Tap to Explore") + '</span>';
+          btn.addEventListener("click", function () {
+            discoverCreature(cr, z);
+          });
+          stage.appendChild(btn);
+        });
+      }
+
+      function discoverCreature(cr, zoneObj) {
+        activeCreatureId = cr.id;
+        let newlyFound = false;
+
+        if (stats.discoveredCreatures.indexOf(cr.id) === -1) {
+          newlyFound = true;
+          stats.discoveredCreatures.push(cr.id);
+          stats.stars += 10;
+          if (stats.discoveredCreatures.length === 12 && !stats.guideBonusGiven) {
+            stats.guideBonusGiven = true;
+            stats.stars += 25;
+            document.getElementById("bannerPrompt").textContent = "🎉 All 12 Sea Creatures Discovered! Field Guide Complete Bonus +25 ⭐!";
+            playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], "triangle", 0.25);
+          } else {
+            playTone([523.25, 659.25, 783.99], "triangle", 0.18);
+          }
+          document.getElementById("partnerImg").classList.add("bounce");
+          setTimeout(function () { document.getElementById("partnerImg").classList.remove("bounce"); }, 1200);
+          saveStats();
+          renderStatsAndBadges();
+        } else {
+          playBubblePop();
+        }
+
+        const factText = cr.facts[stats.level];
+        document.getElementById("discEmoji").textContent = cr.emoji;
+        document.getElementById("discName").textContent = cr.name + (newlyFound ? " (+10 ⭐!)" : "");
+        document.getElementById("discZoneTag").textContent = zoneObj.icon + " " + zoneObj.name;
+        document.getElementById("discFact").textContent = factText;
+        document.getElementById("discoveryCard").classList.remove("hidden");
+
+        currentSpeakText = cr.name + " in the " + zoneObj.name + ". " + factText;
+        renderZoneCreatures();
+      }
+
+      // ================= MODE 2: REEF RESCUE =================
+      function renderReefSvg() {
+        const svg = document.getElementById("reefSvg");
+        const h = reefHealth;
+        document.getElementById("reefHealthVal").textContent = h + "%";
+        const bar = document.getElementById("reefHealthFill");
+        bar.style.width = h + "%";
+        bar.style.background = h >= 70 ? "linear-gradient(90deg, #10b981, #22c55e)" : h >= 40 ? "linear-gradient(90deg, #f59e0b, #10b981)" : "#ef4444";
+
+        // Coral colors brighten as reefHealth increases
+        const c1 = h >= 60 ? "#f43f5e" : h >= 35 ? "#fb7185" : "#cbd5e1";
+        const c2 = h >= 70 ? "#f59e0b" : h >= 45 ? "#fcd34d" : "#94a3b8";
+        const c3 = h >= 50 ? "#a855f7" : h >= 30 ? "#c084fc" : "#cbd5e1";
+        const seaGrass = h >= 40 ? "#22c55e" : "#64748b";
+        const skyBg = h >= 60 ? "#0ea5e9" : "#0369a1";
+
+        let html = '<rect x="0" y="0" width="600" height="190" fill="' + skyBg + '"/>';
+        // Sandy ocean floor
+        html += '<path d="M0,152 Q150,136 300,148 Q450,160 600,142 L600,190 L0,190 Z" fill="#fde68a"/>';
+        // Seagrass
+        html += '<path d="M70,155 Q60,120 74,95 M86,155 Q96,122 82,100 M515,155 Q505,120 520,96 M532,155 Q544,122 530,104" stroke="' + seaGrass + '" stroke-width="6" fill="none" stroke-linecap="round"/>';
+        // Coral branches
+        html += '<path d="M165,150 L165,100 M165,126 L142,106 M165,118 L188,96" stroke="' + c1 + '" stroke-width="14" stroke-linecap="round"/>';
+        html += '<circle cx="290" cy="135" r="28" fill="' + c2 + '"/><circle cx="318" cy="142" r="22" fill="' + c2 + '"/>';
+        html += '<path d="M430,150 L430,96 M430,125 L406,104 M430,120 L454,102" stroke="' + c3 + '" stroke-width="13" stroke-linecap="round"/>';
+
+        // Swimming fish appear as reef gets healthier!
+        if (h >= 50) html += '<text x="120" y="70" font-size="28">🐠</text>';
+        if (h >= 70) html += '<text x="275" y="55" font-size="30">🐢</text>';
+        if (h >= 85) html += '<text x="440" y="65" font-size="28">🐬</text>';
+        if (h === 100) html += '<text x="350" y="95" font-size="26">✨🐠✨</text>';
+
+        svg.innerHTML = html;
+      }
+
+      function loadEcoItem() {
+        ecoAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("reefFeedback").classList.add("hidden");
+        document.getElementById("reefNextBtn").classList.add("hidden");
+        document.getElementById("btnHelps").disabled = false;
+        document.getElementById("btnHurts").disabled = false;
+
+        const item = ECO_ITEMS[ecoIdx % ECO_ITEMS.length];
+        document.getElementById("ecoEmoji").textContent = item.emoji;
+        document.getElementById("ecoTitle").textContent = item.title;
+        document.getElementById("ecoDesc").textContent = item.desc;
+
+        document.getElementById("bannerKicker").textContent = "🪸 Reef Rescue (" + ((ecoIdx % ECO_ITEMS.length) + 1) + "/12)";
+        document.getElementById("bannerPrompt").textContent = "Does " + item.title + " HELP the ocean or HURT the ocean?";
+        currentSpeakText = item.title + ". " + item.desc + " Does this help or hurt the ocean?";
+        renderReefSvg();
+      }
+
+      function handleEcoChoice(pickedHelps) {
+        if (ecoAnswered) return;
+        ecoAnswered = true;
+        document.getElementById("btnHelps").disabled = true;
+        document.getElementById("btnHurts").disabled = true;
+
+        const item = ECO_ITEMS[ecoIdx % ECO_ITEMS.length];
+        const isCorrect = pickedHelps === item.helps;
+        const fb = document.getElementById("reefFeedback");
+
+        if (isCorrect) {
+          reefHealth = Math.min(100, reefHealth + 12);
+          stats.stars += 10;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+          stats.reefCorrect += 1;
+          document.getElementById("partnerImg").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "🪸 Reef Hero! +10 ⭐ — " + item.exp;
+          playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+          speakText("Great job! " + item.exp);
+        } else {
+          reefHealth = Math.max(15, reefHealth - 6);
+          stats.streak = 0;
+          fb.className = "feedback-box bad";
+          fb.textContent = "🌊 Good try! " + item.exp;
+          playTone([240, 190], "sawtooth", 0.16);
+          speakText(item.exp);
+        }
+
+        fb.classList.remove("hidden");
+        document.getElementById("reefNextBtn").classList.remove("hidden");
+        renderReefSvg();
+        saveStats();
+        renderStatsAndBadges();
+      }
+
+      // ================= MODE 3: MARINE QUIZ =================
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("bannerKicker").textContent = "🌊 Marine Biologist Quiz (" + (idx + 1) + "/" + pool.length + ")";
+        document.getElementById("bannerPrompt").textContent = "Answer ocean & marine biology questions to earn +10 ⭐ Stars!";
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = currentQuiz.opts.slice().sort(function () { return Math.random() - 0.5; });
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🌊 Splash-tastic! +10 ⭐ — Marine Tip: " + currentQuiz.exp;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🤿 Good try! Marine Tip: " + currentQuiz.exp;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB & LEVEL SWITCHING =================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("panel-dive").classList.toggle("hidden", tab !== "dive");
+        document.getElementById("panel-reef").classList.toggle("hidden", tab !== "reef");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-dive").className = "mode-tab" + (tab === "dive" ? " active-dive" : "");
+        document.getElementById("tab-reef").className = "mode-tab" + (tab === "reef" ? " active-reef" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "dive") {
+          document.getElementById("bannerKicker").textContent = "🤿 Deep-Sea Dive";
+          document.getElementById("bannerPrompt").textContent = "Choose an ocean zone below and tap floating sea creatures to add them to your Marine Field Guide!";
+          currentSpeakText = "Choose an ocean zone and tap floating sea creatures to add them to your Marine Field Guide!";
+          selectZone(activeZoneIdx, false);
+        } else if (tab === "reef") {
+          loadEcoItem();
+        } else {
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "dive" && activeCreatureId) {
+          const z = ZONES[activeZoneIdx];
+          const cr = z.creatures.find(function (c) { return c.id === activeCreatureId; });
+          if (cr) {
+            document.getElementById("discFact").textContent = cr.facts[stats.level];
+            currentSpeakText = cr.name + " in the " + z.name + ". " + cr.facts[stats.level];
+          }
+        } else if (activeTab === "quiz") {
+          loadQuizQuestion();
+        }
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            document.body.classList.add("night");
+            document.getElementById("nightBtn").textContent = "☀️ Day";
+          }
+        } catch (e) {}
+
+        document.getElementById("nightBtn").addEventListener("click", function () {
+          const isNight = !document.body.classList.contains("night");
+          document.body.classList.toggle("night", isNight);
+          this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+          try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+        });
+
+        document.getElementById("readAloudBtn").addEventListener("click", function () {
+          if (currentSpeakText) speakText(currentSpeakText);
+        });
+
+        ["easy", "med", "hard"].forEach(function (lvl) {
+          document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+        });
+
+        document.getElementById("tab-dive").addEventListener("click", function () { switchTab("dive"); });
+        document.getElementById("tab-reef").addEventListener("click", function () { switchTab("reef"); });
+        document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+        // Mode 1 Dive listeners
+        document.querySelectorAll(".zone-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectZone(parseInt(btn.getAttribute("data-zone"), 10), true);
+          });
+        });
+        document.getElementById("depthSlider").addEventListener("input", function () {
+          selectZone(parseInt(this.value, 10), true);
+        });
+        document.getElementById("discReadBtn").addEventListener("click", function () {
+          if (currentSpeakText) speakText(currentSpeakText);
+        });
+
+        // Mode 2 Reef Rescue listeners
+        document.getElementById("btnHelps").addEventListener("click", function () { handleEcoChoice(true); });
+        document.getElementById("btnHurts").addEventListener("click", function () { handleEcoChoice(false); });
+        document.getElementById("reefNextBtn").addEventListener("click", function () {
+          ecoIdx += 1;
+          loadEcoItem();
+        });
+
+        // Mode 3 Quiz listeners
+        document.getElementById("quizHintBtn").addEventListener("click", function () {
+          if (quizAnswered || !currentQuiz) return;
+          const fb = document.getElementById("quizFeedback");
+          fb.className = "feedback-box hint";
+          fb.textContent = "💡 Hint: " + currentQuiz.hint;
+          fb.classList.remove("hidden");
+          speakText("Hint: " + currentQuiz.hint);
+        });
+        document.getElementById("quizNextBtn").addEventListener("click", function () {
+          quizIdx[stats.level] += 1;
+          loadQuizQuestion();
+        });
+
+        // Initial Render
+        renderPartners();
+        renderStatsAndBadges();
+        setLevel(stats.level);
+        switchTab("dive");
+      });
+    })();
+  </script>
+</body>
+</html>
