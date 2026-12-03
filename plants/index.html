@@ -1,1 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#16a34a" />
+  <title>Bulbasaur's Plant &amp; Garden Life Cycle — Pokémon Kids World</title>
+  <style>
+    /* ================= GARDEN DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #dcfce7 0%, #fef9c3 48%, #bae6fd 100%);
+      --card-bg: #ffffff;
+      --card-border: #bbf7d0;
+      --surface-soft: #f0fdf4;
+      --text-main: #14532d;
+      --text-muted: #4d7c0f;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --lime: #65a30d;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --pink: #ec4899;
+      --pink-dark: #be185d;
+      --shadow: 0 12px 28px rgba(20, 83, 45, 0.14);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #052e16 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--green);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= PARTNER & AGE LEVEL BAR ================= */
+    .setup-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setup-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--green);
+      background: rgba(22, 163, 74, 0.16);
+      transform: scale(1.04);
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border-color: #166534;
+      box-shadow: 0 3px 0 #14532d;
+    }
+
+    /* ================= 3 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-grow {
+      background: linear-gradient(135deg, #16a34a, #65a30d);
+      color: #ffffff;
+      border-color: #166534;
+      box-shadow: 0 5px 0 #14532d;
+    }
+
+    .mode-tab.active-parts {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 5px 0 #115e59;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 5px 0 #9a3412;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .garden-banner {
+      background: linear-gradient(135deg, #15803d 0%, #0d9488 55%, #ca8a04 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-read   { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.55); }
+    .btn-blue   { background: linear-gradient(135deg, #38bdf8, #0284c7); box-shadow: 0 4px 0 #0369a1; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-amber  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-pink   { background: linear-gradient(135deg, #ec4899, #db2777); box-shadow: 0 4px 0 #9d174d; }
+    .btn-gray   { background: #64748b; box-shadow: 0 4px 0 #475569; }
+
+    /* ================= TAB 1: GROW A GARDEN ================= */
+    .plant-picker {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .plant-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 9px 15px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .plant-btn.active {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      border-color: #15803d;
+      box-shadow: 0 4px 0 #14532d;
+      transform: translateY(-1px);
+    }
+
+    .grow-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .grow-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .garden-scene-frame {
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid var(--green);
+      background: #bae6fd;
+      box-shadow: 0 10px 22px rgba(20, 83, 45, 0.18);
+    }
+
+    .garden-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    @keyframes dropFall {
+      0%   { transform: translateY(-12px); opacity: 1; }
+      100% { transform: translateY(72px); opacity: 0; }
+    }
+
+    .water-drop-anim {
+      animation: dropFall 0.65s ease-in forwards;
+    }
+
+    @keyframes beeFly {
+      0%   { transform: translate(-90px, -25px); }
+      45%  { transform: translate(0px, 4px); }
+      65%  { transform: translate(4px, -6px); }
+      100% { transform: translate(95px, -30px); }
+    }
+
+    .bee-anim {
+      animation: beeFly 1.9s ease-in-out forwards;
+    }
+
+    .care-panel {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+
+    .meter-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 16px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .care-btns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .fact-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .garden-shelf {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .shelf-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .shelf-chip {
+      border: 2px dashed var(--card-border);
+      background: var(--card-bg);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      opacity: 0.45;
+    }
+
+    .shelf-chip.harvested {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+    }
+
+    /* ================= TAB 2: PLANT PARTS & PHOTOSYNTHESIS LAB ================= */
+    .subsection-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .subsection-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subsection-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .parts-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .parts-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .parts-svg-wrap {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--green);
+      background: #e0f2fe;
+    }
+
+    .parts-hotspot {
+      cursor: pointer;
+      transition: transform 0.16s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .parts-hotspot:hover {
+      transform: scale(1.12);
+    }
+
+    .parts-hotspot.active circle {
+      stroke: #facc15;
+      stroke-width: 5;
+    }
+
+    .part-info-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .part-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .part-pill {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .part-pill.active {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    .part-pill.done {
+      border-color: var(--gold);
+    }
+
+    /* Photosynthesis Recipe Builder */
+    .photo-builder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .cauldron-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .recipe-slot {
+      min-width: 118px;
+      min-height: 52px;
+      border-radius: 16px;
+      border: 3px dashed var(--green);
+      background: var(--card-bg);
+      padding: 8px 12px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .recipe-slot.filled {
+      border-style: solid;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .ing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      max-width: 680px;
+    }
+
+    .ing-btn {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(20, 83, 45, 0.16);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .ing-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .ing-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* ================= TAB 3: GARDEN QUIZ ================= */
+    .quiz-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      max-width: 650px;
+      font-size: clamp(1.12rem, 2.7vw, 1.34rem);
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(20, 83, 45, 0.18);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(22, 163, 74, 0.16);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+    }
+
+    body.night .feedback-box.hint {
+      color: #fde68a;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <h1>Bulbasaur's Plant &amp; Garden Life Cycle</h1>
+          <p>Grow plants from seed to harvest, explore plant parts, and master photosynthesis!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Partner & Age Level Bar -->
+    <section class="setup-card">
+      <div class="setup-row">
+        <div id="partnerList" class="partner-list">
+          <span class="partner-label">🌿 Grass Partner:</span>
+        </div>
+        <div class="level-pills">
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Interactive Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Garden Modes">
+      <button id="tab-grow" class="mode-tab active-grow" type="button">🌱 Grow a Garden</button>
+      <button id="tab-parts" class="mode-tab" type="button">🔍 Plant Parts &amp; Photosynthesis</button>
+      <button id="tab-quiz" class="mode-tab" type="button">🌼 Garden Quiz</button>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Dynamic Banner -->
+      <div class="garden-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Grass Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🌱 Grow a Garden</div>
+            <p id="bannerPrompt" class="banner-prompt">Pick a seed, balance water and sunlight, and watch your plant grow through 5 stages!</p>
+          </div>
+        </div>
+        <button id="readAloudBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: GROW A GARDEN ================= -->
+      <section id="panel-grow" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="plantPicker" class="plant-picker"></div>
+
+        <div class="grow-layout">
+          <!-- Animated Inline SVG Garden Scene -->
+          <div class="garden-scene-frame">
+            <svg id="gardenSvg" class="garden-svg" viewBox="0 0 440 300" role="img" aria-label="Interactive Plant Growth Garden"></svg>
+          </div>
+
+          <!-- Care Controls & Stage Info -->
+          <div class="care-panel">
+            <div class="stage-pill">
+              <span id="stageLabel">Stage 1 / 5: Seed</span>
+              <span id="pollinatorBadge" class="hidden" style="color:#d97706;">🐝 Pollinated!</span>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-head"><span>💧 Soil Moisture</span><span id="waterVal">30%</span></div>
+              <div class="meter-track"><div id="waterBar" class="meter-fill" style="width:30%; background:#38bdf8;"></div></div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-head"><span>☀️ Sunlight Energy</span><span id="sunVal">30%</span></div>
+              <div class="meter-track"><div id="sunBar" class="meter-fill" style="width:30%; background:#facc15;"></div></div>
+            </div>
+
+            <div class="care-btns">
+              <button id="waterBtn" class="big-btn btn-blue" type="button">💧 Water Plant</button>
+              <button id="sunBtn" class="big-btn btn-amber" type="button">☀️ Give Sunlight</button>
+              <button id="beeBtn" class="big-btn btn-pink hidden" style="grid-column:1 / -1;" type="button">🐝 Call Pollinator</button>
+              <button id="nextStageBtn" class="big-btn btn-green" style="grid-column:1 / -1;" type="button" disabled>🌱 Next Growth Stage!</button>
+              <button id="replantBtn" class="big-btn btn-gray hidden" style="grid-column:1 / -1;" type="button">🔄 Plant a New Seed</button>
+            </div>
+
+            <div id="growStatusMsg" style="font-size:0.88rem; font-weight:900; color:var(--text-muted); text-align:center;">
+              Give water (40–85%) and sunlight (50%+) to grow!
+            </div>
+
+            <div id="stageFactCard" class="fact-card"></div>
+          </div>
+        </div>
+
+        <!-- Mini Garden Shelf -->
+        <div class="garden-shelf">
+          <span style="font-weight:900; font-size:0.92rem;">🧺 Harvested Garden Shelf (<span id="harvestCountVal">0</span>/4):</span>
+          <div id="shelfItems" class="shelf-items"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: PLANT PARTS & PHOTOSYNTHESIS LAB ================= -->
+      <section id="panel-parts" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Sub-section A: Interactive Plant Parts Diagram -->
+        <div class="subsection-box">
+          <div class="subsection-head">
+            <h2>🔍 Interactive Plant Parts Diagram</h2>
+            <span class="stat-pill">🔎 Discovered: <span id="partsCountVal">0</span> / 5</span>
+          </div>
+
+          <div class="parts-layout">
+            <div class="parts-svg-wrap">
+              <svg class="garden-svg" viewBox="0 0 380 320" role="img" aria-label="Flowering Plant Parts Diagram">
+                <!-- Sky & Underground Soil -->
+                <rect x="0" y="0" width="380" height="225" fill="#e0f2fe" />
+                <rect x="0" y="225" width="380" height="95" fill="#78350f" />
+                <rect x="0" y="220" width="380" height="10" fill="#22c55e" />
+
+                <!-- Roots -->
+                <g stroke="#fde68a" stroke-width="5" fill="none" stroke-linecap="round">
+                  <path d="M190,225 L190,295" />
+                  <path d="M190,242 Q155,255 130,285" />
+                  <path d="M190,250 Q225,260 250,290" />
+                  <path d="M190,268 Q165,280 152,302" />
+                  <path d="M190,272 Q212,284 226,302" />
+                </g>
+
+                <!-- Stem -->
+                <path d="M190,225 L190,105" stroke="#15803d" stroke-width="12" stroke-linecap="round" />
+
+                <!-- Leaves -->
+                <path d="M188,185 Q132,162 115,135 Q152,135 188,168 Z" fill="#22c55e" stroke="#15803d" stroke-width="3" />
+                <path d="M192,162 Q248,140 265,112 Q228,112 192,146 Z" fill="#22c55e" stroke="#15803d" stroke-width="3" />
+
+                <!-- Bright Flower Petals -->
+                <g fill="#facc15" stroke="#d97706" stroke-width="3">
+                  <circle cx="190" cy="54" r="18" />
+                  <circle cx="222" cy="70" r="18" />
+                  <circle cx="212" cy="104" r="18" />
+                  <circle cx="168" cy="104" r="18" />
+                  <circle cx="158" cy="70" r="18" />
+                </g>
+                <!-- Flower Center with Seeds -->
+                <circle cx="190" cy="82" r="22" fill="#92400e" stroke="#78350f" stroke-width="3" />
+                <g fill="#fef08a">
+                  <circle cx="183" cy="76" r="3" /><circle cx="197" cy="76" r="3" />
+                  <circle cx="190" cy="84" r="3" /><circle cx="184" cy="91" r="3" /><circle cx="196" cy="91" r="3" />
+                </g>
+
+                <!-- 5 Glowing Hotspots -->
+                <g class="parts-hotspot" data-part="flower">
+                  <circle cx="136" cy="54" r="20" fill="#ec4899" stroke="#ffffff" stroke-width="3" />
+                  <text x="136" y="61" font-size="18" text-anchor="middle">🌼</text>
+                </g>
+                <g class="parts-hotspot" data-part="seeds">
+                  <circle cx="246" cy="54" r="20" fill="#d97706" stroke="#ffffff" stroke-width="3" />
+                  <text x="246" y="61" font-size="18" text-anchor="middle">🌰</text>
+                </g>
+                <g class="parts-hotspot" data-part="leaves">
+                  <circle cx="272" cy="138" r="20" fill="#16a34a" stroke="#ffffff" stroke-width="3" />
+                  <text x="272" y="145" font-size="18" text-anchor="middle">🍃</text>
+                </g>
+                <g class="parts-hotspot" data-part="stem">
+                  <circle cx="148" cy="196" r="20" fill="#0d9488" stroke="#ffffff" stroke-width="3" />
+                  <text x="148" y="203" font-size="18" text-anchor="middle">🌿</text>
+                </g>
+                <g class="parts-hotspot" data-part="roots">
+                  <circle cx="248" cy="268" r="20" fill="#b45309" stroke="#ffffff" stroke-width="3" />
+                  <text x="248" y="275" font-size="18" text-anchor="middle">🌱</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="part-info-card">
+              <div id="partPills" class="part-pills"></div>
+              <h3 id="partTitle" style="margin:0; font-size:1.3rem; font-weight:900;">🌱 Roots</h3>
+              <p id="partDesc" style="margin:0; font-size:0.96rem; font-weight:700; line-height:1.5; color:var(--text-muted);"></p>
+              <button id="partReadBtn" class="big-btn btn-blue" style="align-self:flex-start;" type="button">🔊 Read Part Job</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-section B: Photosynthesis Recipe Builder -->
+        <div class="subsection-box photo-builder">
+          <h2 style="margin:0; font-size:1.18rem; font-weight:900;">☀️ Photosynthesis Recipe Builder (+15 ⭐)</h2>
+          <p style="margin:0; font-size:0.94rem; font-weight:800; color:var(--text-muted);">
+            Tap the <strong>3 right ingredients</strong> a green leaf needs to make its own food!
+          </p>
+
+          <div id="recipeSlots" class="cauldron-slots"></div>
+          <div id="ingGrid" class="ing-grid"></div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="mixPhotoBtn" class="big-btn btn-green" type="button">🍃 Mix Leaf Recipe!</button>
+            <button id="clearPhotoBtn" class="big-btn btn-gray" type="button">🧹 Clear</button>
+          </div>
+          <div id="photoFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: GARDEN QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="quiz-stage">
+          <p id="quizQText" class="quiz-q">Loading question...</p>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="quizNextBtn" class="big-btn btn-green hidden" type="button">🌼 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Garden Badges -->
+    <section class="badges-card">
+      <h2>🏅 Bulbasaur Garden Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      const PARTNERS = [
+        { id: 1,   name: "Bulbasaur" },
+        { id: 152, name: "Chikorita" },
+        { id: 387, name: "Turtwig" },
+        { id: 722, name: "Rowlet" },
+        { id: 906, name: "Sprigatito" }
+      ];
+
+      const PLANTS = [
+        { id: "sunflower",  emoji: "🌻", name: "Sunflower",  petal: "#facc15", center: "#78350f", fruit: "🌻" },
+        { id: "strawberry", emoji: "🍓", name: "Strawberry", petal: "#ffffff", center: "#facc15", fruit: "🍓" },
+        { id: "pumpkin",    emoji: "🎃", name: "Pumpkin",    petal: "#fb923c", center: "#eab308", fruit: "🎃" },
+        { id: "oak",        emoji: "🌳", name: "Oak Tree",   petal: "#86efac", center: "#15803d", fruit: "🌰" }
+      ];
+
+      const STAGE_NAMES = ["1. Seed", "2. Sprout", "3. Seedling", "4. Flowering", "5. Harvest / Seeds"];
+
+      const STAGE_FACTS = [
+        {
+          easy: "A tiny seed is tucked in warm soil! Inside is a baby plant waiting for water and sunshine.",
+          med:  "Seeds have a protective coat and stored food inside to help the baby plant wake up and germinate!",
+          hard: "Germination begins when water softens the seed coat and triggers enzymes to fuel the growing embryo."
+        },
+        {
+          easy: "Pop! A little root grows down into the dirt and a tiny green sprout peeks up toward the sun!",
+          med:  "The sprout pushes its first root downward for water and its stem upward to reach sunlight.",
+          hard: "Roots grow downward with gravity (gravitropism) while the young shoot bends upward toward light (phototropism)."
+        },
+        {
+          easy: "The seedling grows bigger green leaves so it can soak up sunlight and make yummy plant food!",
+          med:  "With sturdy stems and broad leaves, the seedling now uses photosynthesis to fuel fast growth.",
+          hard: "Chlorophyll inside the seedling's leaves captures solar energy to convert water and carbon dioxide into glucose."
+        },
+        {
+          easy: "Bright flowers bloom! Tap 🐝 Call Pollinator so a friendly bee can visit and help make seeds!",
+          med:  "Colorful petals and sweet nectar attract pollinators like bees, who carry pollen from flower to flower!",
+          hard: "Pollination transfers pollen from the anther to the stigma, fertilizing the flower so it can develop fruits and seeds."
+        },
+        {
+          easy: "Hooray! Your plant is fully grown and ready to harvest—with brand new seeds to grow again!",
+          med:  "Harvest time! New seeds are ready to travel by wind, water, or animals to start the life cycle all over!",
+          hard: "Mature fruits and seed pods protect the next generation of seeds, completing the continuous plant life cycle!"
+        }
+      ];
+
+      const PLANT_PARTS = [
+        {
+          id: "roots", icon: "🌱", name: "Roots",
+          easy: "Roots grow underground like straws! They drink up water and hold the plant steady in the soil.",
+          med:  "Roots anchor the plant firmly in the ground and absorb water and helpful minerals from the soil.",
+          hard: "Tiny root hairs increase surface area to absorb water and dissolved nutrients, transporting them upward into the stem."
+        },
+        {
+          id: "stem", icon: "🌿", name: "Stem",
+          easy: "The stem is the strong elevator! It holds the plant up tall and carries water to the leaves.",
+          med:  "The stem supports the leaves and flowers while acting like a highway for water and food.",
+          hard: "Inside the stem, xylem tubes carry water upward from the roots while phloem tubes distribute sugars from the leaves."
+        },
+        {
+          id: "leaves", icon: "🍃", name: "Leaves",
+          easy: "Leaves are the plant's kitchen! They catch bright sunlight to cook up food for the whole plant.",
+          med:  "Green leaves use sunlight, water, and air (carbon dioxide) to make plant sugar through photosynthesis!",
+          hard: "Leaves contain green chlorophyll and tiny pores called stomata that take in carbon dioxide and release fresh oxygen."
+        },
+        {
+          id: "flower", icon: "🌼", name: "Flower",
+          easy: "Flowers are bright and smell sweet so bees and butterflies visit to help make new seeds!",
+          med:  "Flowers attract pollinators with colorful petals and nectar so pollination can happen.",
+          hard: "Flowers house the plant's reproductive structures; once pollinated, they develop into fruits that protect new seeds."
+        },
+        {
+          id: "seeds", icon: "🌰", name: "Seeds",
+          easy: "Seeds are tiny baby plants in cozy shells! Plant one in soil and a brand-new plant can grow!",
+          med:  "Each seed holds a baby plant and a starter lunchbox of food until it grows its own leaves.",
+          hard: "Seeds disperse by wind, water, or animals so new plants can sprout with plenty of space, water, and sunlight."
+        }
+      ];
+
+      const PHOTO_INGREDIENTS = [
+        { id: "sun",   label: "☀️ Sunlight",       right: true },
+        { id: "water", label: "💧 Water",          right: true },
+        { id: "co2",   label: "💨 Carbon Dioxide", right: true },
+        { id: "pizza", label: "🍕 Pizza",          right: false },
+        { id: "rocks", label: "🪨 Rocks",          right: false },
+        { id: "ice",   label: "🧊 Ice Cubes",      right: false }
+      ];
+
+      // 24 Handcrafted Garden Quiz Questions (8 per Age Level)
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "What part of a plant grows underground and drinks up water?", opts: ["Roots", "Petals", "Seeds", "Branches"], ans: 0, hint: "They act like underground straws!", exp: "Roots drink water from the soil and hold the plant steady!" },
+          { q: "What bright thing in the sky gives green leaves energy to make food?", opts: ["The Sun", "The Moon", "Snow", "Rocks"], ans: 0, hint: "Plants love sunny days!", exp: "Sunlight gives leaves the energy they need to grow!" },
+          { q: "Which friendly buzzing insect helps flowers by carrying pollen?", opts: ["A Bee", "A Fish", "A Turtle", "A Frog"], ans: 0, hint: "It makes honey too!", exp: "Bees visit flowers for nectar and carry pollen to help make seeds!" },
+          { q: "What is the very FIRST stage of a plant's life cycle?", opts: ["Seed", "Flower", "Tall Tree", "Fruit"], ans: 0, hint: "You tuck this tiny thing into the soil!", exp: "Most plants begin their life cycle as a tiny seed!" },
+          { q: "Which part of a plant holds it up tall like an elevator?", opts: ["Stem", "Root", "Seed", "Soil"], ans: 0, hint: "Leaves and flowers grow on it!", exp: "The stem holds the plant up and carries water from the roots!" },
+          { q: "What do plants need from the sky or a watering can to stay healthy?", opts: ["Water", "Soda", "Sand", "Glue"], ans: 0, hint: "You splash it on the soil!", exp: "Plants need fresh water to drink through their roots!" },
+          { q: "Which part of a plant is usually green and catches sunlight?", opts: ["Leaves", "Roots", "Dirt", "Pebbles"], ans: 0, hint: "Bulbasaur's friends love green ones!", exp: "Green leaves catch sunlight to make food for the plant!" },
+          { q: "What grows inside a pumpkin or strawberry so new plants can grow next year?", opts: ["Seeds", "Rocks", "Clouds", "Sticks"], ans: 0, hint: "You can plant them in soil!", exp: "Fruits protect new seeds that can grow into brand-new plants!" }
+        ],
+        med: [
+          { q: "What is the special process green plants use to make their own food from sunlight?", opts: ["Photosynthesis", "Hibernation", "Evaporation", "Migration"], ans: 0, hint: "'Photo' means light!", exp: "Photosynthesis means 'putting together with light'!" },
+          { q: "What is the correct order of a plant's life cycle?", opts: ["Seed → Sprout → Seedling → Flower → Seeds", "Flower → Seed → Sprout → Seedling", "Seedling → Seed → Flower → Sprout", "Sprout → Flower → Seed → Seedling"], ans: 0, hint: "Start with a tiny seed!", exp: "Plants grow from Seed to Sprout, Seedling, Flowering, and finally new Seeds!" },
+          { q: "What gas do green plants release into the air that humans and Pokémon breathe?", opts: ["Oxygen", "Helium", "Smoke", "Steam"], ans: 0, hint: "Trees give us plenty of fresh ___!", exp: "During photosynthesis, plants make fresh oxygen for us to breathe!" },
+          { q: "What do we call the yellow dust on flowers that bees carry from plant to plant?", opts: ["Pollen", "Sawdust", "Sand", "Chalk"], ans: 0, hint: "Pollinators are named after it!", exp: "Pollen helps flowers make fruits and new seeds!" },
+          { q: "How do fluffy dandelion seeds travel far away from the parent plant?", opts: ["By floating on the wind", "By swimming", "By digging tunnels", "By rolling uphill"], ans: 0, hint: "Think of blowing on a dandelion puff!", exp: "Dandelion seeds have tiny parachutes that ride the wind!" },
+          { q: "What happens if you give a potted plant WAY too much water every day?", opts: ["Its roots can rot because they can't get air", "It turns into a giant tree overnight", "It starts flying", "It grows extra flowers instantly"], ans: 0, hint: "Roots need a balance of water and tiny air pockets!", exp: "Overwatering drowns roots—balanced moisture keeps plants healthy!" },
+          { q: "What is it called when a seed wakes up and starts sprouting its first root?", opts: ["Germination", "Pollination", "Condensation", "Hibernation"], ans: 0, hint: "Starts with 'Germ'!", exp: "Germination is when a dormant seed sprouts into a baby plant!" },
+          { q: "Which 3 ingredients do leaves combine during photosynthesis?", opts: ["Sunlight, Water, and Carbon Dioxide", "Pizza, Rocks, and Ice", "Soil, Sand, and Salt", "Wind, Snow, and Mud"], ans: 0, hint: "Remember our Leaf Cauldron recipe!", exp: "Leaves combine Sunlight + Water + Carbon Dioxide to make plant sugar and oxygen!" }
+        ],
+        hard: [
+          { q: "What green pigment inside plant leaves absorbs sunlight energy?", opts: ["Chlorophyll", "Hemoglobin", "Melanin", "Calcium"], ans: 0, hint: "It's what makes leaves look green!", exp: "Chlorophyll absorbs red and blue light and reflects green light!" },
+          { q: "What type of sugar do plants produce during photosynthesis to fuel their growth?", opts: ["Glucose", "Salt", "Starch dust", "Vinegar"], ans: 0, hint: "Starts with 'Glu'!", exp: "Plants produce glucose (C6H12O6) to power their cells and build new leaves!" },
+          { q: "What are the microscopic pores on the underside of leaves that take in carbon dioxide called?", opts: ["Stomata", "Petals", "Roots", "Thorns"], ans: 0, hint: "They open and close like tiny mouths!", exp: "Stomata let carbon dioxide in and release oxygen and water vapor!" },
+          { q: "Which tubes inside a plant's stem carry water UPWARD from the roots to the leaves?", opts: ["Xylem", "Phloem", "Nerves", "Tendons"], ans: 0, hint: "Starts with the letter 'X'!", exp: "Xylem carries water up; phloem carries food sugars throughout the plant!" },
+          { q: "Why do plants bend and grow toward a sunny window?", opts: ["Phototropism (growing toward light)", "Gravity pulling leaves up", "Wind blowing inside", "Magnetism"], ans: 0, hint: "'Photo' = light, 'tropism' = turning!", exp: "Phototropism helps leaves maximize the sunlight they capture!" },
+          { q: "How do burdock burrs (sticky seeds) disperse to new places?", opts: ["By hitching a ride on animal fur or socks", "By floating like coconuts", "By exploding pods", "By riding the wind"], ans: 0, hint: "They actually inspired the invention of Velcro!", exp: "Tiny hooks on burrs cling to passing animals and drop off in new spots!" },
+          { q: "What is the main difference between deciduous trees (like Oaks) and evergreen trees (like Pines)?", opts: ["Deciduous trees drop their leaves each fall; evergreens keep needles year-round", "Evergreens never make seeds", "Deciduous trees don't have roots", "Evergreens only grow in deserts"], ans: 0, hint: "Think of colorful autumn leaves!", exp: "Oaks shed broad leaves in autumn to save water during freezing winters!" },
+          { q: "What is the name of the powdery male part of a flower that makes pollen?", opts: ["Anther", "Petal", "Sepal", "Root hair"], ans: 0, hint: "Bees brush against it when sipping nectar!", exp: "The anther produces pollen, which pollinators carry to another flower's stigma!" }
+        ]
+      };
+
+      const BADGES = [
+        { id: "first_sprout", icon: "🌱", name: "First Sprout",        desc: "Grow a plant past Stage 1" },
+        { id: "master_gard",  icon: "🌻", name: "Master Gardener",     desc: "Harvest 2+ different plants" },
+        { id: "anatomist",    icon: "🔍", name: "Plant Anatomist",     desc: "Explore all 5 plant parts" },
+        { id: "photo_pro",    icon: "☀️", name: "Photosynthesis Pro",  desc: "Solve the Leaf Recipe" },
+        { id: "streak5",      icon: "🔥", name: "5-in-a-Row Streak",   desc: "Reach a streak of 5" },
+        { id: "botanist",     icon: "🏆", name: "Bulbasaur Botanist",  desc: "Earn 120+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 1,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        sproutedOnce: false,
+        harvested: [],
+        exploredParts: [],
+        partsBonusGiven: false,
+        photoSolved: false,
+        quizCorrect: 0,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "grow";
+      let activePlantId = "sunflower";
+      let growStage = 0; // 0..4
+      let moisture = 30;
+      let sunlight = 30;
+      let pollinated = false;
+      let showWaterAnim = false;
+      let showBeeAnim = false;
+
+      let activePartId = "roots";
+      let photoPicked = [];
+      let photoDone = false;
+
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let currentSpeakText = "";
+      let audioCtx = null;
+      let speechTimer = null;
+      window._plantUtterance = null;
+
+      // ================= AUDIO & SPEECH =================
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playWaterDrop() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(420, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(920, ctx.currentTime + 0.11);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.14);
+        } catch (e) {}
+      }
+
+      function playTone(freqs, type, dur) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          freqs.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._plantUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_plants_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_plants_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.harvested)) stats.harvested = [];
+              if (!Array.isArray(stats.exploredParts)) stats.exploredParts = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.sproutedOnce) stats.badges.first_sprout = true;
+        if (stats.harvested.length >= 2) stats.badges.master_gard = true;
+        if (stats.exploredParts.length >= 5) stats.badges.anatomist = true;
+        if (stats.photoSolved) stats.badges.photo_pro = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.stars >= 120) stats.badges.botanist = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("partsCountVal").textContent = stats.exploredParts.length;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span class="partner-label">🌿 Grass Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playTone([523.25, 659.25], "triangle", 0.14);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= TAB 1: GROW A GARDEN =================
+      function renderPlantPicker() {
+        const wrap = document.getElementById("plantPicker");
+        wrap.innerHTML = "";
+        PLANTS.forEach(function (pl) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "plant-btn" + (pl.id === activePlantId ? " active" : "");
+          btn.textContent = pl.emoji + " " + pl.name;
+          btn.addEventListener("click", function () {
+            activePlantId = pl.id;
+            resetPlantGrowth();
+            renderPlantPicker();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderGardenShelf() {
+        const wrap = document.getElementById("shelfItems");
+        wrap.innerHTML = "";
+        document.getElementById("harvestCountVal").textContent = stats.harvested.length;
+        PLANTS.forEach(function (pl) {
+          const done = stats.harvested.indexOf(pl.id) !== -1;
+          const sp = document.createElement("span");
+          sp.className = "shelf-chip" + (done ? " harvested" : "");
+          sp.textContent = pl.emoji + " " + pl.name + (done ? " ✓" : "");
+          wrap.appendChild(sp);
+        });
+      }
+
+      function resetPlantGrowth() {
+        growStage = 0;
+        moisture = 30;
+        sunlight = 30;
+        pollinated = false;
+        showWaterAnim = false;
+        showBeeAnim = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        renderGardenStage();
+      }
+
+      function renderGardenSvg() {
+        const pl = PLANTS.find(function (x) { return x.id === activePlantId; }) || PLANTS[0];
+        const svg = document.getElementById("gardenSvg");
+        const sunGlow = sunlight >= 50 ? 1 : 0.45;
+        const soilColor = moisture > 85 ? "#451a03" : moisture >= 40 ? "#78350f" : "#b45309";
+
+        let html = '<rect x="0" y="0" width="440" height="220" fill="#bae6fd"/>';
+        // Sun
+        html += '<g opacity="' + sunGlow + '"><circle cx="70" cy="58" r="32" fill="#facc15" stroke="#f59e0b" stroke-width="5"/></g>';
+        // Cloud
+        html += '<g fill="#ffffff" opacity="0.9"><circle cx="320" cy="54" r="20"/><circle cx="348" cy="48" r="24"/><circle cx="376" cy="56" r="18"/></g>';
+        // Soil & Grass
+        html += '<rect x="0" y="218" width="440" height="82" fill="' + soilColor + '"/>';
+        html += '<rect x="0" y="212" width="440" height="12" fill="#22c55e"/>';
+
+        // Plant by Growth Stage (0..4)
+        if (growStage === 0) {
+          // Seed underground
+          html += '<ellipse cx="220" cy="242" rx="14" ry="9" fill="#fef08a" stroke="#92400e" stroke-width="3"/>';
+        } else if (growStage === 1) {
+          // Sprout
+          html += '<path d="M220,242 L220,185" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>';
+          html += '<path d="M220,242 Q205,256 196,265 M220,242 Q235,256 244,265" stroke="#fde68a" stroke-width="3.5" fill="none"/>';
+          html += '<ellipse cx="206" cy="184" rx="14" ry="8" transform="rotate(-25 206 184)" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>';
+          html += '<ellipse cx="234" cy="184" rx="14" ry="8" transform="rotate(25 234 184)" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>';
+        } else if (growStage === 2) {
+          // Seedling
+          html += '<path d="M220,238 L220,138" stroke="#15803d" stroke-width="9" stroke-linecap="round"/>';
+          html += '<path d="M220,238 Q195,258 180,272 M220,238 Q245,258 260,272" stroke="#fde68a" stroke-width="4" fill="none"/>';
+          html += '<path d="M218,186 Q172,172 162,150 Q192,150 218,174 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>';
+          html += '<path d="M222,164 Q268,150 278,128 Q248,128 222,152 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>';
+        } else if (growStage === 3) {
+          // Flowering
+          html += '<path d="M220,238 L220,108" stroke="#15803d" stroke-width="11" stroke-linecap="round"/>';
+          html += '<path d="M218,186 Q168,170 156,144 Q190,144 218,172 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>';
+          html += '<path d="M222,162 Q272,146 284,120 Q250,120 222,148 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>';
+          html += '<g fill="' + pl.petal + '" stroke="#d97706" stroke-width="2.5">' +
+            '<circle cx="220" cy="64" r="17"/><circle cx="248" cy="80" r="17"/>' +
+            '<circle cx="238" cy="112" r="17"/><circle cx="202" cy="112" r="17"/><circle cx="192" cy="80" r="17"/>' +
+            '</g><circle cx="220" cy="90" r="18" fill="' + pl.center + '"/>';
+        } else {
+          // Stage 4: Full Harvest!
+          if (pl.id === "oak") {
+            html += '<rect x="204" y="130" width="32" height="90" rx="6" fill="#78350f"/>';
+            html += '<circle cx="220" cy="92" r="56" fill="#16a34a" stroke="#14532d" stroke-width="4"/>';
+            html += '<circle cx="176" cy="114" r="36" fill="#22c55e"/><circle cx="264" cy="114" r="36" fill="#22c55e"/>';
+            html += '<text x="192" y="120" font-size="24">🌰</text><text x="234" y="102" font-size="24">🌰</text>';
+          } else {
+            html += '<path d="M220,238 L220,104" stroke="#15803d" stroke-width="12" stroke-linecap="round"/>';
+            html += '<path d="M218,186 Q165,170 152,144 Q188,144 218,172 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>';
+            html += '<path d="M222,162 Q275,146 288,120 Q252,120 222,148 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>';
+            html += '<text x="220" y="108" font-size="68" text-anchor="middle">' + pl.fruit + '</text>';
+          }
+          html += '<text x="145" y="75" font-size="24">✨</text><text x="280" y="75" font-size="24">✨</text>';
+        }
+
+        // Animated Water Droplets
+        if (showWaterAnim) {
+          html += '<g class="water-drop-anim" fill="#38bdf8">' +
+            '<circle cx="195" cy="120" r="6"/><circle cx="220" cy="110" r="7"/><circle cx="245" cy="122" r="6"/>' +
+            '</g>';
+        }
+
+        // Animated Pollinator Bee
+        if (showBeeAnim) {
+          html += '<g class="bee-anim"><text x="220" y="92" font-size="34" text-anchor="middle">🐝</text></g>';
+        }
+
+        svg.innerHTML = html;
+      }
+
+      function renderGardenStage() {
+        const pl = PLANTS.find(function (x) { return x.id === activePlantId; }) || PLANTS[0];
+        document.getElementById("stageLabel").textContent = "Stage " + STAGE_NAMES[growStage] + " (" + pl.name + ")";
+        document.getElementById("waterVal").textContent = moisture + "%";
+        document.getElementById("sunVal").textContent = sunlight + "%";
+
+        const wBar = document.getElementById("waterBar");
+        wBar.style.width = moisture + "%";
+        wBar.style.background = moisture > 85 ? "#ef4444" : moisture >= 40 ? "#38bdf8" : "#f59e0b";
+
+        const sBar = document.getElementById("sunBar");
+        sBar.style.width = sunlight + "%";
+        sBar.style.background = sunlight >= 50 ? "#facc15" : "#fb923c";
+
+        const waterOk = moisture >= 40 && moisture <= 85;
+        const sunOk = sunlight >= 50;
+        const needsBee = growStage === 3 && !pollinated;
+        const isHarvest = growStage === 4;
+
+        document.getElementById("pollinatorBadge").classList.toggle("hidden", !pollinated || growStage < 3);
+        document.getElementById("beeBtn").classList.toggle("hidden", !needsBee);
+        document.getElementById("nextStageBtn").classList.toggle("hidden", isHarvest);
+        document.getElementById("replantBtn").classList.toggle("hidden", !isHarvest);
+        document.getElementById("waterBtn").disabled = isHarvest;
+        document.getElementById("sunBtn").disabled = isHarvest;
+
+        const readyToGrow = waterOk && sunOk && !needsBee && !isHarvest;
+        document.getElementById("nextStageBtn").disabled = !readyToGrow;
+
+        const msgEl = document.getElementById("growStatusMsg");
+        if (isHarvest) {
+          msgEl.style.color = "#16a34a";
+          msgEl.textContent = "🎉 Harvest Complete! You grew a healthy " + pl.name + "!";
+        } else if (moisture > 85) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "💧 Too soggy! Tap ☀️ Give Sunlight to warm and dry the soil gently.";
+        } else if (needsBee) {
+          msgEl.style.color = "#db2777";
+          msgEl.textContent = "🌼 Your flower bloomed! Tap 🐝 Call Pollinator to make seeds!";
+        } else if (!waterOk || !sunOk) {
+          msgEl.style.color = "var(--text-muted)";
+          msgEl.textContent = "Balance Water (40–85%) and Sunlight (50%+) to unlock the next stage!";
+        } else {
+          msgEl.style.color = "#16a34a";
+          msgEl.textContent = "✅ Perfect balance! Tap 🌱 Next Growth Stage!";
+        }
+
+        const factText = STAGE_FACTS[growStage][stats.level];
+        document.getElementById("stageFactCard").textContent = "🌿 Botanist Fact: " + factText;
+        currentSpeakText = pl.name + ", Stage " + STAGE_NAMES[growStage] + ". " + factText;
+
+        renderGardenSvg();
+        renderGardenShelf();
+      }
+
+      // ================= TAB 2: PLANT PARTS & PHOTOSYNTHESIS =================
+      function selectPlantPart(partId, fromClick) {
+        const pt = PLANT_PARTS.find(function (x) { return x.id === partId; }) || PLANT_PARTS[0];
+        activePartId = pt.id;
+
+        if (fromClick) {
+          if (stats.exploredParts.indexOf(pt.id) === -1) {
+            stats.exploredParts.push(pt.id);
+            playTone([523.25, 659.25], "triangle", 0.16);
+            if (stats.exploredParts.length === 5 && !stats.partsBonusGiven) {
+              stats.partsBonusGiven = true;
+              stats.stars += 20;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.24);
+              document.getElementById("bannerPrompt").textContent = "🎉 All 5 Plant Parts discovered! Bonus +20 ⭐ Stars unlocked!";
+            }
+            saveStats();
+            renderStatsAndBadges();
+          } else {
+            playTone([587.33], "triangle", 0.1);
+          }
+        }
+
+        document.querySelectorAll(".parts-hotspot").forEach(function (g) {
+          g.classList.toggle("active", g.getAttribute("data-part") === pt.id);
+        });
+
+        document.getElementById("partTitle").textContent = pt.icon + " " + pt.name;
+        document.getElementById("partDesc").textContent = pt[stats.level];
+        currentSpeakText = pt.name + ". " + pt[stats.level];
+        renderPartPills();
+      }
+
+      function renderPartPills() {
+        const wrap = document.getElementById("partPills");
+        wrap.innerHTML = "";
+        PLANT_PARTS.forEach(function (p) {
+          const done = stats.exploredParts.indexOf(p.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "part-pill" + (p.id === activePartId ? " active" : "") + (done ? " done" : "");
+          btn.textContent = p.icon + " " + p.name + (done ? " ✓" : "");
+          btn.addEventListener("click", function () { selectPlantPart(p.id, true); });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderPhotoBuilder() {
+        const slotsWrap = document.getElementById("recipeSlots");
+        slotsWrap.innerHTML = "";
+        for (let i = 0; i < 3; i++) {
+          const item = photoPicked[i];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "recipe-slot" + (item ? " filled" : "");
+          btn.textContent = item ? item.label : "Ingredient " + (i + 1);
+          btn.addEventListener("click", function () {
+            if (!item) return;
+            photoPicked.splice(i, 1);
+            document.getElementById("photoFeedback").classList.add("hidden");
+            renderPhotoBuilder();
+          });
+          slotsWrap.appendChild(btn);
+        }
+
+        const ingWrap = document.getElementById("ingGrid");
+        ingWrap.innerHTML = "";
+        PHOTO_INGREDIENTS.forEach(function (ing) {
+          const used = photoPicked.some(function (x) { return x.id === ing.id; });
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ing-btn";
+          btn.textContent = ing.label;
+          btn.disabled = used || photoPicked.length >= 3;
+          btn.addEventListener("click", function () {
+            if (photoPicked.length >= 3) return;
+            photoPicked.push(ing);
+            playTone([587.33], "sine", 0.08);
+            renderPhotoBuilder();
+          });
+          ingWrap.appendChild(btn);
+        });
+      }
+
+      function checkPhotoRecipe() {
+        const fb = document.getElementById("photoFeedback");
+        if (photoPicked.length < 3) {
+          fb.className = "feedback-box hint";
+          fb.textContent = "Pick 3 ingredients first, then tap 🍃 Mix Leaf Recipe!";
+          fb.classList.remove("hidden");
+          return;
+        }
+        const allRight = photoPicked.every(function (x) { return x.right; });
+        if (allRight) {
+          stats.photoSolved = true;
+          stats.stars += 15;
+          saveStats();
+          renderStatsAndBadges();
+          document.getElementById("partnerImg").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "🎉 Photosynthesis Success! ☀️ Sunlight + 💧 Water + 💨 Carbon Dioxide → 🍬 Plant Sugar (Glucose) + 🫧 Fresh Oxygen! (+15 ⭐)";
+          fb.classList.remove("hidden");
+          playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.24);
+          speakText("Photosynthesis success! Sunlight, water, and carbon dioxide make plant sugar and fresh oxygen!");
+        } else {
+          fb.className = "feedback-box bad";
+          fb.textContent = "🍃 Oops! Leaves don't eat pizza, rocks, or ice! Tap a slot to remove it and pick Sunlight, Water, and Carbon Dioxide.";
+          fb.classList.remove("hidden");
+          playTone([240, 190], "sawtooth", 0.16);
+        }
+      }
+
+      // ================= TAB 3: GARDEN QUIZ =================
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("bannerKicker").textContent = "🌼 Garden Quiz (" + (idx + 1) + "/" + pool.length + ")";
+        document.getElementById("bannerPrompt").textContent = "Answer plant & garden questions to earn +10 ⭐ Stars!";
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = currentQuiz.opts.slice().sort(function () { return Math.random() - 0.5; });
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🌼 Growing Great! +10 ⭐ — Botanist Tip: " + currentQuiz.exp;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🌱 Good try! Botanist Tip: " + currentQuiz.exp;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB & LEVEL SWITCHING =================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("panel-grow").classList.toggle("hidden", tab !== "grow");
+        document.getElementById("panel-parts").classList.toggle("hidden", tab !== "parts");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-grow").className = "mode-tab" + (tab === "grow" ? " active-grow" : "");
+        document.getElementById("tab-parts").className = "mode-tab" + (tab === "parts" ? " active-parts" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "grow") {
+          document.getElementById("bannerKicker").textContent = "🌱 Grow a Garden";
+          document.getElementById("bannerPrompt").textContent = "Pick a seed, balance water and sunlight, and watch your plant grow through 5 stages!";
+          renderGardenStage();
+        } else if (tab === "parts") {
+          document.getElementById("bannerKicker").textContent = "🔍 Plant Parts & Photosynthesis Lab";
+          document.getElementById("bannerPrompt").textContent = "Tap all 5 glowing plant parts, then mix the Photosynthesis Leaf Recipe!";
+          selectPlantPart(activePartId, false);
+          renderPhotoBuilder();
+        } else {
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "grow") renderGardenStage();
+        else if (activeTab === "parts") selectPlantPart(activePartId, false);
+        else loadQuizQuestion();
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            document.body.classList.add("night");
+            document.getElementById("nightBtn").textContent = "☀️ Day";
+          }
+        } catch (e) {}
+
+        document.getElementById("nightBtn").addEventListener("click", function () {
+          const isNight = !document.body.classList.contains("night");
+          document.body.classList.toggle("night", isNight);
+          this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+          try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+        });
+
+        document.getElementById("readAloudBtn").addEventListener("click", function () {
+          if (currentSpeakText) speakText(currentSpeakText);
+        });
+
+        ["easy", "med", "hard"].forEach(function (lvl) {
+          document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+        });
+
+        document.getElementById("tab-grow").addEventListener("click", function () { switchTab("grow"); });
+        document.getElementById("tab-parts").addEventListener("click", function () { switchTab("parts"); });
+        document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+        // Tab 1 Grow listeners
+        document.getElementById("waterBtn").addEventListener("click", function () {
+          if (growStage >= 4) return;
+          moisture = Math.min(100, moisture + 25);
+          showWaterAnim = true;
+          playWaterDrop();
+          renderGardenStage();
+          setTimeout(function () { showWaterAnim = false; renderGardenSvg(); }, 650);
+        });
+
+        document.getElementById("sunBtn").addEventListener("click", function () {
+          if (growStage >= 4) return;
+          sunlight = Math.min(100, sunlight + 25);
+          if (moisture > 85) moisture = Math.max(60, moisture - 15);
+          playTone([659.25, 880], "triangle", 0.14);
+          renderGardenStage();
+        });
+
+        document.getElementById("beeBtn").addEventListener("click", function () {
+          if (growStage !== 3 || pollinated) return;
+          pollinated = true;
+          showBeeAnim = true;
+          playTone([440, 554.37, 659.25], "sine", 0.2);
+          renderGardenStage();
+          setTimeout(function () { showBeeAnim = false; renderGardenSvg(); }, 1900);
+        });
+
+        document.getElementById("nextStageBtn").addEventListener("click", function () {
+          if (growStage >= 4) return;
+          growStage += 1;
+          stats.sproutedOnce = true;
+
+          if (growStage === 4) {
+            // Full Harvest!
+            stats.stars += 20;
+            if (stats.harvested.indexOf(activePlantId) === -1) {
+              stats.harvested.push(activePlantId);
+            }
+            document.getElementById("partnerImg").classList.add("bounce");
+            playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], "triangle", 0.26);
+            const pl = PLANTS.find(function (x) { return x.id === activePlantId; });
+            speakText("Hooray! You harvested a fully grown " + pl.name + "!");
+          } else {
+            moisture = Math.max(20, moisture - 25);
+            sunlight = Math.max(20, sunlight - 25);
+            playTone([523.25, 659.25, 783.99], "triangle", 0.18);
+          }
+          saveStats();
+          renderStatsAndBadges();
+          renderGardenStage();
+        });
+
+        document.getElementById("replantBtn").addEventListener("click", resetPlantGrowth);
+
+        // Tab 2 Parts & Photosynthesis listeners
+        document.querySelectorAll(".parts-hotspot").forEach(function (g) {
+          g.addEventListener("click", function () {
+            selectPlantPart(g.getAttribute("data-part"), true);
+          });
+        });
+        document.getElementById("partReadBtn").addEventListener("click", function () {
+          const pt = PLANT_PARTS.find(function (x) { return x.id === activePartId; });
+          if (pt) speakText(pt.name + ". " + pt[stats.level]);
+        });
+        document.getElementById("mixPhotoBtn").addEventListener("click", checkPhotoRecipe);
+        document.getElementById("clearPhotoBtn").addEventListener("click", function () {
+          photoPicked = [];
+          document.getElementById("photoFeedback").classList.add("hidden");
+          renderPhotoBuilder();
+        });
+
+        // Tab 3 Quiz listeners
+        document.getElementById("quizHintBtn").addEventListener("click", function () {
+          if (quizAnswered || !currentQuiz) return;
+          const fb = document.getElementById("quizFeedback");
+          fb.className = "feedback-box hint";
+          fb.textContent = "💡 Hint: " + currentQuiz.hint;
+          fb.classList.remove("hidden");
+          speakText("Hint: " + currentQuiz.hint);
+        });
+        document.getElementById("quizNextBtn").addEventListener("click", function () {
+          quizIdx[stats.level] += 1;
+          loadQuizQuestion();
+        });
+
+        // Initial Render
+        renderPartners();
+        renderPlantPicker();
+        renderStatsAndBadges();
+        setLevel(stats.level);
+        switchTab("grow");
+      });
+    })();
+  </script>
+</body>
+</html>
