@@ -1,1 +1,1694 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>Meloetta's Piano &amp; Melody Maker — Pokémon Kids World</title>
+  <style>
+    /* ================= DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #e0f2fe 0%, #ede9fe 48%, #fce7f3 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #7c3aed;
+      --accent-dark: #5b21b6;
+      --pink: #ec4899;
+      --pink-dark: #be185d;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #312e81 0%, #1e1b4b 50%, #0f172a 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #a78bfa;
+      --accent-dark: #7c3aed;
+      --pink: #f472b6;
+      --pink-dark: #db2777;
+      --teal: #2dd4bf;
+      --teal-dark: #0d9488;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 46px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= STATS & PARTNER BAR ================= */
+    .info-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--pink);
+      background: rgba(236, 72, 153, 0.16);
+      transform: scale(1.04);
+    }
+
+    /* ================= 3 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-free {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #ffffff;
+      border-color: #5b21b6;
+      box-shadow: 0 5px 0 #4c1d95;
+    }
+
+    .mode-tab.active-tutor {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 5px 0 #9a3412;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 5px 0 #115e59;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Partner Concert Banner */
+    .concert-banner {
+      background: linear-gradient(135deg, #6d28d9 0%, #db2777 55%, #f59e0b 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .concert-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+      flex-shrink: 0;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .partner-stage-img.note-pop {
+      transform: translateY(-7px) scale(1.1);
+      filter: drop-shadow(0 0 14px #fef08a);
+    }
+
+    .partner-stage-img.dance {
+      animation: danceHop 0.42s ease infinite alternate;
+    }
+
+    @keyframes danceHop {
+      from { transform: translateY(0) rotate(-4deg); }
+      to { transform: translateY(-10px) rotate(4deg) scale(1.08); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    /* Instrument Selector Row */
+    .inst-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 8px 12px;
+    }
+
+    .inst-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .inst-btn, .lvl-btn, .song-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .inst-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 3px 0 #1e40af;
+    }
+
+    .song-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 3px 0 #9a3412;
+    }
+
+    .song-btn.done-song {
+      border-color: #22c55e;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-red    { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 4px 0 #991b1b; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-gold   { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); box-shadow: 0 4px 0 #5b21b6; }
+    .btn-gray   { background: #64748b; box-shadow: 0 4px 0 #475569; }
+
+    /* ================= MODE PANELS ================= */
+    .mode-panel {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .rec-chips {
+      min-height: 44px;
+      background: var(--card-bg);
+      border: 2px dashed var(--card-border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-chip {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .note-chip.playing {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 3px #facc15;
+    }
+
+    /* Tutor Progress Bar */
+    .tutor-prog-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tutor-prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #22c55e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .feedback-banner {
+      min-height: 26px;
+      text-align: center;
+      font-size: 1.04rem;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    /* ================= 13-KEY INTERACTIVE PIANO ================= */
+    .piano-stage {
+      position: relative;
+      width: 100%;
+      padding: 18px 8px 10px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 22px;
+      border: 4px solid #334155;
+      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(15, 23, 42, 0.22);
+      overflow: visible;
+    }
+
+    .piano-keys {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 225px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    @media (max-width: 560px) {
+      .piano-keys {
+        height: 185px;
+      }
+    }
+
+    .white-key {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 88%, #e2e8f0 100%);
+      border: 2px solid #94a3b8;
+      border-radius: 0 0 14px 14px;
+      margin: 0 1.5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 10px;
+      gap: 3px;
+      z-index: 1;
+      box-shadow: 0 6px 0 #94a3b8;
+      transition: transform 0.06s ease, background 0.1s ease, box-shadow 0.06s ease;
+    }
+
+    .white-key.pressed {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #64748b;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
+    }
+
+    .key-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+    }
+
+    .key-solfege {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #334155;
+      pointer-events: none;
+    }
+
+    .key-shortcut {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* Black Keys positioned cleanly over the 8 white keys */
+    .black-key {
+      position: absolute;
+      top: 0;
+      width: 8.2%;
+      height: 60%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #334155 0%, #0f172a 85%, #020617 100%);
+      border: 2px solid #020617;
+      border-radius: 0 0 10px 10px;
+      z-index: 3;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      gap: 2px;
+      color: #f8fafc;
+      box-shadow: 0 5px 0 #020617;
+      transition: transform 0.06s ease, background 0.1s ease;
+    }
+
+    .black-key.pressed {
+      transform: translateX(-50%) translateY(4px);
+      box-shadow: 0 1px 0 #020617;
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+    }
+
+    .bk-label {
+      font-size: 0.66rem;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .bk-shortcut {
+      font-size: 0.56rem;
+      color: #94a3b8;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    /* Target / Quiz Highlights */
+    .piano-key.target-glow {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%) !important;
+      border-color: #d97706 !important;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.95), 0 5px 0 #b45309 !important;
+      animation: targetPulse 0.7s ease-in-out infinite alternate;
+    }
+
+    .black-key.target-glow {
+      color: #422006;
+    }
+
+    .piano-key.target-glow::before {
+      content: "⬇️";
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.15rem;
+      animation: arrowBob 0.55s ease infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes targetPulse {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.14); }
+    }
+
+    @keyframes arrowBob {
+      from { transform: translateX(-50%) translateY(0); }
+      to { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    .piano-key.quiz-correct {
+      background: linear-gradient(180deg, #86efac 0%, #22c55e 100%) !important;
+      border-color: #15803d !important;
+    }
+
+    .piano-key.quiz-wrong {
+      background: linear-gradient(180deg, #fca5a5 0%, #ef4444 100%) !important;
+      border-color: #b91c1c !important;
+    }
+
+    /* Floating Musical Note Animation */
+    .float-note {
+      position: absolute;
+      top: 10px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      pointer-events: none;
+      z-index: 10;
+      animation: floatUp 0.95s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -78px) scale(1.35) rotate(12deg); }
+    }
+
+    .kb-hint {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      margin-top: 10px;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🎹</div>
+        <div>
+          <h1>Meloetta's Piano &amp; Melody Maker</h1>
+          <p>Play rainbow piano keys, record melodies, follow song lights &amp; train your ear!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="voiceToggleBtn" class="pill-btn" type="button">🔊 Read Aloud: On</button>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Stats & Musical Partner Bar -->
+    <section class="info-bar">
+      <div class="info-row">
+        <div class="stats-group">
+          <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+          <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+          <span class="stat-pill">🎵 Songs Learned: <span id="songsVal">0</span> / 6</span>
+        </div>
+        <div id="partnerList" class="partner-list">
+          <span class="partner-label">🎤 Partner:</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Piano Game Modes">
+      <button id="tab-free" class="mode-tab active-free" type="button">🎹 Free Play &amp; Recorder</button>
+      <button id="tab-tutor" class="mode-tab" type="button">🌟 Song Tutor (Follow the Lights)</button>
+      <button id="tab-quiz" class="mode-tab" type="button">👂 Ear &amp; Note Quiz</button>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Concert Banner -->
+      <div class="concert-banner">
+        <div class="concert-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Musical Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🎹 Free Play &amp; Recorder</div>
+            <p id="bannerPrompt" class="banner-prompt">Tap any rainbow key below to play music, or press 🔴 Record to create your own song!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instrument Selector -->
+      <div class="inst-row">
+        <div class="inst-group">
+          <span style="font-weight:900; font-size:0.84rem; color:var(--text-muted);">🎶 Sound:</span>
+          <button class="inst-btn active" data-inst="piano" type="button">🎹 Piano</button>
+          <button class="inst-btn" data-inst="musicbox" type="button">🔔 Music Box</button>
+          <button class="inst-btn" data-inst="retro" type="button">🕹️ Retro Synth</button>
+          <button class="inst-btn" data-inst="flute" type="button">🎵 Flute</button>
+        </div>
+      </div>
+
+      <!-- MODE 1: FREE PLAY & RECORDER -->
+      <section id="panel-free" class="mode-panel">
+        <div class="action-row">
+          <button id="recBtn" class="big-btn btn-red" type="button">🔴 Record</button>
+          <button id="stopRecBtn" class="big-btn btn-gray" type="button" disabled>⏹ Stop</button>
+          <button id="playRecBtn" class="big-btn btn-green" type="button" disabled>▶️ Play Melody</button>
+          <button id="clearRecBtn" class="big-btn btn-gray" type="button">🗑️ Clear</button>
+          <button id="magicRiffBtn" class="big-btn btn-purple" type="button">✨ Play Magic Riff</button>
+        </div>
+        <div id="recChips" class="rec-chips">
+          <span style="color:var(--text-muted); font-weight:800; font-size:0.86rem;">Press 🔴 Record, play some notes on the piano, then press ▶️ Play Melody!</span>
+        </div>
+      </section>
+
+      <!-- MODE 2: SONG TUTOR -->
+      <section id="panel-tutor" class="mode-panel hidden">
+        <div id="songSelector" class="action-row"></div>
+        <div class="tutor-prog-wrap">
+          <div class="tutor-prog-head">
+            <span id="tutorSongTitle">Twinkle Twinkle Little Star</span>
+            <span id="tutorStepCount">Note 1 of 14</span>
+          </div>
+          <div class="prog-track">
+            <div id="tutorProgFill" class="prog-fill"></div>
+          </div>
+        </div>
+        <div class="action-row">
+          <button id="demoSongBtn" class="big-btn btn-blue" type="button">🎧 Hear Demo</button>
+          <button id="restartSongBtn" class="big-btn btn-gold" type="button">🔄 Restart Song</button>
+        </div>
+      </section>
+
+      <!-- MODE 3: EAR & NOTE QUIZ -->
+      <section id="panel-quiz" class="mode-panel hidden">
+        <div class="action-row">
+          <button id="quiz-easy" class="lvl-btn active" type="button">🌱 Ages 5–6 (C4–G4)</button>
+          <button id="quiz-med" class="lvl-btn" type="button">🌿 Ages 7–8 (Full C4–C5)</button>
+          <button id="quiz-hard" class="lvl-btn" type="button">🔥 Ages 9–10 (All 13 Keys)</button>
+        </div>
+        <div class="action-row">
+          <button id="replayNoteBtn" class="big-btn btn-blue" type="button">🔊 Replay Mystery Note</button>
+          <button id="hintQuizBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+          <button id="nextQuizBtn" class="big-btn btn-green hidden" type="button">⏭️ Next Note</button>
+        </div>
+      </section>
+
+      <!-- Feedback Banner -->
+      <div id="feedbackBanner" class="feedback-banner"></div>
+
+      <!-- Interactive 13-Key Piano Keyboard -->
+      <div class="piano-stage">
+        <div id="pianoKeys" class="piano-keys" role="group" aria-label="13-Key Interactive Piano"></div>
+        <div class="kb-hint">⌨️ Computer Keyboard: A S D F G H J K (white keys) • W E T Y U (black keys)</div>
+      </div>
+    </main>
+
+    <!-- 6 Collectible Music Badges -->
+    <section class="badges-card">
+      <h2>🏅 Meloetta Music Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Musical Pokémon Partners
+      const PARTNERS = [
+        { id: 648, name: "Meloetta" },
+        { id: 39,  name: "Jigglypuff" },
+        { id: 494, name: "Victini" },
+        { id: 25,  name: "Pikachu" },
+        { id: 402, name: "Kricketune" }
+      ];
+
+      // 13 Piano Keys (C4 to C5)
+      const KEYS = [
+        { note: "C4",  freq: 261.63, type: "white", label: "C",  solfege: "Do",  kb: "A", color: "#ef4444" },
+        { note: "C#4", freq: 277.18, type: "black", label: "C#", solfege: "Di",  kb: "W", color: "#dc2626", leftPct: 12.5 },
+        { note: "D4",  freq: 293.66, type: "white", label: "D",  solfege: "Re",  kb: "S", color: "#f97316" },
+        { note: "D#4", freq: 311.13, type: "black", label: "D#", solfege: "Ri",  kb: "E", color: "#ea580c", leftPct: 25.0 },
+        { note: "E4",  freq: 329.63, type: "white", label: "E",  solfege: "Mi",  kb: "D", color: "#eab308" },
+        { note: "F4",  freq: 349.23, type: "white", label: "F",  solfege: "Fa",  kb: "F", color: "#22c55e" },
+        { note: "F#4", freq: 369.99, type: "black", label: "F#", solfege: "Fi",  kb: "T", color: "#16a34a", leftPct: 50.0 },
+        { note: "G4",  freq: 392.00, type: "white", label: "G",  solfege: "Sol", kb: "G", color: "#06b6d4" },
+        { note: "G#4", freq: 415.30, type: "black", label: "G#", solfege: "Si",  kb: "Y", color: "#0284c7", leftPct: 62.5 },
+        { note: "A4",  freq: 440.00, type: "white", label: "A",  solfege: "La",  kb: "H", color: "#3b82f6" },
+        { note: "A#4", freq: 466.16, type: "black", label: "A#", solfege: "Li",  kb: "U", color: "#6366f1", leftPct: 75.0 },
+        { note: "B4",  freq: 493.88, type: "white", label: "B",  solfege: "Ti",  kb: "J", color: "#8b5cf6" },
+        { note: "C5",  freq: 523.25, type: "white", label: "C5", solfege: "Do",  kb: "K", color: "#ec4899" }
+      ];
+
+      // 6 Classic Kid-Friendly Songs for Song Tutor
+      const SONGS = [
+        {
+          id: "twinkle",
+          name: "⭐ Twinkle Twinkle",
+          notes: ["C4","C4","G4","G4","A4","A4","G4","F4","F4","E4","E4","D4","D4","C4"]
+        },
+        {
+          id: "mary",
+          name: "🐑 Mary Had a Little Lamb",
+          notes: ["E4","D4","C4","D4","E4","E4","E4","D4","D4","D4","E4","G4","G4"]
+        },
+        {
+          id: "birthday",
+          name: "🎂 Happy Birthday",
+          notes: ["C4","C4","D4","C4","F4","E4","C4","C4","D4","C4","G4","F4"]
+        },
+        {
+          id: "ode",
+          name: "🎶 Ode to Joy",
+          notes: ["E4","E4","F4","G4","G4","F4","E4","D4","C4","C4","D4","E4","E4","D4","D4"]
+        },
+        {
+          id: "jingle",
+          name: "🔔 Jingle Bells",
+          notes: ["E4","E4","E4","E4","E4","E4","E4","G4","C4","D4","E4"]
+        },
+        {
+          id: "row",
+          name: "🚣 Row Your Boat",
+          notes: ["C4","C4","C4","D4","E4","E4","D4","E4","F4","G4","C5","G4","E4","C4"]
+        }
+      ];
+
+      const BADGES = [
+        { id: "first_note",  icon: "🎵", name: "First Note",      desc: "Play 10 notes on the piano" },
+        { id: "melody_maker",icon: "📼", name: "Melody Maker",    desc: "Record & play a melody" },
+        { id: "songbird",    icon: "🌟", name: "Songbird",        desc: "Complete 1 Song Tutor song" },
+        { id: "concert_star",icon: "🎼", name: "Concert Star",    desc: "Complete 3 different songs" },
+        { id: "golden_ear",  icon: "👂", name: "Golden Ear",      desc: "Get 5 Ear Quiz answers right" },
+        { id: "maestro",     icon: "🏆", name: "Meloetta Maestro",desc: "Earn 100+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 648,
+        readAloud: true,
+        stars: 0,
+        streak: 0,
+        notesPlayed: 0,
+        recordedAndPlayed: false,
+        songsCompleted: [],
+        quizCorrect: 0,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeMode = "free"; // "free" | "tutor" | "quiz"
+      let activeInst = "piano";
+      let audioCtx = null;
+      let speechTimer = null;
+      window._pianoUtterance = null;
+
+      // Recorder State
+      let isRecording = false;
+      let recStartTime = 0;
+      let recordedNotes = []; // [{ note, t }]
+      let playbackTimers = [];
+
+      // Song Tutor State
+      let currentSongIdx = 0;
+      let tutorStep = 0;
+      let tutorDemoRunning = false;
+
+      // Ear Quiz State
+      let quizLevel = "easy"; // "easy" | "med" | "hard"
+      let mysteryNote = null;
+      let quizAnswered = false;
+
+      // ================= WEB AUDIO POLYPHONIC SYNTHESIZER =================
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playNoteSound(noteName, durationSec) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const keyObj = KEYS.find(function (k) { return k.note === noteName; });
+        if (!keyObj) return;
+
+        const now = ctx.currentTime;
+        const dur = durationSec || 0.55;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        if (activeInst === "piano") {
+          osc.type = "triangle";
+          const osc2 = ctx.createOscillator();
+          const gain2 = ctx.createGain();
+          osc2.type = "sine";
+          osc2.frequency.setValueAtTime(keyObj.freq * 2, now);
+          gain2.gain.setValueAtTime(0.001, now);
+          gain2.gain.linearRampToValueAtTime(0.06, now + 0.015);
+          gain2.gain.exponentialRampToValueAtTime(0.0008, now + dur * 0.7);
+          osc2.connect(gain2);
+          gain2.connect(ctx.destination);
+          osc2.start(now);
+          osc2.stop(now + dur);
+
+          osc.frequency.setValueAtTime(keyObj.freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        } else if (activeInst === "musicbox") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(keyObj.freq * 2, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 1.15);
+        } else if (activeInst === "retro") {
+          osc.type = "square";
+          osc.frequency.setValueAtTime(keyObj.freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.09, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.65);
+        } else {
+          // Flute
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(keyObj.freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.2, now + 0.08);
+          gain.gain.linearRampToValueAtTime(0.16, now + dur * 0.7);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        }
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      }
+
+      function playChime(freqs, type, dur) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        freqs.forEach(function (f, i) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "triangle";
+          const t = ctx.currentTime + i * 0.085;
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.11, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + (dur || 0.2));
+        });
+      }
+
+      function speakText(text) {
+        if (!stats.readAloud) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._pianoUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.06;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_piano_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_piano_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.songsCompleted)) stats.songsCompleted = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.notesPlayed >= 10) stats.badges.first_note = true;
+        if (stats.recordedAndPlayed) stats.badges.melody_maker = true;
+        if (stats.songsCompleted.length >= 1) stats.badges.songbird = true;
+        if (stats.songsCompleted.length >= 3) stats.badges.concert_star = true;
+        if (stats.quizCorrect >= 5) stats.badges.golden_ear = true;
+        if (stats.stars >= 100) stats.badges.maestro = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("songsVal").textContent = stats.songsCompleted.length;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span class="partner-label">🎤 Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playChime([523.25, 659.25], "triangle", 0.14);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      function popPartner() {
+        const img = document.getElementById("partnerImg");
+        img.classList.add("note-pop");
+        setTimeout(function () { img.classList.remove("note-pop"); }, 160);
+      }
+
+      // ================= BUILD 13-KEY PIANO =================
+      function buildPiano() {
+        const container = document.getElementById("pianoKeys");
+        container.innerHTML = "";
+
+        KEYS.forEach(function (k) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.note = k.note;
+
+          if (k.type === "white") {
+            btn.className = "piano-key white-key";
+            btn.innerHTML =
+              '<span class="key-dot" style="background:' + k.color + '">' + k.label + '</span>' +
+              '<span class="key-solfege">' + k.solfege + '</span>' +
+              '<span class="key-shortcut">' + k.kb + '</span>';
+          } else {
+            btn.className = "piano-key black-key";
+            btn.style.left = k.leftPct + "%";
+            btn.innerHTML =
+              '<span class="bk-label">' + k.label + '</span>' +
+              '<span class="bk-shortcut">' + k.kb + '</span>';
+          }
+
+          btn.addEventListener("pointerdown", function (e) {
+            e.preventDefault();
+            triggerKey(k.note, true);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function spawnFloatingNote(noteName) {
+        const keyEl = document.querySelector('.piano-key[data-note="' + noteName + '"]');
+        const stage = document.querySelector(".piano-stage");
+        if (!keyEl || !stage) return;
+        const kRect = keyEl.getBoundingClientRect();
+        const sRect = stage.getBoundingClientRect();
+        const keyObj = KEYS.find(function (k) { return k.note === noteName; });
+
+        const el = document.createElement("span");
+        el.className = "float-note";
+        el.textContent = ["🎵", "🎶", "✨"][Math.floor(Math.random() * 3)];
+        el.style.left = (kRect.left - sRect.left + kRect.width / 2) + "px";
+        el.style.color = keyObj ? keyObj.color : "#fde047";
+        stage.appendChild(el);
+        setTimeout(function () { el.remove(); }, 950);
+      }
+
+      function flashKeyVisual(noteName) {
+        const keyEl = document.querySelector('.piano-key[data-note="' + noteName + '"]');
+        if (!keyEl) return;
+        keyEl.classList.add("pressed");
+        setTimeout(function () { keyEl.classList.remove("pressed"); }, 180);
+      }
+
+      function clearKeyHighlights() {
+        document.querySelectorAll(".piano-key").forEach(function (el) {
+          el.classList.remove("target-glow", "quiz-correct", "quiz-wrong");
+        });
+      }
+
+      function setFeedback(color, text) {
+        const fb = document.getElementById("feedbackBanner");
+        fb.style.color = color;
+        fb.textContent = text;
+      }
+
+      // ================= CENTRAL KEY PRESS HANDLER =================
+      function triggerKey(noteName, isUserTap) {
+        playNoteSound(noteName, 0.52);
+        flashKeyVisual(noteName);
+        spawnFloatingNote(noteName);
+        popPartner();
+
+        if (!isUserTap) return;
+
+        stats.notesPlayed += 1;
+        saveStats();
+        renderStatsAndBadges();
+
+        if (activeMode === "free") {
+          if (isRecording) {
+            const elapsed = recordedNotes.length === 0 ? 0 : Date.now() - recStartTime;
+            if (recordedNotes.length === 0) recStartTime = Date.now();
+            recordedNotes.push({ note: noteName, t: elapsed });
+            renderRecChips(-1);
+            document.getElementById("playRecBtn").disabled = false;
+          }
+        } else if (activeMode === "tutor") {
+          handleTutorTap(noteName);
+        } else if (activeMode === "quiz") {
+          handleQuizTap(noteName);
+        }
+      }
+
+      // ================= MODE 1: FREE PLAY & RECORDER =================
+      function stopAllPlayback() {
+        playbackTimers.forEach(function (id) { clearTimeout(id); });
+        playbackTimers = [];
+        tutorDemoRunning = false;
+      }
+
+      function renderRecChips(playingIdx) {
+        const wrap = document.getElementById("recChips");
+        if (recordedNotes.length === 0) {
+          wrap.innerHTML = '<span style="color:var(--text-muted); font-weight:800; font-size:0.86rem;">Press 🔴 Record, play some notes on the piano, then press ▶️ Play Melody!</span>';
+          return;
+        }
+        wrap.innerHTML = "";
+        recordedNotes.forEach(function (item, idx) {
+          const k = KEYS.find(function (x) { return x.note === item.note; });
+          const sp = document.createElement("span");
+          sp.className = "note-chip" + (idx === playingIdx ? " playing" : "");
+          sp.style.background = k ? k.color : "#7c3aed";
+          sp.textContent = item.note;
+          wrap.appendChild(sp);
+        });
+      }
+
+      function playRecordedMelody() {
+        if (recordedNotes.length === 0) return;
+        stopAllPlayback();
+        isRecording = false;
+        document.getElementById("recBtn").disabled = false;
+        document.getElementById("stopRecBtn").disabled = true;
+
+        if (!stats.recordedAndPlayed) {
+          stats.recordedAndPlayed = true;
+          stats.stars += 15;
+          saveStats();
+          renderStatsAndBadges();
+          setFeedback("#16a34a", "📼 Melody Maker Badge Unlocked! +15 ⭐");
+        } else {
+          setFeedback("#7c3aed", "▶️ Playing your custom melody!");
+        }
+
+        recordedNotes.forEach(function (item, idx) {
+          const delay = Math.min(item.t, idx * 900);
+          const tid = setTimeout(function () {
+            triggerKey(item.note, false);
+            renderRecChips(idx);
+          }, delay);
+          playbackTimers.push(tid);
+        });
+
+        const lastDelay = recordedNotes.length > 0 ? Math.min(recordedNotes[recordedNotes.length - 1].t, recordedNotes.length * 900) + 500 : 500;
+        playbackTimers.push(setTimeout(function () { renderRecChips(-1); }, lastDelay));
+      }
+
+      function playMagicRiff() {
+        stopAllPlayback();
+        const riff = ["C4", "E4", "G4", "C5", "G4", "A4", "B4", "C5"];
+        setFeedback("#7c3aed", "✨ Playing Meloetta's Magic Riff!");
+        riff.forEach(function (n, i) {
+          playbackTimers.push(setTimeout(function () {
+            triggerKey(n, false);
+          }, i * 170));
+        });
+      }
+
+      // ================= MODE 2: SONG TUTOR =================
+      function renderSongSelector() {
+        const wrap = document.getElementById("songSelector");
+        wrap.innerHTML = "";
+        SONGS.forEach(function (s, idx) {
+          const done = stats.songsCompleted.indexOf(s.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "song-btn" + (idx === currentSongIdx ? " active" : "") + (done ? " done-song" : "");
+          btn.textContent = s.name + (done ? " ✓" : "");
+          btn.addEventListener("click", function () {
+            stopAllPlayback();
+            currentSongIdx = idx;
+            startTutorSong();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function startTutorSong() {
+        stopAllPlayback();
+        tutorStep = 0;
+        document.getElementById("partnerImg").classList.remove("dance");
+        setFeedback("#d97706", "Tap the glowing gold key with the ⬇️ arrow!");
+        renderSongSelector();
+        updateTutorUI();
+      }
+
+      function updateTutorUI() {
+        clearKeyHighlights();
+        const song = SONGS[currentSongIdx];
+        const total = song.notes.length;
+        document.getElementById("tutorSongTitle").textContent = song.name;
+        document.getElementById("tutorStepCount").textContent = "Note " + Math.min(tutorStep + 1, total) + " of " + total;
+        document.getElementById("tutorProgFill").style.width = Math.round((tutorStep / total) * 100) + "%";
+
+        if (tutorStep < total) {
+          const nextNote = song.notes[tutorStep];
+          const keyEl = document.querySelector('.piano-key[data-note="' + nextNote + '"]');
+          if (keyEl) keyEl.classList.add("target-glow");
+        }
+      }
+
+      function handleTutorTap(noteName) {
+        if (tutorDemoRunning) return;
+        const song = SONGS[currentSongIdx];
+        if (tutorStep >= song.notes.length) return;
+
+        const expected = song.notes[tutorStep];
+        if (noteName === expected) {
+          tutorStep += 1;
+          if (tutorStep >= song.notes.length) {
+            clearKeyHighlights();
+            document.getElementById("tutorProgFill").style.width = "100%";
+            document.getElementById("partnerImg").classList.add("dance");
+            stats.stars += 25;
+            if (stats.songsCompleted.indexOf(song.id) === -1) {
+              stats.songsCompleted.push(song.id);
+            }
+            saveStats();
+            renderStatsAndBadges();
+            renderSongSelector();
+            setFeedback("#16a34a", "🎉 Bravo! You played " + song.name + "! +25 ⭐ Stars!");
+            playChime([523.25, 659.25, 783.99, 1046.5], "triangle", 0.24);
+            speakText("Bravo! You played " + song.name.replace(/[^\w\s]/g, "") + "!");
+          } else {
+            setFeedback("#16a34a", "Great! Keep following the glowing gold key!");
+            updateTutorUI();
+          }
+        } else {
+          setFeedback("#d97706", "Almost! Tap the glowing gold key (" + expected + ")!");
+        }
+      }
+
+      function playTutorDemo() {
+        stopAllPlayback();
+        clearKeyHighlights();
+        tutorDemoRunning = true;
+        const song = SONGS[currentSongIdx];
+        setFeedback("#2563eb", "🎧 Listening to " + song.name + " demo...");
+
+        song.notes.forEach(function (n, i) {
+          playbackTimers.push(setTimeout(function () {
+            triggerKey(n, false);
+          }, i * 380));
+        });
+
+        playbackTimers.push(setTimeout(function () {
+          tutorDemoRunning = false;
+          setFeedback("#d97706", "Your turn! Tap the glowing gold key!");
+          updateTutorUI();
+        }, song.notes.length * 380 + 300));
+      }
+
+      // ================= MODE 3: EAR & NOTE QUIZ =================
+      function getQuizPool() {
+        if (quizLevel === "easy") return ["C4", "D4", "E4", "F4", "G4"];
+        if (quizLevel === "med") return ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
+        return KEYS.map(function (k) { return k.note; });
+      }
+
+      function startEarQuizRound(autoPlay) {
+        stopAllPlayback();
+        clearKeyHighlights();
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("dance");
+        document.getElementById("nextQuizBtn").classList.add("hidden");
+
+        const pool = getQuizPool();
+        let nextN = pool[Math.floor(Math.random() * pool.length)];
+        if (mysteryNote && pool.length > 1 && nextN === mysteryNote) {
+          nextN = pool[(pool.indexOf(nextN) + 1) % pool.length];
+        }
+        mysteryNote = nextN;
+        setFeedback("#0284c7", "👂 Listen closely to the mystery note, then tap the matching key on the piano!");
+
+        if (autoPlay) {
+          setTimeout(function () { playNoteSound(mysteryNote, 0.7); }, 180);
+        }
+      }
+
+      function handleQuizTap(noteName) {
+        if (quizAnswered || !mysteryNote) return;
+        quizAnswered = true;
+        clearKeyHighlights();
+
+        const tappedEl = document.querySelector('.piano-key[data-note="' + noteName + '"]');
+        const correctEl = document.querySelector('.piano-key[data-note="' + mysteryNote + '"]');
+        if (correctEl) correctEl.classList.add("quiz-correct");
+
+        if (noteName === mysteryNote) {
+          stats.stars += 10;
+          stats.streak += 1;
+          stats.quizCorrect += 1;
+          document.getElementById("partnerImg").classList.add("dance");
+          setFeedback("#16a34a", "🎉 Golden Ear! That was " + mysteryNote + "! +10 ⭐");
+          setTimeout(function () { playChime([523.25, 659.25, 783.99, 1046.5], "triangle", 0.2); }, 250);
+          speakText("Awesome! That note was " + mysteryNote.replace("#", " sharp") + "!");
+        } else {
+          if (tappedEl) tappedEl.classList.add("quiz-wrong");
+          stats.streak = 0;
+          setFeedback("#dc2626", "Good try! The mystery note was " + mysteryNote + " (highlighted in green).");
+          setTimeout(function () { playChime([250, 200], "sawtooth", 0.16); }, 250);
+        }
+
+        saveStats();
+        renderStatsAndBadges();
+        document.getElementById("nextQuizBtn").classList.remove("hidden");
+      }
+
+      // ================= MODE SWITCHING =================
+      function switchMode(mode) {
+        stopAllPlayback();
+        clearKeyHighlights();
+        document.getElementById("partnerImg").classList.remove("dance");
+        activeMode = mode;
+
+        document.getElementById("panel-free").classList.toggle("hidden", mode !== "free");
+        document.getElementById("panel-tutor").classList.toggle("hidden", mode !== "tutor");
+        document.getElementById("panel-quiz").classList.toggle("hidden", mode !== "quiz");
+
+        document.getElementById("tab-free").className = "mode-tab" + (mode === "free" ? " active-free" : "");
+        document.getElementById("tab-tutor").className = "mode-tab" + (mode === "tutor" ? " active-tutor" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (mode === "quiz" ? " active-quiz" : "");
+
+        if (mode === "free") {
+          document.getElementById("bannerKicker").textContent = "🎹 Free Play & Recorder";
+          document.getElementById("bannerPrompt").textContent = "Tap any rainbow key below to play music, or press 🔴 Record to create your own song!";
+          setFeedback("#7c3aed", "Play freely or record a melody!");
+        } else if (mode === "tutor") {
+          document.getElementById("bannerKicker").textContent = "🌟 Song Tutor (Follow the Lights)";
+          document.getElementById("bannerPrompt").textContent = "Follow the glowing gold keys to play classic songs and earn +25 Stars!";
+          startTutorSong();
+        } else {
+          document.getElementById("bannerKicker").textContent = "👂 Ear & Note Quiz";
+          document.getElementById("bannerPrompt").textContent = "Tap 🔊 Replay Mystery Note, listen carefully, and press the matching piano key!";
+          startEarQuizRound(true);
+        }
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+        buildPiano();
+        renderPartners();
+        renderStatsAndBadges();
+        renderSongSelector();
+
+        document.getElementById("voiceToggleBtn").textContent = stats.readAloud ? "🔊 Read Aloud: On" : "🔇 Read Aloud: Off";
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            document.body.classList.add("night");
+            document.getElementById("nightBtn").textContent = "☀️ Day";
+          }
+        } catch (e) {}
+
+        // Header controls
+        document.getElementById("voiceToggleBtn").addEventListener("click", function () {
+          stats.readAloud = !stats.readAloud;
+          this.textContent = stats.readAloud ? "🔊 Read Aloud: On" : "🔇 Read Aloud: Off";
+          if (!stats.readAloud && "speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          saveStats();
+        });
+
+        document.getElementById("nightBtn").addEventListener("click", function () {
+          const isNight = !document.body.classList.contains("night");
+          document.body.classList.toggle("night", isNight);
+          this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+          try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+        });
+
+        // Mode tabs
+        document.getElementById("tab-free").addEventListener("click", function () { switchMode("free"); });
+        document.getElementById("tab-tutor").addEventListener("click", function () { switchMode("tutor"); });
+        document.getElementById("tab-quiz").addEventListener("click", function () { switchMode("quiz"); });
+
+        // Instrument buttons
+        document.querySelectorAll(".inst-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeInst = btn.getAttribute("data-inst");
+            document.querySelectorAll(".inst-btn").forEach(function (b) {
+              b.classList.toggle("active", b === btn);
+            });
+            playNoteSound("C5", 0.35);
+          });
+        });
+
+        // Mode 1 Recorder listeners
+        document.getElementById("recBtn").addEventListener("click", function () {
+          stopAllPlayback();
+          isRecording = true;
+          recordedNotes = [];
+          recStartTime = Date.now();
+          this.disabled = true;
+          document.getElementById("stopRecBtn").disabled = false;
+          document.getElementById("playRecBtn").disabled = true;
+          renderRecChips(-1);
+          setFeedback("#dc2626", "🔴 Recording... Play notes on the piano!");
+        });
+
+        document.getElementById("stopRecBtn").addEventListener("click", function () {
+          isRecording = false;
+          document.getElementById("recBtn").disabled = false;
+          this.disabled = true;
+          document.getElementById("playRecBtn").disabled = recordedNotes.length === 0;
+          setFeedback("#16a34a", "⏹ Stopped! Tap ▶️ Play Melody to hear your song!");
+        });
+
+        document.getElementById("playRecBtn").addEventListener("click", playRecordedMelody);
+
+        document.getElementById("clearRecBtn").addEventListener("click", function () {
+          stopAllPlayback();
+          isRecording = false;
+          recordedNotes = [];
+          document.getElementById("recBtn").disabled = false;
+          document.getElementById("stopRecBtn").disabled = true;
+          document.getElementById("playRecBtn").disabled = true;
+          renderRecChips(-1);
+          setFeedback("#64748b", "🗑️ Melody cleared!");
+        });
+
+        document.getElementById("magicRiffBtn").addEventListener("click", playMagicRiff);
+
+        // Mode 2 Song Tutor listeners
+        document.getElementById("demoSongBtn").addEventListener("click", playTutorDemo);
+        document.getElementById("restartSongBtn").addEventListener("click", startTutorSong);
+
+        // Mode 3 Ear Quiz listeners
+        ["easy", "med", "hard"].forEach(function (lvl) {
+          document.getElementById("quiz-" + lvl).addEventListener("click", function () {
+            quizLevel = lvl;
+            ["easy", "med", "hard"].forEach(function (k) {
+              document.getElementById("quiz-" + k).classList.toggle("active", k === lvl);
+            });
+            startEarQuizRound(true);
+          });
+        });
+
+        document.getElementById("replayNoteBtn").addEventListener("click", function () {
+          if (mysteryNote) playNoteSound(mysteryNote, 0.75);
+        });
+
+        document.getElementById("hintQuizBtn").addEventListener("click", function () {
+          if (quizAnswered || !mysteryNote) return;
+          const k = KEYS.find(function (x) { return x.note === mysteryNote; });
+          const side = KEYS.indexOf(k) < 6 ? "lower (left) side" : "higher (right) side";
+          setFeedback("#d97706", "💡 Hint: This note is a " + k.type + " key on the " + side + " of the piano!");
+          playNoteSound(mysteryNote, 0.65);
+        });
+
+        document.getElementById("nextQuizBtn").addEventListener("click", function () {
+          startEarQuizRound(true);
+        });
+
+        // Computer Keyboard Shortcuts (A-K for white, W E T Y U for black)
+        const kbMap = {};
+        KEYS.forEach(function (k) { kbMap[k.kb.toLowerCase()] = k.note; });
+        document.addEventListener("keydown", function (e) {
+          if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+          const note = kbMap[e.key.toLowerCase()];
+          if (note) {
+            e.preventDefault();
+            triggerKey(note, true);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
