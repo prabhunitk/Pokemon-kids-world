@@ -1,1 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#10b981" />
+  <title>Meowth's PokéCoin &amp; Investing Adventure — Pokémon Kids World</title>
+  <style>
+    /* ================= DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #bae6fd 0%, #fef9c3 48%, #bbf7d0 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #10b981;
+      --accent-dark: #047857;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --surface-soft: #f8fafc;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #064e3b 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #34d399;
+      --accent-dark: #059669;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --surface-soft: #0f172a;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 46px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.18rem, 3vw, 1.42rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= PARTNER & CHEER BAR ================= */
+    .partner-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .partner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .partner-cheer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 260px;
+    }
+
+    .partner-avatar {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.25), rgba(16, 185, 129, 0.2));
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      padding: 4px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+    }
+
+    .partner-avatar.pop {
+      animation: cheerPop 0.45s ease;
+    }
+
+    @keyframes cheerPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18) rotate(-5deg); }
+      100% { transform: scale(1); }
+    }
+
+    .speech-bubble {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 16px;
+      padding: 9px 13px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    body.night .speech-bubble {
+      color: #fef08a;
+    }
+
+    .partner-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .partner-btn {
+      position: relative;
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 5px 9px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .partner-btn img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .partner-btn.active {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
+    }
+
+    .partner-btn.mythical {
+      border-color: #f59e0b;
+    }
+
+    .partner-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= AGE SELECTOR & WALLET SUMMARY ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+
+    .wallet-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .wallet-chip {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 13px;
+    }
+
+    body.night .wallet-chip {
+      color: #fde68a;
+    }
+
+    /* ================= 3 MAIN MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-tab1 {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 5px 0 #9a3412;
+    }
+
+    .mode-tab.active-tab2 {
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #ffffff;
+      border-color: #0369a1;
+      box-shadow: 0 5px 0 #075985;
+    }
+
+    .mode-tab.active-tab3 {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #ffffff;
+      border-color: #4338ca;
+      box-shadow: 0 5px 0 #3730a3;
+    }
+
+    /* ================= SHARED SECTION CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .tip-note {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* ================= TAB 1: NEEDS VS WANTS & SMART JARS ================= */
+    .nw-box {
+      background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 100%);
+      border: 3px solid #f59e0b;
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    body.night .nw-box {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      border-color: #fbbf24;
+    }
+
+    .nw-emoji {
+      font-size: 3.6rem;
+      line-height: 1;
+    }
+
+    .nw-item-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .nw-item-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .nw-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 22px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-need {
+      flex: 1 1 160px;
+      max-width: 240px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 5px 0 #15803d;
+    }
+
+    .btn-want {
+      flex: 1 1 160px;
+      max-width: 240px;
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      box-shadow: 0 5px 0 #9d174d;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+
+    .nw-feedback {
+      font-size: 1rem;
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .nw-feedback.good {
+      background: #dcfce7;
+      color: #14532d;
+      border: 2px solid #22c55e;
+    }
+
+    .nw-feedback.try {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #ef4444;
+    }
+
+    /* 3 Smart Money Jars */
+    .jars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .jars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .jar-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .jar-spend  { border-color: #ec4899; }
+    .jar-save   { border-color: #0284c7; }
+    .jar-invest { border-color: #10b981; }
+
+    .jar-icon {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .jar-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .jar-amount {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+    }
+
+    body.night .jar-amount {
+      color: #fde047;
+    }
+
+    .jar-desc {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .jar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .mini-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .mini-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Goal Shop */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .goals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .goal-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .goal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 900;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #22c55e);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* ================= TAB 2: POKÉMARKET STOCK EXCHANGE ================= */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-tile {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-tile.net-worth {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 1.28rem;
+      font-weight: 900;
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* News & Next Week Bar */
+    .news-bar {
+      background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 100%);
+      border: 3px solid var(--sky);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    body.night .news-bar {
+      background: linear-gradient(135deg, #0c4a6e 0%, #064e3b 100%);
+      border-color: #38bdf8;
+    }
+
+    .news-content {
+      flex: 1 1 260px;
+    }
+
+    .week-badge {
+      display: inline-block;
+      background: #0f172a;
+      color: #fde047;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .news-headline {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .news-sub {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    body.night .news-sub {
+      color: #cbd5e1;
+    }
+
+    .btn-next-week {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      box-shadow: 0 5px 0 #c2410c;
+      white-space: nowrap;
+    }
+
+    /* Diversification Tip Banner */
+    .div-banner {
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: var(--surface-soft);
+      border: 2px dashed var(--card-border);
+      text-align: center;
+    }
+
+    .div-banner.active {
+      background: #dcfce7;
+      border-style: solid;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    /* 4 Companies Grid */
+    .stocks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .stocks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stock-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stock-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stock-head img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 4px;
+      border: 2px solid var(--card-border);
+      flex-shrink: 0;
+    }
+
+    .stock-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .stock-meta {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stock-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .price-big {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .delta-pill {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .delta-up { background: #dcfce7; color: #14532d; }
+    .delta-down { background: #fee2e2; color: #991b1b; }
+    .delta-flat { background: #e2e8f0; color: #334155; }
+
+    .stock-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shares-owned {
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .trade-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-buy {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 3px 0 #15803d;
+      cursor: pointer;
+    }
+
+    .btn-sell {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 3px 0 #b91c1c;
+      cursor: pointer;
+    }
+
+    .btn-buy:disabled,
+    .btn-sell:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* SVG Net Worth Chart */
+    .chart-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .chart-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      font-weight: 900;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 150px;
+      display: block;
+    }
+
+    /* ================= TAB 3: MONEY QUIZ & BADGES ================= */
+    .quiz-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .q-opt {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .q-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .q-opt.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .q-opt.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .q-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Badges Shelf */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.6;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.24);
+    }
+
+    .badge-icon {
+      font-size: 1.9rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .badge-name {
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">💰</div>
+        <div>
+          <h1>Meowth's PokéCoin &amp; Investing Adventure</h1>
+          <p>Learn Needs vs. Wants, Smart Jars, Compound Interest &amp; the PokéMarket!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="readAloudBtn" class="pill-btn">🔊 Read Aloud: On</button>
+        <button type="button" id="nightBtn" class="pill-btn">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Selectable Partner Pokémon Strip -->
+    <section class="partner-card">
+      <div class="partner-top">
+        <div class="partner-cheer">
+          <img id="partnerImg" class="partner-avatar" alt="Partner Pokémon" />
+          <div id="partnerBubble" class="speech-bubble">
+            Meowth says: "Welcome, future investor! Earn PokéCoins, save in your jars, and watch your money grow!"
+          </div>
+        </div>
+        <div id="partnerChoices" class="partner-choices" aria-label="Choose Partner Pokémon"></div>
+      </div>
+    </section>
+
+    <!-- Age Level Selector & Live Wallet -->
+    <section class="controls-card">
+      <div class="level-pills">
+        <button type="button" id="lvl-easy" class="lvl-btn active">🌱 Ages 5–6 (Money Basics)</button>
+        <button type="button" id="lvl-med" class="lvl-btn">🌿 Ages 7–8 (Save &amp; Grow)</button>
+        <button type="button" id="lvl-hard" class="lvl-btn">🔥 Ages 9–10 (Stock Market Pro)</button>
+      </div>
+      <div class="wallet-pills">
+        <span class="wallet-chip">🪙 Wallet: <span id="topWalletVal">200</span></span>
+        <span class="wallet-chip">💎 Net Worth: <span id="topNetVal">200</span></span>
+      </div>
+    </section>
+
+    <!-- 3 Game Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Game Modes">
+      <button type="button" id="tabBtn1" class="mode-tab active-tab1">🏺 Needs, Wants &amp; Smart Jars</button>
+      <button type="button" id="tabBtn2" class="mode-tab">📈 PokéMarket Stock Exchange</button>
+      <button type="button" id="tabBtn3" class="mode-tab">🎓 Money Quiz &amp; Badges</button>
+    </nav>
+
+    <!-- ================= TAB 1: NEEDS, WANTS & SMART JARS ================= -->
+    <section id="tabPanel1" class="stage-card">
+      <div class="section-head">
+        <h2>🤔 Need or Want? (+25 🪙 per right answer!)</h2>
+        <span class="tip-note">Needs keep us healthy &amp; safe. Wants are fun extras!</span>
+      </div>
+
+      <div class="nw-box">
+        <div id="nwEmoji" class="nw-emoji">🍊</div>
+        <h3 id="nwTitle" class="nw-item-title">Fresh Oran Berries</h3>
+        <p id="nwDesc" class="nw-item-desc">Healthy food to keep you and your Pokémon energized.</p>
+        <div class="nw-btn-row">
+          <button type="button" id="btnNeed" class="big-btn btn-need">✅ It's a NEED</button>
+          <button type="button" id="btnWant" class="big-btn btn-want">🎁 It's a WANT</button>
+        </div>
+        <div id="nwFeedback" class="nw-feedback hidden"></div>
+        <button type="button" id="nwNextBtn" class="big-btn btn-next hidden">Next Item →</button>
+      </div>
+
+      <div class="section-head" style="margin-top:4px;">
+        <h2>🏺 Your 3 Smart Money Jars</h2>
+        <span class="tip-note">Split your Wallet coins to Spend, Save (5% weekly interest!), or Invest!</span>
+      </div>
+
+      <div class="jars-grid">
+        <div class="jar-card jar-spend">
+          <div class="jar-icon">🛍️</div>
+          <h3 class="jar-title">Spend Jar</h3>
+          <div class="jar-amount"><span id="spendJarVal">0</span> 🪙</div>
+          <p class="jar-desc">For fun treats &amp; Goal Shop rewards.</p>
+          <div class="jar-actions">
+            <button type="button" class="mini-btn" data-jar="spend" data-amt="25">+25</button>
+            <button type="button" class="mini-btn" data-jar="spend" data-amt="100">+100</button>
+            <button type="button" class="mini-btn" data-jar="spend" data-amt="-25">↩️ -25</button>
+          </div>
+        </div>
+
+        <div class="jar-card jar-save">
+          <div class="jar-icon">🏦</div>
+          <h3 class="jar-title">Save Jar (PokéBank)</h3>
+          <div class="jar-amount"><span id="saveJarVal">0</span> 🪙</div>
+          <p class="jar-desc">Earns <strong>+5% compound interest</strong> every week!</p>
+          <div class="jar-actions">
+            <button type="button" class="mini-btn" data-jar="save" data-amt="25">+25</button>
+            <button type="button" class="mini-btn" data-jar="save" data-amt="100">+100</button>
+            <button type="button" class="mini-btn" data-jar="save" data-amt="-25">↩️ -25</button>
+          </div>
+        </div>
+
+        <div class="jar-card jar-invest">
+          <div class="jar-icon">📈</div>
+          <h3 class="jar-title">Invest Jar</h3>
+          <div class="jar-amount"><span id="investJarVal">0</span> 🪙</div>
+          <p class="jar-desc">Ready to buy shares in the PokéMarket!</p>
+          <div class="jar-actions">
+            <button type="button" class="mini-btn" data-jar="invest" data-amt="25">+25</button>
+            <button type="button" class="mini-btn" data-jar="invest" data-amt="100">+100</button>
+            <button type="button" class="mini-btn" data-jar="invest" data-amt="-25">↩️ -25</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>🎯 Goal Shop (Buy with Spend + Save Jars!)</h2>
+      </div>
+      <div id="goalsGrid" class="goals-grid"></div>
+    </section>
+
+    <!-- ================= TAB 2: POKÉMARKET STOCK EXCHANGE ================= -->
+    <section id="tabPanel2" class="stage-card hidden">
+      <div class="section-head">
+        <h2>📈 PokéMarket Stock Exchange</h2>
+        <span class="tip-note">A <strong>stock</strong> is a tiny piece of a company you can own!</span>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="stat-tile">
+          <span class="stat-label">🪙 Cash to Invest</span>
+          <span class="stat-value"><span id="mktCashVal">200</span></span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">🏦 PokéBank (+5%/wk)</span>
+          <span class="stat-value"><span id="mktBankVal">0</span></span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">📊 Stock Portfolio</span>
+          <span class="stat-value"><span id="mktStocksVal">0</span></span>
+        </div>
+        <div class="stat-tile net-worth">
+          <span class="stat-label">💎 Total Net Worth</span>
+          <span class="stat-value"><span id="mktNetVal">200</span></span>
+        </div>
+      </div>
+
+      <!-- Weekly News & Next Week Advance -->
+      <div class="news-bar">
+        <div class="news-content">
+          <span class="week-badge">📅 Week <span id="weekNumVal">1</span></span>
+          <p id="newsHeadline" class="news-headline">📰 PokéNews: Markets are open! Buy shares or save in PokéBank, then tap Next Week.</p>
+          <p id="newsSub" class="news-sub">Interest earned so far: 0 🪙 • Dividends earned: 0 🪙</p>
+        </div>
+        <button type="button" id="nextWeekBtn" class="big-btn btn-next-week">⏭️ Next Week</button>
+      </div>
+
+      <!-- Diversification Status -->
+      <div id="divBanner" class="div-banner">
+        💡 Tip: Own shares in 3 or more companies to unlock the <strong>🌟 Diversified Investor</strong> badge!
+      </div>
+
+      <!-- 4 Pokémon Companies -->
+      <div id="stocksGrid" class="stocks-grid"></div>
+
+      <!-- SVG Net Worth Line Chart -->
+      <div class="chart-box">
+        <h3>📈 Your Total Net Worth Over Time</h3>
+        <svg id="netWorthSvg" class="chart-svg" viewBox="0 0 600 150" role="img" aria-label="Net Worth Chart"></svg>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: MONEY QUIZ & BADGES ================= -->
+    <section id="tabPanel3" class="stage-card hidden">
+      <div class="section-head">
+        <h2>🎓 Money &amp; Investing Quiz (+50 🪙 per right answer!)</h2>
+        <button type="button" id="readQuizBtn" class="pill-btn">🔊 Read Question</button>
+      </div>
+
+      <div class="quiz-card">
+        <p id="quizQuestion" class="quiz-q">Loading question...</p>
+        <div id="quizOpts" class="quiz-opts"></div>
+        <div id="quizFeedback" class="nw-feedback hidden"></div>
+        <button type="button" id="nextQuizBtn" class="big-btn btn-next hidden" style="align-self:center;">Next Question →</button>
+      </div>
+
+      <div class="section-head">
+        <h2>🏅 Money Master Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Selectable Partners
+      const PARTNERS = [
+        { id: 494, name: "Victini",  mythical: true,  cheer: "Victini cheers: 'Smart saving and patience always bring Victory!'" },
+        { id: 52,  name: "Meowth",   mythical: false, cheer: "Meowth says: 'Pay Day! Let's grow your PokéCoins the smart way!'" },
+        { id: 25,  name: "Pikachu",  mythical: false, cheer: "Pikachu sparks: 'Pika-pi! Every coin saved helps power your future!'" },
+        { id: 133, name: "Eevee",    mythical: false, cheer: "Eevee smiles: 'Just like me, your money can grow in many ways!'" },
+        { id: 143, name: "Snorlax",  mythical: false, cheer: "Snorlax yawns: 'I love compound interest—your coins grow while you nap!'" }
+      ];
+
+      // Needs vs. Wants Items
+      const NW_ITEMS = [
+        { emoji: "🍊", title: "Fresh Oran Berries", desc: "Healthy food to keep you and your Pokémon energized.", type: "need", why: "Healthy food is a NEED because our bodies need nutrition every day!" },
+        { emoji: "🧥", title: "Warm Winter Coat", desc: "Keeps you cozy and safe when it's freezing outside.", type: "need", why: "Warm clothes for cold weather are a NEED to stay safe and healthy." },
+        { emoji: "🎩", title: "Golden Pikachu Hat", desc: "A super sparkly fashion hat for fun.", type: "want", why: "A fancy golden hat is fun, so it's a WANT—not something we need to survive." },
+        { emoji: "💊", title: "Medicine for Pokémon", desc: "Helps heal your Pokémon when they get sick.", type: "need", why: "Medicine and healthcare are a NEED to stay healthy!" },
+        { emoji: "🚀", title: "Shiny Toy Rocket", desc: "A cool toy that lights up and makes zoom sounds.", type: "want", why: "Toys are awesome rewards to save for, which makes them a WANT!" },
+        { emoji: "🛏️", title: "Cozy Bed & Shelter", desc: "A safe place to sleep every night.", type: "need", why: "A safe home and place to sleep is a basic NEED for everyone." },
+        { emoji: "💧", title: "Clean Drinking Water", desc: "Fresh water to drink when you're thirsty.", type: "need", why: "Clean water is one of the most important NEEDS for all living things!" },
+        { emoji: "🎮", title: "Brand-New Video Game", desc: "The latest adventure game for your console.", type: "want", why: "Video games are fun entertainment, so they are a WANT!" },
+        { emoji: "👟", title: "Sturdy School Shoes", desc: "Protects your feet when walking and playing.", type: "need", why: "Good shoes to protect your feet are a NEED!" },
+        { emoji: "🍦", title: "Triple-Scoop Ice Cream", desc: "A yummy sweet treat with rainbow sprinkles.", type: "want", why: "Ice cream is a delicious treat, which makes it a WANT!" }
+      ];
+
+      // Goal Shop Items
+      const GOALS = [
+        { id: "masterball", emoji: "🟣", name: "Master Ball", cost: 500 },
+        { id: "victini_trophy", emoji: "🏆", name: "Victini Trophy", cost: 1000 }
+      ];
+
+      // 4 PokéMarket Companies
+      const COMPANIES = [
+        { id: "pikachu", name: "Pikachu Power Co.", pokeId: 25, sector: "Clean Energy", risk: "Medium Risk • Steady", basePrice: 50, dividend: 0, vol: 0.14 },
+        { id: "snorlax", name: "Snorlax Berry Bakery", pokeId: 143, sector: "Food & Treats", risk: "Low Risk • Pays 3🪙/share", basePrice: 40, dividend: 3, vol: 0.08 },
+        { id: "rayquaza", name: "Rayquaza Sky Rockets", pokeId: 384, sector: "Space Tech", risk: "High Risk • Big Swings", basePrice: 80, dividend: 0, vol: 0.28 },
+        { id: "rotom", name: "Rotom Game Studio", pokeId: 479, sector: "Video Games", risk: "Medium Risk • Fun Growth", basePrice: 60, dividend: 0, vol: 0.18 }
+      ];
+
+      // Kid-Friendly Weekly News Events
+      const NEWS_EVENTS = [
+        { text: "Sunny week! Pikachu Power solar panels break clean energy records!", target: "pikachu", mult: 1.18 },
+        { text: "Cloudy skies slow solar output at Pikachu Power — shares dip slightly.", target: "pikachu", mult: 0.90 },
+        { text: "Berry harvest boom at Snorlax Berry Bakery! Everyone wants berry pies!", target: "snorlax", mult: 1.12 },
+        { text: "Snorlax took a nap near the ovens — bakery sales stay steady.", target: "snorlax", mult: 1.02 },
+        { text: "Rayquaza Sky Rockets launches a satellite to the Moon! Shares soar!", target: "rayquaza", mult: 1.32 },
+        { text: "Rain delays Rayquaza Rocket launch — shares are on sale!", target: "rayquaza", mult: 0.78 },
+        { text: "Rotom Game Studio's new puzzle game hits #1 on the charts!", target: "rotom", mult: 1.22 },
+        { text: "Rotom Game Studio delays its new game to polish bugs — small dip.", target: "rotom", mult: 0.88 },
+        { text: "Festival week in Pokémon Kids World! All companies see happy customers!", target: "all", mult: 1.09 }
+      ];
+
+      // 15 Age-Appropriate Financial Literacy Questions (5 per age level)
+      const QUIZ_QUESTIONS = [
+        // Ages 5-6 (easy)
+        { level: "easy", q: "Which of these is a NEED (something you must have to stay healthy and safe)?", opts: ["Healthy food & water", "A shiny toy rocket", "A golden hat", "Extra candy"], ans: 0, exp: "Food, water, clothes, and shelter are NEEDS!" },
+        { level: "easy", q: "Why is it smart to put some coins into a Save Jar?", opts: ["So you can afford bigger goals later", "So the coins disappear", "Because jars are heavy", "You should never save"], ans: 0, exp: "Saving a little bit at a time helps you buy awesome big goals later!" },
+        { level: "easy", q: "If a toy costs 50 PokéCoins and you have 30 PokéCoins, what should you do?", opts: ["Save 20 more coins first", "Give up forever", "Throw away your coins", "Buy something else you don't want"], ans: 0, exp: "Being patient and saving the extra 20 coins lets you reach your goal!" },
+        { level: "easy", q: "How do people usually earn money?", opts: ["By working, helping, or creating things", "By wishing on a rock", "Money grows on bushes", "By sleeping all day"], ans: 0, exp: "People earn money by doing jobs, helping others, or building useful things." },
+        { level: "easy", q: "What is a budget?", opts: ["A simple plan for how to spend and save your money", "A type of Pokémon", "A giant piggy bank", "A video game"], ans: 0, exp: "A budget is your money plan—like splitting coins into Spend, Save, and Invest jars!" },
+
+        // Ages 7-8 (med)
+        { level: "med", q: "What happens when you put money in a bank that pays Compound Interest?", opts: ["Your money earns extra coins, and those extra coins earn coins too!", "Your money shrinks every week", "Nothing ever changes", "The bank keeps all your coins"], ans: 0, exp: "Compound interest is like a snowball—your savings grow faster and faster over time!" },
+        { level: "med", q: "When you buy 1 share of Snorlax Berry Bakery stock, what do you own?", opts: ["A tiny piece of that real company", "Just a paper receipt", "A single berry", "Nothing at all"], ans: 0, exp: "A stock means you are a part-owner (shareholder) of that company!" },
+        { level: "med", q: "What is a 'dividend' that safe companies like Snorlax Bakery pay?", opts: ["A small cash reward shared with stockholders", "A fee you have to pay", "A type of berry", "A bank loan"], ans: 0, exp: "Some profitable companies share a slice of their profits with investors as dividends!" },
+        { level: "med", q: "Why should you keep some money in a Save Jar AND some in Investments?", opts: ["Savings are safe for soon; investments grow more over time", "You shouldn't do both", "Investments never change price", "Savings earn 100% every day"], ans: 0, exp: "Savings keep cash safe for near-term goals, while investing helps build long-term wealth." },
+        { level: "med", q: "If a good company's stock price drops for one week because of a rainy day, what do patient investors remember?", opts: ["Prices go up and down, so staying patient matters", "Panic and sell everything right away", "Never invest again", "Stocks only ever go down"], ans: 0, exp: "The stock market has bumpy days, and patient investors think about the long term!" },
+
+        // Ages 9-10 (hard)
+        { level: "hard", q: "What does 'Diversification' mean in investing?", opts: ["Spreading your money across different companies to lower risk", "Putting all your money into one rocket company", "Keeping all your money under a pillow", "Buying only the most expensive stock"], ans: 0, exp: "Don't put all your Poké-eggs in one basket! Diversification protects you if one company has a bad week." },
+        { level: "hard", q: "Which type of investment usually has the highest potential reward AND the bumpiest ups and downs?", opts: ["High-growth tech stocks (like Sky Rockets)", "A regular savings jar", "A piggy bank", "Cash in your pocket"], ans: 0, exp: "Higher potential reward usually comes with higher risk—prices can jump up or drop fast!" },
+        { level: "hard", q: "What is your 'Total Net Worth'?", opts: ["Your cash + bank savings + value of all your stocks", "Only the coins in your pocket", "How many badges you have", "The price of one stock"], ans: 0, exp: "Net Worth adds up everything you own—your wallet, savings, and investments combined!" },
+        { level: "hard", q: "Why does starting to invest early help so much with compound growth?", opts: ["Your money has more time to multiply over and over", "Early coins are bigger", "Stocks are free for kids", "Time doesn't matter"], ans: 0, exp: "Time is an investor's superpower—the longer your money compounds, the bigger it grows!" },
+        { level: "hard", q: "If you buy a share at 50 PokéCoins and later sell it at 70 PokéCoins, what did you make?", opts: ["A 20 PokéCoin profit!", "A 20 PokéCoin loss", "Zero coins", "A dividend"], ans: 0, exp: "Buying low and selling higher creates a profit (also called a capital gain)!" }
+      ];
+
+      // 6 Collectible Money Master Badges
+      const BADGES = [
+        { id: "first_saver",   icon: "🏦", name: "First Saver",       desc: "Put coins in your Save Jar" },
+        { id: "nw_pro",        icon: "✅", name: "Needs vs. Wants Pro", desc: "Get 3 Needs/Wants right" },
+        { id: "first_stock",   icon: "📈", name: "First Stock Owner", desc: "Buy your first company share" },
+        { id: "diversified",   icon: "🌟", name: "Diversified Investor", desc: "Own shares in 3+ companies" },
+        { id: "compound_wiz",  icon: "✨", name: "Compound Wizard",   desc: "Earn 25+ interest in PokéBank" },
+        { id: "millionaire",   icon: "👑", name: "PokéCoin Mogul",    desc: "Reach 1,000+ Total Net Worth" }
+      ];
+
+      // Persistent Game State
+      let state = {
+        partnerId: 52,
+        level: "easy",
+        readAloud: true,
+        wallet: 200,
+        spendJar: 0,
+        saveJar: 0,
+        investJar: 0,
+        week: 1,
+        interestEarned: 0,
+        dividendsEarned: 0,
+        nwCorrect: 0,
+        goalsBought: [],
+        prices: { pikachu: 50, snorlax: 40, rayquaza: 80, rotom: 60 },
+        prevPrices: { pikachu: 50, snorlax: 40, rayquaza: 80, rotom: 60 },
+        shares: { pikachu: 0, snorlax: 0, rayquaza: 0, rotom: 0 },
+        history: [200],
+        badges: {}
+      };
+
+      let activeTab = 1;
+      let nwIndex = 0;
+      let nwAnswered = false;
+      let currentQuiz = null;
+      let quizAnswered = false;
+      let audioCtx = null;
+      let speechTimer = null;
+      window._activeUtterance = null;
+
+      // DOM Refs
+      let readAloudBtn, nightBtn, partnerImg, partnerBubble, partnerChoices;
+      let lvlEasyBtn, lvlMedBtn, lvlHardBtn, topWalletVal, topNetVal;
+      let tabBtn1, tabBtn2, tabBtn3, tabPanel1, tabPanel2, tabPanel3;
+      let nwEmoji, nwTitle, nwDesc, btnNeed, btnWant, nwFeedback, nwNextBtn;
+      let spendJarVal, saveJarVal, investJarVal, goalsGrid;
+      let mktCashVal, mktBankVal, mktStocksVal, mktNetVal, weekNumVal, newsHeadline, newsSub, nextWeekBtn, divBanner, stocksGrid, netWorthSvg;
+      let readQuizBtn, quizQuestion, quizOpts, quizFeedback, nextQuizBtn, badgeCountVal, badgesGrid;
+
+      // ================= AUDIO & SPEECH =================
+      function playChime(freqs, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.08;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!state.readAloud) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.06;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 75);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & HELPERS =================
+      function saveState() {
+        try {
+          localStorage.setItem("pkw_money_state", JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("pkw_money_state");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign(state, parsed);
+              if (!state.prices) state.prices = { pikachu: 50, snorlax: 40, rayquaza: 80, rotom: 60 };
+              if (!state.prevPrices) state.prevPrices = Object.assign({}, state.prices);
+              if (!state.shares) state.shares = { pikachu: 0, snorlax: 0, rayquaza: 0, rotom: 0 };
+              if (!Array.isArray(state.history) || state.history.length === 0) state.history = [200];
+              if (!Array.isArray(state.goalsBought)) state.goalsBought = [];
+              if (!state.badges || typeof state.badges !== "object") state.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getPortfolioValue() {
+        let total = 0;
+        COMPANIES.forEach(function (c) {
+          total += (state.shares[c.id] || 0) * (state.prices[c.id] || c.basePrice);
+        });
+        return Math.round(total);
+      }
+
+      function getInvestableCash() {
+        return Math.round(state.wallet + state.investJar);
+      }
+
+      function getTotalNetWorth() {
+        return Math.round(state.wallet + state.spendJar + state.saveJar + state.investJar + getPortfolioValue());
+      }
+
+      function getCompaniesOwnedCount() {
+        return COMPANIES.filter(function (c) { return (state.shares[c.id] || 0) > 0; }).length;
+      }
+
+      function cheer(msg) {
+        partnerBubble.textContent = msg;
+        partnerImg.classList.remove("pop");
+        void partnerImg.offsetWidth;
+        partnerImg.classList.add("pop");
+      }
+
+      function checkBadges() {
+        if (state.saveJar > 0) state.badges.first_saver = true;
+        if (state.nwCorrect >= 3) state.badges.nw_pro = true;
+        const ownedCount = getCompaniesOwnedCount();
+        if (ownedCount >= 1) state.badges.first_stock = true;
+        if (ownedCount >= 3) state.badges.diversified = true;
+        if (state.interestEarned >= 25) state.badges.compound_wiz = true;
+        if (getTotalNetWorth() >= 1000) state.badges.millionaire = true;
+      }
+
+      // ================= RENDERING =================
+      function renderPartners() {
+        const cur = PARTNERS.find(function (p) { return p.id === state.partnerId; }) || PARTNERS[1];
+        setPokeImg(partnerImg, cur.id);
+
+        partnerChoices.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-btn" + (p.id === state.partnerId ? " active" : "") + (p.mythical ? " mythical" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.mythical ? "✨ " + p.name : p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            state.partnerId = p.id;
+            playChime([523.25, 659.25], "triangle", 0.14);
+            cheer(p.cheer);
+            saveState();
+            renderPartners();
+          });
+          partnerChoices.appendChild(btn);
+        });
+      }
+
+      function renderTopNumbers() {
+        checkBadges();
+        const net = getTotalNetWorth();
+        const port = getPortfolioValue();
+        const cash = getInvestableCash();
+
+        topWalletVal.textContent = Math.round(state.wallet);
+        topNetVal.textContent = net;
+
+        spendJarVal.textContent = Math.round(state.spendJar);
+        saveJarVal.textContent = Math.round(state.saveJar);
+        investJarVal.textContent = Math.round(state.investJar);
+
+        mktCashVal.textContent = cash;
+        mktBankVal.textContent = Math.round(state.saveJar);
+        mktStocksVal.textContent = port;
+        mktNetVal.textContent = net;
+        weekNumVal.textContent = state.week;
+        newsSub.textContent = "Interest earned so far: " + Math.round(state.interestEarned) + " 🪙 • Dividends earned: " + Math.round(state.dividendsEarned) + " 🪙";
+
+        const ownedCount = getCompaniesOwnedCount();
+        if (ownedCount >= 3) {
+          divBanner.className = "div-banner active";
+          divBanner.innerHTML = "🌟 <strong>Diversified Investor!</strong> You own shares in " + ownedCount + " companies — spreading your money lowers risk!";
+        } else {
+          divBanner.className = "div-banner";
+          divBanner.innerHTML = "💡 Tip: Own shares in 3 or more companies (" + ownedCount + "/3) to unlock the <strong>🌟 Diversified Investor</strong> badge!";
+        }
+
+        renderGoals();
+        renderStocks();
+        renderChart();
+        renderBadges();
+      }
+
+      function renderGoals() {
+        const availableForGoals = Math.round(state.spendJar + state.saveJar);
+        goalsGrid.innerHTML = "";
+        GOALS.forEach(function (g) {
+          const owned = state.goalsBought.indexOf(g.id) !== -1;
+          const pct = owned ? 100 : Math.min(100, Math.round((availableForGoals / g.cost) * 100));
+
+          const card = document.createElement("div");
+          card.className = "goal-card";
+
+          const top = document.createElement("div");
+          top.className = "goal-top";
+          top.innerHTML = '<span>' + g.emoji + ' ' + g.name + '</span><span>' + (owned ? '✅ Owned!' : g.cost + ' 🪙') + '</span>';
+          card.appendChild(top);
+
+          const track = document.createElement("div");
+          track.className = "prog-track";
+          const fill = document.createElement("div");
+          fill.className = "prog-fill";
+          fill.style.width = pct + "%";
+          track.appendChild(fill);
+          card.appendChild(track);
+
+          if (!owned) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mini-btn";
+            btn.disabled = availableForGoals < g.cost;
+            btn.textContent = availableForGoals >= g.cost
+              ? "🎉 Buy " + g.name + "!"
+              : "Need " + (g.cost - availableForGoals) + " more in Spend + Save Jars";
+            btn.addEventListener("click", function () {
+              if (state.spendJar + state.saveJar < g.cost) return;
+              let rem = g.cost;
+              const fromSpend = Math.min(state.spendJar, rem);
+              state.spendJar -= fromSpend;
+              rem -= fromSpend;
+              state.saveJar -= rem;
+              state.goalsBought.push(g.id);
+              playChime([523.25, 659.25, 783.99, 1046.5], "triangle", 0.26);
+              cheer("🎉 Awesome! You saved up and bought the " + g.name + "!");
+              speakText("Awesome! You saved up and bought the " + g.name + "!");
+              saveState();
+              renderTopNumbers();
+            });
+            card.appendChild(btn);
+          }
+          goalsGrid.appendChild(card);
+        });
+      }
+
+      function renderStocks() {
+        const cash = getInvestableCash();
+        stocksGrid.innerHTML = "";
+        COMPANIES.forEach(function (c) {
+          const price = Math.round(state.prices[c.id]);
+          const prev = Math.round(state.prevPrices[c.id] || price);
+          const diff = price - prev;
+          const owned = state.shares[c.id] || 0;
+
+          const card = document.createElement("div");
+          card.className = "stock-card";
+
+          const head = document.createElement("div");
+          head.className = "stock-head";
+          const img = document.createElement("img");
+          img.alt = c.name;
+          setPokeImg(img, c.pokeId);
+          head.appendChild(img);
+
+          const info = document.createElement("div");
+          info.innerHTML = '<h3 class="stock-title">' + c.name + '</h3><p class="stock-meta">' + c.sector + ' • ' + c.risk + '</p>';
+          head.appendChild(info);
+          card.appendChild(head);
+
+          const pRow = document.createElement("div");
+          pRow.className = "stock-price-row";
+          const deltaCls = diff > 0 ? "delta-up" : diff < 0 ? "delta-down" : "delta-flat";
+          const deltaTxt = diff > 0 ? "▲ +" + diff : diff < 0 ? "▼ " + diff : "— 0";
+          pRow.innerHTML = '<span class="price-big">' + price + ' 🪙</span><span class="delta-pill ' + deltaCls + '">' + deltaTxt + '</span>';
+          card.appendChild(pRow);
+
+          const act = document.createElement("div");
+          act.className = "stock-actions";
+
+          const sh = document.createElement("span");
+          sh.className = "shares-owned";
+          sh.textContent = "Owned: " + owned + " share" + (owned === 1 ? "" : "s");
+          act.appendChild(sh);
+
+          const btns = document.createElement("div");
+          btns.className = "trade-btns";
+
+          const buyBtn = document.createElement("button");
+          buyBtn.type = "button";
+          buyBtn.className = "btn-buy";
+          buyBtn.textContent = "Buy 1";
+          buyBtn.disabled = cash < price;
+          buyBtn.addEventListener("click", function () {
+            buyShare(c.id);
+          });
+
+          const sellBtn = document.createElement("button");
+          sellBtn.type = "button";
+          sellBtn.className = "btn-sell";
+          sellBtn.textContent = "Sell 1";
+          sellBtn.disabled = owned <= 0;
+          sellBtn.addEventListener("click", function () {
+            sellShare(c.id);
+          });
+
+          btns.appendChild(buyBtn);
+          btns.appendChild(sellBtn);
+          act.appendChild(btns);
+          card.appendChild(act);
+
+          stocksGrid.appendChild(card);
+        });
+      }
+
+      function renderChart() {
+        const hist = state.history.slice(-14);
+        const w = 600, h = 150, pad = 24;
+        const maxVal = Math.max.apply(null, hist.concat([300]));
+        const minVal = Math.min.apply(null, hist.concat([0]));
+        const range = Math.max(10, maxVal - minVal);
+
+        const pts = hist.map(function (val, idx) {
+          const x = hist.length === 1 ? w / 2 : pad + (idx / (hist.length - 1)) * (w - pad * 2);
+          const y = h - pad - ((val - minVal) / range) * (h - pad * 2);
+          return { x: Math.round(x), y: Math.round(y), val: val };
+        });
+
+        const polyPoints = pts.map(function (p) { return p.x + "," + p.y; }).join(" ");
+        let svgHtml =
+          '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#94a3b8" stroke-width="2" />' +
+          '<text x="' + pad + '" y="16" font-size="12" font-weight="800" fill="#64748b">High: ' + maxVal + ' 🪙</text>';
+
+        if (pts.length > 1) {
+          svgHtml += '<polyline fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="' + polyPoints + '" />';
+        }
+        pts.forEach(function (p) {
+          svgHtml += '<circle cx="' + p.x + '" cy="' + p.y + '" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />';
+        });
+        netWorthSvg.innerHTML = svgHtml;
+      }
+
+      function renderBadges() {
+        let count = 0;
+        badgesGrid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = !!state.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          badgesGrid.appendChild(div);
+        });
+        badgeCountVal.textContent = count;
+      }
+
+      // ================= TAB 1 LOGIC: NEEDS/WANTS & JARS =================
+      function loadNwItem() {
+        nwAnswered = false;
+        const item = NW_ITEMS[nwIndex % NW_ITEMS.length];
+        nwEmoji.textContent = item.emoji;
+        nwTitle.textContent = item.title;
+        nwDesc.textContent = item.desc;
+        btnNeed.disabled = false;
+        btnWant.disabled = false;
+        nwFeedback.classList.add("hidden");
+        nwNextBtn.classList.add("hidden");
+      }
+
+      function answerNw(choice) {
+        if (nwAnswered) return;
+        nwAnswered = true;
+        btnNeed.disabled = true;
+        btnWant.disabled = true;
+
+        const item = NW_ITEMS[nwIndex % NW_ITEMS.length];
+        const correct = choice === item.type;
+
+        if (correct) {
+          state.wallet += 25;
+          state.nwCorrect += 1;
+          nwFeedback.className = "nw-feedback good";
+          nwFeedback.textContent = "🎉 Correct! +25 🪙 — " + item.why;
+          playChime([523.25, 659.25, 783.99], "triangle", 0.2);
+          cheer("Awesome! You earned 25 PokéCoins!");
+          speakText("Correct! " + item.why);
+        } else {
+          nwFeedback.className = "nw-feedback try";
+          nwFeedback.textContent = "💡 Good try! " + item.why;
+          playChime([280, 220], "sawtooth", 0.16);
+          speakText("Good try! " + item.why);
+        }
+
+        nwFeedback.classList.remove("hidden");
+        nwNextBtn.classList.remove("hidden");
+        saveState();
+        renderTopNumbers();
+      }
+
+      function moveJarCoins(jar, amt) {
+        if (amt > 0) {
+          const move = Math.min(state.wallet, amt);
+          if (move <= 0) {
+            cheer("Your Wallet is empty! Answer Needs vs. Wants or Quiz questions to earn more PokéCoins!");
+            return;
+          }
+          state.wallet -= move;
+          if (jar === "spend") state.spendJar += move;
+          if (jar === "save") state.saveJar += move;
+          if (jar === "invest") state.investJar += move;
+          playChime([587.33, 880], "triangle", 0.14);
+        } else {
+          const back = Math.abs(amt);
+          if (jar === "spend") {
+            const m = Math.min(state.spendJar, back);
+            state.spendJar -= m; state.wallet += m;
+          } else if (jar === "save") {
+            const m = Math.min(state.saveJar, back);
+            state.saveJar -= m; state.wallet += m;
+          } else if (jar === "invest") {
+            const m = Math.min(state.investJar, back);
+            state.investJar -= m; state.wallet += m;
+          }
+          playChime([440], "triangle", 0.1);
+        }
+        saveState();
+        renderTopNumbers();
+      }
+
+      // ================= TAB 2 LOGIC: STOCK MARKET =================
+      function buyShare(companyId) {
+        const price = Math.round(state.prices[companyId]);
+        if (getInvestableCash() < price) return;
+
+        // Spend from Invest Jar first, then Wallet
+        let rem = price;
+        const fromInvest = Math.min(state.investJar, rem);
+        state.investJar -= fromInvest;
+        rem -= fromInvest;
+        state.wallet -= rem;
+
+        state.shares[companyId] = (state.shares[companyId] || 0) + 1;
+        playChime([523.25, 783.99], "triangle", 0.18);
+        const comp = COMPANIES.find(function (c) { return c.id === companyId; });
+        cheer("📈 You bought 1 share of " + (comp ? comp.name : "a company") + "! You're a part-owner!");
+        saveState();
+        renderTopNumbers();
+      }
+
+      function sellShare(companyId) {
+        if ((state.shares[companyId] || 0) <= 0) return;
+        const price = Math.round(state.prices[companyId]);
+        state.shares[companyId] -= 1;
+        state.investJar += price;
+        playChime([659.25, 523.25], "triangle", 0.16);
+        saveState();
+        renderTopNumbers();
+      }
+
+      function advanceWeek() {
+        state.week += 1;
+        state.prevPrices = Object.assign({}, state.prices);
+
+        // 1. Pick a PokéNews Event
+        const ev = NEWS_EVENTS[Math.floor(Math.random() * NEWS_EVENTS.length)];
+
+        // 2. Update Stock Prices
+        COMPANIES.forEach(function (c) {
+          let factor = 1 + (Math.random() * 2 - 0.92) * c.vol;
+          if (ev.target === "all" || ev.target === c.id) {
+            factor = ev.mult;
+          }
+          const nextPrice = Math.max(15, Math.min(250, Math.round(state.prices[c.id] * factor)));
+          state.prices[c.id] = nextPrice;
+        });
+
+        // 3. Pay Dividends (Snorlax Berry Bakery)
+        let divThisWeek = 0;
+        COMPANIES.forEach(function (c) {
+          if (c.dividend > 0 && (state.shares[c.id] || 0) > 0) {
+            divThisWeek += c.dividend * state.shares[c.id];
+          }
+        });
+        if (divThisWeek > 0) {
+          state.wallet += divThisWeek;
+          state.dividendsEarned += divThisWeek;
+        }
+
+        // 4. Add 5% Weekly Compound Interest to PokéBank (Save Jar)
+        let intThisWeek = 0;
+        if (state.saveJar > 0) {
+          intThisWeek = Math.max(1, Math.round(state.saveJar * 0.05));
+          state.saveJar += intThisWeek;
+          state.interestEarned += intThisWeek;
+        }
+
+        // 5. Log Net Worth History
+        const newNet = getTotalNetWorth();
+        state.history.push(newNet);
+        if (state.history.length > 20) state.history.shift();
+
+        newsHeadline.textContent = "📰 PokéNews: " + ev.text;
+        let bonusMsg = "";
+        if (intThisWeek > 0) bonusMsg += " +" + intThisWeek + " 🪙 bank interest!";
+        if (divThisWeek > 0) bonusMsg += " +" + divThisWeek + " 🪙 bakery dividends!";
+        cheer("📅 Week " + state.week + "!" + (bonusMsg || " Check out the new PokéNews & stock prices!"));
+        playChime([523.25, 659.25, 783.99], "triangle", 0.2);
+        speakText(ev.text);
+
+        saveState();
+        renderTopNumbers();
+      }
+
+      // ================= TAB 3 LOGIC: QUIZ =================
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        quizFeedback.classList.add("hidden");
+        nextQuizBtn.classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS.filter(function (q) { return q.level === state.level; });
+        let nextQ = pool[Math.floor(Math.random() * pool.length)];
+        if (currentQuiz && pool.length > 1 && nextQ.q === currentQuiz.q) {
+          nextQ = pool[(pool.indexOf(nextQ) + 1) % pool.length];
+        }
+        currentQuiz = nextQ;
+        quizQuestion.textContent = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = currentQuiz.opts.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = tmp;
+        }
+
+        const letters = ["A", "B", "C", "D"];
+        quizOpts.innerHTML = "";
+        shuffled.forEach(function (txt, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="q-letter">' + letters[idx] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            handleQuizAnswer(btn, txt === correctText);
+          });
+          quizOpts.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(clickedBtn, isCorrect) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+
+        quizOpts.querySelectorAll(".q-opt").forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "1") b.classList.add("correct");
+        });
+
+        if (isCorrect) {
+          state.wallet += 50;
+          quizFeedback.className = "nw-feedback good";
+          quizFeedback.textContent = "🎉 Brilliant! +50 🪙 added to your Wallet! — " + currentQuiz.exp;
+          playChime([523.25, 659.25, 783.99, 1046.5], "triangle", 0.25);
+          cheer("🎓 Money Master! You earned 50 PokéCoins!");
+          speakText("Brilliant! " + currentQuiz.exp);
+        } else {
+          clickedBtn.classList.add("wrong");
+          quizFeedback.className = "nw-feedback try";
+          quizFeedback.textContent = "💡 Good try! " + currentQuiz.exp;
+          playChime([260, 210], "sawtooth", 0.16);
+          speakText("Good try! " + currentQuiz.exp);
+        }
+
+        quizFeedback.classList.remove("hidden");
+        nextQuizBtn.classList.remove("hidden");
+        saveState();
+        renderTopNumbers();
+      }
+
+      // ================= TABS, LEVEL & THEME =================
+      function switchTab(num) {
+        activeTab = num;
+        tabPanel1.classList.toggle("hidden", num !== 1);
+        tabPanel2.classList.toggle("hidden", num !== 2);
+        tabPanel3.classList.toggle("hidden", num !== 3);
+
+        tabBtn1.className = "mode-tab" + (num === 1 ? " active-tab1" : "");
+        tabBtn2.className = "mode-tab" + (num === 2 ? " active-tab2" : "");
+        tabBtn3.className = "mode-tab" + (num === 3 ? " active-tab3" : "");
+      }
+
+      function setLevel(lvl) {
+        state.level = lvl;
+        lvlEasyBtn.classList.toggle("active", lvl === "easy");
+        lvlMedBtn.classList.toggle("active", lvl === "med");
+        lvlHardBtn.classList.toggle("active", lvl === "hard");
+        if (lvl === "easy") {
+          cheer("🌱 Ages 5–6 Mode: Let's master Needs vs. Wants and your 3 Smart Money Jars!");
+        } else if (lvl === "med") {
+          cheer("🌿 Ages 7–8 Mode: Watch your PokéBank earn 5% compound interest and try buying a stock!");
+        } else {
+          cheer("🔥 Ages 9–10 Pro Mode: Trade in the PokéMarket, read PokéNews, and diversify your portfolio!");
+        }
+        saveState();
+        loadQuizQuestion();
+      }
+
+      function applyNight(isNight) {
+        document.body.classList.toggle("night", isNight);
+        nightBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        readAloudBtn = document.getElementById("readAloudBtn");
+        nightBtn = document.getElementById("nightBtn");
+        partnerImg = document.getElementById("partnerImg");
+        partnerBubble = document.getElementById("partnerBubble");
+        partnerChoices = document.getElementById("partnerChoices");
+        lvlEasyBtn = document.getElementById("lvl-easy");
+        lvlMedBtn = document.getElementById("lvl-med");
+        lvlHardBtn = document.getElementById("lvl-hard");
+        topWalletVal = document.getElementById("topWalletVal");
+        topNetVal = document.getElementById("topNetVal");
+        tabBtn1 = document.getElementById("tabBtn1");
+        tabBtn2 = document.getElementById("tabBtn2");
+        tabBtn3 = document.getElementById("tabBtn3");
+        tabPanel1 = document.getElementById("tabPanel1");
+        tabPanel2 = document.getElementById("tabPanel2");
+        tabPanel3 = document.getElementById("tabPanel3");
+        nwEmoji = document.getElementById("nwEmoji");
+        nwTitle = document.getElementById("nwTitle");
+        nwDesc = document.getElementById("nwDesc");
+        btnNeed = document.getElementById("btnNeed");
+        btnWant = document.getElementById("btnWant");
+        nwFeedback = document.getElementById("nwFeedback");
+        nwNextBtn = document.getElementById("nwNextBtn");
+        spendJarVal = document.getElementById("spendJarVal");
+        saveJarVal = document.getElementById("saveJarVal");
+        investJarVal = document.getElementById("investJarVal");
+        goalsGrid = document.getElementById("goalsGrid");
+        mktCashVal = document.getElementById("mktCashVal");
+        mktBankVal = document.getElementById("mktBankVal");
+        mktStocksVal = document.getElementById("mktStocksVal");
+        mktNetVal = document.getElementById("mktNetVal");
+        weekNumVal = document.getElementById("weekNumVal");
+        newsHeadline = document.getElementById("newsHeadline");
+        newsSub = document.getElementById("newsSub");
+        nextWeekBtn = document.getElementById("nextWeekBtn");
+        divBanner = document.getElementById("divBanner");
+        stocksGrid = document.getElementById("stocksGrid");
+        netWorthSvg = document.getElementById("netWorthSvg");
+        readQuizBtn = document.getElementById("readQuizBtn");
+        quizQuestion = document.getElementById("quizQuestion");
+        quizOpts = document.getElementById("quizOpts");
+        quizFeedback = document.getElementById("quizFeedback");
+        nextQuizBtn = document.getElementById("nextQuizBtn");
+        badgeCountVal = document.getElementById("badgeCountVal");
+        badgesGrid = document.getElementById("badgesGrid");
+
+        loadState();
+        readAloudBtn.textContent = state.readAloud ? "🔊 Read Aloud: On" : "🔇 Read Aloud: Off";
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") applyNight(true);
+        } catch (e) {}
+
+        // Header listeners
+        readAloudBtn.addEventListener("click", function () {
+          state.readAloud = !state.readAloud;
+          readAloudBtn.textContent = state.readAloud ? "🔊 Read Aloud: On" : "🔇 Read Aloud: Off";
+          if (!state.readAloud && "speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          saveState();
+        });
+
+        nightBtn.addEventListener("click", function () {
+          const next = !document.body.classList.contains("night");
+          applyNight(next);
+          try { localStorage.setItem("pkw_night", next ? "1" : "0"); } catch (e) {}
+        });
+
+        // Age Level listeners
+        lvlEasyBtn.addEventListener("click", function () { setLevel("easy"); });
+        lvlMedBtn.addEventListener("click", function () { setLevel("med"); });
+        lvlHardBtn.addEventListener("click", function () { setLevel("hard"); });
+
+        // Tab listeners
+        tabBtn1.addEventListener("click", function () { switchTab(1); });
+        tabBtn2.addEventListener("click", function () { switchTab(2); });
+        tabBtn3.addEventListener("click", function () { switchTab(3); });
+
+        // Tab 1 listeners
+        btnNeed.addEventListener("click", function () { answerNw("need"); });
+        btnWant.addEventListener("click", function () { answerNw("want"); });
+        nwNextBtn.addEventListener("click", function () {
+          nwIndex = (nwIndex + 1) % NW_ITEMS.length;
+          loadNwItem();
+        });
+
+        document.querySelectorAll(".mini-btn[data-jar]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const jar = btn.getAttribute("data-jar");
+            const amt = parseInt(btn.getAttribute("data-amt"), 10);
+            moveJarCoins(jar, amt);
+          });
+        });
+
+        // Tab 2 listener
+        nextWeekBtn.addEventListener("click", advanceWeek);
+
+        // Tab 3 listeners
+        readQuizBtn.addEventListener("click", function () {
+          if (currentQuiz) speakText(currentQuiz.q);
+        });
+        nextQuizBtn.addEventListener("click", loadQuizQuestion);
+
+        // Initial render
+        renderPartners();
+        setLevel(state.level);
+        loadNwItem();
+        renderTopNumbers();
+      });
+    })();
+  </script>
+</body>
+</html>
