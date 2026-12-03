@@ -1,1 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Pokémon World Geography Explorer — Pokémon Kids World</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 38%, #bae6fd 70%, #dcfce7 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --fact-bg: #f0f9ff;
+      --fact-border: #0ea5e9;
+      --opt-bg: #f8fafc;
+      --opt-border: #cbd5e1;
+      --ocean-bg: #7dd3fc;
+      --ocean-deep: #38bdf8;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #082f49 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --gold: #fbbf24;
+      --gold-soft: #451a03;
+      --fact-bg: rgba(56, 189, 248, 0.14);
+      --fact-border: #38bdf8;
+      --opt-bg: #0f172a;
+      --opt-border: #475569;
+      --ocean-bg: #0c4a6e;
+      --ocean-deep: #082f49;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 42px;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Partner Selector Bar */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .partner-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .partner-active-img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(250, 204, 21, 0.18));
+      border: 3px solid var(--accent);
+      border-radius: 18px;
+      padding: 4px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+    }
+
+    .partner-active-img.mythical-glow {
+      border-color: #f59e0b;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.9), rgba(245, 158, 11, 0.25));
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+    }
+
+    .partner-text h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .partner-text p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .partner-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .partner-btn {
+      position: relative;
+      border: 2px solid var(--card-border);
+      background: var(--opt-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 5px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .partner-btn img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .partner-btn.active {
+      border-color: var(--accent);
+      background: rgba(2, 132, 199, 0.14);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+    }
+
+    .partner-btn.mythical {
+      border-color: #f59e0b;
+      background: linear-gradient(145deg, rgba(254, 243, 199, 0.7), var(--opt-bg));
+    }
+
+    body.night .partner-btn.mythical {
+      background: linear-gradient(145deg, rgba(180, 83, 9, 0.35), var(--opt-bg));
+    }
+
+    .mythical-tag {
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      font-size: 0.58rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      box-shadow: 0 2px 5px rgba(239, 68, 68, 0.35);
+    }
+
+    .partner-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Level Tabs & Stats Bar */
+    .controls-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .stat-badge {
+      background: rgba(2, 132, 199, 0.12);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    /* Interactive SVG World Map Card */
+    .map-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .map-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .map-info-pill {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      background: var(--fact-bg);
+      border: 1px solid var(--fact-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+
+    body.night .map-info-pill {
+      color: #bae6fd;
+    }
+
+    .svg-map-wrap {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #38bdf8;
+      background: radial-gradient(circle at 50% 45%, var(--ocean-bg), var(--ocean-deep));
+      position: relative;
+    }
+
+    .world-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .map-region {
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .map-region:hover {
+      filter: brightness(1.12);
+    }
+
+    .map-region.highlight path,
+    .map-region.highlight ellipse {
+      stroke: #fde047 !important;
+      stroke-width: 5px !important;
+      filter: drop-shadow(0 0 10px #fde047);
+    }
+
+    .map-label {
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      fill: #0f172a;
+      pointer-events: none;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: rgba(255, 255, 255, 0.88);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+
+    .ocean-label {
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      fill: #0369a1;
+      pointer-events: none;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: rgba(255, 255, 255, 0.78);
+      stroke-width: 3px;
+    }
+
+    body.night .ocean-label {
+      fill: #bae6fd;
+      stroke: rgba(15, 23, 42, 0.7);
+    }
+
+    .pulse-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starPulse 1.1s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes starPulse {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* Main Mission Stage */
+    .mission-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mission-banner {
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 55%, #dcfce7 100%);
+      border: 3px solid #0ea5e9;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    body.night .mission-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0c4a6e 55%, #064e3b 100%);
+      border-color: #38bdf8;
+    }
+
+    .mystery-visual {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .poke-mystery-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 3px dashed #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    body.night .poke-mystery-wrap {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .poke-mystery-img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      filter: brightness(0.28) contrast(1.2) drop-shadow(0 0 8px rgba(250, 204, 21, 0.8));
+      transition: filter 0.45s ease, transform 0.35s ease;
+    }
+
+    .poke-mystery-img.revealed {
+      filter: brightness(1) contrast(1) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25));
+      animation: happyBounce 0.55s ease infinite alternate;
+    }
+
+    @keyframes happyBounce {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-9px) scale(1.06); }
+    }
+
+    .sparkle-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      font-size: 1.5rem;
+      animation: starPulse 1s ease-in-out infinite alternate;
+    }
+
+    .mission-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .mission-tag {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .mission-clue {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.6vw, 1.38rem);
+      font-weight: 900;
+      line-height: 1.38;
+    }
+
+    .mission-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 15px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease;
+    }
+
+    .action-btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-read {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+
+    .btn-hint {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 4px 0 #b45309;
+    }
+
+    .hint-banner {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #92400e;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    body.night .hint-banner {
+      color: #fde68a;
+    }
+
+    /* 4 Multiple Choice Buttons */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      border: 3px solid var(--opt-border);
+      background: var(--opt-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 15px 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(148, 163, 184, 0.45);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(2, 132, 199, 0.15);
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-btn.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    /* Fun Fact & Next Mission */
+    .feedback-panel {
+      background: var(--fact-bg);
+      border: 2px solid var(--fact-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feedback-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .feedback-fact {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .next-btn {
+      align-self: center;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 26px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 5px 0 #15803d;
+      cursor: pointer;
+    }
+
+    .next-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #15803d;
+    }
+
+    /* World Passport Stamps */
+    .passport-card,
+    .discovered-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .passport-card h2,
+    .discovered-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .stamp-item {
+      border: 2px dashed var(--card-border);
+      border-radius: 16px;
+      padding: 9px 6px;
+      text-align: center;
+      background: var(--opt-bg);
+      opacity: 0.6;
+      transition: all 0.25s ease;
+    }
+
+    .stamp-item.unlocked {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: linear-gradient(145deg, rgba(254, 243, 199, 0.8), var(--card-bg));
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
+    }
+
+    body.night .stamp-item.unlocked {
+      background: linear-gradient(145deg, rgba(180, 83, 9, 0.35), var(--card-bg));
+    }
+
+    .stamp-emoji {
+      font-size: 1.65rem;
+      display: block;
+    }
+
+    .stamp-name {
+      font-size: 0.74rem;
+      font-weight: 900;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Discovered Pokémon Tray */
+    .discovered-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      align-items: center;
+    }
+
+    .disc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(2, 132, 199, 0.12);
+      border: 2px solid #0ea5e9;
+      border-radius: 999px;
+      padding: 4px 11px 4px 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .disc-chip img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .poke-mystery-wrap { width: 92px; height: 92px; }
+      .poke-mystery-img { width: 78px; height: 78px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🗺️</div>
+        <div>
+          <h1>Pokémon World Geography Explorer</h1>
+          <p>Fly around Earth, find hidden Pokémon, and collect all 8 World Passport Stamps!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="muteBtn" class="pill-btn">🔊 Voice On</button>
+        <button type="button" id="nightBtn" class="pill-btn">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Travel Partner Selector -->
+    <section class="partner-bar">
+      <div class="partner-status">
+        <img id="activePartnerImg" class="partner-active-img" alt="Travel Partner" />
+        <div class="partner-text">
+          <h2 id="activePartnerName">Flying with Charizard</h2>
+          <p>Tap a Pokémon to switch your explorer partner!</p>
+        </div>
+      </div>
+      <div id="partnerChoices" class="partner-choices" aria-label="Choose Travel Partner"></div>
+    </section>
+
+    <!-- Age Levels & Stats -->
+    <section class="controls-bar">
+      <div class="level-pills">
+        <button type="button" id="lvl-easy" class="lvl-btn active">🌱 Ages 5–6</button>
+        <button type="button" id="lvl-med" class="lvl-btn">🌿 Ages 7–8</button>
+        <button type="button" id="lvl-hard" class="lvl-btn">🔥 Ages 9–10</button>
+      </div>
+      <div class="stats-row">
+        <span class="stat-badge">⭐ Stars: <span id="scoreVal">0</span></span>
+        <span class="stat-badge">🔥 Streak: <span id="streakVal">0</span></span>
+        <span class="stat-badge">🛂 Stamps: <span id="stampsCountTop">0</span>/8</span>
+      </div>
+    </section>
+
+    <!-- Interactive SVG World Map -->
+    <section class="map-card">
+      <div class="map-header">
+        <h2>🌍 Interactive World Map</h2>
+        <span id="mapInfoPill" class="map-info-pill">Tap any continent or ocean to explore!</span>
+      </div>
+      <div class="svg-map-wrap">
+        <svg class="world-svg" viewBox="0 0 800 410" role="img" aria-label="Interactive World Map">
+          <!-- World Oceans clickable background -->
+          <g class="map-region" data-region="oceans">
+            <rect x="0" y="0" width="800" height="410" fill="transparent" />
+            <text x="115" y="255" class="ocean-label">🌊 Pacific Ocean</text>
+            <text x="325" y="210" class="ocean-label">🌊 Atlantic Ocean</text>
+            <text x="565" y="285" class="ocean-label">🌊 Indian Ocean</text>
+          </g>
+
+          <!-- North America -->
+          <g class="map-region" data-region="na">
+            <path d="M58,52 L175,38 L248,68 L222,126 L186,158 L178,192 L148,184 L118,145 L72,118 Z"
+                  fill="#4ade80" stroke="#15803d" stroke-width="3" stroke-linejoin="round" />
+            <text x="148" y="112" class="map-label">North America</text>
+          </g>
+
+          <!-- South America -->
+          <g class="map-region" data-region="sa">
+            <path d="M188,198 L248,214 L276,262 L242,326 L208,348 L194,296 L176,246 Z"
+                  fill="#a3e635" stroke="#4d7c0f" stroke-width="3" stroke-linejoin="round" />
+            <text x="224" y="268" class="map-label">South America</text>
+          </g>
+
+          <!-- Europe -->
+          <g class="map-region" data-region="eu">
+            <path d="M358,56 L456,46 L486,88 L466,130 L398,136 L354,114 Z"
+                  fill="#c084fc" stroke="#7e22ce" stroke-width="3" stroke-linejoin="round" />
+            <text x="418" y="98" class="map-label">Europe</text>
+          </g>
+
+          <!-- Africa -->
+          <g class="map-region" data-region="af">
+            <path d="M362,150 L452,146 L496,198 L472,286 L432,324 L394,296 L382,232 L348,196 Z"
+                  fill="#fbbf24" stroke="#b45309" stroke-width="3" stroke-linejoin="round" />
+            <text x="424" y="232" class="map-label">Africa</text>
+          </g>
+
+          <!-- Asia -->
+          <g class="map-region" data-region="as">
+            <path d="M482,46 L682,52 L738,108 L704,178 L638,210 L562,198 L512,174 L484,126 Z"
+                  fill="#fb7185" stroke="#be123c" stroke-width="3" stroke-linejoin="round" />
+            <text x="605" y="128" class="map-label">Asia</text>
+          </g>
+
+          <!-- Australia -->
+          <g class="map-region" data-region="au">
+            <path d="M628,256 L726,252 L750,304 L710,338 L638,324 L618,288 Z"
+                  fill="#fb923c" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" />
+            <text x="684" y="300" class="map-label">Australia</text>
+          </g>
+
+          <!-- Antarctica -->
+          <g class="map-region" data-region="an">
+            <path d="M165,374 Q400,350 635,374 L658,404 L142,404 Z"
+                  fill="#e0f2fe" stroke="#0284c7" stroke-width="3" stroke-linejoin="round" />
+            <text x="400" y="392" class="map-label">❄️ Antarctica</text>
+          </g>
+
+          <!-- Pulsing Star Marker (moves to target region on solve) -->
+          <g id="mapStarMarker" class="pulse-star hidden">
+            <text id="mapStarText" x="400" y="200" font-size="34" text-anchor="middle">⭐</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Main Lost Pokémon Mission Stage -->
+    <main class="mission-card">
+      <div class="mission-banner">
+        <div class="mystery-visual">
+          <div class="poke-mystery-wrap">
+            <img id="missionPokeImg" class="poke-mystery-img" alt="Hidden Pokémon" />
+            <span id="sparkleBadge" class="sparkle-badge">✨</span>
+          </div>
+          <div class="mission-meta">
+            <span id="missionTag" class="mission-tag">🔎 Lost Pokémon Mission</span>
+            <h2 id="missionClue" class="mission-clue">Loading geography mission...</h2>
+            <div class="mission-actions">
+              <button type="button" id="readClueBtn" class="action-btn btn-read">🔊 Read Clue</button>
+              <button type="button" id="hintBtn" class="action-btn btn-hint">💡 Hint</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hintBanner" class="hint-banner hidden"></div>
+
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div id="feedbackPanel" class="feedback-panel hidden">
+        <div id="feedbackTitle" class="feedback-title">🎉 Mission Complete!</div>
+        <p id="feedbackFact" class="feedback-fact"></p>
+        <button type="button" id="nextMissionBtn" class="next-btn">✈️ Next Mission →</button>
+      </div>
+    </main>
+
+    <!-- World Passport Stamps -->
+    <section class="passport-card">
+      <h2>🛂 World Passport Stamps (<span id="stampsCount">0</span> / 8 Collected)</h2>
+      <div id="stampsGrid" class="stamps-grid"></div>
+    </section>
+
+    <!-- Discovered Pokémon Tray -->
+    <section class="discovered-card">
+      <h2>🎒 Discovered Pokémon (<span id="discoveredCount">0</span> Found)</h2>
+      <div id="discoveredGrid" class="discovered-grid">
+        <span style="color:var(--text-muted); font-weight:700; font-size:0.9rem;">Solve a geography mission to discover your first Pokémon!</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Travel Partners
+      const PARTNERS = [
+        { id: 6,   name: "Charizard", verb: "Flying with", mythical: false },
+        { id: 249, name: "Lugia",     verb: "Soaring with", mythical: false },
+        { id: 149, name: "Dragonite", verb: "Zooming with", mythical: false },
+        { id: 131, name: "Lapras",    verb: "Sailing with", mythical: false },
+        { id: 494, name: "Victini",   verb: "Exploring with ✨", mythical: true }
+      ];
+
+      // 8 World Passport Regions & SVG Star coordinates
+      const REGIONS = [
+        { id: "na", name: "North America", emoji: "🗽", x: 148, y: 105, blurb: "North America — Home to huge forests, prairies, and the Grand Canyon!" },
+        { id: "sa", name: "South America", emoji: "🌴", x: 224, y: 262, blurb: "South America — Home to the Amazon Rainforest and Andes Mountains!" },
+        { id: "eu", name: "Europe",        emoji: "🏰", x: 418, y: 92,  blurb: "Europe — Famous for historic castles, the Eiffel Tower, and the Alps!" },
+        { id: "af", name: "Africa",        emoji: "🦁", x: 424, y: 224, blurb: "Africa — Home to the Sahara Desert, Nile River, and amazing savannas!" },
+        { id: "as", name: "Asia",          emoji: "🏯", x: 605, y: 120, blurb: "Asia — The largest continent on Earth and home to Mount Everest!" },
+        { id: "au", name: "Australia",     emoji: "🦘", x: 684, y: 294, blurb: "Australia — An island continent famous for kangaroos and coral reefs!" },
+        { id: "an", name: "Antarctica",    emoji: "🐧", x: 400, y: 382, blurb: "Antarctica — The icy, snowy continent at the very bottom of Earth!" },
+        { id: "oceans", name: "World Oceans", emoji: "🌊", x: 325, y: 195, blurb: "World Oceans — Giant salty seas covering more than 70% of Earth!" }
+      ];
+
+      // 36 Geography Missions (12 per age level) spanning all 7 continents & World Oceans
+      const MISSIONS = [
+        // ================= AGES 5–6 (easy) =================
+        { level: "easy", region: "an", poke: { id: 144, name: "Articuno" }, clue: "Articuno is hiding on the icy, snowy continent at the very bottom of Earth! Where is it?", hint: "Penguins love living on this freezing cold continent.", opts: ["Antarctica", "Africa", "Australia", "Europe"], ans: 0, fact: "Antarctica is the coldest, windiest continent on Earth—covered almost completely in thick ice!" },
+        { level: "easy", region: "oceans", poke: { id: 131, name: "Lapras" }, clue: "Lapras is swimming in the biggest, deepest ocean on Earth! Which ocean is it?", hint: "Its name starts with the letter P and means 'peaceful'.", opts: ["Pacific Ocean", "Arctic Ocean", "Indian Ocean", "Atlantic Ocean"], ans: 0, fact: "The Pacific Ocean is so huge that all of Earth's continents could fit inside it!" },
+        { level: "easy", region: "au", poke: { id: 115, name: "Kangaskhan" }, clue: "Kangaskhan is hopping alongside real kangaroos and koalas on this island continent!", hint: "This continent is also a country down under.", opts: ["Australia", "North America", "Europe", "Antarctica"], ans: 0, fact: "Australia is the smallest continent, and many animals like kangaroos live only there!" },
+        { level: "easy", region: "sa", poke: { id: 252, name: "Treecko" }, clue: "Treecko is swinging through the world's largest tropical rainforest! Which continent is it on?", hint: "It is right below North America on the map.", opts: ["South America", "Europe", "Antarctica", "Australia"], ans: 0, fact: "The Amazon Rainforest in South America is home to millions of colorful birds, frogs, and trees!" },
+        { level: "easy", region: "af", poke: { id: 27, name: "Sandshrew" }, clue: "Sandshrew is digging in the giant, sunny Sahara Desert! Which continent is it on?", hint: "Lions, giraffes, and elephants also live on this continent.", opts: ["Africa", "Antarctica", "Europe", "North America"], ans: 0, fact: "Africa has the world's largest hot desert, the Sahara, plus grassy savannas full of wildlife!" },
+        { level: "easy", region: "as", poke: { id: 143, name: "Snorlax" }, clue: "Snorlax is napping near giant pandas and the tallest mountains on Earth! Which continent is this?", hint: "It is the biggest continent on the whole planet.", opts: ["Asia", "Australia", "South America", "Antarctica"], ans: 0, fact: "Asia is Earth's largest continent and has more people living on it than any other continent!" },
+        { level: "easy", region: "na", poke: { id: 25, name: "Pikachu" }, clue: "Pikachu is exploring Canada, Mexico, and the United States! Which continent are they on?", hint: "Look at the top-left green continent on the map.", opts: ["North America", "Africa", "Asia", "Australia"], ans: 0, fact: "North America stretches from snowy Arctic lands all the way down to sunny tropical beaches!" },
+        { level: "easy", region: "eu", poke: { id: 133, name: "Eevee" }, clue: "Eevee is visiting fairy-tale castles in France, Italy, and Spain! Which continent is it on?", hint: "It sits right above Africa and next to Asia.", opts: ["Europe", "South America", "Australia", "Antarctica"], ans: 0, fact: "Europe has dozens of countries packed close together, with hundreds of ancient castles!" },
+        { level: "easy", region: "oceans", poke: { id: 7, name: "Squirtle" }, clue: "Squirtle is surfing the ocean that separates North America from Europe! Which ocean is it?", hint: "Its name starts with the letter A.", opts: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"], ans: 0, fact: "The Atlantic Ocean is the second-largest ocean and has an underwater mountain chain running down its middle!" },
+        { level: "easy", region: "an", poke: { id: 393, name: "Piplup" }, clue: "Piplup is sliding on its belly across frozen icebergs near the South Pole! Where is Piplup?", hint: "It is the icy white continent at the bottom of the map.", opts: ["Antarctica", "Asia", "Africa", "South America"], ans: 0, fact: "Scientists from all over the world travel to Antarctica to study ice, stars, and penguins!" },
+        { level: "easy", region: "as", poke: { id: 1, name: "Bulbasaur" }, clue: "Bulbasaur is admiring cherry blossom trees in Japan! Which continent is Japan part of?", hint: "Japan is an island country off the eastern coast of the biggest continent.", opts: ["Asia", "Europe", "Africa", "Australia"], ans: 0, fact: "Japan is made up of thousands of islands in Asia—and it's also where Pokémon was invented!" },
+        { level: "easy", region: "oceans", poke: { id: 249, name: "Lugia" }, clue: "Most of planet Earth is covered by huge salty oceans! About how much of Earth is water?", hint: "Look at the map—there is way more blue than land!", opts: ["More than half (about 70%)", "Only a tiny puddle", "Less than 10%", "None at all"], ans: 0, fact: "About 71% of Earth's surface is covered by water—that's why Earth is called the 'Blue Marble'!" },
+
+        // ================= AGES 7–8 (med) =================
+        { level: "med", region: "eu", poke: { id: 494, name: "Victini" }, clue: "Victini is sparkling at the top of the famous iron Eiffel Tower! Which country is it in?", hint: "This European country's capital city is Paris.", opts: ["France", "Brazil", "Japan", "Egypt"], ans: 0, fact: "The Eiffel Tower in Paris, France is over 1,000 feet tall and was built in 1889!" },
+        { level: "med", region: "af", poke: { id: 448, name: "Lucario" }, clue: "Lucario is meditating beside the Great Pyramids and the Sphinx! Which country is it in?", hint: "This country is in northeastern Africa along the Nile River.", opts: ["Egypt", "Canada", "Italy", "Australia"], ans: 0, fact: "The Great Pyramid of Giza in Egypt is over 4,500 years old and is the oldest Wonder of the Ancient World!" },
+        { level: "med", region: "as", poke: { id: 384, name: "Rayquaza" }, clue: "Rayquaza is soaring above Mount Everest, the tallest mountain on Earth! Which mountain range is it in?", hint: "Its name starts with H and sits between Nepal and Tibet in Asia.", opts: ["The Himalayas", "The Rockies", "The Alps", "The Andes"], ans: 0, fact: "Mount Everest in the Himalayas rises 29,032 feet (8,849 meters) high—nearly as high as jet planes fly!" },
+        { level: "med", region: "sa", poke: { id: 252, name: "Treecko" }, clue: "Treecko is boating down the Amazon River, which carries more water than any other river! Where is it?", hint: "It winds through the giant rainforest of South America.", opts: ["South America", "Europe", "Australia", "Antarctica"], ans: 0, fact: "The Amazon River is so wide in some places that you can't even see the other riverbank!" },
+        { level: "med", region: "na", poke: { id: 4, name: "Charmander" }, clue: "Charmander is gazing across the giant, colorful rock walls of the Grand Canyon! Which country is it in?", hint: "It is in the state of Arizona in North America.", opts: ["United States", "China", "Spain", "Kenya"], ans: 0, fact: "The Colorado River carved the Grand Canyon over millions of years—it is a whole mile deep!" },
+        { level: "med", region: "au", poke: { id: 7, name: "Squirtle" }, clue: "Squirtle is snorkeling at the Great Barrier Reef, the world's largest coral reef! Where is it?", hint: "It sits right off the northeast coast of Australia.", opts: ["Australia", "Africa", "Europe", "Antarctica"], ans: 0, fact: "The Great Barrier Reef in Australia is so huge that astronauts can see it from outer space!" },
+        { level: "med", region: "as", poke: { id: 149, name: "Dragonite" }, clue: "Dragonite is flying along the Great Wall, stretching thousands of miles across northern hills! Which country is it in?", hint: "This huge Asian country is also home to giant pandas.", opts: ["China", "Mexico", "France", "Peru"], ans: 0, fact: "The Great Wall of China is over 13,000 miles long and took centuries to build!" },
+        { level: "med", region: "eu", poke: { id: 133, name: "Eevee" }, clue: "Eevee is eating pizza near the ancient Colosseum in a boot-shaped country! Which country is it?", hint: "Its capital city is Rome.", opts: ["Italy", "Brazil", "India", "Canada"], ans: 0, fact: "Italy looks just like a high-heeled boot on the map and is home to Rome, Venice, and Mount Vesuvius!" },
+        { level: "med", region: "af", poke: { id: 27, name: "Sandshrew" }, clue: "Sandshrew is trekking along the Nile, one of the longest rivers in the entire world! Which continent is it on?", hint: "It flows north all the way into the Mediterranean Sea from eastern Africa.", opts: ["Africa", "North America", "Australia", "Europe"], ans: 0, fact: "The Nile River flows for over 4,100 miles through 11 African countries!" },
+        { level: "med", region: "na", poke: { id: 25, name: "Pikachu" }, clue: "Pikachu is visiting Niagara Falls, a thundering waterfall on the border of the USA and which country?", hint: "This country has a red maple leaf on its flag.", opts: ["Canada", "Argentina", "Japan", "Germany"], ans: 0, fact: "Canada is the second-largest country in the world and has more lakes than all other countries combined!" },
+        { level: "med", region: "oceans", poke: { id: 131, name: "Lapras" }, clue: "Lapras is gliding through the warm ocean located south of Asia and east of Africa! Which ocean is it?", hint: "It is named after the country of India.", opts: ["Indian Ocean", "Arctic Ocean", "Atlantic Ocean", "Southern Ocean"], ans: 0, fact: "The Indian Ocean is the warmest ocean in the world and is home to sea turtles and whale sharks!" },
+        { level: "med", region: "sa", poke: { id: 151, name: "Mew" }, clue: "Mew is floating above Machu Picchu, an ancient stone city high in the Andes Mountains! Which country is it in?", hint: "This South American country starts with the letter P.", opts: ["Peru", "Egypt", "Sweden", "Australia"], ans: 0, fact: "Machu Picchu was built by the Inca people nearly 600 years ago high up in the clouds of Peru!" },
+
+        // ================= AGES 9–10 (hard) =================
+        { level: "hard", region: "as", poke: { id: 25, name: "Pikachu" }, clue: "Pikachu is racing through the neon streets of Japan's bustling capital city! What is it called?", hint: "It is one of the largest metropolitan cities in the world, starting with T.", opts: ["Tokyo", "Seoul", "Bangkok", "Beijing"], ans: 0, fact: "Tokyo, Japan is home to over 37 million people in its greater metro area and has super-fast bullet trains!" },
+        { level: "hard", region: "au", poke: { id: 115, name: "Kangaskhan" }, clue: "Kangaskhan is visiting the official capital city of Australia (hint: it's NOT Sydney)! What is it?", hint: "It starts with the letter C and was specially planned as the capital.", opts: ["Canberra", "Sydney", "Melbourne", "Perth"], ans: 0, fact: "Canberra was chosen as Australia's capital in 1908 as a compromise between Sydney and Melbourne!" },
+        { level: "hard", region: "eu", poke: { id: 149, name: "Dragonite" }, clue: "Dragonite is flying over the River Thames and Big Ben in the United Kingdom's capital! Which city is it?", hint: "Famous for red double-decker buses and Buckingham Palace.", opts: ["London", "Dublin", "Madrid", "Berlin"], ans: 0, fact: "London's famous clock tower is officially called Elizabeth Tower—'Big Ben' is actually the giant bell inside!" },
+        { level: "hard", region: "na", poke: { id: 494, name: "Victini" }, clue: "Victini is visiting Ottawa, the capital city of which huge North American country?", hint: "It shares the world's longest undefended border with the United States.", opts: ["Canada", "Mexico", "United States", "Greenland"], ans: 0, fact: "Ottawa is famous for the Rideau Canal, which freezes in winter to become a giant outdoor ice-skating rink!" },
+        { level: "hard", region: "sa", poke: { id: 252, name: "Treecko" }, clue: "Treecko is standing right on the Equator, the imaginary line dividing Earth into Northern and Southern:", hint: "The word means 'half a sphere'.", opts: ["Hemispheres", "Continents", "Tectonic plates", "Time zones"], ans: 0, fact: "The country of Ecuador in South America is literally named after the Equator that runs right through it!" },
+        { level: "hard", region: "af", poke: { id: 448, name: "Lucario" }, clue: "Lucario is exploring Mount Kilimanjaro, the highest freestanding mountain in Africa! Which country is it in?", hint: "This East African country starts with T and is famous for the Serengeti.", opts: ["Tanzania", "Morocco", "Nigeria", "Egypt"], ans: 0, fact: "Even though Mount Kilimanjaro is near the hot Equator, its peak is so high (19,341 ft) that it has snow!" },
+        { level: "hard", region: "oceans", poke: { id: 249, name: "Lugia" }, clue: "Lugia is diving into the Mariana Trench, the deepest known point in Earth's oceans! Which ocean holds it?", hint: "It is in the western part of Earth's largest ocean.", opts: ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"], ans: 0, fact: "The Mariana Trench is nearly 7 miles (11 km) deep—deeper than Mount Everest is tall!" },
+        { level: "hard", region: "an", poke: { id: 144, name: "Articuno" }, clue: "Even though Antarctica is covered in ice, it gets almost no rain or snow—making it Earth's largest:", hint: "We usually think of hot sandy places when we hear this word!", opts: ["Desert", "Rainforest", "Archipelago", "Peninsula"], ans: 0, fact: "A desert is defined by very low precipitation—Antarctica is a polar desert with less rainfall than the Sahara!" },
+        { level: "hard", region: "eu", poke: { id: 151, name: "Mew" }, clue: "Mew is soaring over the Strait of Gibraltar, the narrow waterway separating Europe from which continent?", hint: "Look just south of Spain on the map.", opts: ["Africa", "South America", "Asia", "Australia"], ans: 0, fact: "At its narrowest point, Europe (Spain) and Africa (Morocco) are less than 9 miles (14 km) apart!" },
+        { level: "hard", region: "as", poke: { id: 384, name: "Rayquaza" }, clue: "Rayquaza is flying over the 'Ring of Fire'—a horseshoe zone around the Pacific famous for:", hint: "Earth's tectonic plates meet and shift here.", opts: ["Volcanoes and earthquakes", "Giant glaciers", "Coral deserts", "Endless flat plains"], ans: 0, fact: "About 75% of all active volcanoes on Earth sit along the Pacific Ring of Fire!" },
+        { level: "hard", region: "na", poke: { id: 1, name: "Bulbasaur" }, clue: "Bulbasaur is exploring the world's largest island (that isn't a continent), covered mostly in ice!", hint: "Despite its icy landscape, its name has a color in it.", opts: ["Greenland", "Iceland", "Madagascar", "Cuba"], ans: 0, fact: "Greenland is geographically part of North America and is over 3 times the size of Texas!" },
+        { level: "hard", region: "sa", poke: { id: 143, name: "Snorlax" }, clue: "Snorlax is relaxing along the longest continental mountain range on Earth, running down South America's west coast!", hint: "Its name starts with the letter A.", opts: ["The Andes", "The Alps", "The Appalachians", "The Urals"], ans: 0, fact: "The Andes Mountains stretch over 4,300 miles through 7 South American countries!" }
+      ];
+
+      // State persisted in localStorage
+      let state = {
+        level: "easy",
+        partnerId: 6,
+        score: 0,
+        streak: 0,
+        muted: false,
+        stamps: [],     // array of region ids
+        discovered: []  // array of { id, name }
+      };
+
+      let currentMission = null;
+      let answered = false;
+      let audioCtx = null;
+      let speechTimer = null;
+      window._activeUtterance = null;
+
+      // DOM Refs
+      let muteBtn, nightBtn, activePartnerImg, activePartnerName, partnerChoices;
+      let lvlEasyBtn, lvlMedBtn, lvlHardBtn, scoreVal, streakVal, stampsCountTop;
+      let mapInfoPill, mapStarMarker, mapStarText;
+      let missionPokeImg, sparkleBadge, missionTag, missionClue, readClueBtn, hintBtn;
+      let hintBanner, optionsGrid, feedbackPanel, feedbackTitle, feedbackFact, nextMissionBtn;
+      let stampsCount, stampsGrid, discoveredCount, discoveredGrid;
+
+      // Web Audio API Sound Effects
+      function playNotes(freqs, type, dur) {
+        if (state.muted) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (freq, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.09;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.24));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.24));
+          });
+        } catch (e) {}
+      }
+
+      // Reliable Chrome/Safari Read Aloud helper
+      function speakText(text) {
+        if (state.muted) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.92;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 75);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem("pkw_geo_state", JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("pkw_geo_state");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign(state, parsed);
+              if (!Array.isArray(state.stamps)) state.stamps = [];
+              if (!Array.isArray(state.discovered)) state.discovered = [];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function renderPartners() {
+        const current = PARTNERS.find(function (p) { return p.id === state.partnerId; }) || PARTNERS[0];
+        setPokeImg(activePartnerImg, current.id);
+        activePartnerImg.classList.toggle("mythical-glow", !!current.mythical);
+        activePartnerName.textContent = current.verb + " " + current.name;
+
+        partnerChoices.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-btn" + (p.id === state.partnerId ? " active" : "") + (p.mythical ? " mythical" : "");
+          if (p.mythical) {
+            const tag = document.createElement("span");
+            tag.className = "mythical-tag";
+            tag.textContent = "✨ Mythical";
+            btn.appendChild(tag);
+          }
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            state.partnerId = p.id;
+            playNotes([523.25, 659.25], "triangle", 0.16);
+            saveState();
+            renderPartners();
+          });
+          partnerChoices.appendChild(btn);
+        });
+      }
+
+      function renderStats() {
+        scoreVal.textContent = state.score;
+        streakVal.textContent = state.streak;
+        stampsCountTop.textContent = state.stamps.length;
+        lvlEasyBtn.classList.toggle("active", state.level === "easy");
+        lvlMedBtn.classList.toggle("active", state.level === "med");
+        lvlHardBtn.classList.toggle("active", state.level === "hard");
+        muteBtn.textContent = state.muted ? "🔇 Muted" : "🔊 Voice On";
+      }
+
+      function renderStamps() {
+        stampsCount.textContent = state.stamps.length;
+        stampsGrid.innerHTML = "";
+        REGIONS.forEach(function (r) {
+          const unlocked = state.stamps.indexOf(r.id) !== -1;
+          const div = document.createElement("div");
+          div.className = "stamp-item" + (unlocked ? " unlocked" : "");
+          const em = document.createElement("span");
+          em.className = "stamp-emoji";
+          em.textContent = unlocked ? r.emoji : "🔒";
+          div.appendChild(em);
+          const nm = document.createElement("span");
+          nm.className = "stamp-name";
+          nm.textContent = r.name;
+          div.appendChild(nm);
+          stampsGrid.appendChild(div);
+        });
+      }
+
+      function renderDiscovered() {
+        discoveredCount.textContent = state.discovered.length;
+        if (state.discovered.length === 0) {
+          discoveredGrid.innerHTML = '<span style="color:var(--text-muted); font-weight:700; font-size:0.9rem;">Solve a geography mission to discover your first Pokémon!</span>';
+          return;
+        }
+        discoveredGrid.innerHTML = "";
+        state.discovered.forEach(function (p) {
+          const chip = document.createElement("span");
+          chip.className = "disc-chip";
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          chip.appendChild(img);
+          const nm = document.createElement("span");
+          nm.textContent = p.name;
+          chip.appendChild(nm);
+          discoveredGrid.appendChild(chip);
+        });
+      }
+
+      function clearMapHighlight() {
+        document.querySelectorAll(".map-region").forEach(function (g) {
+          g.classList.remove("highlight");
+        });
+        mapStarMarker.classList.add("hidden");
+      }
+
+      function highlightRegion(regionId, showStar) {
+        clearMapHighlight();
+        const targetGroup = document.querySelector('.map-region[data-region="' + regionId + '"]');
+        if (targetGroup) {
+          targetGroup.classList.add("highlight");
+        }
+        const reg = REGIONS.find(function (r) { return r.id === regionId; });
+        if (reg) {
+          mapInfoPill.textContent = reg.emoji + " " + reg.blurb;
+          if (showStar) {
+            mapStarText.setAttribute("x", String(reg.x));
+            mapStarText.setAttribute("y", String(reg.y));
+            mapStarMarker.classList.remove("hidden");
+          }
+        }
+      }
+
+      function loadNextMission() {
+        answered = false;
+        feedbackPanel.classList.add("hidden");
+        hintBanner.classList.add("hidden");
+        clearMapHighlight();
+        mapInfoPill.textContent = "Tap any continent or ocean to explore!";
+
+        const pool = MISSIONS.filter(function (m) { return m.level === state.level; });
+        let nextM = pool[Math.floor(Math.random() * pool.length)];
+        if (currentMission && pool.length > 1 && nextM.clue === currentMission.clue) {
+          nextM = pool[(pool.indexOf(nextM) + 1) % pool.length];
+        }
+        currentMission = nextM;
+
+        missionPokeImg.classList.remove("revealed");
+        sparkleBadge.classList.remove("hidden");
+        setPokeImg(missionPokeImg, currentMission.poke.id);
+        missionTag.textContent = "🔎 Lost Pokémon Mission • " + currentMission.poke.name;
+        missionClue.textContent = currentMission.clue;
+
+        // Shuffle options while preserving correct answer
+        const correctText = currentMission.opts[currentMission.ans];
+        const shuffled = currentMission.opts.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = tmp;
+        }
+
+        const letters = ["A", "B", "C", "D"];
+        optionsGrid.innerHTML = "";
+        shuffled.forEach(function (optText, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.dataset.correct = optText === correctText ? "1" : "0";
+
+          const badge = document.createElement("span");
+          badge.className = "opt-letter";
+          badge.textContent = letters[idx];
+          btn.appendChild(badge);
+
+          const txt = document.createElement("span");
+          txt.textContent = optText;
+          btn.appendChild(txt);
+
+          btn.addEventListener("click", function () {
+            handleAnswer(btn, optText === correctText);
+          });
+          optionsGrid.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(clickedBtn, isCorrect) {
+        if (answered) return;
+        answered = true;
+
+        const allBtns = optionsGrid.querySelectorAll(".opt-btn");
+        allBtns.forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "1") {
+            b.classList.add("correct");
+          }
+        });
+
+        // Reveal hidden Pokémon & highlight region on the World Map
+        missionPokeImg.classList.add("revealed");
+        sparkleBadge.classList.add("hidden");
+        highlightRegion(currentMission.region, true);
+
+        if (isCorrect) {
+          state.score += 10;
+          state.streak += 1;
+
+          const regObj = REGIONS.find(function (r) { return r.id === currentMission.region; });
+          let stampBonus = "";
+          if (state.stamps.indexOf(currentMission.region) === -1) {
+            state.stamps.push(currentMission.region);
+            stampBonus = " 🛂 New Passport Stamp: " + (regObj ? regObj.name : "") + "!";
+          }
+
+          if (!state.discovered.some(function (p) { return p.id === currentMission.poke.id; })) {
+            state.discovered.push(currentMission.poke);
+          }
+
+          feedbackTitle.style.color = "#16a34a";
+          feedbackTitle.textContent = "🎉 You found " + currentMission.poke.name + "! +10 Stars" + stampBonus;
+          playNotes([523.25, 659.25, 783.99, 1046.5], "triangle", 0.26);
+        } else {
+          clickedBtn.classList.add("wrong");
+          state.streak = 0;
+          feedbackTitle.style.color = "#ef4444";
+          feedbackTitle.textContent = "🧭 Good try! Check the green answer and map highlight.";
+          playNotes([260, 210], "sawtooth", 0.18);
+        }
+
+        feedbackFact.textContent = "🌍 Explorer Fun Fact: " + currentMission.fact;
+        feedbackPanel.classList.remove("hidden");
+
+        saveState();
+        renderStats();
+        renderStamps();
+        renderDiscovered();
+      }
+
+      function setLevel(lvl) {
+        state.level = lvl;
+        playNotes([587.33], "triangle", 0.12);
+        saveState();
+        renderStats();
+        loadNextMission();
+      }
+
+      function applyNight(isNight) {
+        document.body.classList.toggle("night", isNight);
+        nightBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      }
+
+      function toggleNight() {
+        const next = !document.body.classList.contains("night");
+        applyNight(next);
+        try {
+          localStorage.setItem("pkw_night", next ? "1" : "0");
+        } catch (e) {}
+      }
+
+      function toggleMute() {
+        state.muted = !state.muted;
+        if (state.muted && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveState();
+        renderStats();
+      }
+
+      // Initialize once DOM is ready
+      document.addEventListener("DOMContentLoaded", function () {
+        muteBtn = document.getElementById("muteBtn");
+        nightBtn = document.getElementById("nightBtn");
+        activePartnerImg = document.getElementById("activePartnerImg");
+        activePartnerName = document.getElementById("activePartnerName");
+        partnerChoices = document.getElementById("partnerChoices");
+        lvlEasyBtn = document.getElementById("lvl-easy");
+        lvlMedBtn = document.getElementById("lvl-med");
+        lvlHardBtn = document.getElementById("lvl-hard");
+        scoreVal = document.getElementById("scoreVal");
+        streakVal = document.getElementById("streakVal");
+        stampsCountTop = document.getElementById("stampsCountTop");
+        mapInfoPill = document.getElementById("mapInfoPill");
+        mapStarMarker = document.getElementById("mapStarMarker");
+        mapStarText = document.getElementById("mapStarText");
+        missionPokeImg = document.getElementById("missionPokeImg");
+        sparkleBadge = document.getElementById("sparkleBadge");
+        missionTag = document.getElementById("missionTag");
+        missionClue = document.getElementById("missionClue");
+        readClueBtn = document.getElementById("readClueBtn");
+        hintBtn = document.getElementById("hintBtn");
+        hintBanner = document.getElementById("hintBanner");
+        optionsGrid = document.getElementById("optionsGrid");
+        feedbackPanel = document.getElementById("feedbackPanel");
+        feedbackTitle = document.getElementById("feedbackTitle");
+        feedbackFact = document.getElementById("feedbackFact");
+        nextMissionBtn = document.getElementById("nextMissionBtn");
+        stampsCount = document.getElementById("stampsCount");
+        stampsGrid = document.getElementById("stampsGrid");
+        discoveredCount = document.getElementById("discoveredCount");
+        discoveredGrid = document.getElementById("discoveredGrid");
+
+        loadState();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            applyNight(true);
+          }
+        } catch (e) {}
+
+        // Attach event listeners
+        muteBtn.addEventListener("click", toggleMute);
+        nightBtn.addEventListener("click", toggleNight);
+        lvlEasyBtn.addEventListener("click", function () { setLevel("easy"); });
+        lvlMedBtn.addEventListener("click", function () { setLevel("med"); });
+        lvlHardBtn.addEventListener("click", function () { setLevel("hard"); });
+
+        readClueBtn.addEventListener("click", function () {
+          if (!currentMission) return;
+          if (answered) {
+            speakText(currentMission.fact);
+          } else {
+            speakText(currentMission.clue);
+          }
+        });
+
+        hintBtn.addEventListener("click", function () {
+          if (!currentMission || answered) return;
+          hintBanner.textContent = "💡 Explorer Hint: " + currentMission.hint;
+          hintBanner.classList.remove("hidden");
+          playNotes([587.33, 783.99], "triangle", 0.14);
+          speakText(currentMission.hint);
+        });
+
+        nextMissionBtn.addEventListener("click", function () {
+          playNotes([523.25], "triangle", 0.12);
+          loadNextMission();
+        });
+
+        // Interactive SVG Map region clicks
+        document.querySelectorAll(".map-region").forEach(function (group) {
+          group.addEventListener("click", function () {
+            const regId = group.getAttribute("data-region");
+            const reg = REGIONS.find(function (r) { return r.id === regId; });
+            if (reg) {
+              highlightRegion(regId, false);
+              playNotes([659.25], "triangle", 0.12);
+              speakText(reg.name);
+            }
+          });
+        });
+
+        renderPartners();
+        renderStats();
+        renderStamps();
+        renderDiscovered();
+        loadNextMission();
+      });
+    })();
+  </script>
+</body>
+</html>
