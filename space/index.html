@@ -1,1 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Jirachi &amp; Rayquaza's Pokémon Space Explorer — Pokémon Kids World</title>
+  <style>
+    /* ================= COSMIC STARLIGHT (DEFAULT) & DAYLIGHT TOKENS ================= */
+    :root {
+      --bg-grad: radial-gradient(circle at top, #312e81 0%, #1e1b4b 38%, #0f172a 74%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --cyan-dark: #0284c7;
+      --gold: #facc15;
+      --gold-dark: #ca8a04;
+      --gold-soft: rgba(250, 204, 21, 0.16);
+      --purple: #a78bfa;
+      --purple-dark: #7c3aed;
+      --fact-bg: rgba(56, 189, 248, 0.14);
+      --fact-border: #38bdf8;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      --radius: 24px;
+    }
 
+    body.daylight {
+      --bg-grad: linear-gradient(180deg, #7dd3fc 0%, #c7d2fe 48%, #fef3c7 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --cyan: #0284c7;
+      --cyan-dark: #0369a1;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --fact-bg: #f0f9ff;
+      --fact-border: #0ea5e9;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 46px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Twinkling Cosmic Background */
+    .cosmos-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+      transition: opacity 0.4s ease;
+      background-image:
+        radial-gradient(2px 2px at 10% 15%, #fef08a, transparent),
+        radial-gradient(2px 2px at 26% 8%, #ffffff, transparent),
+        radial-gradient(3px 3px at 54% 12%, #38bdf8, transparent),
+        radial-gradient(2px 2px at 80% 18%, #ffffff, transparent),
+        radial-gradient(2px 2px at 18% 58%, #e0e7ff, transparent),
+        radial-gradient(3px 3px at 74% 64%, #fde047, transparent),
+        radial-gradient(2px 2px at 92% 42%, #ffffff, transparent),
+        radial-gradient(2px 2px at 42% 84%, #bae6fd, transparent),
+        radial-gradient(2px 2px at 64% 38%, #f9a8d4, transparent);
+    }
+
+    body.daylight .cosmos-stars {
+      opacity: 0.15;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3vw, 1.42rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    body.daylight .stat-pill {
+      color: #78350f;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= SPACE CAPTAIN PARTNER BAR ================= */
+    .partner-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .partner-active {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 250px;
+    }
+
+    .partner-avatar {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28), rgba(124, 58, 237, 0.22));
+      border: 3px solid var(--cyan);
+      border-radius: 20px;
+      padding: 4px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    .partner-avatar.mythical-glow {
+      border-color: var(--gold);
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.38), rgba(245, 158, 11, 0.25));
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+    }
+
+    .partner-bubble {
+      background: var(--fact-bg);
+      border: 2px solid var(--fact-border);
+      border-radius: 16px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.38;
+      flex: 1;
+    }
+
+    .partner-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .partner-btn {
+      position: relative;
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 5px 9px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .partner-btn img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .partner-btn.active {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+    }
+
+    .partner-btn.mythical {
+      border-color: var(--gold);
+    }
+
+    .mythical-tag {
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      font-size: 0.56rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .partner-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= 3 MAIN MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-map {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 5px 0 #3730a3;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #ffffff;
+      border-color: #c084fc;
+      box-shadow: 0 5px 0 #9d174d;
+    }
+
+    .mode-tab.active-sorter {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #fde047;
+      box-shadow: 0 5px 0 #9a3412;
+    }
+
+    /* ================= STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 900;
+    }
+
+    /* ================= TAB 1: INTERACTIVE SOLAR SYSTEM SVG ================= */
+    .solar-wrap {
+      width: 100%;
+      border-radius: 22px;
+      border: 3px solid #38bdf8;
+      background: radial-gradient(circle at 8% 50%, #451a03 0%, #1e1b4b 34%, #0f172a 72%, #020617 100%);
+      overflow: hidden;
+      padding: 8px;
+      box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .solar-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .planet-node {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .planet-node:hover {
+      transform: scale(1.14);
+      filter: drop-shadow(0 0 10px #fde047);
+    }
+
+    .planet-node.selected {
+      filter: drop-shadow(0 0 14px #facc15);
+    }
+
+    .planet-node.selected .select-ring {
+      opacity: 1;
+    }
+
+    .select-ring {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .svg-label {
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      fill: #f8fafc;
+      text-anchor: middle;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: rgba(2, 6, 23, 0.85);
+      stroke-width: 3px;
+    }
+
+    .celestial-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .cel-pill {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cel-pill.active {
+      background: var(--cyan);
+      color: #0f172a;
+      border-color: var(--gold);
+    }
+
+    body.daylight .cel-pill.active {
+      color: #ffffff;
+    }
+
+    .cel-pill.visited {
+      border-color: #22c55e;
+    }
+
+    /* Celestial Info Card */
+    .info-card {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .info-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-emoji {
+      font-size: 2.9rem;
+      line-height: 1;
+    }
+
+    .info-title-group h3 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .guardian-tag {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .guardian-img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+      flex-shrink: 0;
+    }
+
+    .info-summary {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .stats-3grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .stats-3grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-stat {
+      background: var(--fact-bg);
+      border: 2px solid var(--fact-border);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .mini-stat-label {
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .mini-stat-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    /* ================= TAB 2: SPACE MISSION QUIZ ================= */
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lvl-btn.active {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple-dark);
+      box-shadow: 0 3px 0 var(--purple-dark);
+    }
+
+    .quiz-banner {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(14, 165, 233, 0.22));
+      border: 3px solid var(--purple);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.7vw, 1.38rem);
+      font-weight: 900;
+      line-height: 1.4;
+      flex: 1 1 260px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 15px 16px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.35);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.18);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-btn.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .feedback-panel {
+      background: var(--fact-bg);
+      border: 2px solid var(--fact-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .feedback-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .feedback-exp {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.48;
+    }
+
+    /* ================= TAB 3: ROCKET SORTER & BADGES ================= */
+    .sorter-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(99, 102, 241, 0.2));
+      border: 3px solid var(--gold);
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sorter-emoji {
+      font-size: 3.6rem;
+      line-height: 1;
+    }
+
+    .sorter-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .sorter-clue {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .sorter-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-rocky {
+      flex: 1 1 170px;
+      max-width: 240px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      box-shadow: 0 5px 0 #9a3412;
+    }
+
+    .btn-giant {
+      flex: 1 1 170px;
+      max-width: 240px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      box-shadow: 0 5px 0 #1e40af;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.6;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.9rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .badge-name {
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="cosmos-stars" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🚀</div>
+        <div>
+          <h1>Jirachi &amp; Rayquaza's Pokémon Space Explorer</h1>
+          <p>Explore the Solar System, launch Space Missions, and earn Galaxy Badges!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-pill">🪐 Visited: <span id="visitedVal">0</span>/10</span>
+        <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button type="button" id="themeBtn" class="pill-btn">☀️ Daylight</button>
+      </div>
+    </header>
+
+    <!-- Space Captain Partner Selector -->
+    <section class="partner-card">
+      <div class="partner-active">
+        <img id="partnerImg" class="partner-avatar" alt="Space Captain Partner" />
+        <div id="partnerBubble" class="partner-bubble">
+          Jirachi wishes: "Tap any planet, the Sun, or the Moon on the Solar System Map to blast off!"
+        </div>
+      </div>
+      <div id="partnerChoices" class="partner-choices" aria-label="Choose Space Captain Partner"></div>
+    </section>
+
+    <!-- 3 Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Space Explorer Modes">
+      <button type="button" id="tabBtnMap" class="mode-tab active-map">🪐 Solar System Map</button>
+      <button type="button" id="tabBtnQuiz" class="mode-tab">🚀 Space Mission Quiz</button>
+      <button type="button" id="tabBtnSorter" class="mode-tab">☄️ Rocket Sorter &amp; Badges</button>
+    </nav>
+
+    <!-- ================= TAB 1: SOLAR SYSTEM MAP ================= -->
+    <section id="tabPanelMap" class="stage-card">
+      <div class="section-head">
+        <h2>🪐 Tap Any Planet, Star, or Moon to Visit!</h2>
+      </div>
+
+      <!-- Interactive Inline SVG Solar System -->
+      <div class="solar-wrap">
+        <svg class="solar-svg" viewBox="0 0 880 260" role="img" aria-label="Interactive Solar System Map">
+          <defs>
+            <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="60%" stop-color="#facc15" />
+              <stop offset="100%" stop-color="#f97316" />
+            </radialGradient>
+            <radialGradient id="earthGrad" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="70%" stop-color="#2563eb" />
+              <stop offset="100%" stop-color="#1e3a8a" />
+            </radialGradient>
+          </defs>
+
+          <!-- Background Stars -->
+          <g fill="#ffffff" opacity="0.75">
+            <circle cx="140" cy="34" r="1.5" /><circle cx="280" cy="24" r="2" />
+            <circle cx="430" cy="40" r="1.5" /><circle cx="610" cy="28" r="2" />
+            <circle cx="770" cy="38" r="1.5" /><circle cx="210" cy="225" r="2" />
+            <circle cx="380" cy="232" r="1.5" /><circle cx="560" cy="222" r="2" />
+            <circle cx="740" cy="228" r="1.5" /><circle cx="845" cy="90" r="2" />
+          </g>
+
+          <!-- Clean Orbital Arcs -->
+          <g fill="none" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1.5" stroke-dasharray="4 4">
+            <ellipse cx="45" cy="130" rx="100" ry="95" />
+            <ellipse cx="45" cy="130" rx="170" ry="110" />
+            <ellipse cx="45" cy="130" rx="250" ry="125" />
+            <ellipse cx="45" cy="130" rx="345" ry="140" />
+            <ellipse cx="45" cy="130" rx="455" ry="160" />
+            <ellipse cx="45" cy="130" rx="580" ry="180" />
+            <ellipse cx="45" cy="130" rx="690" ry="195" />
+            <ellipse cx="45" cy="130" rx="785" ry="210" />
+          </g>
+
+          <!-- 1. The Sun -->
+          <g class="planet-node" data-body="sun">
+            <circle class="select-ring" cx="48" cy="130" r="56" fill="none" stroke="#fde047" stroke-width="4" stroke-dasharray="6 4" />
+            <circle cx="48" cy="130" r="46" fill="url(#sunGrad)" />
+            <text x="48" y="200" class="svg-label">☀️ Sun</text>
+          </g>
+
+          <!-- 2. Mercury -->
+          <g class="planet-node" data-body="mercury">
+            <circle class="select-ring" cx="145" cy="130" r="18" fill="none" stroke="#fde047" stroke-width="3" />
+            <circle cx="145" cy="130" r="11" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="145" y="162" class="svg-label">Mercury</text>
+          </g>
+
+          <!-- 3. Venus -->
+          <g class="planet-node" data-body="venus">
+            <circle class="select-ring" cx="215" cy="130" r="24" fill="none" stroke="#fde047" stroke-width="3" />
+            <circle cx="215" cy="130" r="16" fill="#fbbf24" stroke="#f59e0b" stroke-width="2" />
+            <text x="215" y="168" class="svg-label">Venus</text>
+          </g>
+
+          <!-- 4. Earth -->
+          <g class="planet-node" data-body="earth">
+            <circle class="select-ring" cx="295" cy="130" r="26" fill="none" stroke="#fde047" stroke-width="3" />
+            <circle cx="295" cy="130" r="18" fill="url(#earthGrad)" />
+            <path d="M286,122 Q295,118 302,126 Q298,136 289,135 Z" fill="#4ade80" />
+            <text x="295" y="170" class="svg-label">🌍 Earth</text>
+          </g>
+
+          <!-- 5. The Moon -->
+          <g class="planet-node" data-body="moon">
+            <circle class="select-ring" cx="326" cy="86" r="15" fill="none" stroke="#fde047" stroke-width="3" />
+            <circle cx="326" cy="86" r="9" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="326" y="66" class="svg-label">🌙 Moon</text>
+          </g>
+
+          <!-- 6. Mars -->
+          <g class="planet-node" data-body="mars">
+            <circle class="select-ring" cx="390" cy="130" r="22" fill="none" stroke="#fde047" stroke-width="3" />
+            <circle cx="390" cy="130" r="14" fill="#ef4444" stroke="#f97316" stroke-width="2" />
+            <text x="390" y="166" class="svg-label">Mars</text>
+          </g>
+
+          <!-- 7. Jupiter -->
+          <g class="planet-node" data-body="jupiter">
+            <circle class="select-ring" cx="500" cy="130" r="42" fill="none" stroke="#fde047" stroke-width="3.5" />
+            <circle cx="500" cy="130" r="34" fill="#fb923c" />
+            <rect x="468" y="116" width="64" height="6" rx="3" fill="#fed7aa" opacity="0.8" />
+            <rect x="467" y="132" width="66" height="7" rx="3" fill="#ea580c" opacity="0.8" />
+            <ellipse cx="512" cy="142" rx="7" ry="4.5" fill="#dc2626" />
+            <text x="500" y="186" class="svg-label">Jupiter</text>
+          </g>
+
+          <!-- 8. Saturn (with Rings) -->
+          <g class="planet-node" data-body="saturn">
+            <circle class="select-ring" cx="625" cy="130" r="40" fill="none" stroke="#fde047" stroke-width="3.5" />
+            <ellipse cx="625" cy="130" rx="46" ry="12" fill="none" stroke="#fde68a" stroke-width="6" transform="rotate(-16 625 130)" opacity="0.85" />
+            <circle cx="625" cy="130" r="24" fill="#eab308" />
+            <path d="M582,140 Q625,152 668,120" fill="none" stroke="#fef08a" stroke-width="4" opacity="0.9" />
+            <text x="625" y="182" class="svg-label">🪐 Saturn</text>
+          </g>
+
+          <!-- 9. Uranus -->
+          <g class="planet-node" data-body="uranus">
+            <circle class="select-ring" cx="735" cy="130" r="28" fill="none" stroke="#fde047" stroke-width="3" />
+            <circle cx="735" cy="130" r="20" fill="#67e8f9" stroke="#22d3ee" stroke-width="2" />
+            <text x="735" y="172" class="svg-label">Uranus</text>
+          </g>
+
+          <!-- 10. Neptune -->
+          <g class="planet-node" data-body="neptune">
+            <circle class="select-ring" cx="830" cy="130" r="28" fill="none" stroke="#fde047" stroke-width="3" />
+            <circle cx="830" cy="130" r="20" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2" />
+            <text x="830" y="172" class="svg-label">Neptune</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Quick-Tap Celestial Pills for Mobile -->
+      <div id="celestialPills" class="celestial-pills"></div>
+
+      <!-- Selected Celestial Body Info Card -->
+      <div class="info-card">
+        <div class="info-top">
+          <div class="info-title-group">
+            <span id="infoEmoji" class="info-emoji">☀️</span>
+            <div>
+              <h3 id="infoName">The Sun</h3>
+              <p id="guardianTag" class="guardian-tag">Guardian Pokémon: Solgaleo</p>
+            </div>
+          </div>
+          <img id="guardianImg" class="guardian-img" alt="Guardian Pokémon" />
+        </div>
+
+        <p id="infoSummary" class="info-summary"></p>
+
+        <div class="stats-3grid">
+          <div class="mini-stat">
+            <span class="mini-stat-label">🏷️ Type / Category</span>
+            <span id="statType" class="mini-stat-val"></span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">🌙 Moons</span>
+            <span id="statMoons" class="mini-stat-val"></span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">✨ Temp / Fun Fact</span>
+            <span id="statFact" class="mini-stat-val"></span>
+          </div>
+        </div>
+
+        <button type="button" id="readBodyBtn" class="big-btn btn-read" style="align-self:flex-start;">🔊 Read Aloud</button>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: SPACE MISSION QUIZ ================= -->
+    <section id="tabPanelQuiz" class="stage-card hidden">
+      <div class="section-head">
+        <h2>🚀 Space Mission Quiz (+10 ⭐ per right answer!)</h2>
+        <div class="level-pills">
+          <button type="button" id="lvl-easy" class="lvl-btn active">🌱 Ages 5–6</button>
+          <button type="button" id="lvl-med" class="lvl-btn">🌿 Ages 7–8</button>
+          <button type="button" id="lvl-hard" class="lvl-btn">🔥 Ages 9–10</button>
+        </div>
+      </div>
+
+      <div class="quiz-banner">
+        <p id="quizQuestion" class="quiz-q">Loading space mission...</p>
+        <button type="button" id="readQuizBtn" class="big-btn btn-read">🔊 Read Question</button>
+      </div>
+
+      <div id="quizOptions" class="options-grid"></div>
+
+      <div id="quizFeedback" class="feedback-panel hidden">
+        <div id="quizFeedbackTitle" class="feedback-title">✅ Mission Accomplished!</div>
+        <p id="quizFeedbackExp" class="feedback-exp"></p>
+        <button type="button" id="nextQuizBtn" class="big-btn btn-next" style="align-self:center;">Next Mission →</button>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: ROCKET SORTER & BADGES ================= -->
+    <section id="tabPanelSorter" class="stage-card hidden">
+      <div class="section-head">
+        <h2>☄️ Rocket Sorter: Rocky World vs. Gas/Ice Giant! (+5 ⭐ each!)</h2>
+        <span class="stat-pill">🎯 Sorted Right: <span id="sorterScoreVal">0</span></span>
+      </div>
+
+      <div class="sorter-box">
+        <div id="sorterEmoji" class="sorter-emoji">🔴</div>
+        <h3 id="sorterTitle" class="sorter-title">Mars</h3>
+        <p id="sorterClue" class="sorter-clue">The rusty Red Planet with giant volcanoes and dusty canyons.</p>
+        <div class="sorter-btns">
+          <button type="button" id="btnRocky" class="big-btn btn-rocky">🪨 Rocky World</button>
+          <button type="button" id="btnGiant" class="big-btn btn-giant">💨 Gas / Ice Giant</button>
+        </div>
+        <div id="sorterFeedback" class="feedback-panel hidden" style="width:100%; max-width:560px;">
+          <div id="sorterFeedbackTitle" class="feedback-title"></div>
+          <p id="sorterFeedbackExp" class="feedback-exp"></p>
+          <button type="button" id="nextSorterBtn" class="big-btn btn-next" style="align-self:center;">Next World →</button>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:6px;">
+        <h2>🏅 Space Explorer Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(imgEl, id) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        imgEl.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Space Captain Partners
+      const PARTNERS = [
+        { id: 494, name: "Victini",  mythical: true,  cheer: "Victini cheers: '3, 2, 1, BLAST OFF! Victory awaits among the stars!'" },
+        { id: 385, name: "Jirachi",  mythical: true,  cheer: "Jirachi wishes: 'Tap any planet on the Solar System Map to discover its secrets!'" },
+        { id: 384, name: "Rayquaza", mythical: false, cheer: "Rayquaza roars: 'Soaring high above the clouds—let's explore the galaxy!'" },
+        { id: 386, name: "Deoxys",   mythical: true,  cheer: "Deoxys scans: 'Space sensors online! Ready for your next Space Mission Quiz?'" },
+        { id: 35,  name: "Clefairy", mythical: false, cheer: "Clefairy sings: 'I love dancing in the moonlight and learning about planets!'" }
+      ];
+
+      // 10 Celestial Stops on the Solar System Map
+      const BODIES = [
+        {
+          id: "sun", emoji: "☀️", name: "The Sun", guardianId: 791, guardianName: "Solgaleo",
+          summary: "The Sun is a gigantic, glowing star at the very center of our Solar System! Its light and heat make life on Earth possible, and its gravity holds all 8 planets in orbit.",
+          type: "Yellow Dwarf Star", moons: "0 (8 Planets orbit it!)", fact: "About 1 million Earths could fit inside the Sun!"
+        },
+        {
+          id: "mercury", emoji: "🪨", name: "Mercury", guardianId: 135, guardianName: "Jolteon",
+          summary: "Mercury is the smallest planet and the closest one to the Sun. It zooms around the Sun faster than any other planet—completing a whole year in just 88 Earth days!",
+          type: "Rocky Inner Planet", moons: "0 Moons", fact: "Super hot in the day (800°F) and freezing at night!"
+        },
+        {
+          id: "venus", emoji: "🌋", name: "Venus", guardianId: 126, guardianName: "Magmar",
+          summary: "Venus is Earth's closest planetary neighbor, wrapped in thick golden clouds that trap heat like a giant blanket—making it the hottest planet in our Solar System!",
+          type: "Rocky Inner Planet", moons: "0 Moons", fact: "Spins backward compared to most other planets!"
+        },
+        {
+          id: "earth", emoji: "🌍", name: "Earth", guardianId: 1, guardianName: "Bulbasaur",
+          summary: "Earth is our amazing home planet! It is the only known world with liquid oceans on its surface, breathable air, green forests, and millions of living creatures.",
+          type: "Rocky Inner Planet", moons: "1 Moon", fact: "About 71% of Earth is covered in blue water!"
+        },
+        {
+          id: "moon", emoji: "🌙", name: "The Moon", guardianId: 792, guardianName: "Lunala",
+          summary: "The Moon is Earth's rocky natural satellite that orbits our planet about once every 27 days. Its gravity pulls on Earth's oceans to create daily high and low tides!",
+          type: "Rocky Natural Moon", moons: "Orbits Earth", fact: "Astronaut footprints stay on the Moon for millions of years!"
+        },
+        {
+          id: "mars", emoji: "🔴", name: "Mars", guardianId: 386, guardianName: "Deoxys",
+          summary: "Mars is nicknamed the 'Red Planet' because its dusty ground is rich in rusty iron. Robotic rovers are driving around Mars right now taking pictures and studying rocks!",
+          type: "Rocky Inner Planet", moons: "2 Moons (Phobos & Deimos)", fact: "Home to Olympus Mons, the tallest volcano in the Solar System!"
+        },
+        {
+          id: "jupiter", emoji: "🟠", name: "Jupiter", guardianId: 384, guardianName: "Rayquaza",
+          summary: "Jupiter is the biggest planet in our Solar System—a swirling Gas Giant with colorful cloud bands and the Great Red Spot, a giant storm bigger than Earth!",
+          type: "Gas Giant", moons: "95+ Moons", fact: "Spins so fast that one day is only about 10 hours long!"
+        },
+        {
+          id: "saturn", emoji: "🪐", name: "Saturn", guardianId: 385, guardianName: "Jirachi",
+          summary: "Saturn is famous for its dazzling, wide rings made of billions of sparkling chunks of ice and rock orbiting the planet!",
+          type: "Gas Giant", moons: "146+ Moons", fact: "So light and airy it could float in a giant bathtub!"
+        },
+        {
+          id: "uranus", emoji: "🧊", name: "Uranus", guardianId: 471, guardianName: "Glaceon",
+          summary: "Uranus is a chilly cyan Ice Giant with faint rings. Unlike any other planet, Uranus is tilted completely on its side so it rolls around the Sun like a giant ball!",
+          type: "Ice Giant", moons: "28 Moons", fact: "Tilted 98 degrees on its side—freezing cold (-350°F)!"
+        },
+        {
+          id: "neptune", emoji: "🌊", name: "Neptune", guardianId: 382, guardianName: "Kyogre",
+          summary: "Neptune is the farthest major planet from the Sun—a deep royal-blue Ice Giant whipped by the fastest supersonic winds in the entire Solar System!",
+          type: "Ice Giant", moons: "16 Moons", fact: "Takes 165 Earth years to orbit the Sun just once!"
+        }
+      ];
+
+      // 30 Original Elementary Space Science Questions (10 per age tier)
+      const QUIZ_QUESTIONS = [
+        // ================= AGES 5–6 (easy) =================
+        { level: "easy", q: "Which glowing star sits at the center of our Solar System and keeps Earth warm?", opts: ["The Sun", "The Moon", "Mars", "Saturn"], ans: 0, exp: "The Sun is our closest star—it sends warm sunlight to Earth every day!" },
+        { level: "easy", q: "What is the name of the blue and green planet where we live?", opts: ["Earth", "Jupiter", "Venus", "Neptune"], ans: 0, exp: "Earth is our home planet with oceans, air, and life!" },
+        { level: "easy", q: "What bright round object orbits Earth and shines in the night sky?", opts: ["The Moon", "An airplane", "A cloud", "A kite"], ans: 0, exp: "The Moon travels around Earth and reflects sunlight!" },
+        { level: "easy", q: "Which planet is famous for its big, sparkly rings?", opts: ["Saturn", "Mercury", "Mars", "Earth"], ans: 0, exp: "Saturn's rings are made of billions of shiny pieces of ice and rock!" },
+        { level: "easy", q: "What do we call a brave person who travels into outer space in a rocket?", opts: ["An Astronaut", "A Lifeguard", "A Baker", "A Firefighter"], ans: 0, exp: "Astronauts train for years to fly rockets and do science in space!" },
+        { level: "easy", q: "Which planet is nicknamed the 'Red Planet' because of its rusty red dust?", opts: ["Mars", "Neptune", "Uranus", "Earth"], ans: 0, exp: "Mars looks reddish-orange because its soil is full of iron rust!" },
+        { level: "easy", q: "Which planet is the BIGGEST planet in our whole Solar System?", opts: ["Jupiter", "Mercury", "Mars", "Venus"], ans: 0, exp: "Jupiter is a giant gas planet—bigger than all the other planets put together!" },
+        { level: "easy", q: "What tool do astronomers look through to see faraway stars and planets up close?", opts: ["A Telescope", "A Spoon", "A Hammer", "A Compass"], ans: 0, exp: "Telescopes gather starlight so we can see craters on the Moon and rings on Saturn!" },
+        { level: "easy", q: "How many planets are in our Solar System?", opts: ["8 planets", "2 planets", "20 planets", "100 planets"], ans: 0, exp: "There are 8 planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune!" },
+        { level: "easy", q: "What do astronauts wear in space so they can breathe air and stay safe?", opts: ["A Spacesuit", "A Swimsuit", "Rain boots", "A baseball cap"], ans: 0, exp: "Spacesuits carry oxygen to breathe and protect astronauts from extreme heat and cold!" },
+
+        // ================= AGES 7–8 (med) =================
+        { level: "med", q: "Which planet is the CLOSEST planet to the Sun?", opts: ["Mercury", "Venus", "Mars", "Saturn"], ans: 0, exp: "Mercury orbits closest to the Sun and finishes a whole year in just 88 days!" },
+        { level: "med", q: "What causes day and night on Earth?", opts: ["Earth spinning on its axis", "The Moon turning off the Sun", "Clouds covering the sky", "Wind pushing the Sun"], ans: 0, exp: "Earth spins once every 24 hours—the side facing the Sun has daytime!" },
+        { level: "med", q: "Which planet is the HOTTEST planet in our Solar System because of its thick clouds?", opts: ["Venus", "Mercury", "Neptune", "Uranus"], ans: 0, exp: "Venus has a thick blanket of clouds that traps heat, making it even hotter than Mercury!" },
+        { level: "med", q: "What invisible force keeps all the planets orbiting around the Sun?", opts: ["Gravity", "Magnetism", "Static electricity", "Wind"], ans: 0, exp: "Gravity pulls objects with mass together—keeping Earth orbiting the Sun and our feet on the ground!" },
+        { level: "med", q: "What is a group of stars that forms a recognizable pattern or picture in the night sky called?", opts: ["A Constellation", "A Crater", "A Comet", "An Asteroid"], ans: 0, exp: "Constellations like Orion and the Big Dipper helped travelers navigate for thousands of years!" },
+        { level: "med", q: "Which icy blue planet tilts completely on its side as it rolls around the Sun?", opts: ["Uranus", "Mars", "Jupiter", "Mercury"], ans: 0, exp: "Uranus is tilted 98 degrees on its side—like a rolling marble!" },
+        { level: "med", q: "What is Jupiter's famous 'Great Red Spot'?", opts: ["A giant swirling storm", "A huge volcano", "A frozen ocean", "A giant crater"], ans: 0, exp: "The Great Red Spot is a colossal storm larger than planet Earth that has raged for centuries!" },
+        { level: "med", q: "How long does it take Earth to make one full orbit (trip) around the Sun?", opts: ["1 year (365 days)", "1 day (24 hours)", "1 week (7 days)", "10 years"], ans: 0, exp: "One full lap around the Sun takes Earth about 365 days—that's why a year is 365 days long!" },
+        { level: "med", q: "What do we call a bowl-shaped hole on the Moon made when a space rock hits it?", opts: ["A Crater", "A River", "A Cloud", "A Glacier"], ans: 0, exp: "Meteorites crashing into the Moon billions of years ago carved out thousands of craters!" },
+        { level: "med", q: "Which planet is the farthest major planet from the Sun and has super-fast winds?", opts: ["Neptune", "Saturn", "Venus", "Mars"], ans: 0, exp: "Neptune is the 8th planet from the Sun and has winds faster than 1,000 miles per hour!" },
+
+        // ================= AGES 9–10 (hard) =================
+        { level: "hard", q: "What is the name of the spiral galaxy that contains our entire Solar System?", opts: ["The Milky Way", "Andromeda", "Orion's Belt", "The Asteroid Belt"], ans: 0, exp: "Our Solar System is just one tiny part of the Milky Way galaxy, which holds over 100 billion stars!" },
+        { level: "hard", q: "Between which two planets is the main Asteroid Belt located?", opts: ["Mars and Jupiter", "Earth and Venus", "Saturn and Uranus", "Mercury and Venus"], ans: 0, exp: "Millions of rocky asteroids orbit the Sun in a wide belt between Mars and Jupiter!" },
+        { level: "hard", q: "Why does Earth experience four seasons (spring, summer, fall, and winter)?", opts: ["Earth is tilted on its axis as it orbits the Sun", "Earth moves way closer to the Sun in summer", "The Sun cools down in winter", "The Moon blocks sunlight"], ans: 0, exp: "Earth's 23.5-degree tilt means different hemispheres lean toward or away from the Sun during the year!" },
+        { level: "hard", q: "What is the giant icy snowball with a glowing tail that heats up as it nears the Sun called?", opts: ["A Comet", "A Planet", "A Nebula", "A Black Hole"], ans: 0, exp: "Comets are made of ice, dust, and rock—when they near the Sun, their ice vaporizes into a glowing tail!" },
+        { level: "hard", q: "Roughly how long does it take sunlight to travel 93 million miles from the Sun to Earth?", opts: ["About 8 minutes", "About 8 seconds", "About 8 hours", "About 8 days"], ans: 0, exp: "Even at the speed of light (186,000 miles per second), sunlight takes about 8 minutes and 20 seconds to reach us!" },
+        { level: "hard", q: "What causes ocean tides (high tide and low tide) on Earth every day?", opts: ["The Moon's gravitational pull", "Whales swimming", "Earthquakes under the sea", "Storm clouds"], ans: 0, exp: "The Moon's gravity pulls gently on Earth's oceans, creating bulges of water that form high and low tides!" },
+        { level: "hard", q: "Which of these is a Dwarf Planet located out in the icy Kuiper Belt?", opts: ["Pluto", "Mercury", "Mars", "Neptune"], ans: 0, exp: "Pluto is a famous icy dwarf planet with a giant heart-shaped glacier on its surface!" },
+        { level: "hard", q: "What happens during a Solar Eclipse?", opts: ["The Moon passes between Earth and the Sun", "Earth passes between Mars and Jupiter", "The Sun goes behind Saturn", "Stars disappear forever"], ans: 0, exp: "During a solar eclipse, the Moon lines up directly in front of the Sun and casts a shadow on Earth!" },
+        { level: "hard", q: "About how many Earth days does it take the Moon to go through all its phases (from Full Moon to Full Moon)?", opts: ["About 29.5 days", "About 7 days", "About 365 days", "About 2 days"], ans: 0, exp: "The Moon's cycle of phases takes roughly a month—in fact, the word 'month' comes from 'Moon'!" },
+        { level: "hard", q: "What are Jupiter and Saturn mostly made of?", opts: ["Hydrogen and helium gas", "Solid iron and gold", "Liquid lava", "Frozen trees"], ans: 0, exp: "Jupiter and Saturn are Gas Giants made mostly of hydrogen and helium—the same gases that power stars!" }
+      ];
+
+      // Rocket Sorter Items (Rocky World vs. Gas/Ice Giant)
+      const SORTER_ITEMS = [
+        { emoji: "🪨", name: "Mercury", clue: "The tiny inner planet covered in craters closest to the Sun.", cat: "rocky", exp: "Mercury is a Rocky Inner Planet with a solid metal-and-rock surface!" },
+        { emoji: "🟠", name: "Jupiter", clue: "The massive banded giant with the Great Red Spot storm.", cat: "giant", exp: "Jupiter is a Gas Giant—no solid ground to stand on!" },
+        { emoji: "🌍", name: "Earth", clue: "Our blue-and-green home world with mountains and continents.", cat: "rocky", exp: "Earth is a Rocky Inner Planet with a solid crust beneath our feet!" },
+        { emoji: "🪐", name: "Saturn", clue: "The ringed giant famous for its sparkling icy rings.", cat: "giant", exp: "Saturn is a Gas Giant made mostly of hydrogen and helium!" },
+        { emoji: "🔴", name: "Mars", clue: "The dusty Red Planet where robotic rovers drive on rocks.", cat: "rocky", exp: "Mars is a Rocky Inner Planet with canyons and giant volcanoes!" },
+        { emoji: "🧊", name: "Uranus", clue: "The tilted cyan giant spinning on its side in the outer Solar System.", cat: "giant", exp: "Uranus is an Ice Giant made of swirling icy fluids and gas!" },
+        { emoji: "🌋", name: "Venus", clue: "The super-hot inner planet covered in volcanoes and thick clouds.", cat: "rocky", exp: "Venus is a Rocky Inner Planet with a solid rocky surface!" },
+        { emoji: "🌊", name: "Neptune", clue: "The deep blue outer planet whipped by supersonic winds.", cat: "giant", exp: "Neptune is an Ice Giant far out in the chilly outer Solar System!" },
+        { emoji: "🌙", name: "The Moon (Bonus!)", clue: "Earth's cratered companion where astronauts walked in 1969!", cat: "rocky", exp: "Bonus! The Moon is a Rocky World made of solid rock and dust!" }
+      ];
+
+      // 6 Collectible Space Explorer Badges
+      const BADGES = [
+        { id: "first_liftoff", icon: "🚀", name: "First Liftoff",        desc: "Visit 1 space stop" },
+        { id: "solar_traveler",icon: "🪐", name: "Solar Traveler",       desc: "Visit 5 space stops" },
+        { id: "galaxy_exp",    icon: "🌌", name: "Galaxy Explorer",      desc: "Visit all 10 space stops" },
+        { id: "space_cadet",   icon: "👩‍🚀", name: "Space Cadet",          desc: "Answer 5 quiz questions right" },
+        { id: "sorter_pro",    icon: "☄️", name: "Planet Sorter Pro",    desc: "Get 5 right in Rocket Sorter" },
+        { id: "star_captain",  icon: "✨", name: "Victini Star Captain", desc: "Earn 100+ total stars" }
+      ];
+
+      // Persistent State
+      let state = {
+        partnerId: 385,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        visited: [],
+        quizCorrect: 0,
+        sorterCorrect: 0,
+        badges: {}
+      };
+
+      let activeBodyId = "sun";
+      let currentQuiz = null;
+      let quizAnswered = false;
+      let sorterIdx = 0;
+      let sorterAnswered = false;
+      let audioCtx = null;
+      let speechTimer = null;
+      window._activeUtterance = null;
+
+      // DOM Refs
+      let starsVal, visitedVal, streakVal, themeBtn, partnerImg, partnerBubble, partnerChoices;
+      let tabBtnMap, tabBtnQuiz, tabBtnSorter, tabPanelMap, tabPanelQuiz, tabPanelSorter;
+      let celestialPills, infoEmoji, infoName, guardianTag, guardianImg, infoSummary, statType, statMoons, statFact, readBodyBtn;
+      let lvlEasyBtn, lvlMedBtn, lvlHardBtn, quizQuestion, readQuizBtn, quizOptions, quizFeedback, quizFeedbackTitle, quizFeedbackExp, nextQuizBtn;
+      let sorterScoreVal, sorterEmoji, sorterTitle, sorterClue, btnRocky, btnGiant, sorterFeedback, sorterFeedbackTitle, sorterFeedbackExp, nextSorterBtn;
+      let badgeCountVal, badgesGrid;
+
+      // ================= AUDIO & SPEECH =================
+      function playSynth(freqs, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.08;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      // Reliable Chrome/Safari SpeechSynthesis helper (75ms delay after cancel)
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) {
+            clearTimeout(speechTimer);
+            speechTimer = null;
+          }
+          const doSpeak = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._activeUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.06;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(doSpeak, 75);
+          } else {
+            doSpeak();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveState() {
+        try {
+          localStorage.setItem("pkw_space_state", JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("pkw_space_state");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign(state, parsed);
+              if (!Array.isArray(state.visited)) state.visited = [];
+              if (!state.badges || typeof state.badges !== "object") state.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        const beforeCount = Object.keys(state.badges).filter(function (k) { return state.badges[k]; }).length;
+        if (state.visited.length >= 1) state.badges.first_liftoff = true;
+        if (state.visited.length >= 5) state.badges.solar_traveler = true;
+        if (state.visited.length >= 10) state.badges.galaxy_exp = true;
+        if (state.quizCorrect >= 5) state.badges.space_cadet = true;
+        if (state.sorterCorrect >= 5) state.badges.sorter_pro = true;
+        if (state.stars >= 100) state.badges.star_captain = true;
+        const afterCount = Object.keys(state.badges).filter(function (k) { return state.badges[k]; }).length;
+        if (afterCount > beforeCount) {
+          playSynth([523.25, 659.25, 783.99, 1046.5], "sine", 0.28);
+        }
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        starsVal.textContent = state.stars;
+        visitedVal.textContent = state.visited.length;
+        streakVal.textContent = state.streak;
+        sorterScoreVal.textContent = state.sorterCorrect;
+
+        let count = 0;
+        badgesGrid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = !!state.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          badgesGrid.appendChild(div);
+        });
+        badgeCountVal.textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const cur = PARTNERS.find(function (p) { return p.id === state.partnerId; }) || PARTNERS[1];
+        setPokeImg(partnerImg, cur.id);
+        partnerImg.classList.toggle("mythical-glow", !!cur.mythical);
+
+        partnerChoices.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-btn" + (p.id === state.partnerId ? " active" : "") + (p.mythical ? " mythical" : "");
+          if (p.mythical) {
+            const tag = document.createElement("span");
+            tag.className = "mythical-tag";
+            tag.textContent = "✨ Mythical";
+            btn.appendChild(tag);
+          }
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            state.partnerId = p.id;
+            partnerBubble.textContent = p.cheer;
+            playSynth([523.25, 659.25], "triangle", 0.14);
+            saveState();
+            renderPartners();
+          });
+          partnerChoices.appendChild(btn);
+        });
+      }
+
+      // ================= TAB 1: SOLAR SYSTEM MAP =================
+      function selectBody(bodyId, fromClick) {
+        const body = BODIES.find(function (b) { return b.id === bodyId; }) || BODIES[0];
+        activeBodyId = body.id;
+
+        if (fromClick) {
+          if (state.visited.indexOf(body.id) === -1) {
+            state.visited.push(body.id);
+            state.stars += 10;
+            partnerBubble.textContent = "🚀 Liftoff! You visited " + body.name + " and earned +10 ⭐!";
+            playSynth([392, 523.25, 783.99], "sine", 0.22);
+          } else {
+            playSynth([587.33], "triangle", 0.12);
+          }
+          saveState();
+          renderStatsAndBadges();
+        }
+
+        document.querySelectorAll(".planet-node").forEach(function (g) {
+          g.classList.toggle("selected", g.getAttribute("data-body") === body.id);
+        });
+
+        infoEmoji.textContent = body.emoji;
+        infoName.textContent = body.name;
+        guardianTag.textContent = "Guardian Pokémon: " + body.guardianName;
+        setPokeImg(guardianImg, body.guardianId);
+        infoSummary.textContent = body.summary;
+        statType.textContent = body.type;
+        statMoons.textContent = body.moons;
+        statFact.textContent = body.fact;
+
+        renderCelestialPills();
+      }
+
+      function renderCelestialPills() {
+        celestialPills.innerHTML = "";
+        BODIES.forEach(function (b) {
+          const isVis = state.visited.indexOf(b.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cel-pill" + (b.id === activeBodyId ? " active" : "") + (isVis ? " visited" : "");
+          btn.textContent = b.emoji + " " + b.name.replace("The ", "") + (isVis ? " ✓" : "");
+          btn.addEventListener("click", function () {
+            selectBody(b.id, true);
+          });
+          celestialPills.appendChild(btn);
+        });
+      }
+
+      // ================= TAB 2: SPACE MISSION QUIZ =================
+      function setLevel(lvl) {
+        state.level = lvl;
+        lvlEasyBtn.classList.toggle("active", lvl === "easy");
+        lvlMedBtn.classList.toggle("active", lvl === "med");
+        lvlHardBtn.classList.toggle("active", lvl === "hard");
+        saveState();
+        loadNextQuiz();
+      }
+
+      function loadNextQuiz() {
+        quizAnswered = false;
+        quizFeedback.classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS.filter(function (q) { return q.level === state.level; });
+        let nextQ = pool[Math.floor(Math.random() * pool.length)];
+        if (currentQuiz && pool.length > 1 && nextQ.q === currentQuiz.q) {
+          nextQ = pool[(pool.indexOf(nextQ) + 1) % pool.length];
+        }
+        currentQuiz = nextQ;
+        quizQuestion.textContent = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = currentQuiz.opts.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = tmp;
+        }
+
+        const letters = ["A", "B", "C", "D"];
+        quizOptions.innerHTML = "";
+        shuffled.forEach(function (txt, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[idx] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            handleQuizAnswer(btn, txt === correctText);
+          });
+          quizOptions.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(clickedBtn, isCorrect) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+
+        quizOptions.querySelectorAll(".opt-btn").forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "1") b.classList.add("correct");
+        });
+
+        if (isCorrect) {
+          state.stars += 10;
+          state.streak += 1;
+          state.quizCorrect += 1;
+          quizFeedbackTitle.style.color = "#4ade80";
+          quizFeedbackTitle.textContent = "✅ Mission Accomplished! +10 ⭐";
+          playSynth([523.25, 659.25, 783.99, 1046.5], "triangle", 0.24);
+        } else {
+          clickedBtn.classList.add("wrong");
+          state.streak = 0;
+          quizFeedbackTitle.style.color = "#f87171";
+          quizFeedbackTitle.textContent = "🚀 Good Try! Check the green answer above.";
+          playSynth([260, 210], "sawtooth", 0.18);
+        }
+
+        quizFeedbackExp.textContent = "🌌 " + currentQuiz.exp;
+        quizFeedback.classList.remove("hidden");
+        saveState();
+        renderStatsAndBadges();
+      }
+
+      // ================= TAB 3: ROCKET SORTER =================
+      function loadSorterItem() {
+        sorterAnswered = false;
+        const item = SORTER_ITEMS[sorterIdx % SORTER_ITEMS.length];
+        sorterEmoji.textContent = item.emoji;
+        sorterTitle.textContent = item.name;
+        sorterClue.textContent = item.clue;
+        btnRocky.disabled = false;
+        btnGiant.disabled = false;
+        sorterFeedback.classList.add("hidden");
+      }
+
+      function answerSorter(choice) {
+        if (sorterAnswered) return;
+        sorterAnswered = true;
+        btnRocky.disabled = true;
+        btnGiant.disabled = true;
+
+        const item = SORTER_ITEMS[sorterIdx % SORTER_ITEMS.length];
+        const correct = choice === item.cat;
+
+        if (correct) {
+          state.stars += 5;
+          state.sorterCorrect += 1;
+          sorterFeedbackTitle.style.color = "#4ade80";
+          sorterFeedbackTitle.textContent = "🎉 Awesome Sort! +5 ⭐";
+          playSynth([523.25, 659.25, 783.99], "triangle", 0.2);
+        } else {
+          sorterFeedbackTitle.style.color = "#fb923c";
+          sorterFeedbackTitle.textContent = "☄️ Good Try!";
+          playSynth([280, 220], "sawtooth", 0.16);
+        }
+
+        sorterFeedbackExp.textContent = item.exp;
+        sorterFeedback.classList.remove("hidden");
+        saveState();
+        renderStatsAndBadges();
+      }
+
+      // ================= TABS & THEME =================
+      function switchTab(tab) {
+        tabPanelMap.classList.toggle("hidden", tab !== "map");
+        tabPanelQuiz.classList.toggle("hidden", tab !== "quiz");
+        tabPanelSorter.classList.toggle("hidden", tab !== "sorter");
+
+        tabBtnMap.className = "mode-tab" + (tab === "map" ? " active-map" : "");
+        tabBtnQuiz.className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+        tabBtnSorter.className = "mode-tab" + (tab === "sorter" ? " active-sorter" : "");
+      }
+
+      function applyDaylight(isDay) {
+        document.body.classList.toggle("daylight", isDay);
+        themeBtn.textContent = isDay ? "🌌 Starlight" : "☀️ Daylight";
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        starsVal = document.getElementById("starsVal");
+        visitedVal = document.getElementById("visitedVal");
+        streakVal = document.getElementById("streakVal");
+        themeBtn = document.getElementById("themeBtn");
+        partnerImg = document.getElementById("partnerImg");
+        partnerBubble = document.getElementById("partnerBubble");
+        partnerChoices = document.getElementById("partnerChoices");
+        tabBtnMap = document.getElementById("tabBtnMap");
+        tabBtnQuiz = document.getElementById("tabBtnQuiz");
+        tabBtnSorter = document.getElementById("tabBtnSorter");
+        tabPanelMap = document.getElementById("tabPanelMap");
+        tabPanelQuiz = document.getElementById("tabPanelQuiz");
+        tabPanelSorter = document.getElementById("tabPanelSorter");
+        celestialPills = document.getElementById("celestialPills");
+        infoEmoji = document.getElementById("infoEmoji");
+        infoName = document.getElementById("infoName");
+        guardianTag = document.getElementById("guardianTag");
+        guardianImg = document.getElementById("guardianImg");
+        infoSummary = document.getElementById("infoSummary");
+        statType = document.getElementById("statType");
+        statMoons = document.getElementById("statMoons");
+        statFact = document.getElementById("statFact");
+        readBodyBtn = document.getElementById("readBodyBtn");
+        lvlEasyBtn = document.getElementById("lvl-easy");
+        lvlMedBtn = document.getElementById("lvl-med");
+        lvlHardBtn = document.getElementById("lvl-hard");
+        quizQuestion = document.getElementById("quizQuestion");
+        readQuizBtn = document.getElementById("readQuizBtn");
+        quizOptions = document.getElementById("quizOptions");
+        quizFeedback = document.getElementById("quizFeedback");
+        quizFeedbackTitle = document.getElementById("quizFeedbackTitle");
+        quizFeedbackExp = document.getElementById("quizFeedbackExp");
+        nextQuizBtn = document.getElementById("nextQuizBtn");
+        sorterScoreVal = document.getElementById("sorterScoreVal");
+        sorterEmoji = document.getElementById("sorterEmoji");
+        sorterTitle = document.getElementById("sorterTitle");
+        sorterClue = document.getElementById("sorterClue");
+        btnRocky = document.getElementById("btnRocky");
+        btnGiant = document.getElementById("btnGiant");
+        sorterFeedback = document.getElementById("sorterFeedback");
+        sorterFeedbackTitle = document.getElementById("sorterFeedbackTitle");
+        sorterFeedbackExp = document.getElementById("sorterFeedbackExp");
+        nextSorterBtn = document.getElementById("nextSorterBtn");
+        badgeCountVal = document.getElementById("badgeCountVal");
+        badgesGrid = document.getElementById("badgesGrid");
+
+        loadState();
+
+        try {
+          if (localStorage.getItem("pkw_space_daylight") === "1") applyDaylight(true);
+        } catch (e) {}
+
+        // Wire all event listeners cleanly
+        themeBtn.addEventListener("click", function () {
+          const next = !document.body.classList.contains("daylight");
+          applyDaylight(next);
+          try { localStorage.setItem("pkw_space_daylight", next ? "1" : "0"); } catch (e) {}
+        });
+
+        tabBtnMap.addEventListener("click", function () { switchTab("map"); });
+        tabBtnQuiz.addEventListener("click", function () { switchTab("quiz"); });
+        tabBtnSorter.addEventListener("click", function () { switchTab("sorter"); });
+
+        // SVG Planet clicks
+        document.querySelectorAll(".planet-node").forEach(function (g) {
+          g.addEventListener("click", function () {
+            selectBody(g.getAttribute("data-body"), true);
+          });
+        });
+
+        readBodyBtn.addEventListener("click", function () {
+          const b = BODIES.find(function (x) { return x.id === activeBodyId; });
+          if (b) {
+            speakText(b.name + ". " + b.summary + " Fun fact: " + b.fact);
+          }
+        });
+
+        // Quiz listeners
+        lvlEasyBtn.addEventListener("click", function () { setLevel("easy"); });
+        lvlMedBtn.addEventListener("click", function () { setLevel("med"); });
+        lvlHardBtn.addEventListener("click", function () { setLevel("hard"); });
+        readQuizBtn.addEventListener("click", function () {
+          if (!currentQuiz) return;
+          speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+        });
+        nextQuizBtn.addEventListener("click", loadNextQuiz);
+
+        // Rocket Sorter listeners
+        btnRocky.addEventListener("click", function () { answerSorter("rocky"); });
+        btnGiant.addEventListener("click", function () { answerSorter("giant"); });
+        nextSorterBtn.addEventListener("click", function () {
+          sorterIdx = (sorterIdx + 1) % SORTER_ITEMS.length;
+          loadSorterItem();
+        });
+
+        // Initial Render
+        renderPartners();
+        renderStatsAndBadges();
+        selectBody("sun", false);
+        setLevel(state.level);
+        loadSorterItem();
+      });
+    })();
+  </script>
+</body>
+</html>
