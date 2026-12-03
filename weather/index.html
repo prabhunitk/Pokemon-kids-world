@@ -1,1 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Castform's Weather &amp; Climate Lab — Pokémon Kids World</title>
+  <style>
+    /* ================= WEATHER LAB DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 46%, #fef9c3 100%);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --teal: #2dd4bf;
+      --teal-dark: #0d9488;
+      --amber: #fbbf24;
+      --amber-dark: #d97706;
+      --gold-soft: #451a03;
+      --indigo: #818cf8;
+      --indigo-dark: #4f46e5;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--sky);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= CONTROLS BAR ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.96);
+    }
+
+    .mode-tab.active-water {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      border-color: #0369a1;
+      box-shadow: 0 4px 0 #075985;
+    }
+
+    .mode-tab.active-safety {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 4px 0 #9a3412;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 4px 0 #312e81;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 3px 0 #1e40af;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--amber);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--sky);
+      background: rgba(2, 132, 199, 0.15);
+      transform: scale(1.04);
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lab-banner {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 55%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read   { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.55); }
+    .btn-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-amber  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 4px 0 #3730a3; }
+
+    /* ================= TAB 1A: INTERACTIVE WATER CYCLE ================= */
+    .subsection-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .subsection-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subsection-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .wc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .wc-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wc-svg-wrap {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--sky);
+      background: #e0f2fe;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.16);
+    }
+
+    .wc-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .wc-hotspot {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .wc-hotspot:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 8px #facc15);
+    }
+
+    .wc-hotspot.active .hs-ring {
+      stroke: #facc15;
+      stroke-width: 5;
+      animation: hsPulse 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes hsPulse {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.1); }
+    }
+
+    .wc-info-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wc-stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .wc-pill {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wc-pill.active {
+      background: var(--sky);
+      color: #ffffff;
+      border-color: var(--sky-dark);
+    }
+
+    .wc-pill.done {
+      border-color: #22c55e;
+    }
+
+    .wc-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 900;
+    }
+
+    .wc-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* ================= TAB 1B: WEATHER FORECAST SIMULATOR ================= */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sky-window {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid var(--sky);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
+    }
+
+    .sky-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @keyframes rainFall {
+      0%   { transform: translateY(-10px); opacity: 0.9; }
+      100% { transform: translateY(45px); opacity: 0; }
+    }
+
+    @keyframes snowFall {
+      0%   { transform: translate(0, -8px); opacity: 0.95; }
+      50%  { transform: translate(8px, 20px); opacity: 0.9; }
+      100% { transform: translate(-4px, 48px); opacity: 0; }
+    }
+
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(12px); }
+    }
+
+    @keyframes flashBolt {
+      0%, 70%, 100% { opacity: 0; }
+      75%, 85% { opacity: 1; }
+    }
+
+    .anim-rain  { animation: rainFall 0.85s linear infinite; }
+    .anim-snow  { animation: snowFall 1.8s ease-in-out infinite; }
+    .anim-cloud { animation: cloudDrift 3.6s ease-in-out infinite; }
+    .anim-bolt  { animation: flashBolt 1.8s ease-in-out infinite; }
+
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slider-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 10px;
+      accent-color: #0284c7;
+      cursor: pointer;
+    }
+
+    .forecast-readout {
+      background: var(--card-bg);
+      border: 3px solid var(--amber);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .forecast-state-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .forecast-cloth {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ================= TAB 2 & TAB 3: SCENARIOS & QUIZ ================= */
+    .challenge-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .scenario-badge {
+      font-size: 3.4rem;
+      line-height: 1;
+      background: var(--card-bg);
+      border: 3px solid var(--amber);
+      border-radius: 24px;
+      padding: 14px 22px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.22);
+    }
+
+    .scenario-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .scenario-prompt {
+      margin: 0;
+      max-width: 620px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(148, 163, 184, 0.35);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--sky);
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(2, 132, 199, 0.15);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 640px;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: var(--gold-soft);
+      border: 2px solid var(--amber);
+      color: #78350f;
+    }
+
+    body.night .feedback-box.hint {
+      color: #fde68a;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--amber);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🌦️</div>
+        <div>
+          <h1>Castform's Weather &amp; Climate Lab</h1>
+          <p>Explore the water cycle, build forecasts, and master weather safety!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Controls Bar: 3 Tabs, 3 Age Levels, Live Stats -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="tab-water" class="mode-tab active-water" type="button">💧 Water Cycle &amp; Forecast</button>
+          <button id="tab-safety" class="mode-tab" type="button">🎒 Safety &amp; Gear Match</button>
+          <button id="tab-quiz" class="mode-tab" type="button">🎓 Meteorologist Quiz</button>
+        </div>
+        <div class="pill-group">
+          <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+          <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selectable Weather Partner Bar -->
+    <section class="partner-bar">
+      <span class="partner-label">🌤️ Weather Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </section>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Dynamic Lab Banner -->
+      <div class="lab-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Weather Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">💧 Water Cycle &amp; Forecast</div>
+            <p id="bannerPrompt" class="banner-prompt">Tap all 4 glowing stages of the Water Cycle, then slide the weather controls to build your own forecast!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 1: WATER CYCLE & FORECAST ================= -->
+      <section id="panel-water" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Sub-section A: Interactive Water Cycle -->
+        <div class="subsection-box">
+          <div class="subsection-head">
+            <h2>💧 Interactive Water Cycle Diagram</h2>
+            <span class="stat-pill">🔎 Explored: <span id="wcCountVal">0</span> / 4</span>
+          </div>
+
+          <div class="wc-layout">
+            <div class="wc-svg-wrap">
+              <svg class="wc-svg" viewBox="0 0 460 280" role="img" aria-label="Interactive Water Cycle Diagram">
+                <defs>
+                  <linearGradient id="wcSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#e0f2fe" />
+                  </linearGradient>
+                  <linearGradient id="wcOcean" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0ea5e9" />
+                    <stop offset="100%" stop-color="#1d4ed8" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Sky -->
+                <rect x="0" y="0" width="460" height="280" fill="url(#wcSky)" />
+
+                <!-- Sun -->
+                <circle cx="72" cy="54" r="30" fill="#facc15" stroke="#f59e0b" stroke-width="4" />
+
+                <!-- Mountains & Land -->
+                <path d="M235,210 L325,95 L410,210 Z" fill="#64748b" />
+                <path d="M300,127 L325,95 L352,130 L336,124 L325,134 L314,122 Z" fill="#ffffff" />
+                <path d="M210,210 Q310,185 460,195 L460,280 L210,280 Z" fill="#22c55e" />
+
+                <!-- Ocean & River -->
+                <rect x="0" y="205" width="245" height="75" fill="url(#wcOcean)" />
+                <path d="M332,165 Q292,188 265,205 Q245,216 225,222 L245,235 Q280,222 308,200 Q332,180 345,172 Z" fill="#38bdf8" />
+
+                <!-- Rising Vapor Arrows -->
+                <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9">
+                  <path d="M78,195 Q70,165 82,135" />
+                  <path d="M74,142 L82,132 L89,144" />
+                  <path d="M114,195 Q106,165 118,135" />
+                  <path d="M110,142 L118,132 L125,144" />
+                </g>
+
+                <!-- Fluffy Cloud -->
+                <g fill="#ffffff" stroke="#94a3b8" stroke-width="3">
+                  <circle cx="215" cy="68" r="24" />
+                  <circle cx="245" cy="58" r="28" />
+                  <circle cx="278" cy="68" r="22" />
+                  <rect x="215" y="68" width="63" height="22" stroke="none" />
+                </g>
+
+                <!-- Raindrops -->
+                <g stroke="#0284c7" stroke-width="4" stroke-linecap="round">
+                  <line x1="298" y1="102" x2="294" y2="118" />
+                  <line x1="316" y1="106" x2="312" y2="122" />
+                  <line x1="334" y1="102" x2="330" y2="118" />
+                </g>
+
+                <!-- 1. Evaporation Hotspot -->
+                <g class="wc-hotspot" data-stage="evaporation">
+                  <circle class="hs-ring" cx="96" cy="155" r="24" fill="#f59e0b" stroke="#ffffff" stroke-width="3.5" />
+                  <text x="96" y="163" font-size="22" text-anchor="middle">☀️</text>
+                </g>
+
+                <!-- 2. Condensation Hotspot -->
+                <g class="wc-hotspot" data-stage="condensation">
+                  <circle class="hs-ring" cx="246" cy="64" r="24" fill="#6366f1" stroke="#ffffff" stroke-width="3.5" />
+                  <text x="246" y="72" font-size="22" text-anchor="middle">☁️</text>
+                </g>
+
+                <!-- 3. Precipitation Hotspot -->
+                <g class="wc-hotspot" data-stage="precipitation">
+                  <circle class="hs-ring" cx="322" cy="126" r="24" fill="#0284c7" stroke="#ffffff" stroke-width="3.5" />
+                  <text x="322" y="134" font-size="22" text-anchor="middle">🌧️</text>
+                </g>
+
+                <!-- 4. Collection Hotspot -->
+                <g class="wc-hotspot" data-stage="collection">
+                  <circle class="hs-ring" cx="205" cy="238" r="24" fill="#0d9488" stroke="#ffffff" stroke-width="3.5" />
+                  <text x="205" y="246" font-size="22" text-anchor="middle">🌊</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Water Cycle Info Card -->
+            <div class="wc-info-card">
+              <div id="wcStagePills" class="wc-stage-pills"></div>
+              <h3 id="wcTitle" class="wc-title">☀️ 1. Evaporation</h3>
+              <p id="wcDesc" class="wc-desc"></p>
+              <button id="wcReadBtn" class="big-btn btn-blue" style="align-self:flex-start;" type="button">🔊 Read Aloud</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-section B: Weather Forecast Simulator -->
+        <div class="subsection-box">
+          <div class="subsection-head">
+            <h2>🌦️ Weather Forecast Simulator</h2>
+            <span class="stat-pill">🌈 Weather Discovered: <span id="simDiscVal">1</span> / 7</span>
+          </div>
+
+          <div class="sim-layout">
+            <!-- Animated SVG Sky Window -->
+            <div class="sky-window">
+              <svg id="skySvg" class="sky-svg" viewBox="0 0 400 240" role="img" aria-label="Animated Weather Sky Window">
+                <rect id="skyBg" x="0" y="0" width="400" height="240" fill="#38bdf8" />
+                <!-- Rainbow Layer -->
+                <g id="skyRainbow" opacity="0">
+                  <path d="M50,210 A150,150 0 0,1 350,210" fill="none" stroke="#ef4444" stroke-width="10" />
+                  <path d="M60,210 A140,140 0 0,1 340,210" fill="none" stroke="#f97316" stroke-width="10" />
+                  <path d="M70,210 A130,130 0 0,1 330,210" fill="none" stroke="#facc15" stroke-width="10" />
+                  <path d="M80,210 A120,120 0 0,1 320,210" fill="none" stroke="#22c55e" stroke-width="10" />
+                  <path d="M90,210 A110,110 0 0,1 310,210" fill="none" stroke="#3b82f6" stroke-width="10" />
+                  <path d="M100,210 A100,100 0 0,1 300,210" fill="none" stroke="#8b5cf6" stroke-width="10" />
+                </g>
+                <!-- Sun Layer -->
+                <g id="skySun">
+                  <circle cx="80" cy="64" r="34" fill="#facc15" stroke="#f59e0b" stroke-width="5" />
+                </g>
+                <!-- Clouds Layer -->
+                <g id="skyClouds" class="anim-cloud">
+                  <g id="cloud1" fill="#ffffff">
+                    <circle cx="150" cy="72" r="26" /><circle cx="182" cy="62" r="32" /><circle cx="218" cy="72" r="24" />
+                  </g>
+                  <g id="cloud2" fill="#e2e8f0">
+                    <circle cx="270" cy="84" r="24" /><circle cx="300" cy="74" r="30" /><circle cx="332" cy="84" r="22" />
+                  </g>
+                </g>
+                <!-- Lightning Layer -->
+                <polygon id="skyBolt" class="anim-bolt" points="205,94 188,136 204,136 192,178 228,124 210,124 222,94" fill="#fde047" stroke="#f59e0b" stroke-width="2" opacity="0" />
+                <!-- Rain Layer -->
+                <g id="skyRain" class="anim-rain" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0">
+                  <line x1="140" y1="108" x2="134" y2="128" /><line x1="180" y1="118" x2="174" y2="138" />
+                  <line x1="220" y1="108" x2="214" y2="128" /><line x1="260" y1="118" x2="254" y2="138" />
+                  <line x1="300" y1="108" x2="294" y2="128" /><line x1="160" y1="148" x2="154" y2="168" />
+                  <line x1="240" y1="148" x2="234" y2="168" /><line x1="280" y1="148" x2="274" y2="168" />
+                </g>
+                <!-- Snow Layer -->
+                <g id="skySnow" class="anim-snow" fill="#ffffff" opacity="0">
+                  <circle cx="135" cy="112" r="5" /><circle cx="185" cy="126" r="6" />
+                  <circle cx="235" cy="110" r="5" /><circle cx="285" cy="124" r="6" />
+                  <circle cx="330" cy="114" r="5" /><circle cx="160" cy="156" r="5" />
+                  <circle cx="260" cy="158" r="6" /><circle cx="310" cy="154" r="5" />
+                </g>
+                <!-- Ground Hill -->
+                <path id="skyGround" d="M0,205 Q120,182 240,198 Q330,210 400,192 L400,240 L0,240 Z" fill="#22c55e" />
+              </svg>
+            </div>
+
+            <!-- 3 Sliders & Live Forecast Readout -->
+            <div class="sim-controls">
+              <div class="slider-card">
+                <div class="slider-head"><span>🌡️ Temperature</span><span id="tempVal">72°F</span></div>
+                <input id="tempSlider" type="range" min="15" max="105" value="72" aria-label="Temperature slider" />
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>☁️ Clouds</span><span id="cloudVal">25%</span></div>
+                <input id="cloudSlider" type="range" min="0" max="100" value="25" aria-label="Clouds slider" />
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>💨 Wind Speed</span><span id="windVal">8 mph</span></div>
+                <input id="windSlider" type="range" min="0" max="50" value="8" aria-label="Wind speed slider" />
+              </div>
+
+              <div class="forecast-readout">
+                <h3 id="forecastTitle" class="forecast-state-title">☀️ Pleasant Sunny Day</h3>
+                <p id="forecastCloth" class="forecast-cloth">👕 Wear a comfy t-shirt, sneakers, and sunglasses for outdoor fun!</p>
+                <button id="readForecastBtn" class="big-btn btn-blue" style="align-self:flex-start;" type="button">🔊 Read Forecast</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: SAFETY & GEAR MATCH ================= -->
+      <section id="panel-safety" class="hidden">
+        <div class="challenge-stage">
+          <div id="safetyEmoji" class="scenario-badge">⛈️</div>
+          <h2 id="safetyTitle" class="scenario-title">Thunderstorm &amp; Lightning</h2>
+          <p id="safetyPrompt" class="scenario-prompt">Loading safety scenario...</p>
+          <button id="safetyReadBtn" class="big-btn btn-blue" type="button">🔊 Read Aloud</button>
+          <div id="safetyOpts" class="opts-grid"></div>
+          <div id="safetyFeedback" class="feedback-box hidden"></div>
+          <button id="safetyNextBtn" class="big-btn btn-green hidden" type="button">Next Scenario →</button>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: METEOROLOGIST QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="challenge-stage">
+          <h2 id="quizQText" class="scenario-title" style="max-width:650px; line-height:1.4;">Loading question...</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="big-btn btn-blue" type="button">🔊 Read Aloud</button>
+            <button id="quizHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+          </div>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+          <button id="quizNextBtn" class="big-btn btn-indigo hidden" type="button">Next Question →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Weather Lab Badges -->
+    <section class="badges-card">
+      <h2>🏅 Weather Lab Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Selectable Weather Partners
+      const PARTNERS = [
+        { id: 351, name: "Castform" },
+        { id: 25,  name: "Pikachu" },
+        { id: 494, name: "Victini" },
+        { id: 131, name: "Lapras" },
+        { id: 384, name: "Rayquaza" }
+      ];
+
+      // 4 Water Cycle Stages with Age-Scaled Explanations
+      const WATER_STAGES = [
+        {
+          id: "evaporation", icon: "☀️", name: "1. Evaporation",
+          easy: "The warm Sun heats up water in oceans, lakes, and puddles, turning it into invisible mist that floats up into the sky!",
+          med:  "Heat energy from the Sun turns liquid water into an invisible gas called water vapor, which rises high into the air.",
+          hard: "Solar energy breaks bonds between surface water molecules, transforming liquid water into rising water vapor—a process called evaporation."
+        },
+        {
+          id: "condensation", icon: "☁️", name: "2. Condensation",
+          easy: "High up in the chilly sky, the floating water mist cools down and hugs together to make fluffy clouds!",
+          med:  "As warm water vapor rises and cools in the upper sky, it turns back into millions of tiny liquid droplets that form clouds.",
+          hard: "When rising water vapor cools to its dew point, it condenses around microscopic dust particles in the atmosphere to build clouds."
+        },
+        {
+          id: "precipitation", icon: "🌧️", name: "3. Precipitation",
+          easy: "When clouds get super full and heavy, water falls back down to Earth as rain, snow, or hail!",
+          med:  "Tiny cloud droplets bump together until they grow too heavy to float, falling to Earth as rain, snow, sleet, or hail.",
+          hard: "Gravity pulls heavy condensed droplets or ice crystals out of saturated clouds, producing precipitation—rain when warm, snow or sleet when freezing."
+        },
+        {
+          id: "collection", icon: "🌊", name: "4. Collection",
+          easy: "Fallen rain and melted snow trickle down mountains into rivers, lakes, and oceans—ready to start the cycle again!",
+          med:  "Rainwater flows downhill as runoff into streams, rivers, underground aquifers, and oceans, where the Sun heats it up all over again.",
+          hard: "Precipitation gathers as surface runoff in watersheds or seeps into groundwater aquifers, eventually returning to oceans to complete the continuous hydrologic cycle."
+        }
+      ];
+
+      // 12 Weather & Extreme-Weather Safety Scenarios
+      const SAFETY_SCENARIOS = [
+        { emoji: "⛈️", title: "Thunderstorm & Lightning", prompt: "You hear loud thunder rumbling while playing soccer outside. What is the safest thing to do?", opts: ["Go indoors away from windows", "Stand under a tall tree", "Keep playing in the open field", "Hold a metal umbrella up high"], ans: 0, tip: "When thunder roars, go indoors! Never shelter under isolated trees during lightning." },
+        { emoji: "🥵", title: "Sunny Heatwave", prompt: "It is 100°F outside and the Sun is blazing hot! How should you stay safe?", opts: ["Drink plenty of water & rest in shade", "Wear a heavy winter coat", "Run a marathon at noon", "Skip drinking water all day"], ans: 0, tip: "In extreme heat, hydrate often with cool water, wear light clothes, and take shade breaks!" },
+        { emoji: "❄️", title: "Snowy Blizzard", prompt: "A freezing blizzard is blowing snow sideways outside. What gear do you need if you step out?", opts: ["Warm coat, hat, gloves & snow boots", "Flip-flops and swim trunks", "Just a light t-shirt", "Sunglasses only"], ans: 0, tip: "Layering a warm coat, hat, mittens, and waterproof boots protects you from frostbite!" },
+        { emoji: "🌪️", title: "Tornado Warning", prompt: "A Tornado Warning siren sounds in your town! Where is the safest place to shelter?", opts: ["A basement or interior windowless room", "Right next to a big glass window", "Outside watching the sky", "Inside a parked car"], ans: 0, tip: "Get to the lowest floor, away from windows, and cover your head in an interior room or basement!" },
+        { emoji: "🌧️", title: "Heavy Rainstorm", prompt: "It's pouring rain on your walk to school. Which gear keeps you dry and comfortable?", opts: ["Raincoat, waterproof boots & umbrella", "Paper hat and fuzzy slippers", "No jacket at all", "Heavy winter skis"], ans: 0, tip: "Waterproof boots and a raincoat keep you warm and dry in steady rain!" },
+        { emoji: "💨", title: "Chilly Windy Day", prompt: "Strong gusty winds are blowing cool autumn air. What should you wear?", opts: ["A zip-up windbreaker jacket", "A loose paper cape", "A sleeveless tank top", "Beach sandals"], ans: 0, tip: "A snug windbreaker blocks chilly gusts so your body stays warm!" },
+        { emoji: "🧊", title: "Hailstorm", prompt: "Hard icy hailstones suddenly start bouncing off the sidewalk! What should you do?", opts: ["Move indoors away from skylights & windows", "Try to catch hailstones on your head", "Sit in the middle of the yard", "Open all the windows"], ans: 0, tip: "Hail can fall very fast—always head inside and stay away from glass windows!" },
+        { emoji: "🌫️", title: "Dense Morning Fog", prompt: "Thick gray fog makes it hard for cars to see walkers. What helps keep you visible?", opts: ["Wear bright or reflective gear with an adult", "Wear all dark gray clothes", "Run across the street fast", "Hide behind bushes"], ans: 0, tip: "Bright colors and reflective strips help drivers spot you easily in foggy weather!" },
+        { emoji: "🌀", title: "Hurricane Prep", prompt: "A big hurricane is forecasted to arrive tomorrow. How should families prepare?", opts: ["Pack water, flashlight, batteries & food", "Plan a beach picnic", "Leave all outdoor toys loose", "Ignore weather alerts"], ans: 0, tip: "An emergency kit with fresh water, flashlights, and snacks keeps families ready if power goes out!" },
+        { emoji: "☀️", title: "UV Sun Safety", prompt: "You're spending the afternoon at the sunny beach with Lapras. What protects your skin and eyes?", opts: ["Sunscreen, sun hat & UV sunglasses", "Zero sunscreen at all", "A wool scarf", "Heavy rain boots"], ans: 0, tip: "Broad-spectrum sunscreen, a hat, and sunglasses shield your skin and eyes from UV rays!" },
+        { emoji: "⛸️", title: "Icy Sidewalk", prompt: "Freezing rain turned the sidewalk into slippery ice! How should you walk?", opts: ["Take tiny 'penguin' steps in grippy boots", "Sprint as fast as you can", "Wear smooth dress shoes", "Jump and slide on purpose"], ans: 0, tip: "Walking slowly with short penguin steps and grippy boots prevents slips on ice!" },
+        { emoji: "🌊", title: "Flooded Road", prompt: "Heavy rain flooded a street with deep moving water. What is the golden flood safety rule?", opts: ["Turn Around, Don't Drown — stay away!", "Wade right through the deep water", "Ride a bike into the puddle", "Swim in the street"], ans: 0, tip: "Moving floodwater is super strong and hides hazards—always stay on high, dry ground!" }
+      ];
+
+      // 30 Handcrafted Elementary Weather & Climate Quiz Questions (10 per Age Tier)
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "Which tool measures how hot or cold the air is?", opts: ["Thermometer", "Ruler", "Clock", "Compass"], ans: 0, hint: "Doctors use one too when you have a fever!", exp: "A thermometer measures temperature in degrees!" },
+          { q: "What falls from clouds when the air is freezing cold (32°F or below)?", opts: ["Snow", "Lava", "Sand", "Leaves"], ans: 0, hint: "You can build a snowman with it!", exp: "When clouds are freezing cold, water freezes into soft snowflakes!" },
+          { q: "Which season usually has the warmest, sunniest days for swimming?", opts: ["Summer", "Winter", "Fall", "Ice Age"], ans: 0, hint: "School is usually out during this warm season!", exp: "Summer brings the longest, warmest days of the year!" },
+          { q: "What colorful arc appears in the sky when sunlight shines through raindrops?", opts: ["A Rainbow", "A Tornado", "A Comet", "A Shadow"], ans: 0, hint: "It has Red, Orange, Yellow, Green, Blue, Indigo, Violet!", exp: "Sunlight bends through raindrops to split into a rainbow!" },
+          { q: "What do we call moving air that makes kites fly and trees sway?", opts: ["Wind", "Fog", "Frost", "Dew"], ans: 0, hint: "You can feel it blow on your face!", exp: "Wind is air moving from one place to another!" },
+          { q: "Which season do leaves turn red, orange, and yellow and fall from trees?", opts: ["Autumn (Fall)", "Summer", "Spring", "Winter"], ans: 0, hint: "Its other name is 'Fall'!", exp: "In Autumn, cooler weather makes leaves change color and drop!" },
+          { q: "What are fluffy white clouds floating in the sky made of?", opts: ["Tiny water droplets", "Cotton candy", "White feathers", "Marshmallow fluff"], ans: 0, hint: "They are part of the Water Cycle!", exp: "Clouds are made of millions of tiny water droplets or ice crystals!" },
+          { q: "What bright flash of electricity lights up the sky during a thunderstorm?", opts: ["Lightning", "Moonlight", "Sunshine", "Fireflies"], ans: 0, hint: "Thunder always follows right after it!", exp: "Lightning is a giant spark of electricity inside storm clouds!" },
+          { q: "Which season brings blooming flowers, baby birds, and gentle rain showers?", opts: ["Spring", "Winter", "Autumn", "Midnight"], ans: 0, hint: "It comes right after Winter!", exp: "Spring warms up the earth so plants and flowers sprout!" },
+          { q: "What is a cloud that sits right down on the ground called?", opts: ["Fog", "Hail", "Wind", "Sleet"], ans: 0, hint: "It makes the morning look misty and gray!", exp: "Fog is simply a low cloud resting right on the ground!" }
+        ],
+        med: [
+          { q: "What are big, puffy, cotton-ball clouds that usually mean fair weather called?", opts: ["Cumulus", "Stratus", "Cirrus", "Fog"], ans: 0, hint: "Starts with 'C' and sounds like 'cute puffy clouds'!", exp: "Cumulus clouds look like fluffy cotton balls on sunny days!" },
+          { q: "Which weather tool collects and measures how much rain has fallen?", opts: ["Rain Gauge", "Thermometer", "Wind Vane", "Telescope"], ans: 0, hint: "It has 'Rain' right in its name!", exp: "A rain gauge catches falling rain so meteorologists can measure inches or millimeters!" },
+          { q: "Which weather tool spins in the breeze to measure WIND SPEED?", opts: ["Anemometer", "Thermometer", "Barometer", "Rain Gauge"], ans: 0, hint: "It has little cups that spin faster when the wind blows harder!", exp: "An anemometer measures how fast the wind is blowing!" },
+          { q: "Which water cycle step turns liquid ocean water into rising water vapor?", opts: ["Evaporation", "Precipitation", "Collection", "Freezing"], ans: 0, hint: "Look for the word 'vapor' inside it!", exp: "Evaporation happens when the Sun heats water into rising vapor!" },
+          { q: "What are flat, gray, blanket-like clouds that cover the whole sky called?", opts: ["Stratus", "Cirrus", "Cumulus", "Rainbow"], ans: 0, hint: "Sounds like 'straight' flat layers!", exp: "Stratus clouds form flat gray blankets that often bring light drizzle!" },
+          { q: "What are thin, wispy, feathery clouds very high in the sky called?", opts: ["Cirrus", "Stratus", "Cumulonimbus", "Fog"], ans: 0, hint: "They are made of tiny ice crystals way up high!", exp: "Cirrus clouds look like wispy horse tails high in the cold sky!" },
+          { q: "Which tool points into the wind to show WIND DIRECTION (North, South, East, West)?", opts: ["Wind Vane", "Rain Gauge", "Thermometer", "Scale"], ans: 0, hint: "You often see one shaped like a rooster on top of a barn!", exp: "A wind vane spins to show which direction the wind is coming from!" },
+          { q: "Why do we usually see lightning BEFORE we hear thunder?", opts: ["Light travels much faster than sound", "Thunder happens later", "Clouds block light", "Sound only travels at night"], ans: 0, hint: "Light is the fastest thing in the universe!", exp: "Light reaches our eyes almost instantly, while thunder's sound waves travel slower!" },
+          { q: "At what temperature in Fahrenheit does pure water freeze into ice?", opts: ["32°F", "100°F", "70°F", "0°F"], ans: 0, hint: "It's 0°C, which equals thirty-two degrees Fahrenheit!", exp: "Water freezes at 32°F (0°C)!" },
+          { q: "What is a scientist who studies and forecasts the weather called?", opts: ["Meteorologist", "Paleontologist", "Biologist", "Chef"], ans: 0, hint: "They appear on TV showing weather maps!", exp: "Meteorologists study the atmosphere to predict daily weather!" }
+        ],
+        hard: [
+          { q: "What is the main difference between WEATHER and CLIMATE?", opts: ["Weather is day-to-day; climate is the average over 30+ years", "Climate changes every hour; weather never changes", "They mean the exact same thing", "Weather only happens in winter"], ans: 0, hint: "Remember: 'Climate is what you expect, weather is what you get!'", exp: "Weather is what's happening outside today, while climate is the long-term pattern of a region!" },
+          { q: "Which weather instrument measures ATMOSPHERIC (air) PRESSURE to help predict storms?", opts: ["Barometer", "Anemometer", "Rain Gauge", "Hygrometer"], ans: 0, hint: "A dropping reading on this tool warns that a storm is approaching!", exp: "A barometer measures air pressure—falling pressure often means clouds and storms are coming!" },
+          { q: "What are towering, anvil-shaped thunderstorm clouds that produce lightning and hail called?", opts: ["Cumulonimbus", "Cirrus", "Stratus", "Altostratus"], ans: 0, hint: "'Nimbus' means rain-bearing!", exp: "Cumulonimbus clouds can tower over 40,000 feet tall and power severe thunderstorms!" },
+          { q: "Where do hurricanes (tropical cyclones) get their huge energy to grow?", opts: ["Warm ocean water", "Freezing mountain snow", "Dry desert sand", "Underground caves"], ans: 0, hint: "They weaken quickly once they move over land!", exp: "Warm tropical ocean water evaporates rapidly, fueling hurricanes with heat and moisture!" },
+          { q: "What is the calm, clear center right in the middle of a hurricane called?", opts: ["The Eye", "The Tail", "The Core", "The Peak"], ans: 0, hint: "It's surrounded by the fierce eyewall!", exp: "The Eye of a hurricane has light winds and clear skies, surrounded by the strongest winds in the eyewall!" },
+          { q: "What invisible blanket of gases around Earth traps just enough heat to keep our planet warm?", opts: ["The Greenhouse Effect", "The Jet Stream", "The Water Table", "The Ozone Hole"], ans: 0, hint: "Named after glass buildings that keep plants warm!", exp: "Greenhouse gases like water vapor and CO2 keep Earth warm enough for life!" },
+          { q: "What is a fast-moving ribbon of air high in the atmosphere that steers weather systems across continents?", opts: ["The Jet Stream", "A Sea Breeze", "A Dust Devil", "A Monsoon"], ans: 0, hint: "Airplanes flying east can ride it to save time!", exp: "The Jet Stream is a high-altitude river of fast wind that guides storms!" },
+          { q: "What is the amount of water vapor in the air called?", opts: ["Humidity", "Barometry", "Gravity", "Velocity"], ans: 0, hint: "High levels make a hot summer day feel sticky and muggy!", exp: "Humidity measures how much moisture is in the air—measured with a hygrometer!" },
+          { q: "Which climate zone near Earth's Equator stays warm and rainy all year long?", opts: ["Tropical Zone", "Polar Zone", "Tundra Zone", "Alpine Zone"], ans: 0, hint: "Home to lush rainforests!", exp: "The Tropical Zone receives direct sunlight year-round, staying warm and humid!" },
+          { q: "Why does coastal weather near the ocean stay milder than weather deep inland?", opts: ["Oceans heat up and cool down more slowly than land", "Oceans block all wind", "Sand makes snow", "Fish warm the air"], ans: 0, hint: "Water holds heat much better than soil or rock!", exp: "Water has a high heat capacity, so oceans keep coastal cities cooler in summer and warmer in winter!" }
+        ]
+      };
+
+      const BADGES = [
+        { id: "wc_explorer",  icon: "💧", name: "Water Cycle Explorer", desc: "Explore all 4 water stages" },
+        { id: "sim_builder",  icon: "🌦️", name: "Forecast Builder",     desc: "Discover 4 weather types" },
+        { id: "safety_pro",   icon: "🎒", name: "Safety Pro",           desc: "5 correct safety matches" },
+        { id: "streak_5",     icon: "🔥", name: "5-in-a-Row Streak",    desc: "Reach a streak of 5" },
+        { id: "jr_meteo",     icon: "🎓", name: "Junior Meteorologist", desc: "10 correct quiz answers" },
+        { id: "climate_mast", icon: "🏆", name: "Castform Climate Master", desc: "Earn 150+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 351,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        wcExplored: [],
+        wcBonusGiven: false,
+        weatherDiscovered: ["Pleasant Sunny Day"],
+        safetyCorrect: 0,
+        quizCorrect: 0,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "water";
+      let activeWcId = "evaporation";
+      let currentForecastSpeech = "";
+      let safetyIdx = 0;
+      let safetyAnswered = false;
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._weatherUtterance = null;
+
+      // ================= AUDIO & SPEECH =================
+      function playTone(freqs, type, dur) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          freqs.forEach(function (f, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || "triangle";
+            const t = audioCtx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.18));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.18));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._weatherUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_weather_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_weather_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.wcExplored)) stats.wcExplored = [];
+              if (!Array.isArray(stats.weatherDiscovered)) stats.weatherDiscovered = ["Pleasant Sunny Day"];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.wcExplored.length >= 4) stats.badges.wc_explorer = true;
+        if (stats.weatherDiscovered.length >= 4) stats.badges.sim_builder = true;
+        if (stats.safetyCorrect >= 5) stats.badges.safety_pro = true;
+        if (stats.bestStreak >= 5) stats.badges.streak_5 = true;
+        if (stats.quizCorrect >= 10) stats.badges.jr_meteo = true;
+        if (stats.stars >= 150) stats.badges.climate_mast = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("wcCountVal").textContent = stats.wcExplored.length;
+        document.getElementById("simDiscVal").textContent = stats.weatherDiscovered.length;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playTone([523.25, 659.25], "triangle", 0.14);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= TAB 1A: WATER CYCLE =================
+      function selectWaterStage(stageId, fromClick) {
+        const st = WATER_STAGES.find(function (s) { return s.id === stageId; }) || WATER_STAGES[0];
+        activeWcId = st.id;
+
+        if (fromClick) {
+          if (stats.wcExplored.indexOf(st.id) === -1) {
+            stats.wcExplored.push(st.id);
+            playTone([523.25, 659.25, 783.99], "triangle", 0.18);
+            if (stats.wcExplored.length === 4 && !stats.wcBonusGiven) {
+              stats.wcBonusGiven = true;
+              stats.stars += 20;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.24);
+              document.getElementById("bannerPrompt").textContent = "🎉 All 4 Water Cycle stages explored! Bonus +20 ⭐ Stars unlocked!";
+            }
+            saveStats();
+            renderStatsAndBadges();
+          } else {
+            playTone([587.33], "triangle", 0.12);
+          }
+        }
+
+        document.querySelectorAll(".wc-hotspot").forEach(function (g) {
+          g.classList.toggle("active", g.getAttribute("data-stage") === st.id);
+        });
+
+        document.getElementById("wcTitle").textContent = st.icon + " " + st.name;
+        document.getElementById("wcDesc").textContent = st[stats.level];
+        renderWaterPills();
+      }
+
+      function renderWaterPills() {
+        const wrap = document.getElementById("wcStagePills");
+        wrap.innerHTML = "";
+        WATER_STAGES.forEach(function (s) {
+          const done = stats.wcExplored.indexOf(s.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "wc-pill" + (s.id === activeWcId ? " active" : "") + (done ? " done" : "");
+          btn.textContent = s.icon + " " + s.name.split(". ")[1] + (done ? " ✓" : "");
+          btn.addEventListener("click", function () {
+            selectWaterStage(s.id, true);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB 1B: WEATHER FORECAST SIMULATOR =================
+      function updateSimulator() {
+        const temp = parseInt(document.getElementById("tempSlider").value, 10);
+        const clouds = parseInt(document.getElementById("cloudSlider").value, 10);
+        const wind = parseInt(document.getElementById("windSlider").value, 10);
+
+        document.getElementById("tempVal").textContent = temp + "°F";
+        document.getElementById("cloudVal").textContent = clouds + "%";
+        document.getElementById("windVal").textContent = wind + " mph";
+
+        let stateName, emoji, cloth, skyColor, groundColor;
+        let showSun = true, showRain = false, showSnow = false, showBolt = false, showRainbow = false;
+        let cloudOpacity = Math.max(0, Math.min(1, clouds / 80));
+
+        if (temp <= 32 && clouds >= 55) {
+          stateName = "Snowy Blizzard";
+          emoji = "❄️";
+          cloth = "🧥 Bundle up in a warm winter coat, hat, mittens, and snow boots!";
+          skyColor = "#64748b";
+          groundColor = "#f1f5f9";
+          showSun = false;
+          showSnow = true;
+        } else if (temp > 32 && clouds >= 80 && wind >= 25) {
+          stateName = "Thunderstorm";
+          emoji = "⛈️";
+          cloth = "🏠 Stay safely indoors away from windows until the storm passes!";
+          skyColor = "#1e293b";
+          groundColor = "#15803d";
+          showSun = false;
+          showRain = true;
+          showBolt = true;
+        } else if (temp >= 50 && clouds >= 35 && clouds <= 65 && wind < 25) {
+          stateName = "Rainbow Sunshower";
+          emoji = "🌈";
+          cloth = "🌂 Grab a light rain jacket and look up at the colorful rainbow!";
+          skyColor = "#38bdf8";
+          groundColor = "#22c55e";
+          showSun = true;
+          showRain = true;
+          showRainbow = true;
+        } else if (temp > 32 && clouds >= 65) {
+          stateName = "Rainy Showers";
+          emoji = "🌧️";
+          cloth = "☔ Wear a waterproof raincoat, rain boots, and carry an umbrella!";
+          skyColor = "#475569";
+          groundColor = "#16a34a";
+          showSun = false;
+          showRain = true;
+        } else if (temp >= 88 && clouds < 45) {
+          stateName = "Sunny Heatwave";
+          emoji = "🥵";
+          cloth = "🧢 Wear light clothes, sunscreen, a sun hat, and drink lots of water!";
+          skyColor = "#f59e0b";
+          groundColor = "#84cc16";
+          showSun = true;
+        } else if (wind >= 25) {
+          stateName = "Windy Day";
+          emoji = "💨";
+          cloth = "🧥 Zip up a windbreaker jacket—great weather for flying a kite!";
+          skyColor = "#0ea5e9";
+          groundColor = "#22c55e";
+          showSun = clouds < 60;
+        } else {
+          stateName = "Pleasant Sunny Day";
+          emoji = "☀️";
+          cloth = temp < 55
+            ? "🧥 Chilly but clear! Wear a cozy sweater or jacket outside."
+            : "👕 Wear a comfy t-shirt, sneakers, and sunglasses for outdoor fun!";
+          skyColor = "#38bdf8";
+          groundColor = temp <= 32 ? "#e2e8f0" : "#22c55e";
+          showSun = true;
+        }
+
+        // Update SVG Sky Window
+        document.getElementById("skyBg").setAttribute("fill", skyColor);
+        document.getElementById("skyGround").setAttribute("fill", groundColor);
+        document.getElementById("skySun").setAttribute("opacity", showSun ? "1" : "0");
+        document.getElementById("skyClouds").setAttribute("opacity", String(cloudOpacity));
+        document.getElementById("skyRain").setAttribute("opacity", showRain ? "1" : "0");
+        document.getElementById("skySnow").setAttribute("opacity", showSnow ? "1" : "0");
+        document.getElementById("skyBolt").setAttribute("opacity", showBolt ? "1" : "0");
+        document.getElementById("skyRainbow").setAttribute("opacity", showRainbow ? "0.9" : "0");
+
+        document.getElementById("forecastTitle").textContent = emoji + " " + stateName;
+        document.getElementById("forecastCloth").textContent = cloth;
+        currentForecastSpeech = "Weather forecast: " + stateName + ". Temperature is " + temp + " degrees, clouds " + clouds + " percent, wind " + wind + " miles per hour. " + cloth.replace(/[^\w\s.,!'()-]/g, "");
+
+        if (stats.weatherDiscovered.indexOf(stateName) === -1) {
+          stats.weatherDiscovered.push(stateName);
+          stats.stars += 5;
+          playTone([659.25, 880], "triangle", 0.14);
+          saveStats();
+          renderStatsAndBadges();
+        }
+      }
+
+      // ================= TAB 2: SAFETY & GEAR MATCH =================
+      function loadSafetyScenario() {
+        safetyAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("safetyFeedback").classList.add("hidden");
+        document.getElementById("safetyNextBtn").classList.add("hidden");
+
+        const sc = SAFETY_SCENARIOS[safetyIdx % SAFETY_SCENARIOS.length];
+        document.getElementById("safetyEmoji").textContent = sc.emoji;
+        document.getElementById("safetyTitle").textContent = sc.title;
+        document.getElementById("safetyPrompt").textContent = sc.prompt;
+
+        const correctText = sc.opts[sc.ans];
+        const shuffled = sc.opts.slice().sort(function () { return Math.random() - 0.5; });
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("safetyOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (safetyAnswered) return;
+            safetyAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("safetyFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.safetyCorrect += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🎉 Smart & Safe! +10 ⭐ — Castform's Tip: " + sc.tip;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🎒 Good try! Castform's Tip: " + sc.tip;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("safetyNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB 3: METEOROLOGIST QUIZ =================
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        currentQuiz = pool[quizIdx[stats.level] % pool.length];
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = currentQuiz.opts.slice().sort(function () { return Math.random() - 0.5; });
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🎉 Brilliant Forecast! +10 ⭐ — " + currentQuiz.exp;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🌦️ Good try! " + currentQuiz.exp;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB & LEVEL SWITCHING =================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("panel-water").classList.toggle("hidden", tab !== "water");
+        document.getElementById("panel-safety").classList.toggle("hidden", tab !== "safety");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-water").className = "mode-tab" + (tab === "water" ? " active-water" : "");
+        document.getElementById("tab-safety").className = "mode-tab" + (tab === "safety" ? " active-safety" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "water") {
+          document.getElementById("bannerKicker").textContent = "💧 Water Cycle & Forecast";
+          document.getElementById("bannerPrompt").textContent = "Tap all 4 glowing stages of the Water Cycle, then slide the weather controls to build your own forecast!";
+        } else if (tab === "safety") {
+          document.getElementById("bannerKicker").textContent = "🎒 Safety & Gear Match";
+          document.getElementById("bannerPrompt").textContent = "Pick the safest gear or action for each weather adventure to earn +10 ⭐!";
+          loadSafetyScenario();
+        } else {
+          document.getElementById("bannerKicker").textContent = "🎓 Meteorologist Quiz";
+          document.getElementById("bannerPrompt").textContent = "Answer weather & climate questions across seasons, clouds, and tools for +10 ⭐!";
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        selectWaterStage(activeWcId, false);
+        if (activeTab === "quiz") loadQuizQuestion();
+      }
+
+      // ================= INITIALIZATION =================
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+
+        try {
+          if (localStorage.getItem("pkw_night") === "1") {
+            document.body.classList.add("night");
+            document.getElementById("nightBtn").textContent = "☀️ Day";
+          }
+        } catch (e) {}
+
+        document.getElementById("nightBtn").addEventListener("click", function () {
+          const isNight = !document.body.classList.contains("night");
+          document.body.classList.toggle("night", isNight);
+          this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+          try { localStorage.setItem("pkw_night", isNight ? "1" : "0"); } catch (e) {}
+        });
+
+        document.getElementById("tab-water").addEventListener("click", function () { switchTab("water"); });
+        document.getElementById("tab-safety").addEventListener("click", function () { switchTab("safety"); });
+        document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+        ["easy", "med", "hard"].forEach(function (lvl) {
+          document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+        });
+
+        // Water Cycle hotspots
+        document.querySelectorAll(".wc-hotspot").forEach(function (g) {
+          g.addEventListener("click", function () {
+            selectWaterStage(g.getAttribute("data-stage"), true);
+          });
+        });
+
+        document.getElementById("wcReadBtn").addEventListener("click", function () {
+          const st = WATER_STAGES.find(function (s) { return s.id === activeWcId; });
+          if (st) speakText(st.name + ". " + st[stats.level]);
+        });
+
+        // Simulator sliders & Read Forecast
+        ["tempSlider", "cloudSlider", "windSlider"].forEach(function (id) {
+          document.getElementById(id).addEventListener("input", updateSimulator);
+        });
+        document.getElementById("readForecastBtn").addEventListener("click", function () {
+          if (currentForecastSpeech) speakText(currentForecastSpeech);
+        });
+
+        // Safety listeners
+        document.getElementById("safetyReadBtn").addEventListener("click", function () {
+          const sc = SAFETY_SCENARIOS[safetyIdx % SAFETY_SCENARIOS.length];
+          speakText(sc.title + ". " + sc.prompt);
+        });
+        document.getElementById("safetyNextBtn").addEventListener("click", function () {
+          safetyIdx += 1;
+          loadSafetyScenario();
+        });
+
+        // Quiz listeners
+        document.getElementById("quizReadBtn").addEventListener("click", function () {
+          if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+        });
+        document.getElementById("quizHintBtn").addEventListener("click", function () {
+          if (quizAnswered || !currentQuiz) return;
+          const fb = document.getElementById("quizFeedback");
+          fb.className = "feedback-box hint";
+          fb.textContent = "💡 Hint: " + currentQuiz.hint;
+          fb.classList.remove("hidden");
+          speakText("Hint: " + currentQuiz.hint);
+        });
+        document.getElementById("quizNextBtn").addEventListener("click", function () {
+          quizIdx[stats.level] += 1;
+          loadQuizQuestion();
+        });
+
+        // Initial Render
+        renderPartners();
+        renderStatsAndBadges();
+        setLevel(stats.level);
+        updateSimulator();
+      });
+    })();
+  </script>
+</body>
+</html>
