@@ -1,1 +1,2071 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#16a34a" />
+  <title>Butterfree's Bug &amp; Metamorphosis Safari — Pokémon Kids World</title>
+  <style>
+    /* ================= MEADOW SAFARI DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #bae6fd 0%, #dcfce7 48%, #fef9c3 100%);
+      --card-bg: #ffffff;
+      --card-border: #bbf7d0;
+      --surface-soft: #f0fdf4;
+      --text-main: #14532d;
+      --text-muted: #4d7c0f;
+      --leaf: #16a34a;
+      --leaf-dark: #15803d;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --honey: #f59e0b;
+      --honey-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --berry: #ec4899;
+      --berry-dark: #be185d;
+      --violet: #7c3aed;
+      --violet-dark: #5b21b6;
+      --shadow: 0 12px 28px rgba(20, 83, 45, 0.14);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #052e16 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --leaf: #22c55e;
+      --leaf-dark: #16a34a;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --honey: #fbbf24;
+      --honey-dark: #d97706;
+      --gold-soft: #451a03;
+      --violet: #a78bfa;
+      --violet-dark: #7c3aed;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.14rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--leaf);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= CONTROLS & PARTNER BARS ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #16a34a, #65a30d);
+      color: #ffffff;
+      border-color: #15803d;
+      box-shadow: 0 3px 0 #14532d;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--honey);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--honey);
+      background: rgba(245, 158, 11, 0.18);
+      transform: scale(1.04);
+    }
+
+    /* ================= 3 MAIN MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-meta {
+      background: linear-gradient(135deg, #16a34a, #0d9488);
+      color: #ffffff;
+      border-color: #15803d;
+      box-shadow: 0 5px 0 #14532d;
+    }
+
+    .mode-tab.active-sorter {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 5px 0 #9a3412;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #7c3aed, #0284c7);
+      color: #ffffff;
+      border-color: #5b21b6;
+      box-shadow: 0 5px 0 #3730a3;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .safari-banner {
+      background: linear-gradient(135deg, #15803d 0%, #0284c7 55%, #d97706 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read   { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.55); }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-blue   { background: linear-gradient(135deg, #38bdf8, #0284c7); box-shadow: 0 4px 0 #0369a1; }
+    .btn-amber  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-violet { background: linear-gradient(135deg, #8b5cf6, #7c3aed); box-shadow: 0 4px 0 #5b21b6; }
+
+    /* ================= TAB 1: METAMORPHOSIS LAB ================= */
+    .bug-picker {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .bug-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .bug-btn.active {
+      background: linear-gradient(135deg, #16a34a, #0d9488);
+      color: #ffffff;
+      border-color: #15803d;
+      box-shadow: 0 4px 0 #14532d;
+      transform: translateY(-1px);
+    }
+
+    .meta-type-note {
+      background: var(--gold-soft);
+      border: 2px solid var(--honey);
+      color: #78350f;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    body.night .meta-type-note {
+      color: #fde68a;
+    }
+
+    .habitat-frame {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid var(--leaf);
+      background: #bae6fd;
+      box-shadow: 0 10px 24px rgba(20, 83, 45, 0.18);
+    }
+
+    .habitat-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    @keyframes stagePop {
+      0%   { transform: scale(0.6); opacity: 0; }
+      70%  { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .habitat-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: stagePop 0.45s ease-out;
+    }
+
+    /* 4 Life Cycle Slots */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .slots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .cycle-slot {
+      background: var(--surface-soft);
+      border: 3px dashed var(--card-border);
+      border-radius: 18px;
+      padding: 10px 8px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .cycle-slot.next-target {
+      border-color: var(--honey);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+    }
+
+    .cycle-slot.filled {
+      border-style: solid;
+      border-color: var(--leaf);
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    body.night .cycle-slot.filled {
+      background: #064e3b;
+      color: #ecfdf5;
+    }
+
+    .slot-num {
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .slot-icon-box {
+      width: 52px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-label {
+      font-size: 0.84rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    /* 4 Shuffled Stage Choice Buttons */
+    .stage-choices {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .stage-choices {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stage-btn {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 12px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 0 rgba(20, 83, 45, 0.18);
+      transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.2s ease;
+    }
+
+    .stage-btn:hover:not(:disabled) {
+      border-color: var(--leaf);
+      transform: translateY(-2px);
+    }
+
+    .stage-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .stage-btn.shake {
+      animation: wrongShake 0.35s ease;
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .terrarium-bar {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .terrarium-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .t-chip {
+      border: 2px dashed var(--card-border);
+      background: var(--card-bg);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      opacity: 0.45;
+    }
+
+    .t-chip.unlocked {
+      border-style: solid;
+      border-color: var(--honey);
+      background: var(--gold-soft);
+      opacity: 1;
+    }
+
+    /* ================= TAB 2: CRITTER SORTER ================= */
+    .sub-toggle-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 3px 0 #9a3412;
+    }
+
+    .sorter-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .critter-svg-box {
+      width: 170px;
+      height: 130px;
+      background: var(--card-bg);
+      border: 3px solid var(--leaf);
+      border-radius: 22px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(20, 83, 45, 0.14);
+    }
+
+    .critter-svg-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .clue-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--honey);
+      color: #78350f;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    body.night .clue-pill {
+      color: #fde68a;
+    }
+
+    .sort-opts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    @media (max-width: 580px) {
+      .sort-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sort-btn {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 13px 10px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(20, 83, 45, 0.18);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .sort-btn:hover:not(:disabled) {
+      border-color: var(--leaf);
+      transform: translateY(-2px);
+    }
+
+    .sort-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .sort-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .journal-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .j-card {
+      border: 2px dashed var(--card-border);
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 900;
+      opacity: 0.45;
+    }
+
+    .j-card.found {
+      border-style: solid;
+      border-color: var(--leaf);
+      background: var(--gold-soft);
+      opacity: 1;
+    }
+
+    /* ================= TAB 3: ENTOMOLOGIST QUIZ ================= */
+    .quiz-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      max-width: 650px;
+      font-size: clamp(1.12rem, 2.7vw, 1.34rem);
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(20, 83, 45, 0.18);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--leaf);
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(22, 163, 74, 0.16);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: var(--gold-soft);
+      border: 2px solid var(--honey);
+      color: #78350f;
+    }
+
+    body.night .feedback-box.hint {
+      color: #fde68a;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--honey);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🦋</div>
+        <div>
+          <h1>Butterfree's Bug &amp; Metamorphosis Safari</h1>
+          <p>Explore insect life cycles, sort backyard critters, and become a Bug Scientist!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Controls Bar: Age Tiers + Live Stars & Streak -->
+    <section class="controls-card">
+      <div class="pill-group">
+        <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+        <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+        <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+      </div>
+      <div class="pill-group">
+        <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+        <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+      </div>
+    </section>
+
+    <!-- Selectable Bug Partner Bar -->
+    <section class="partner-bar">
+      <span class="partner-label">🦋 Bug Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </section>
+
+    <!-- 3 Main Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Bug Safari Modes">
+      <button id="tab-meta" class="mode-tab active-meta" type="button">🐛 Metamorphosis Lab</button>
+      <button id="tab-sorter" class="mode-tab" type="button">🔍 Critter Sorter</button>
+      <button id="tab-quiz" class="mode-tab" type="button">🎓 Entomologist Quiz</button>
+    </nav>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-card">
+      <!-- Mission Banner -->
+      <div class="safari-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Bug Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🐛 Metamorphosis Lab</div>
+            <p id="bannerPrompt" class="banner-prompt">Tap the 4 life-cycle stages in the right order from Step 1 to Step 4!</p>
+          </div>
+        </div>
+        <button id="readAloudBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: METAMORPHOSIS LAB ================= -->
+      <section id="panel-meta" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="bugPicker" class="bug-picker"></div>
+        <div id="metaTypeNote" class="meta-type-note"></div>
+
+        <!-- Animated Inline SVG Habitat Scene -->
+        <div class="habitat-frame">
+          <svg id="habitatSvg" class="habitat-svg" viewBox="0 0 540 240" role="img" aria-label="Animated Bug Habitat Scene"></svg>
+        </div>
+
+        <!-- 4 Chronological Slots -->
+        <div id="slotsGrid" class="slots-grid"></div>
+
+        <!-- 4 Shuffled Stage Choice Buttons -->
+        <div id="stageChoices" class="stage-choices"></div>
+
+        <div id="metaFeedback" class="feedback-box hidden"></div>
+
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button id="resetCycleBtn" class="big-btn btn-blue hidden" type="button">🔄 Build Again</button>
+        </div>
+
+        <!-- Safari Terrarium Shelf -->
+        <div class="terrarium-bar">
+          <span style="font-weight:900; font-size:0.92rem;">🌿 Safari Terrarium (<span id="terrariumCountVal">0</span> / 4):</span>
+          <div id="terrariumChips" class="terrarium-chips"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: CRITTER SORTER ================= -->
+      <section id="panel-sorter" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-toggle-row">
+          <button id="sortMode-group" class="sub-btn active" type="button">🔬 Classify Group</button>
+          <button id="sortMode-role" class="sub-btn" type="button">🌸 Nature Role</button>
+        </div>
+
+        <div class="sorter-stage">
+          <div id="critterSvgBox" class="critter-svg-box"></div>
+          <h2 id="critterName" style="margin:0; font-size:1.38rem; font-weight:900;">Honeybee</h2>
+          <div id="cluePill" class="clue-pill hidden"></div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="magClueBtn" class="big-btn btn-amber" type="button">🔎 Magnifying Clue</button>
+            <button id="sorterReadBtn" class="big-btn btn-blue" type="button">🔊 Read Aloud</button>
+          </div>
+
+          <div id="sortOpts" class="sort-opts"></div>
+          <div id="sorterFeedback" class="feedback-box hidden"></div>
+          <button id="sorterNextBtn" class="big-btn btn-green hidden" type="button">🦋 Next Critter →</button>
+        </div>
+
+        <!-- Bug Field Journal (X/12) -->
+        <div class="journal-box">
+          <div style="font-weight:900; font-size:0.94rem;">📖 Bug Field Journal (<span id="journalCountVal">0</span> / 12 Discovered):</div>
+          <div id="journalGrid" class="journal-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: ENTOMOLOGIST QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="quiz-stage">
+          <p id="quizQText" class="quiz-q">Loading question...</p>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="quizNextBtn" class="big-btn btn-violet hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Bug Safari Badges -->
+    <section class="badges-card">
+      <h2>🏅 Bug Safari Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Selectable Bug Pokémon Partners
+      const PARTNERS = [
+        { id: 12,  name: "Butterfree" },
+        { id: 10,  name: "Caterpie" },
+        { id: 15,  name: "Beedrill" },
+        { id: 123, name: "Scyther" },
+        { id: 214, name: "Heracross" }
+      ];
+
+      // ================= TAB 1: 4 METAMORPHOSIS LIFE CYCLES =================
+      const CYCLES = [
+        {
+          id: "monarch", emoji: "🦋", name: "Monarch Butterfly", metaType: "Complete",
+          noteEasy: "Complete Metamorphosis: The baby caterpillar looks totally different from the adult butterfly!",
+          noteHard: "Complete Metamorphosis (Holometabolous): 4 distinct stages — Egg, Larva, Pupa (Chrysalis), and winged Adult.",
+          habitat: "meadow",
+          stages: [
+            {
+              name: "Egg",
+              icon: '<svg viewBox="0 0 60 50"><ellipse cx="30" cy="28" rx="10" ry="14" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/><line x1="25" y1="20" x2="35" y2="20" stroke="#eab308" stroke-width="2"/><line x1="23" y1="28" x2="37" y2="28" stroke="#eab308" stroke-width="2"/></svg>',
+              fact: {
+                easy: "A tiny pearly Monarch egg sits safely on a milkweed leaf!",
+                med:  "Mother Monarchs lay tiny ribbed eggs on milkweed leaves so baby caterpillars have food right away.",
+                hard: "Monarch eggs hatch in 3–5 days; milkweed leaves contain compounds that make the growing larva taste bad to birds."
+              }
+            },
+            {
+              name: "Caterpillar (Larva)",
+              icon: '<svg viewBox="0 0 60 50"><g stroke="#0f172a" stroke-width="2"><circle cx="14" cy="30" r="8" fill="#facc15"/><circle cx="25" cy="27" r="8" fill="#ffffff"/><circle cx="36" cy="27" r="8" fill="#facc15"/><circle cx="47" cy="29" r="8" fill="#1e293b"/></g><circle cx="49" cy="27" r="2" fill="#ffffff"/></svg>',
+              fact: {
+                easy: "Chomp, chomp! The striped caterpillar munches leaves all day and grows super fast!",
+                med:  "As the larva grows, it sheds its tight skin (molts) 5 times in just two weeks!",
+                hard: "The caterpillar (larva) increases its body mass over 2,000 times before hanging in a J-shape to pupate."
+              }
+            },
+            {
+              name: "Chrysalis (Pupa)",
+              icon: '<svg viewBox="0 0 60 50"><line x1="30" y1="4" x2="30" y2="12" stroke="#78350f" stroke-width="3"/><path d="M22,12 L38,12 L42,30 Q30,46 18,30 Z" fill="#4ade80" stroke="#15803d" stroke-width="3"/><line x1="22" y1="20" x2="38" y2="20" stroke="#facc15" stroke-width="2.5"/></svg>',
+              fact: {
+                easy: "Inside the jade-green chrysalis with gold dots, the caterpillar is magically growing wings!",
+                med:  "Inside the pupa (chrysalis), the insect's body completely reorganizes into a butterfly in about 10–14 days.",
+                hard: "During pupation, specialized cells called imaginal discs build the adult wings, antennae, and proboscis."
+              }
+            },
+            {
+              name: "Adult Butterfly",
+              icon: '<svg viewBox="0 0 60 50"><ellipse cx="20" cy="20" rx="13" ry="10" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/><ellipse cx="40" cy="20" rx="13" ry="10" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/><ellipse cx="22" cy="33" rx="9" ry="7" fill="#fb923c" stroke="#0f172a" stroke-width="2.5"/><ellipse cx="38" cy="33" rx="9" ry="7" fill="#fb923c" stroke="#0f172a" stroke-width="2.5"/><rect x="28" y="14" width="4" height="24" rx="2" fill="#0f172a"/></svg>',
+              fact: {
+                easy: "Out pops a bright orange Monarch Butterfly! It sips sweet flower nectar and flies miles!",
+                med:  "Adult Monarchs pump fluid into their wings to dry them, then pollinate flowers and migrate thousands of miles!",
+                hard: "Adult Monarchs use a coiled proboscis to sip nectar and navigate up to 3,000 miles to Mexico using a sun compass."
+              }
+            }
+          ]
+        },
+        {
+          id: "ladybug", emoji: "🐞", name: "Ladybug", metaType: "Complete",
+          noteEasy: "Complete Metamorphosis: Baby ladybug larvae look like tiny spikey alligators before becoming spotted beetles!",
+          noteHard: "Complete Metamorphosis: Ladybugs (beetles) go through Egg → Larva → Pupa → Adult Beetle.",
+          habitat: "garden",
+          stages: [
+            {
+              name: "Egg Cluster",
+              icon: '<svg viewBox="0 0 60 50"><g fill="#facc15" stroke="#ca8a04" stroke-width="2"><ellipse cx="22" cy="30" rx="5" ry="9"/><ellipse cx="30" cy="28" rx="5" ry="9"/><ellipse cx="38" cy="30" rx="5" ry="9"/></g></svg>',
+              fact: {
+                easy: "Tiny yellow ladybug eggs stand together in a neat bunch under a green leaf!",
+                med:  "Ladybugs lay clusters of 10–50 tiny yellow eggs right near aphids so babies have lunch when they hatch.",
+                hard: "Laying eggs near aphid colonies ensures newly hatched larvae immediately find protein-rich prey."
+              }
+            },
+            {
+              name: "Ladybug Larva",
+              icon: '<svg viewBox="0 0 60 50"><ellipse cx="30" cy="26" rx="18" ry="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><circle cx="24" cy="26" r="3" fill="#f97316"/><circle cx="35" cy="26" r="3" fill="#f97316"/></svg>',
+              fact: {
+                easy: "The hungry baby ladybug larva looks like a tiny black-and-orange alligator!",
+                med:  "A single ladybug larva can munch hundreds of garden-harming aphids in just two weeks!",
+                hard: "Ladybug larvae are fierce beneficial predators, helping farmers protect crops naturally without chemicals."
+              }
+            },
+            {
+              name: "Ladybug Pupa",
+              icon: '<svg viewBox="0 0 60 50"><ellipse cx="30" cy="28" rx="15" ry="11" fill="#fb923c" stroke="#9a3412" stroke-width="3"/><circle cx="25" cy="26" r="2.5" fill="#1e293b"/><circle cx="35" cy="26" r="2.5" fill="#1e293b"/></svg>',
+              fact: {
+                easy: "The pupa curls up on a leaf like a tiny orange shrimp while its shell forms!",
+                med:  "During the pupa stage, the larva stays still for about a week while growing its round spotted wing covers.",
+                hard: "Inside the pupa, hardened forewings called elytra develop to protect the delicate flying wings underneath."
+              }
+            },
+            {
+              name: "Spotted Ladybug",
+              icon: '<svg viewBox="0 0 60 50"><circle cx="30" cy="28" r="14" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><circle cx="30" cy="14" r="7" fill="#0f172a"/><line x1="30" y1="18" x2="30" y2="42" stroke="#0f172a" stroke-width="2"/><circle cx="23" cy="26" r="2.5" fill="#0f172a"/><circle cx="37" cy="26" r="2.5" fill="#0f172a"/><circle cx="25" cy="34" r="2.5" fill="#0f172a"/><circle cx="35" cy="34" r="2.5" fill="#0f172a"/></svg>',
+              fact: {
+                easy: "Ta-da! A bright red spotted Ladybug spreads its hidden wings to guard the garden!",
+                med:  "A ladybug's bright red shell warns birds that it tastes yucky, keeping it safe while it hunts pests!",
+                hard: "Adult ladybugs use aposematic (warning) coloration and can eat up to 5,000 aphids in their lifetime."
+              }
+            }
+          ]
+        },
+        {
+          id: "honeybee", emoji: "🐝", name: "Honeybee", metaType: "Complete",
+          noteEasy: "Complete Metamorphosis: Baby bees grow inside cozy hexagon wax rooms in the hive!",
+          noteHard: "Complete Metamorphosis: Honeybees develop inside hexagonal beeswax brood cells from Egg to Adult.",
+          habitat: "hive",
+          stages: [
+            {
+              name: "Egg in Comb",
+              icon: '<svg viewBox="0 0 60 50"><polygon points="30,6 48,16 48,34 30,44 12,34 12,16" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/><ellipse cx="30" cy="25" rx="4" ry="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/></svg>',
+              fact: {
+                easy: "The Queen Bee tucks one tiny white egg inside a golden wax hexagon!",
+                med:  "A healthy Queen Bee can lay over 1,000 tiny rice-sized eggs in wax honeycomb cells every single day.",
+                hard: "Each egg sits upright in a hexagonal beeswax cell; hexagons pack tightly using the least wax."
+              }
+            },
+            {
+              name: "Bee Larva",
+              icon: '<svg viewBox="0 0 60 50"><polygon points="30,6 48,16 48,34 30,44 12,34 12,16" fill="#fde047" stroke="#ca8a04" stroke-width="3"/><path d="M22,26 Q30,16 38,26 Q30,36 22,26" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/></svg>',
+              fact: {
+                easy: "Nurse bees feed the curly white baby bee larva yummy royal jelly and honey!",
+                med:  "Nurse bees check on each larva hundreds of times, feeding it pollen and honey so it grows plump.",
+                hard: "All bee larvae eat royal jelly at first; only future queens keep eating it, while workers switch to 'bee bread.'"
+              }
+            },
+            {
+              name: "Capped Pupa",
+              icon: '<svg viewBox="0 0 60 50"><polygon points="30,6 48,16 48,34 30,44 12,34 12,16" fill="#d97706" stroke="#92400e" stroke-width="3"/><text x="30" y="30" font-size="14" text-anchor="middle" fill="#fef3c7">🔒</text></svg>',
+              fact: {
+                easy: "Worker bees put a cozy wax lid on the cell while the baby bee grows fuzzy stripes and wings!",
+                med:  "Inside the wax-capped cell, the pupa spins a silky cocoon and grows its eyes, 6 legs, and clear wings.",
+                hard: "Over 12 days inside the capped brood cell, the pupa completes metamorphosis into an adult worker bee."
+              }
+            },
+            {
+              name: "Worker Bee",
+              icon: '<svg viewBox="0 0 60 50"><ellipse cx="24" cy="16" rx="8" ry="6" fill="rgba(224,242,254,0.85)" stroke="#0284c7" stroke-width="1.5"/><ellipse cx="36" cy="16" rx="8" ry="6" fill="rgba(224,242,254,0.85)" stroke="#0284c7" stroke-width="1.5"/><ellipse cx="30" cy="28" rx="16" ry="10" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/><line x1="24" y1="19" x2="24" y2="37" stroke="#0f172a" stroke-width="3.5"/><line x1="34" y1="19" x2="34" y2="37" stroke="#0f172a" stroke-width="3.5"/></svg>',
+              fact: {
+                easy: "Buzz! The fuzzy Worker Bee chews out of its cell and flies off to pollinate flowers!",
+                med:  "Adult honeybees do a 'waggle dance' to tell hive-mates the exact direction of tasty flowers!",
+                hard: "Honeybees pollinate over one-third of the crops humans eat, transferring pollen grains on their fuzzy legs."
+              }
+            }
+          ]
+        },
+        {
+          id: "dragonfly", emoji: "🐉", name: "Dragonfly", metaType: "Incomplete",
+          noteEasy: "Incomplete Metamorphosis: Dragonflies have NO pupa or cocoon! Their underwater baby (nymph) grows into an adult.",
+          noteHard: "Incomplete Metamorphosis (Hemimetabolous): 3 main phases (Egg → Nymph → Adult) with NO pupa stage!",
+          habitat: "pond",
+          stages: [
+            {
+              name: "Water Egg",
+              icon: '<svg viewBox="0 0 60 50"><rect x="6" y="28" width="48" height="16" rx="6" fill="#38bdf8"/><circle cx="24" cy="35" r="4" fill="#fef08a"/><circle cx="34" cy="36" r="4" fill="#fef08a"/></svg>',
+              fact: {
+                easy: "Dragonflies lay their tiny eggs right in or near a cool, calm pond!",
+                med:  "Mother dragonflies tap their tails on pond water or reeds to safely deposit hundreds of tiny eggs.",
+                hard: "Dragonfly eggs hatch in water, beginning an aquatic juvenile life that can last from months to years."
+              }
+            },
+            {
+              name: "Aquatic Nymph",
+              icon: '<svg viewBox="0 0 60 50"><ellipse cx="30" cy="28" rx="16" ry="8" fill="#0d9488" stroke="#134e4a" stroke-width="2.5"/><circle cx="44" cy="26" r="5" fill="#14b8a6" stroke="#134e4a" stroke-width="2"/></svg>',
+              fact: {
+                easy: "The baby dragonfly (called a nymph) lives underwater and breathes with gills!",
+                med:  "Underwater nymphs already have 6 legs and big eyes—they jet-propel through pond water to catch mosquito larvae!",
+                hard: "Unlike caterpillars, dragonfly nymphs resemble wingless adults and skip the pupa stage altogether."
+              }
+            },
+            {
+              name: "Molting Nymph",
+              icon: '<svg viewBox="0 0 60 50"><line x1="30" y1="6" x2="30" y2="46" stroke="#15803d" stroke-width="5"/><ellipse cx="34" cy="26" rx="8" ry="12" fill="#2dd4bf" stroke="#0f766e" stroke-width="2"/></svg>',
+              fact: {
+                easy: "When it's ready to fly, the nymph climbs up a pond reed and steps right out of its old skin!",
+                med:  "With NO cocoon or chrysalis, the nymph climbs into the fresh air and splits its back to emerge!",
+                hard: "During its final molt (ecdysis) on a reed stem, the adult dragonfly pulls free and expands its four wings."
+              }
+            },
+            {
+              name: "Adult Dragonfly",
+              icon: '<svg viewBox="0 0 60 50"><ellipse cx="22" cy="18" rx="16" ry="4" fill="rgba(186,230,253,0.9)" stroke="#0284c7" stroke-width="1.5"/><ellipse cx="22" cy="28" rx="14" ry="4" fill="rgba(186,230,253,0.9)" stroke="#0284c7" stroke-width="1.5"/><rect x="10" y="21" width="40" height="4" rx="2" fill="#0284c7"/><circle cx="48" cy="23" r="5" fill="#0ea5e9"/></svg>',
+              fact: {
+                easy: "Zoom! The Adult Dragonfly has 4 shimmering wings and can hover like a helicopter!",
+                med:  "Dragonflies are aerial acrobats that can fly backwards and catch hundreds of mosquitoes every day!",
+                hard: "With 360-degree compound eyes and four independently controlled wings, dragonflies are nature's top insect fliers."
+              }
+            }
+          ]
+        }
+      ];
+
+      // ================= TAB 2: 12 BACKYARD CRITTERS WITH CUSTOM INLINE SVGs =================
+      const CRITTERS = [
+        {
+          id: "bee", name: "Honeybee", group: "Insect", role: "Pollinator",
+          clue: "6 legs • 3 body parts (head, thorax, abdomen) • 2 antennae & fuzzy pollen baskets",
+          fact: "Honeybees are Insects (6 legs) and superstar Pollinators that help flowers grow fruits and veggies!",
+          svg: '<svg viewBox="0 0 140 100"><ellipse cx="58" cy="30" rx="16" ry="11" fill="rgba(186,230,253,0.85)" stroke="#0284c7" stroke-width="2"/><ellipse cx="82" cy="30" rx="16" ry="11" fill="rgba(186,230,253,0.85)" stroke="#0284c7" stroke-width="2"/><ellipse cx="70" cy="56" rx="28" ry="18" fill="#facc15" stroke="#0f172a" stroke-width="3"/><line x1="56" y1="40" x2="56" y2="72" stroke="#0f172a" stroke-width="6"/><line x1="72" y1="39" x2="72" y2="73" stroke="#0f172a" stroke-width="6"/><circle cx="98" cy="54" r="11" fill="#0f172a"/><circle cx="102" cy="51" r="3" fill="#ffffff"/><path d="M52,72 L46,84 M68,74 L66,86 M84,72 L88,84" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "butterfly", name: "Monarch Butterfly", group: "Insect", role: "Pollinator",
+          clue: "6 legs • 3 body parts • 4 bright orange-and-black scaled wings",
+          fact: "Monarch Butterflies are Insects that carry pollen from flower to flower as they sip sweet nectar!",
+          svg: '<svg viewBox="0 0 140 100"><ellipse cx="46" cy="38" rx="28" ry="20" fill="#f97316" stroke="#0f172a" stroke-width="3"/><ellipse cx="94" cy="38" rx="28" ry="20" fill="#f97316" stroke="#0f172a" stroke-width="3"/><ellipse cx="50" cy="66" rx="20" ry="15" fill="#fb923c" stroke="#0f172a" stroke-width="3"/><ellipse cx="90" cy="66" rx="20" ry="15" fill="#fb923c" stroke="#0f172a" stroke-width="3"/><rect x="66" y="26" width="8" height="52" rx="4" fill="#0f172a"/><path d="M68,26 Q58,12 50,14 M72,26 Q82,12 90,14" fill="none" stroke="#0f172a" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "ladybug", name: "Ladybug", group: "Insect", role: "Predator",
+          clue: "6 legs • 3 body parts • Hard red spotted wing covers",
+          fact: "Ladybugs are helpful Insects and garden Predators—they munch aphids that hurt plants!",
+          svg: '<svg viewBox="0 0 140 100"><path d="M44,44 L30,36 M42,58 L28,58 M46,72 L34,82 M96,44 L110,36 M98,58 L112,58 M94,72 L106,82" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/><circle cx="70" cy="58" r="28" fill="#ef4444" stroke="#0f172a" stroke-width="3"/><circle cx="70" cy="28" r="14" fill="#0f172a"/><line x1="70" y1="36" x2="70" y2="86" stroke="#0f172a" stroke-width="3"/><circle cx="56" cy="52" r="4.5" fill="#0f172a"/><circle cx="84" cy="52" r="4.5" fill="#0f172a"/><circle cx="60" cy="68" r="4.5" fill="#0f172a"/><circle cx="80" cy="68" r="4.5" fill="#0f172a"/></svg>'
+        },
+        {
+          id: "ant", name: "Worker Ant", group: "Insect", role: "Decomposer",
+          clue: "6 legs • 3 clear body segments (head, thorax, abdomen) • Elbowed antennae",
+          fact: "Ants are strong Insects and nature's Decomposers—they clean up crumbs and recycle dead leaves into soil!",
+          svg: '<svg viewBox="0 0 140 100"><g stroke="#451a03" stroke-width="3" fill="#92400e"><ellipse cx="42" cy="56" rx="16" ry="13"/><ellipse cx="70" cy="56" rx="12" ry="9"/><circle cx="96" cy="52" r="11"/></g><path d="M62,64 L52,82 M70,65 L70,84 M78,64 L88,82 M102,44 L114,32 M104,48 L118,44" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="99" cy="50" r="2.5" fill="#ffffff"/></svg>'
+        },
+        {
+          id: "dragonfly", name: "Dragonfly", group: "Insect", role: "Predator",
+          clue: "6 legs • 3 body parts • 4 long transparent wings & huge compound eyes",
+          fact: "Dragonflies are speedy Insects and Pest-Helper Predators that catch mosquitoes right out of the air!",
+          svg: '<svg viewBox="0 0 140 100"><ellipse cx="66" cy="34" rx="44" ry="8" fill="rgba(186,230,253,0.85)" stroke="#0284c7" stroke-width="2"/><ellipse cx="66" cy="58" rx="38" ry="7" fill="rgba(186,230,253,0.85)" stroke="#0284c7" stroke-width="2"/><rect x="20" y="42" width="84" height="9" rx="4.5" fill="#0d9488" stroke="#134e4a" stroke-width="2.5"/><circle cx="106" cy="46" r="10" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "grasshopper", name: "Grasshopper", group: "Insect", role: "Pollinator",
+          clue: "6 legs (2 huge jumping back legs!) • 3 body parts • Long antennae",
+          fact: "Grasshoppers are leaping Insects that can jump 20 times their own body length while nibbling meadow plants!",
+          svg: '<svg viewBox="0 0 140 100"><ellipse cx="66" cy="56" rx="34" ry="13" fill="#22c55e" stroke="#14532d" stroke-width="3"/><circle cx="102" cy="50" r="11" fill="#4ade80" stroke="#14532d" stroke-width="3"/><path d="M54,58 L40,34 L28,74 M72,66 L68,82 M88,64 L92,82" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="106" cy="47" r="3" fill="#0f172a"/></svg>'
+        },
+        {
+          id: "firefly", name: "Firefly", group: "Insect", role: "Predator",
+          clue: "6 legs • 3 body parts • Glowing yellow lantern on its abdomen!",
+          fact: "Fireflies are actually beetles (Insects)! Their larvae are helpful Predators that eat garden slugs!",
+          svg: '<svg viewBox="0 0 140 100"><circle cx="38" cy="56" r="18" fill="rgba(250,204,21,0.4)"/><ellipse cx="44" cy="56" rx="14" ry="10" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/><ellipse cx="72" cy="54" rx="22" ry="12" fill="#334155" stroke="#0f172a" stroke-width="2.5"/><circle cx="96" cy="52" r="9" fill="#ea580c" stroke="#0f172a" stroke-width="2.5"/><path d="M62,64 L56,78 M74,65 L74,80 M86,63 L92,78" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "mantis", name: "Praying Mantis", group: "Insect", role: "Predator",
+          clue: "6 legs (front 2 folded for catching bugs!) • 3 body parts • Triangle head",
+          fact: "Praying Mantises are camouflaged Insects and patient Predators that can turn their heads 180 degrees!",
+          svg: '<svg viewBox="0 0 140 100"><ellipse cx="52" cy="60" rx="26" ry="11" fill="#4ade80" stroke="#15803d" stroke-width="3"/><line x1="74" y1="54" x2="96" y2="34" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/><polygon points="92,24 108,24 100,40" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/><path d="M88,44 L106,56 L98,68 M50,68 L42,86 M64,68 L68,86" stroke="#15803d" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "spider", name: "Garden Spider", group: "Arachnid", role: "Predator",
+          clue: "8 legs • 2 body parts (cephalothorax & abdomen) • NO antennae or wings!",
+          fact: "Spiders are Arachnids (8 legs, 2 body parts)—not insects! They spin silk webs as helpful Predators!",
+          svg: '<svg viewBox="0 0 140 100"><g stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M56,46 L34,26 L22,40 M54,54 L28,48 L18,62 M54,62 L30,68 L22,82 M58,68 L40,84 L32,92"/><path d="M84,46 L106,26 L118,40 M86,54 L112,48 L122,62 M86,62 L110,68 L118,82 M82,68 L100,84 L108,92"/></g><circle cx="70" cy="62" r="18" fill="#475569" stroke="#0f172a" stroke-width="3"/><circle cx="70" cy="40" r="11" fill="#1e293b"/><circle cx="66" cy="37" r="2.2" fill="#facc15"/><circle cx="74" cy="37" r="2.2" fill="#facc15"/></svg>'
+        },
+        {
+          id: "scorpion", name: "Desert Scorpion", group: "Arachnid", role: "Predator",
+          clue: "8 walking legs • 2 body parts • Front pincers & curved tail",
+          fact: "Scorpions are Arachnids (cousins of spiders) with 8 legs! They are nighttime Predators that glow under UV light.",
+          svg: '<svg viewBox="0 0 140 100"><path d="M36,58 Q22,36 42,24 Q54,20 58,30" fill="none" stroke="#92400e" stroke-width="8" stroke-linecap="round"/><ellipse cx="66" cy="58" rx="26" ry="12" fill="#b45309" stroke="#451a03" stroke-width="3"/><path d="M88,52 Q104,40 114,48 M88,64 Q104,76 114,68" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M52,68 L46,82 M62,69 L60,84 M72,69 L74,84 M82,68 L88,82" stroke="#451a03" stroke-width="3" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "worm", name: "Earthworm", group: "Other Critter", role: "Decomposer",
+          clue: "0 legs • Soft segmented body • Lives underground in damp soil",
+          fact: "Earthworms have 0 legs (not insects or arachnids)! They are superhero Decomposers that make rich garden soil.",
+          svg: '<svg viewBox="0 0 140 100"><path d="M22,64 Q44,32 70,56 T118,52" fill="none" stroke="#f472b6" stroke-width="16" stroke-linecap="round"/><path d="M22,64 Q44,32 70,56 T118,52" fill="none" stroke="#db2777" stroke-width="16" stroke-dasharray="2 10" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "rolypoly", name: "Roly-Poly (Pill Bug)", group: "Other Critter", role: "Decomposer",
+          clue: "14 legs! • Rolls into a tiny armored ball • Actually a land crustacean!",
+          fact: "Roly-Polies have 14 legs—they are land crustaceans (cousins of crabs) and awesome Decomposers of dead leaves!",
+          svg: '<svg viewBox="0 0 140 100"><path d="M28,68 A42,34 0 0,1 112,68 Z" fill="#64748b" stroke="#1e293b" stroke-width="3"/><line x1="46" y1="40" x2="46" y2="68" stroke="#334155" stroke-width="3"/><line x1="64" y1="35" x2="64" y2="68" stroke="#334155" stroke-width="3"/><line x1="82" y1="36" x2="82" y2="68" stroke="#334155" stroke-width="3"/><line x1="98" y1="44" x2="98" y2="68" stroke="#334155" stroke-width="3"/><path d="M38,68 L36,78 M52,68 L50,78 M66,68 L66,78 M80,68 L82,78 M94,68 L96,78" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/></svg>'
+        }
+      ];
+
+      // ================= TAB 3: 24 AGE-SCALED ENTOMOLOGIST QUIZ QUESTIONS =================
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "How many legs does EVERY true insect (like a bee, ant, or butterfly) have?", opts: ["6 legs", "8 legs", "4 legs", "10 legs"], ans: 0, hint: "Spiders have 8, insects have 2 fewer!", exp: "All true insects have 6 legs—3 on each side!" },
+          { q: "What does a Monarch caterpillar build around itself to turn into a butterfly?", opts: ["A Chrysalis", "A Nest", "A Web", "A Shell"], ans: 0, hint: "It's jade green with tiny gold dots!", exp: "Butterflies form a chrysalis (pupa) while moths usually spin a silky cocoon!" },
+          { q: "How many legs does a garden spider have?", opts: ["8 legs", "6 legs", "2 legs", "14 legs"], ans: 0, hint: "That's why spiders are Arachnids, not insects!", exp: "Spiders have 8 legs and 2 body parts, making them Arachnids!" },
+          { q: "Which fuzzy yellow-and-black insect makes honey and helps flowers grow?", opts: ["Honeybee", "Earthworm", "Scorpion", "Roly-Poly"], ans: 0, hint: "Buzz, buzz!", exp: "Honeybees carry pollen from flower to flower and make sweet honey!" },
+          { q: "Which bug lights up its belly like a tiny flashlight on summer nights?", opts: ["Firefly", "Ant", "Ladybug", "Grasshopper"], ans: 0, hint: "Its name has 'fire' in it!", exp: "Fireflies glow to talk to each other in the dark!" },
+          { q: "Which underground critter has ZERO legs and helps make healthy garden soil?", opts: ["Earthworm", "Spider", "Dragonfly", "Bee"], ans: 0, hint: "It's pink and wiggles after rain!", exp: "Earthworms tunnel through dirt and recycle dead leaves into rich soil!" },
+          { q: "What is the very FIRST stage of a butterfly's life cycle?", opts: ["Egg", "Butterfly", "Chrysalis", "Caterpillar"], ans: 0, hint: "It sits right on a milkweed leaf!", exp: "Butterfly life cycles start as a tiny egg!" },
+          { q: "Which spotted red beetle helps gardens by eating tiny plant pests?", opts: ["Ladybug", "Scorpion", "Earthworm", "Roly-Poly"], ans: 0, hint: "Red with black polka dots!", exp: "Ladybugs love munching aphids that harm garden plants!" }
+        ],
+        med: [
+          { q: "What are the 3 main body parts of every insect?", opts: ["Head, Thorax, and Abdomen", "Head, Tail, and Wings", "Legs, Shell, and Eyes", "Top, Middle, and Bottom"], ans: 0, hint: "H - T - A!", exp: "Insects have a Head (eyes/antennae), Thorax (legs/wings), and Abdomen (stomach)!" },
+          { q: "What is the hard outer skeleton that protects an insect's body like armor called?", opts: ["Exoskeleton", "Backbone", "Feather", "Fur"], ans: 0, hint: "'Exo' means on the OUTSIDE!", exp: "Insects don't have bones inside—they wear a tough exoskeleton on the outside!" },
+          { q: "Which group do Spiders and Scorpions belong to?", opts: ["Arachnids", "Insects", "Mammals", "Reptiles"], ans: 0, hint: "8 legs and 2 body parts!", exp: "Arachnids have 8 legs, 2 body sections, and zero antennae or wings!" },
+          { q: "How do insects like ants and butterflies smell and feel the world around them?", opts: ["With their Antennae", "With their knees", "With their wings", "With their tails"], ans: 0, hint: "Two little feelers on top of their head!", exp: "Insect antennae sense smells, vibrations, and touch!" },
+          { q: "What is a scientist who studies insects called?", opts: ["Entomologist", "Paleontologist", "Meteorologist", "Astronaut"], ans: 0, hint: "Look at the title of this quiz!", exp: "Entomologists study the more than 1 million species of insects on Earth!" },
+          { q: "Why does a green Praying Mantis blend right in with green leaves?", opts: ["Camouflage", "Hibernation", "Pollination", "Migration"], ans: 0, hint: "It hides in plain sight!", exp: "Camouflage helps predators like mantises ambush prey and hide from birds!" },
+          { q: "What are the 4 stages of COMPLETE metamorphosis in order?", opts: ["Egg → Larva → Pupa → Adult", "Egg → Adult → Larva → Pupa", "Larva → Egg → Pupa → Adult", "Egg → Nymph → Adult"], ans: 0, hint: "Think of a Monarch Butterfly!", exp: "Complete metamorphosis has 4 distinct stages: Egg, Larva, Pupa, and Adult!" },
+          { q: "A Roly-Poly (Pill Bug) has 14 legs and breathes with gill-like organs. What animal family is it actually in?", opts: ["Crustaceans (cousins of crabs!)", "Insects", "Arachnids", "Birds"], ans: 0, hint: "It's related to ocean critters with hard shells!", exp: "Roly-Polies are terrestrial crustaceans—land-dwelling cousins of shrimp and crabs!" }
+        ],
+        hard: [
+          { q: "What is the key difference between COMPLETE and INCOMPLETE metamorphosis?", opts: ["Incomplete metamorphosis has NO pupa stage (Egg → Nymph → Adult)", "Complete metamorphosis has no egg stage", "Incomplete metamorphosis only happens in spiders", "They are exactly the same"], ans: 0, hint: "Think of our Dragonfly life cycle!", exp: "Dragonflies and grasshoppers use incomplete metamorphosis—nymphs molt directly into adults with no pupa!" },
+          { q: "What chemical light-making ability lets Fireflies glow without getting hot?", opts: ["Bioluminescence", "Photosynthesis", "Electricity", "Magnetism"], ans: 0, hint: "'Bio' = life, 'luminescence' = light!", exp: "Fireflies mix luciferin and oxygen in their abdomen for nearly 100% heat-free bioluminescent light!" },
+          { q: "To which body segment are ALL 6 legs and any wings of an insect attached?", opts: ["The Thorax", "The Head", "The Abdomen", "The Antennae"], ans: 0, hint: "It's the middle power-packed muscle section!", exp: "The Thorax is the insect's engine room—holding all 6 legs and the flight muscles for wings!" },
+          { q: "How do insects breathe if they don't have lungs or noses?", opts: ["Through tiny side holes called spiracles", "Through their eyes", "Through their antennae", "They don't need oxygen"], ans: 0, hint: "Tiny breathing pores lined up along their sides!", exp: "Air enters tiny spiracles and travels through branching tubes (tracheae) straight to insect cells!" },
+          { q: "Why do Monarch Butterflies taste bad to birds, protecting them from being eaten?", opts: ["Their caterpillars eat milkweed containing bitter compounds", "They paint their wings", "They swim in saltwater", "They only fly at night"], ans: 0, hint: "Remember what plant Monarch eggs are laid on!", exp: "Milkweed toxins stored from the larval stage make adult Monarchs distasteful—and their bright orange warns predators!" },
+          { q: "Why MUST an insect shed its exoskeleton (molt) several times as it grows?", opts: ["Its hard exoskeleton cannot stretch as the insect gets bigger", "It gets too heavy in rain", "To change from an insect to a spider", "To lose its antennae"], ans: 0, hint: "Like outgrowing a rigid suit of armor!", exp: "Molting (ecdysis) lets insects crawl out of their tight old shell and harden a bigger new one!" },
+          { q: "What is the straw-like coiled tongue a butterfly uses to sip nectar from deep flowers?", opts: ["Proboscis", "Mandible", "Thorax", "Stinger"], ans: 0, hint: "Starts with 'Pro'!", exp: "A butterfly uncoils its tubular proboscis to drink nectar, then curls it back up for flight!" },
+          { q: "Why are pollinators like bees and butterflies essential for human food?", opts: ["They fertilize flowers so plants can produce fruits, nuts, and seeds", "They water the crops", "They dig tunnels for roots", "They make soil from rocks"], ans: 0, hint: "About 1 out of every 3 bites of food depends on them!", exp: "Without insect pollination, many fruits, vegetables, and nuts could not grow seeds or fruit!" }
+        ]
+      };
+
+      const BADGES = [
+        { id: "first_hatch", icon: "🥚", name: "First Hatchling",      desc: "Finish 1 cycle or 3 quizzes" },
+        { id: "meta_master", icon: "🦋", name: "Metamorphosis Master", desc: "Complete all 4 life cycles" },
+        { id: "detective",   icon: "🔍", name: "Critter Detective",    desc: "Sort 6 unique critters" },
+        { id: "guardian",    icon: "🌸", name: "Nature Guardian",      desc: "Discover all 12 critters" },
+        { id: "streak5",     icon: "🔥", name: "5-in-a-Row Streak",    desc: "Reach a streak of 5" },
+        { id: "grand_ento",  icon: "🏆", name: "Grand Entomologist",   desc: "Earn 150+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 12,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        completedCycles: [],
+        sortedCritters: [],
+        quizCorrect: 0,
+        nightMode: false,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "meta";
+      let activeCycleIdx = 0;
+      let cycleStep = 0; // 0..4
+      let shuffledStages = [];
+
+      let sortMode = "group"; // "group" | "role"
+      let critterIdx = 0;
+      let critterAnswered = false;
+
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let currentSpeakText = "";
+      let audioCtx = null;
+      let speechTimer = null;
+      window._bugUtterance = null;
+
+      // ================= WEB AUDIO & SPEECH =================
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playPop() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(420, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(840, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.1);
+        } catch (e) {}
+      }
+
+      function playTone(freqs, type, dur) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          freqs.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._bugUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_bugs_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_bugs_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.completedCycles)) stats.completedCycles = [];
+              if (!Array.isArray(stats.sortedCritters)) stats.sortedCritters = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.completedCycles.length >= 1 || stats.quizCorrect >= 3) stats.badges.first_hatch = true;
+        if (stats.completedCycles.length >= 4) stats.badges.meta_master = true;
+        if (stats.sortedCritters.length >= 6) stats.badges.detective = true;
+        if (stats.sortedCritters.length >= 12) stats.badges.guardian = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.stars >= 150) stats.badges.grand_ento = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playPop();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= TAB 1: METAMORPHOSIS LAB =================
+      function renderBugPicker() {
+        const wrap = document.getElementById("bugPicker");
+        wrap.innerHTML = "";
+        CYCLES.forEach(function (c, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bug-btn" + (idx === activeCycleIdx ? " active" : "");
+          btn.textContent = c.emoji + " " + c.name;
+          btn.addEventListener("click", function () {
+            activeCycleIdx = idx;
+            startCycle();
+            renderBugPicker();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderTerrarium() {
+        const wrap = document.getElementById("terrariumChips");
+        wrap.innerHTML = "";
+        document.getElementById("terrariumCountVal").textContent = stats.completedCycles.length;
+        CYCLES.forEach(function (c) {
+          const done = stats.completedCycles.indexOf(c.id) !== -1;
+          const sp = document.createElement("span");
+          sp.className = "t-chip" + (done ? " unlocked" : "");
+          sp.textContent = c.emoji + " " + c.name + (done ? " ✓" : "");
+          wrap.appendChild(sp);
+        });
+      }
+
+      function renderHabitatSvg() {
+        const c = CYCLES[activeCycleIdx];
+        const svg = document.getElementById("habitatSvg");
+        let bg = "";
+
+        if (c.habitat === "pond") {
+          bg = '<rect x="0" y="0" width="540" height="145" fill="#bae6fd"/>' +
+               '<rect x="0" y="145" width="540" height="95" fill="#0ea5e9"/>' +
+               '<path d="M90,240 L90,90 M450,240 L450,95" stroke="#15803d" stroke-width="10" stroke-linecap="round"/>' +
+               '<ellipse cx="145" cy="175" rx="34" ry="10" fill="#22c55e"/>';
+        } else if (c.habitat === "hive") {
+          bg = '<rect x="0" y="0" width="540" height="240" fill="#fef3c7"/>' +
+               '<g fill="#fde047" stroke="#ca8a04" stroke-width="3" opacity="0.55">' +
+               '<polygon points="80,40 110,58 110,92 80,110 50,92 50,58"/>' +
+               '<polygon points="460,50 490,68 490,102 460,120 430,102 430,68"/>' +
+               '<polygon points="140,130 170,148 170,182 140,200 110,182 110,148"/>' +
+               '</g>';
+        } else {
+          bg = '<rect x="0" y="0" width="540" height="175" fill="#bae6fd"/>' +
+               '<circle cx="72" cy="52" r="28" fill="#facc15"/>' +
+               '<path d="M0,175 Q150,150 300,168 Q430,184 540,162 L540,240 L0,240 Z" fill="#22c55e"/>' +
+               '<path d="M120,210 Q270,130 420,165" fill="none" stroke="#15803d" stroke-width="8" stroke-linecap="round"/>';
+        }
+
+        let centerStage = "";
+        if (cycleStep === 0) {
+          centerStage = '<text x="270" y="128" font-size="18" font-weight="900" fill="#14532d" text-anchor="middle">👇 Tap Step 1 below to begin the ' + c.name + ' life cycle!</text>';
+        } else {
+          const st = c.stages[cycleStep - 1];
+          // Embed current stage icon scaled up in the center of the habitat
+          const inner = st.icon.replace('<svg viewBox="0 0 60 50">', '').replace('</svg>', '');
+          centerStage =
+            '<g class="habitat-pop" transform="translate(180, 42) scale(3)">' + inner + '</g>' +
+            '<rect x="165" y="196" width="210" height="30" rx="15" fill="rgba(15,23,42,0.72)"/>' +
+            '<text x="270" y="216" font-size="14" font-weight="900" fill="#fef08a" text-anchor="middle">Step ' + cycleStep + ': ' + st.name + '</text>';
+        }
+
+        svg.innerHTML = bg + centerStage;
+      }
+
+      function startCycle() {
+        const c = CYCLES[activeCycleIdx];
+        cycleStep = 0;
+        shuffledStages = shuffle(c.stages.map(function (s, idx) { return { stage: s, order: idx }; }));
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("metaFeedback").classList.add("hidden");
+        document.getElementById("resetCycleBtn").classList.add("hidden");
+
+        document.getElementById("metaTypeNote").textContent =
+          (c.metaType === "Complete" ? "🔄 " : "🌊 ") + (stats.level === "easy" ? c.noteEasy : c.noteHard);
+
+        document.getElementById("bannerKicker").textContent = "🐛 Metamorphosis Lab • " + c.name;
+        document.getElementById("bannerPrompt").textContent = "Tap the 4 stages of the " + c.name + " life cycle in order from Step 1 to Step 4!";
+        currentSpeakText = c.name + ". " + (stats.level === "easy" ? c.noteEasy : c.noteHard);
+
+        renderCycleUI();
+      }
+
+      function renderCycleUI() {
+        const c = CYCLES[activeCycleIdx];
+        renderHabitatSvg();
+        renderTerrarium();
+
+        // Render 4 Slots
+        const slotsEl = document.getElementById("slotsGrid");
+        slotsEl.innerHTML = "";
+        for (let i = 0; i < 4; i++) {
+          const filled = i < cycleStep;
+          const isNext = i === cycleStep;
+          const div = document.createElement("div");
+          div.className = "cycle-slot" + (filled ? " filled" : isNext ? " next-target" : "");
+          if (filled) {
+            const st = c.stages[i];
+            div.innerHTML =
+              '<span class="slot-num">Step ' + (i + 1) + ' ✓</span>' +
+              '<div class="slot-icon-box">' + st.icon + '</div>' +
+              '<span class="slot-label">' + st.name + '</span>';
+          } else {
+            div.innerHTML =
+              '<span class="slot-num">Step ' + (i + 1) + '</span>' +
+              '<span style="font-size:1.5rem;">' + (isNext ? '👇' : '❔') + '</span>' +
+              '<span class="slot-label">' + (isNext ? 'Pick Next!' : 'Locked') + '</span>';
+          }
+          slotsEl.appendChild(div);
+        }
+
+        // Render 4 Shuffled Stage Buttons
+        const choicesEl = document.getElementById("stageChoices");
+        choicesEl.innerHTML = "";
+        shuffledStages.forEach(function (item) {
+          const used = item.order < cycleStep;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "stage-btn";
+          btn.disabled = used || cycleStep >= 4;
+          btn.innerHTML = '<div class="slot-icon-box">' + item.stage.icon + '</div><span>' + item.stage.name + '</span>';
+          btn.addEventListener("click", function () {
+            handleStageTap(item, btn);
+          });
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      function handleStageTap(item, btnEl) {
+        if (cycleStep >= 4) return;
+        const c = CYCLES[activeCycleIdx];
+        const fb = document.getElementById("metaFeedback");
+
+        if (item.order === cycleStep) {
+          cycleStep += 1;
+          const fact = item.stage.fact[stats.level];
+          currentSpeakText = "Step " + cycleStep + ": " + item.stage.name + ". " + fact;
+
+          if (cycleStep === 4) {
+            // Complete Life Cycle!
+            stats.stars += 20;
+            stats.streak += 1;
+            if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+            if (stats.completedCycles.indexOf(c.id) === -1) {
+              stats.completedCycles.push(c.id);
+            }
+            saveStats();
+            renderStatsAndBadges();
+            document.getElementById("partnerImg").classList.add("bounce");
+            fb.className = "feedback-box good";
+            fb.textContent = "🎉 Metamorphosis Complete! +20 ⭐ — " + fact;
+            document.getElementById("resetCycleBtn").classList.remove("hidden");
+            playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], "triangle", 0.24);
+            speakText("Metamorphosis complete! " + fact);
+          } else {
+            fb.className = "feedback-box good";
+            fb.textContent = "✅ Step " + cycleStep + " (" + item.stage.name + "): " + fact;
+            playTone([523.25, 659.25, 783.99], "triangle", 0.16);
+            speakText(item.stage.name + ". " + fact);
+          }
+          fb.classList.remove("hidden");
+          renderCycleUI();
+        } else {
+          btnEl.classList.remove("shake");
+          void btnEl.offsetWidth;
+          btnEl.classList.add("shake");
+          playTone([240, 190], "sawtooth", 0.15);
+          const expectedName = c.stages[cycleStep].name;
+          fb.className = "feedback-box hint";
+          fb.textContent = "💡 Not quite! Think about what comes at Step " + (cycleStep + 1) + " (Hint: look for " + expectedName + "!).";
+          fb.classList.remove("hidden");
+        }
+      }
+
+      // ================= TAB 2: CRITTER SORTER =================
+      function renderJournal() {
+        const grid = document.getElementById("journalGrid");
+        grid.innerHTML = "";
+        document.getElementById("journalCountVal").textContent = stats.sortedCritters.length;
+
+        CRITTERS.forEach(function (cr) {
+          const found = stats.sortedCritters.indexOf(cr.id) !== -1;
+          const div = document.createElement("div");
+          div.className = "j-card" + (found ? " found" : "");
+          div.innerHTML =
+            '<div style="width:52px; height:38px; margin:0 auto 4px;">' +
+            (found ? cr.svg : '<svg viewBox="0 0 140 100"><circle cx="70" cy="50" r="28" fill="#cbd5e1"/></svg>') +
+            '</div><span>' + (found ? cr.name : "???") + '</span>';
+          grid.appendChild(div);
+        });
+      }
+
+      function loadCritter() {
+        critterAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("cluePill").classList.add("hidden");
+        document.getElementById("sorterFeedback").classList.add("hidden");
+        document.getElementById("sorterNextBtn").classList.add("hidden");
+
+        const cr = CRITTERS[critterIdx % CRITTERS.length];
+        document.getElementById("critterSvgBox").innerHTML = cr.svg;
+        document.getElementById("critterName").textContent = cr.name;
+        document.getElementById("cluePill").textContent = "🔎 Magnifying Clue: " + cr.clue;
+
+        const isGroup = sortMode === "group";
+        const options = isGroup
+          ? [
+              { val: "Insect",        label: "🐜 Insect (6 legs)" },
+              { val: "Arachnid",      label: "🕷️ Arachnid (8 legs)" },
+              { val: "Other Critter", label: "🪱 Other Critter" }
+            ]
+          : [
+              { val: "Pollinator", label: "🌸 Pollinator" },
+              { val: "Predator",   label: "🐞 Predator / Pest-Helper" },
+              { val: "Decomposer", label: "🍂 Decomposer" }
+            ];
+
+        const correctVal = isGroup ? cr.group : cr.role;
+        document.getElementById("bannerKicker").textContent = "🔍 Critter Sorter • " + (isGroup ? "Classify Group" : "Nature Role");
+        document.getElementById("bannerPrompt").textContent = isGroup
+          ? "Is " + cr.name + " an Insect, an Arachnid, or an Other Critter?"
+          : "What is " + cr.name + "'s special job in nature?";
+        currentSpeakText = cr.name + ". " + document.getElementById("bannerPrompt").textContent;
+
+        const wrap = document.getElementById("sortOpts");
+        wrap.innerHTML = "";
+        options.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sort-btn";
+          btn.textContent = opt.label;
+          btn.dataset.correct = opt.val === correctVal ? "1" : "0";
+          btn.addEventListener("click", function () {
+            if (critterAnswered) return;
+            critterAnswered = true;
+            wrap.querySelectorAll(".sort-btn").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("sorterFeedback");
+            if (opt.val === correctVal) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              if (stats.sortedCritters.indexOf(cr.id) === -1) {
+                stats.sortedCritters.push(cr.id);
+              }
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🎉 Spot On! +10 ⭐ — " + cr.fact;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🔍 Good try! " + cr.fact;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("sorterNextBtn").classList.remove("hidden");
+            saveStats();
+            renderJournal();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+
+        renderJournal();
+      }
+
+      // ================= TAB 3: ENTOMOLOGIST QUIZ =================
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("bannerKicker").textContent = "🎓 Entomologist Quiz (" + (idx + 1) + "/" + pool.length + ")";
+        document.getElementById("bannerPrompt").textContent = "Answer insect & metamorphosis questions to earn +10 ⭐ Stars!";
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🦋 Brilliant Entomologist! +10 ⭐ — Entomologist Tip: " + currentQuiz.exp;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🐛 Good try! Entomologist Tip: " + currentQuiz.exp;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB & LEVEL SWITCHING =================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("panel-meta").classList.toggle("hidden", tab !== "meta");
+        document.getElementById("panel-sorter").classList.toggle("hidden", tab !== "sorter");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-meta").className = "mode-tab" + (tab === "meta" ? " active-meta" : "");
+        document.getElementById("tab-sorter").className = "mode-tab" + (tab === "sorter" ? " active-sorter" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "meta") startCycle();
+        else if (tab === "sorter") loadCritter();
+        else loadQuizQuestion();
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "meta") {
+          const c = CYCLES[activeCycleIdx];
+          document.getElementById("metaTypeNote").textContent =
+            (c.metaType === "Complete" ? "🔄 " : "🌊 ") + (lvl === "easy" ? c.noteEasy : c.noteHard);
+        } else if (activeTab === "quiz") {
+          loadQuizQuestion();
+        }
+      }
+
+      // ================= INITIALIZATION =================
+      loadStats();
+
+      if (stats.nightMode) {
+        document.body.classList.add("night");
+        document.getElementById("nightBtn").textContent = "☀️ Day";
+      }
+
+      document.getElementById("nightBtn").addEventListener("click", function () {
+        const isNight = !document.body.classList.contains("night");
+        document.body.classList.toggle("night", isNight);
+        this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+        stats.nightMode = isNight;
+        saveStats();
+      });
+
+      document.getElementById("readAloudBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-meta").addEventListener("click", function () { switchTab("meta"); });
+      document.getElementById("tab-sorter").addEventListener("click", function () { switchTab("sorter"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Tab 1 listeners
+      document.getElementById("resetCycleBtn").addEventListener("click", startCycle);
+
+      // Tab 2 listeners
+      document.getElementById("sortMode-group").addEventListener("click", function () {
+        sortMode = "group";
+        this.classList.add("active");
+        document.getElementById("sortMode-role").classList.remove("active");
+        loadCritter();
+      });
+      document.getElementById("sortMode-role").addEventListener("click", function () {
+        sortMode = "role";
+        this.classList.add("active");
+        document.getElementById("sortMode-group").classList.remove("active");
+        loadCritter();
+      });
+      document.getElementById("magClueBtn").addEventListener("click", function () {
+        const pill = document.getElementById("cluePill");
+        pill.classList.remove("hidden");
+        playPop();
+        const cr = CRITTERS[critterIdx % CRITTERS.length];
+        speakText("Magnifying clue for " + cr.name + ": " + cr.clue);
+      });
+      document.getElementById("sorterReadBtn").addEventListener("click", function () {
+        const cr = CRITTERS[critterIdx % CRITTERS.length];
+        speakText(critterAnswered ? cr.fact : (cr.name + ". " + cr.clue));
+      });
+      document.getElementById("sorterNextBtn").addEventListener("click", function () {
+        critterIdx += 1;
+        loadCritter();
+      });
+
+      // Tab 3 listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Render
+      renderPartners();
+      renderBugPicker();
+      renderStatsAndBadges();
+      setLevel(stats.level);
+      switchTab("meta");
+    });
+  </script>
+</body>
+</html>
