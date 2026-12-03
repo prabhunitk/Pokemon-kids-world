@@ -1,1 +1,1995 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#c2410c" />
+  <title>Groudon's Volcano &amp; Rock Cycle Lab — Pokémon Kids World</title>
+  <style>
+    /* ================= VOLCANIC GEOLOGY DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #ffedd5 0%, #fed7aa 44%, #e2e8f0 100%);
+      --card-bg: #ffffff;
+      --card-border: #fdba74;
+      --surface-soft: #fff7ed;
+      --text-main: #292524;
+      --text-muted: #57534e;
+      --lava: #ea580c;
+      --lava-dark: #9a3412;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --slate: #475569;
+      --slate-dark: #1e293b;
+      --gold-soft: #fef3c7;
+      --gem: #7c3aed;
+      --gem-dark: #5b21b6;
+      --shadow: 0 12px 28px rgba(154, 52, 18, 0.16);
+      --radius: 24px;
+    }
+
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #431407 0%, #1c1917 52%, #0c0a09 100%);
+      --card-bg: #1e293b;
+      --card-border: #475569;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --lava: #fb923c;
+      --lava-dark: #ea580c;
+      --amber: #fbbf24;
+      --amber-dark: #d97706;
+      --gold-soft: #451a03;
+      --gem: #a78bfa;
+      --gem-dark: #7c3aed;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--lava);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= CONTROLS BAR ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.96);
+    }
+
+    .mode-tab.active-volcano {
+      background: linear-gradient(135deg, #ea580c, #dc2626);
+      color: #ffffff;
+      border-color: #9a3412;
+      box-shadow: 0 4px 0 #7c2d12;
+    }
+
+    .mode-tab.active-rocks {
+      background: linear-gradient(135deg, #d97706, #78350f);
+      color: #ffffff;
+      border-color: #92400e;
+      box-shadow: 0 4px 0 #451a03;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      border-color: #5b21b6;
+      box-shadow: 0 4px 0 #3730a3;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 3px 0 #9a3412;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--amber);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip.active {
+      border-color: var(--lava);
+      background: rgba(234, 88, 12, 0.16);
+      transform: scale(1.04);
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lab-banner {
+      background: linear-gradient(135deg, #9a3412 0%, #dc2626 52%, #d97706 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+      flex-shrink: 0;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read   { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.55); }
+    .btn-lava   { background: linear-gradient(135deg, #ef4444, #ea580c); box-shadow: 0 5px 0 #9a3412; font-size: 1.04rem; padding: 13px 20px; }
+    .btn-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-amber  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-gem    { background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 4px 0 #4c1d95; }
+
+    /* ================= MODE 1: VOLCANO & EARTH LAYERS ================= */
+    .subsection-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .subsection-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subsection-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .volcano-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .volcano-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .volcano-svg-wrap {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid var(--lava);
+      background: #1e293b;
+      box-shadow: 0 10px 24px rgba(154, 52, 18, 0.24);
+    }
+
+    .volcano-svg-wrap.shaking {
+      animation: volcanoShake 0.45s ease-in-out 2;
+    }
+
+    @keyframes volcanoShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 2px); }
+      40% { transform: translate(4px, -2px); }
+      60% { transform: translate(-3px, -2px); }
+      80% { transform: translate(3px, 2px); }
+    }
+
+    .volcano-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .hs-node {
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hs-node:hover {
+      transform: scale(1.14);
+      filter: drop-shadow(0 0 8px #fef08a);
+    }
+
+    .hs-node.active .hs-ring {
+      stroke: #fef08a;
+      stroke-width: 5;
+      filter: drop-shadow(0 0 8px #fde047);
+    }
+
+    @keyframes lavaPop {
+      0%   { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      60%  { transform: translate(var(--dx), var(--dy)) scale(1.15); opacity: 1; }
+      100% { transform: translate(var(--dx2), var(--dy2)) scale(0.7); opacity: 0; }
+    }
+
+    .lava-blob {
+      animation: lavaPop 1.3s ease-out forwards;
+    }
+
+    @keyframes ashRise {
+      0%   { transform: translateY(0) scale(0.6); opacity: 0.9; }
+      100% { transform: translateY(-70px) scale(1.8); opacity: 0; }
+    }
+
+    .ash-puff {
+      animation: ashRise 1.5s ease-out forwards;
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hs-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hs-pill {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hs-pill.active {
+      background: var(--lava);
+      color: #ffffff;
+      border-color: var(--lava-dark);
+    }
+
+    .hs-pill.done {
+      border-color: #22c55e;
+    }
+
+    .sim-card {
+      background: var(--card-bg);
+      border: 3px solid var(--amber);
+      border-radius: 20px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 10px;
+      accent-color: #ea580c;
+      cursor: pointer;
+    }
+
+    .preview-badge {
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      text-align: center;
+      border: 2px solid var(--amber);
+      background: var(--gold-soft);
+      color: #78350f;
+    }
+
+    body.night .preview-badge {
+      color: #fde68a;
+    }
+
+    /* ================= MODE 2: ROCK CYCLE & CLASSIFIER ================= */
+    .cycle-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .cycle-nodes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .cycle-node {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      opacity: 0.6;
+      transition: all 0.25s ease;
+    }
+
+    .cycle-node.active {
+      opacity: 1;
+      border-color: var(--lava);
+      background: var(--gold-soft);
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+    }
+
+    .morph-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 700px;
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .rock-svg-box {
+      width: 120px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rock-svg-box.morph-pop {
+      animation: morphPop 0.45s ease;
+    }
+
+    @keyframes morphPop {
+      0% { transform: scale(0.75) rotate(-8deg); }
+      60% { transform: scale(1.12) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .cycle-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Classifier Card */
+    .classifier-stage {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .class-btns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    @media (max-width: 560px) {
+      .class-btns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .class-btn {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 13px 10px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(120, 53, 15, 0.2);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .class-btn:hover:not(:disabled) {
+      border-color: var(--lava);
+      transform: translateY(-2px);
+    }
+
+    .class-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .class-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 8px;
+    }
+
+    .shelf-rock {
+      border: 2px dashed var(--card-border);
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 900;
+      opacity: 0.45;
+    }
+
+    .shelf-rock.found {
+      border-style: solid;
+      border-color: var(--amber);
+      background: var(--gold-soft);
+      opacity: 1;
+    }
+
+    /* ================= MODE 3: GEOLOGIST QUIZ ================= */
+    .quiz-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .quiz-q {
+      margin: 0;
+      max-width: 650px;
+      font-size: clamp(1.12rem, 2.7vw, 1.34rem);
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(120, 53, 15, 0.18);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--lava);
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(234, 88, 12, 0.16);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: var(--gold-soft);
+      border: 2px solid var(--amber);
+      color: #78350f;
+    }
+
+    body.night .feedback-box.hint {
+      color: #fde68a;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--amber);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🌋</div>
+        <div>
+          <h1>Groudon's Volcano &amp; Rock Cycle Lab</h1>
+          <p>Explore Earth's layers, trigger virtual eruptions, and master the rock cycle!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Controls Bar: 3 Tabs, 3 Age Tiers, Live Stats -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="tab-volcano" class="mode-tab active-volcano" type="button">🌋 Volcano &amp; Layers</button>
+          <button id="tab-rocks" class="mode-tab" type="button">🪨 Rock Cycle Lab</button>
+          <button id="tab-quiz" class="mode-tab" type="button">🎓 Geologist Quiz</button>
+        </div>
+        <div class="pill-group">
+          <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+          <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selectable Pokémon Geology Partner Bar -->
+    <section class="partner-bar">
+      <span class="partner-label">🪨 Geology Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </section>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Lab Banner -->
+      <div class="lab-banner">
+        <div class="banner-left">
+          <img id="partnerImg" class="partner-stage-img" alt="Geology Partner" />
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🌋 Volcano &amp; Earth Layers Lab</div>
+            <p id="bannerPrompt" class="banner-prompt">Tap all 6 glowing hotspots to explore inside Earth, then trigger a safe virtual eruption!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= MODE 1: VOLCANO & EARTH LAYERS ================= -->
+      <section id="panel-volcano" class="subsection-box">
+        <div class="subsection-head">
+          <h2>🌍 Earth Layers &amp; Volcano Cutaway</h2>
+          <span class="stat-pill">🔎 Hotspots: <span id="hsCountVal">0</span> / 6</span>
+        </div>
+
+        <div class="volcano-layout">
+          <!-- Interactive Cutaway SVG -->
+          <div id="volcanoSvgWrap" class="volcano-svg-wrap">
+            <svg class="volcano-svg" viewBox="0 0 460 360" role="img" aria-label="Earth Layers and Volcano Cutaway">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#fed7aa" />
+                </linearGradient>
+                <linearGradient id="lavaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fde047" />
+                  <stop offset="50%" stop-color="#f97316" />
+                  <stop offset="100%" stop-color="#dc2626" />
+                </linearGradient>
+              </defs>
+
+              <!-- Sky -->
+              <rect x="0" y="0" width="460" height="170" fill="url(#skyGrad)" />
+
+              <!-- Earth Layers Below Ground -->
+              <!-- Crust -->
+              <rect x="0" y="165" width="460" height="32" fill="#78350f" />
+              <rect x="0" y="160" width="460" height="8" fill="#65a30d" />
+              <!-- Mantle -->
+              <rect x="0" y="197" width="460" height="63" fill="#c2410c" />
+              <!-- Outer Core -->
+              <rect x="0" y="260" width="460" height="52" fill="#f97316" />
+              <!-- Inner Core -->
+              <rect x="0" y="312" width="460" height="48" fill="#fef08a" />
+
+              <!-- Layer Labels (left side) -->
+              <g font-size="11" font-weight="900" fill="#ffffff" opacity="0.9">
+                <text x="12" y="185">CRUST</text>
+                <text x="12" y="232">MANTLE</text>
+                <text x="12" y="290">OUTER CORE</text>
+                <text x="12" y="340" fill="#78350f">INNER CORE</text>
+              </g>
+
+              <!-- Cutaway Volcano Cone -->
+              <path d="M90,165 L195,58 L265,58 L370,165 Z" fill="#57534e" stroke="#292524" stroke-width="4" stroke-linejoin="round" />
+              <!-- Lava Flow on side -->
+              <path d="M258,60 Q282,92 292,124 Q302,146 322,162" fill="none" stroke="url(#lavaGrad)" stroke-width="10" stroke-linecap="round" />
+
+              <!-- Magma Chamber & Main Vent -->
+              <ellipse cx="230" cy="218" rx="54" ry="26" fill="url(#lavaGrad)" stroke="#fef08a" stroke-width="3" />
+              <path d="M216,202 L222,58 L238,58 L244,202 Z" fill="url(#lavaGrad)" />
+              <!-- Crater Rim -->
+              <ellipse cx="230" cy="58" rx="34" ry="9" fill="#451a03" stroke="#f97316" stroke-width="3" />
+
+              <!-- Eruption Particles Layer (populated dynamically) -->
+              <g id="eruptionLayer"></g>
+
+              <!-- 6 Clickable Glowing Hotspots -->
+              <g class="hs-node" data-hs="crater_vent">
+                <circle class="hs-ring" cx="230" cy="58" r="18" fill="#ef4444" stroke="#ffffff" stroke-width="3" />
+                <text x="230" y="64" font-size="16" text-anchor="middle">🌋</text>
+              </g>
+              <g class="hs-node" data-hs="crust">
+                <circle class="hs-ring" cx="115" cy="180" r="17" fill="#78350f" stroke="#ffffff" stroke-width="3" />
+                <text x="115" y="186" font-size="15" text-anchor="middle">🪨</text>
+              </g>
+              <g class="hs-node" data-hs="magma_chamber">
+                <circle class="hs-ring" cx="230" cy="218" r="18" fill="#ea580c" stroke="#ffffff" stroke-width="3" />
+                <text x="230" y="224" font-size="16" text-anchor="middle">🔥</text>
+              </g>
+              <g class="hs-node" data-hs="mantle">
+                <circle class="hs-ring" cx="355" cy="228" r="17" fill="#c2410c" stroke="#ffffff" stroke-width="3" />
+                <text x="355" y="234" font-size="15" text-anchor="middle">🌍</text>
+              </g>
+              <g class="hs-node" data-hs="outer_core">
+                <circle class="hs-ring" cx="230" cy="286" r="17" fill="#f59e0b" stroke="#ffffff" stroke-width="3" />
+                <text x="230" y="292" font-size="15" text-anchor="middle">🟠</text>
+              </g>
+              <g class="hs-node" data-hs="inner_core">
+                <circle class="hs-ring" cx="230" cy="336" r="17" fill="#eab308" stroke="#ffffff" stroke-width="3" />
+                <text x="230" y="342" font-size="15" text-anchor="middle">☀️</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right Column: Hotspot Info + Virtual Eruption Simulator -->
+          <div class="side-stack">
+            <div class="info-card">
+              <div id="hsPills" class="hs-pills"></div>
+              <h3 id="hsTitle" style="margin:0; font-size:1.25rem; font-weight:900;">🌋 Crater &amp; Vent</h3>
+              <p id="hsDesc" style="margin:0; font-size:0.94rem; font-weight:700; line-height:1.48; color:var(--text-muted);"></p>
+              <button id="hsReadBtn" class="big-btn btn-blue" style="align-self:flex-start;" type="button">🔊 Read Aloud</button>
+            </div>
+
+            <div class="sim-card">
+              <h3 style="margin:0; font-size:1.1rem; font-weight:900;">🔥 Virtual Eruption Simulator</h3>
+              <div class="slider-row">
+                <div class="slider-head"><span>🔥 Magma Heat</span><span id="heatVal">65%</span></div>
+                <input id="heatSlider" type="range" min="1" max="100" value="65" aria-label="Magma heat slider" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>💨 Trapped Gas</span><span id="gasVal">40%</span></div>
+                <input id="gasSlider" type="range" min="1" max="100" value="40" aria-label="Trapped gas slider" />
+              </div>
+              <div id="eruptionPreview" class="preview-badge">🌋 Preview: Gentle Shield Flow</div>
+              <button id="eruptBtn" class="big-btn btn-lava" type="button">🌋 Trigger Safe Eruption! (+10 ⭐)</button>
+              <div id="eruptResult" style="font-size:0.88rem; font-weight:800; line-height:1.4; color:var(--text-muted);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODE 2: ROCK CYCLE & CLASSIFIER ================= -->
+      <section id="panel-rocks" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Interactive Mini Rock Cycle Transformer -->
+        <div class="subsection-box cycle-box">
+          <h2 style="margin:0; font-size:1.18rem; font-weight:900;">🔄 Interactive Rock Cycle Transformer</h2>
+          <div class="cycle-nodes">
+            <span id="node-igneous" class="cycle-node active">🌋 Igneous</span>
+            <span id="node-sedimentary" class="cycle-node">⏳ Sedimentary</span>
+            <span id="node-metamorphic" class="cycle-node">💎 Metamorphic</span>
+          </div>
+
+          <div class="morph-stage">
+            <div id="morphSvgBox" class="rock-svg-box"></div>
+            <div style="flex:1 1 240px; text-align:left;">
+              <h3 id="morphTitle" style="margin:0 0 4px; font-size:1.18rem; font-weight:900;">🌋 Igneous Rock</h3>
+              <p id="morphCaption" style="margin:0; font-size:0.93rem; font-weight:700; line-height:1.45; color:var(--text-muted);"></p>
+            </div>
+          </div>
+
+          <div class="cycle-actions">
+            <button id="actIgneous" class="big-btn btn-lava" style="padding:9px 14px; font-size:0.88rem;" type="button">❄️ Cool Magma → Igneous</button>
+            <button id="actSedimentary" class="big-btn btn-amber" style="padding:9px 14px; font-size:0.88rem;" type="button">🌧️ Weather &amp; Press Layers → Sedimentary</button>
+            <button id="actMetamorphic" class="big-btn btn-gem" style="padding:9px 14px; font-size:0.88rem;" type="button">🔥 Add Heat &amp; Pressure → Metamorphic</button>
+          </div>
+        </div>
+
+        <!-- Rock Classifier Challenge -->
+        <div class="subsection-box">
+          <div class="subsection-head">
+            <h2>🪨 Rock Classifier Challenge (+10 ⭐)</h2>
+            <span class="stat-pill">🪨 Rock Collection: <span id="rockCollVal">0</span> / 12</span>
+          </div>
+
+          <div class="classifier-stage">
+            <div id="classRockSvg" class="rock-svg-box" style="width:140px; height:112px;"></div>
+            <h3 id="classRockName" style="margin:0; font-size:1.38rem; font-weight:900;">Obsidian</h3>
+            <p id="classRockClue" style="margin:0; max-width:560px; font-size:0.98rem; font-weight:700; color:var(--text-muted);"></p>
+
+            <div class="class-btns">
+              <button class="class-btn" data-type="Igneous" type="button">🌋 Igneous</button>
+              <button class="class-btn" data-type="Sedimentary" type="button">⏳ Sedimentary</button>
+              <button class="class-btn" data-type="Metamorphic" type="button">💎 Metamorphic</button>
+            </div>
+
+            <div id="classFeedback" class="feedback-box hidden"></div>
+            <button id="classNextBtn" class="big-btn btn-green hidden" type="button">🪨 Next Rock →</button>
+          </div>
+
+          <!-- Visual Rock Collection Shelf -->
+          <div>
+            <div style="font-weight:900; font-size:0.92rem; margin-bottom:8px;">🪨 Rock Collection Shelf:</div>
+            <div id="rockShelf" class="shelf-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODE 3: GEOLOGIST QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="quiz-stage">
+          <p id="quizQText" class="quiz-q">Loading question...</p>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="big-btn btn-blue" type="button">🔊 Read Aloud</button>
+            <button id="quizHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="quizNextBtn" class="big-btn btn-gem hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Volcano & Rock Lab Badges -->
+    <section class="badges-card">
+      <h2>🏅 Volcano &amp; Rock Lab Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>'
+      );
+
+      function setPokeImg(el, id) {
+        el.onerror = function () {
+          this.onerror = null;
+          this.src = POKEBALL_SVG;
+        };
+        el.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+      }
+
+      // 5 Selectable Geology Partners
+      const PARTNERS = [
+        { id: 383, name: "Groudon" },
+        { id: 74,  name: "Geodude" },
+        { id: 95,  name: "Onix" },
+        { id: 246, name: "Larvitar" },
+        { id: 324, name: "Torkoal" }
+      ];
+
+      // 6 Earth Layer & Volcano Hotspots
+      const HOTSPOTS = [
+        {
+          id: "crater_vent", icon: "🌋", name: "Crater & Vent",
+          easy: "The vent is the volcano's chimney! Hot melted rock climbs up and pops out of the bowl-shaped crater on top.",
+          med:  "Magma rises through the main vent and erupts out of the crater—once it reaches Earth's surface, we call it LAVA!",
+          hard: "The central conduit (vent) channels pressurized magma to the summit crater, releasing lava flows, ash, and volcanic gases."
+        },
+        {
+          id: "magma_chamber", icon: "🔥", name: "Magma Chamber",
+          easy: "Deep under the volcano sits a giant underground pool of super-hot, glowing melted rock called magma!",
+          med:  "A magma chamber is a huge underground pocket where melted rock and trapped gases build up pressure before erupting.",
+          hard: "Magma chambers form beneath volcanoes when buoyant molten rock pools inside the crust; rising gas pressure drives eruptions."
+        },
+        {
+          id: "crust", icon: "🪨", name: "Earth's Crust",
+          easy: "The Crust is Earth's thin, rocky outer shell—it's the solid ground we walk on and where oceans sit!",
+          med:  "Earth's Crust is the thinnest layer, broken into giant puzzle pieces called tectonic plates that slowly drift.",
+          hard: "The rigid Crust (5–70 km thick) is divided into oceanic and continental plates; most volcanoes form right along plate boundaries."
+        },
+        {
+          id: "mantle", icon: "🌍", name: "The Mantle",
+          easy: "Right under the Crust is the Mantle—a super thick layer of hot, slowly creeping rock!",
+          med:  "The Mantle is Earth's thickest layer! Its hot, soft rock slowly churns like thick soup, moving the tectonic plates above.",
+          hard: "Making up 84% of Earth's volume, the silicate Mantle transfers heat via slow convection currents that drive plate tectonics."
+        },
+        {
+          id: "outer_core", icon: "🟠", name: "Outer Core",
+          easy: "Way down deep is the Outer Core—a swirling ocean of super-hot liquid metal!",
+          med:  "The Outer Core is made of liquid iron and nickel! Its swirling motion creates Earth's protective magnetic field.",
+          hard: "Convection of liquid iron and nickel in the Outer Core generates Earth's geodynamo—a magnetic shield that protects us from solar wind."
+        },
+        {
+          id: "inner_core", icon: "☀️", name: "Inner Core",
+          easy: "Right in the very center of Earth is the Inner Core—a solid metal ball as hot as the surface of the Sun!",
+          med:  "Even though the Inner Core is scorching hot, the crushing weight of the whole Earth squeezes it into solid iron and nickel!",
+          hard: "At ~5,400°C, the Inner Core stays solid iron-nickel alloy because immense gravitational pressure prevents its atoms from melting."
+        }
+      ];
+
+      // Rock Cycle Transformer Data
+      const CYCLE_INFO = {
+        Igneous: {
+          title: "🌋 Igneous Rock",
+          svg: '<svg viewBox="0 0 120 96"><polygon points="20,76 34,26 68,16 100,40 94,80 42,86" fill="#1e293b" stroke="#0f172a" stroke-width="4"/><polygon points="36,30 62,22 50,52" fill="rgba(255,255,255,0.22)"/><circle cx="76" cy="54" r="5" fill="#f97316"/></svg>',
+          easy: "Igneous rock is 'fire rock'! It forms when hot melted magma or lava cools down and hardens.",
+          med:  "Igneous rocks form when molten magma cools slowly underground (making big crystals) or lava cools fast on the surface!",
+          hard: "Intrusive igneous rocks (like granite) cool slowly inside the crust, while extrusive ones (like obsidian & basalt) cool rapidly at the surface."
+        },
+        Sedimentary: {
+          title: "⏳ Sedimentary Rock",
+          svg: '<svg viewBox="0 0 120 96"><rect x="16" y="20" width="88" height="58" rx="12" fill="#d97706" stroke="#78350f" stroke-width="4"/><line x1="18" y1="36" x2="102" y2="36" stroke="#fef3c7" stroke-width="5"/><line x1="18" y1="52" x2="102" y2="52" stroke="#92400e" stroke-width="5"/><line x1="18" y1="66" x2="102" y2="66" stroke="#fde68a" stroke-width="4"/></svg>',
+          easy: "Sedimentary rock is 'layer rock'! Wind and rain break rocks into tiny sand bits that stack up and press together.",
+          med:  "Weathering breaks rocks into sediments (sand, mud, shells) that pile up in layers and get cemented into solid rock—often trapping fossils!",
+          hard: "Through weathering, erosion, deposition, compaction, and cementation, loose sediments lithify into layered sedimentary strata."
+        },
+        Metamorphic: {
+          title: "💎 Metamorphic Rock",
+          svg: '<svg viewBox="0 0 120 96"><polygon points="22,72 30,24 72,14 102,38 92,78 46,84" fill="#e2e8f0" stroke="#475569" stroke-width="4"/><path d="M28,44 Q55,32 94,46 M26,62 Q58,50 90,64" fill="none" stroke="#6366f1" stroke-width="5" stroke-linecap="round"/></svg>',
+          easy: "Metamorphic rock is 'changed rock'! Deep underground, intense heat and squeezing transform old rocks into brand-new ones!",
+          med:  "When existing rocks get buried deep, huge heat and pressure bake and bend them—without melting—into brand-new metamorphic rocks!",
+          hard: "Metamorphism recrystallizes minerals under extreme heat and tectonic pressure, creating foliated bands (gneiss) or dense marble and quartzite."
+        }
+      };
+
+      // 12 Real-World Rocks with Distinct Inline SVG Illustrations
+      const ROCKS = [
+        // 4 Igneous
+        {
+          id: "obsidian", name: "Obsidian", type: "Igneous",
+          clueEasy: "Shiny black volcanic glass formed when lava cooled super fast!",
+          clueHard: "Extrusive volcanic glass with sharp conchoidal fractures from rapid lava cooling.",
+          fact: "Obsidian cools so fast that crystals don't have time to grow—making natural volcanic glass!",
+          svg: '<svg viewBox="0 0 120 96"><polygon points="22,78 36,20 74,14 102,42 90,82 40,86" fill="#0f172a" stroke="#334155" stroke-width="3"/><polygon points="40,26 68,20 56,50" fill="rgba(255,255,255,0.28)"/><polygon points="74,48 92,46 82,70" fill="rgba(148,163,184,0.25)"/></svg>'
+        },
+        {
+          id: "pumice", name: "Pumice", type: "Igneous",
+          clueEasy: "Super light, bubbly volcanic rock that can actually FLOAT on water!",
+          clueHard: "Vesicular igneous rock packed with trapped volcanic gas bubbles.",
+          fact: "Pumice forms from frothy, gas-filled lava—so many air pockets get trapped that it floats!",
+          svg: '<svg viewBox="0 0 120 96"><ellipse cx="60" cy="50" rx="44" ry="32" fill="#d6d3d1" stroke="#78716c" stroke-width="3"/><g fill="#78716c"><circle cx="40" cy="40" r="4"/><circle cx="58" cy="34" r="5"/><circle cx="78" cy="44" r="4"/><circle cx="48" cy="58" r="5"/><circle cx="68" cy="60" r="3.5"/><circle cx="84" cy="58" r="3"/></g></svg>'
+        },
+        {
+          id: "granite", name: "Granite", type: "Igneous",
+          clueEasy: "Speckled crystal rock formed when magma cooled slowly underground!",
+          clueHard: "Coarse-grained intrusive igneous rock rich in quartz, feldspar, and dark mica.",
+          fact: "Because magma cools slowly deep underground, Granite grows big visible pink, white, and black crystals!",
+          svg: '<svg viewBox="0 0 120 96"><polygon points="18,74 28,24 72,16 102,34 96,78 40,84" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><g><circle cx="42" cy="42" r="5" fill="#f472b6"/><circle cx="66" cy="36" r="5" fill="#1e293b"/><circle cx="82" cy="52" r="5" fill="#ffffff"/><circle cx="52" cy="64" r="5" fill="#1e293b"/><circle cx="72" cy="64" r="4.5" fill="#f472b6"/><circle cx="38" cy="62" r="4" fill="#ffffff"/></g></svg>'
+        },
+        {
+          id: "basalt", name: "Basalt", type: "Igneous",
+          clueEasy: "Dark gray-black lava rock that covers most of Earth's ocean floor!",
+          clueHard: "Fine-grained dark extrusive igneous rock formed from fluid shield-volcano lava.",
+          fact: "Basalt is the most common volcanic rock on Earth—and it makes up the dark plains on the Moon too!",
+          svg: '<svg viewBox="0 0 120 96"><polygon points="18,76 26,32 54,18 96,28 102,72 60,84" fill="#334155" stroke="#0f172a" stroke-width="3"/><path d="M54,18 L60,84 M26,32 L60,52 L96,28" stroke="#1e293b" stroke-width="2.5" fill="none"/></svg>'
+        },
+        // 4 Sedimentary
+        {
+          id: "sandstone", name: "Sandstone", type: "Sedimentary",
+          clueEasy: "Warm striped rock made of tiny sand grains pressed into layers!",
+          clueHard: "Clastic sedimentary rock formed from compacted and cemented quartz sand grains.",
+          fact: "Sandstone's colorful orange and tan stripes record ancient beaches and desert dunes!",
+          svg: '<svg viewBox="0 0 120 96"><rect x="16" y="20" width="88" height="58" rx="14" fill="#f59e0b" stroke="#92400e" stroke-width="3"/><line x1="18" y1="34" x2="102" y2="34" stroke="#fef3c7" stroke-width="5"/><line x1="18" y1="49" x2="102" y2="49" stroke="#b45309" stroke-width="5"/><line x1="18" y1="64" x2="102" y2="64" stroke="#fde68a" stroke-width="4"/></svg>'
+        },
+        {
+          id: "limestone", name: "Limestone", type: "Sedimentary",
+          clueEasy: "Pale seabed rock made from ancient seashells—often packed with fossils!",
+          clueHard: "Calcium-carbonate sedimentary rock deposited on warm shallow ocean floors.",
+          fact: "Limestone formed from billions of tiny ancient sea shells pressing together over millions of years!",
+          svg: '<svg viewBox="0 0 120 96"><rect x="18" y="22" width="84" height="54" rx="14" fill="#e7e5e4" stroke="#78716c" stroke-width="3"/><circle cx="60" cy="49" r="14" fill="none" stroke="#78716c" stroke-width="3"/><path d="M60,35 Q70,44 60,54 Q52,58 52,48" fill="none" stroke="#78716c" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "shale", name: "Shale", type: "Sedimentary",
+          clueEasy: "Smooth gray rock made of thin flat layers of ancient mud and clay!",
+          clueHard: "Fine-grained sedimentary rock that splits easily along flat muddy bedding planes.",
+          fact: "Shale forms at the bottom of calm lakes and muddy river deltas—great for preserving leaf fossils!",
+          svg: '<svg viewBox="0 0 120 96"><polygon points="16,38 96,28 106,42 26,52" fill="#64748b" stroke="#334155" stroke-width="2.5"/><polygon points="14,52 94,42 104,56 24,66" fill="#475569" stroke="#1e293b" stroke-width="2.5"/><polygon points="16,66 96,56 106,70 26,80" fill="#64748b" stroke="#334155" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "conglomerate", name: "Conglomerate", type: "Sedimentary",
+          clueEasy: "Chunky rock that looks like rounded river pebbles glued together!",
+          clueHard: "Coarse sedimentary rock composed of rounded gravel clasts cemented in a sandy matrix.",
+          fact: "Conglomerate is nature's concrete—smooth river pebbles naturally cemented together over time!",
+          svg: '<svg viewBox="0 0 120 96"><rect x="18" y="20" width="84" height="58" rx="16" fill="#a8a29e" stroke="#57534e" stroke-width="3"/><circle cx="38" cy="40" r="10" fill="#d97706"/><circle cx="66" cy="36" r="11" fill="#475569"/><circle cx="86" cy="54" r="9" fill="#fef3c7"/><circle cx="48" cy="62" r="11" fill="#78350f"/><circle cx="70" cy="62" r="8" fill="#cbd5e1"/></svg>'
+        },
+        // 4 Metamorphic
+        {
+          id: "marble", name: "Marble", type: "Metamorphic",
+          clueEasy: "Swirly white statue rock transformed from Limestone by heat and pressure!",
+          clueHard: "Non-foliated metamorphic rock formed when limestone recrystallizes under intense heat.",
+          fact: "Artists love carving statues out of Marble because heat and pressure turned dull limestone into gleaming crystal!",
+          svg: '<svg viewBox="0 0 120 96"><polygon points="20,74 30,22 76,16 102,38 92,78 42,84" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/><path d="M28,46 Q56,30 92,48 M34,68 Q62,54 88,66" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "slate", name: "Slate", type: "Metamorphic",
+          clueEasy: "Smooth, flat dark rock squeezed from Shale—used for roof tiles and chalkboards!",
+          clueHard: "Low-grade foliated metamorphic rock formed by compressing shale into waterproof sheets.",
+          fact: "Heat and pressure press soft Shale into tough, waterproof Slate that lasts for centuries on roofs!",
+          svg: '<svg viewBox="0 0 120 96"><polygon points="18,64 42,24 102,30 82,74" fill="#334155" stroke="#0f172a" stroke-width="3"/><line x1="34" y1="48" x2="88" y2="52" stroke="#64748b" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "quartzite", name: "Quartzite", type: "Metamorphic",
+          clueEasy: "Super hard, sparkly rock formed when Sandstone gets baked under huge pressure!",
+          clueHard: "Ultra-hard metamorphic rock created when quartz grains in sandstone fuse together.",
+          fact: "Quartzite is so tough that it can easily scratch glass—heat fused every sand grain tightly together!",
+          svg: '<svg viewBox="0 0 120 96"><polygon points="22,74 34,20 74,16 100,44 88,80 42,84" fill="#fde68a" stroke="#d97706" stroke-width="3"/><polygon points="40,30 66,24 54,54" fill="rgba(255,255,255,0.55)"/><text x="72" y="54" font-size="16">✨</text></svg>'
+        },
+        {
+          id: "gneiss", name: "Gneiss", type: "Metamorphic",
+          clueEasy: "Bold zebra-striped rock with wavy light-and-dark bands from deep mountain squeezing!",
+          clueHard: "High-grade foliated metamorphic rock showing alternating light and dark mineral bands.",
+          fact: "Pronounced 'nice'—Gneiss gets its dramatic wavy stripes from intense heat and pressure deep under mountains!",
+          svg: '<svg viewBox="0 0 120 96"><ellipse cx="60" cy="50" rx="44" ry="32" fill="#e2e8f0" stroke="#334155" stroke-width="3"/><path d="M22,38 Q48,26 74,40 T98,38 M18,54 Q46,42 74,56 T102,52 M24,68 Q50,58 76,70 T96,66" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/></svg>'
+        }
+      ];
+
+      // 24 Age-Scaled Geologist Quiz Questions (8 per Tier)
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "What do we call hot melted rock AFTER it erupts onto Earth's surface?", opts: ["Lava", "Ice", "Sand", "Chalk"], ans: 0, hint: "Starts with 'L'!", exp: "Underground it's called magma—once it reaches the surface, we call it LAVA!" },
+          { q: "Which thin rocky outer layer of Earth do we walk on every day?", opts: ["The Crust", "The Inner Core", "The Mantle", "The Cloud"], ans: 0, hint: "Just like the outside of a pizza or bread!", exp: "Earth's Crust is the solid outer shell where continents and oceans sit!" },
+          { q: "Which rock type is 'fire rock' made from cooled lava or magma?", opts: ["Igneous", "Sedimentary", "Metamorphic", "Plastic"], ans: 0, hint: "Obsidian and Pumice are examples!", exp: "Igneous rocks form whenever hot magma or lava cools and hardens!" },
+          { q: "Which bubbly volcanic rock is so light it can FLOAT on water?", opts: ["Pumice", "Marble", "Granite", "Basalt"], ans: 0, hint: "It is packed with tiny trapped air bubbles!", exp: "Pumice forms from frothy lava full of gas bubbles, making it float!" },
+          { q: "What do we call hot melted rock while it is still DEEP UNDERGROUND?", opts: ["Magma", "Lava", "Mud", "Pebbles"], ans: 0, hint: "It sits inside the Magma Chamber!", exp: "Molten rock underground is Magma; once it erupts out, it becomes Lava!" },
+          { q: "In which type of layered rock are dinosaur fossils most often found?", opts: ["Sedimentary", "Igneous", "Metamorphic", "Lava"], ans: 0, hint: "Sand and mud gently bury bones in layers!", exp: "Sedimentary rocks like Limestone and Sandstone form in gentle layers that preserve fossils!" },
+          { q: "What is the bowl-shaped opening at the very top of a volcano called?", opts: ["The Crater", "The Core", "The Root", "The Shelf"], ans: 0, hint: "Starts with 'C'!", exp: "Lava, ash, and gases erupt out of the volcano's Crater!" },
+          { q: "If a real volcano ever starts erupting nearby, what is the safest thing to do?", opts: ["Follow adult & emergency instructions to move to safety", "Walk up to touch the lava", "Stand right on the crater rim", "Ignore all warnings"], ans: 0, hint: "Safety always comes first!", exp: "Scientists monitor volcanoes closely so families can move safely away!" }
+        ],
+        med: [
+          { q: "What are the 4 main layers of Earth from the OUTSIDE to the CENTER?", opts: ["Crust → Mantle → Outer Core → Inner Core", "Inner Core → Crust → Mantle → Outer Core", "Mantle → Crust → Inner Core → Outer Core", "Crust → Outer Core → Mantle → Inner Core"], ans: 0, hint: "Start on the outside Crust and go down to the Inner Core!", exp: "Earth's layers go Crust, Mantle, liquid Outer Core, and solid Inner Core!" },
+          { q: "Which rock type forms when existing rock is transformed by intense HEAT and PRESSURE without melting?", opts: ["Metamorphic", "Igneous", "Sedimentary", "Volcanic"], ans: 0, hint: "'Morph' means to change shape!", exp: "Metamorphic rocks like Marble and Gneiss are baked and squeezed deep underground!" },
+          { q: "What makes a volcano erupt with a huge EXPLOSIVE blast instead of a gentle lava flow?", opts: ["Lots of trapped gas building up pressure", "Cold rainwater", "Snow on top", "Zero heat"], ans: 0, hint: "Like shaking up a fizzy soda bottle!", exp: "High trapped gas pressure blasts magma and ash high into the sky!" },
+          { q: "What is it called when wind, water, and ice slowly break big rocks down into tiny pieces?", opts: ["Weathering", "Melting", "Freezing", "Erupting"], ans: 0, hint: "Think of weather wearing rocks down!", exp: "Weathering breaks rocks into sediments; erosion carries those pieces away!" },
+          { q: "Which shiny black Igneous rock forms when lava cools so fast that no crystals grow?", opts: ["Obsidian", "Sandstone", "Marble", "Shale"], ans: 0, hint: "It's natural volcanic glass!", exp: "Obsidian is smooth, glassy volcanic rock formed by super-fast cooling!" },
+          { q: "When Limestone gets heated and squeezed deep underground, what Metamorphic statue rock does it become?", opts: ["Marble", "Pumice", "Basalt", "Conglomerate"], ans: 0, hint: "Swirly white rock used by sculptors!", exp: "Heat and pressure recrystallize Limestone into gleaming Marble!" },
+          { q: "What is Earth's THICKEST layer, sitting right between the Crust and the Outer Core?", opts: ["The Mantle", "The Crust", "The Inner Core", "The Crater"], ans: 0, hint: "It makes up over 80% of Earth's volume!", exp: "The Mantle is Earth's thickest layer of hot, slowly flowing rock!" },
+          { q: "What are the giant puzzle-like pieces of Earth's Crust that slowly move around called?", opts: ["Tectonic Plates", "Rock Shelves", "Lava Tiles", "Core Rings"], ans: 0, hint: "Volcanoes and earthquakes happen where they meet!", exp: "Tectonic plates drift slowly on the Mantle, building mountains and volcanoes!" }
+        ],
+        hard: [
+          { q: "Why does Earth's Inner Core stay SOLID even though it is as hot as the Sun's surface?", opts: ["Immense gravitational pressure squeezes the metal atoms solid", "It is cooled by ocean water", "It is made of ice", "There is no heat in the center"], ans: 0, hint: "Think of the crushing weight of the entire planet pressing inward!", exp: "Extreme pressure at Earth's center prevents the iron and nickel from melting!" },
+          { q: "What important planet-wide shield is generated by swirling liquid iron in Earth's Outer Core?", opts: ["Earth's Magnetic Field", "The Ozone Layer", "Ocean Tides", "The Jet Stream"], ans: 0, hint: "Compasses point North because of it!", exp: "The liquid Outer Core acts like a giant geodynamo, creating our protective magnetic field!" },
+          { q: "What is the horseshoe-shaped zone around the Pacific Ocean where 75% of Earth's volcanoes are located?", opts: ["The Ring of Fire", "The Equator Belt", "The Ice Circle", "The Granite Ridge"], ans: 0, hint: "It's named after its fiery volcanic rim!", exp: "The Pacific Ring of Fire traces active tectonic plate boundaries!" },
+          { q: "Why does Granite have large visible crystals while Basalt has tiny microscopic crystals?", opts: ["Granite cooled slowly underground; Basalt cooled quickly on the surface", "Basalt is sedimentary", "Granite formed underwater", "Basalt never melted"], ans: 0, hint: "Slower cooling gives crystals more time to grow!", exp: "Intrusive rocks (Granite) cool slowly inside the crust, growing big crystals; extrusive rocks (Basalt) cool fast!" },
+          { q: "What is the difference between WEATHERING and EROSION?", opts: ["Weathering breaks rocks down; erosion transports the pieces away", "Erosion melts rocks; weathering freezes them", "They mean the exact same thing", "Weathering only happens in volcanoes"], ans: 0, hint: "Break it (weathering), then take it (erosion)!", exp: "Weathering breaks rock in place, while erosion moves sediments via wind, rivers, or glaciers!" },
+          { q: "Which Metamorphic rock has bold alternating light-and-dark wavy bands called foliation?", opts: ["Gneiss", "Quartzite", "Obsidian", "Limestone"], ans: 0, hint: "Pronounced just like 'nice'!", exp: "High-grade metamorphism separates minerals in Gneiss into dramatic zebra-like bands!" },
+          { q: "How do Shield Volcanoes (like in Hawaii) differ from Stratovolcanoes (like Mt. Fuji)?", opts: ["Shield volcanoes have wide gentle slopes and runny lava; stratovolcanoes are steep and explosive", "Shield volcanoes only erupt ice", "Stratovolcanoes have no magma chamber", "Shield volcanoes are always underwater"], ans: 0, hint: "Low-gas runny lava spreads far and wide like a warrior's shield!", exp: "Fluid basaltic lava builds broad shield volcanoes, while thick gas-rich magma builds steep stratovolcanoes!" },
+          { q: "In the Rock Cycle, can an Igneous rock eventually become a Sedimentary rock AND later a Metamorphic rock?", opts: ["Yes—any rock type can transform into any other over millions of years", "No—rocks never change once they form", "Only Metamorphic rocks can change", "Rocks only change during earthquakes"], ans: 0, hint: "That's why it's called a cycle!", exp: "Earth's Rock Cycle continuously recycles rock through melting, cooling, weathering, and heat & pressure!" }
+        ]
+      };
+
+      const BADGES = [
+        { id: "first_erupt", icon: "🌋", name: "First Eruption",    desc: "Trigger 1 virtual eruption" },
+        { id: "earth_exp",   icon: "🌍", name: "Earth Explorer",    desc: "Discover all 6 hotspots" },
+        { id: "rock_hound",  icon: "🪨", name: "Rock Hound",        desc: "Classify 6 rocks correctly" },
+        { id: "master_coll", icon: "💎", name: "Master Collector",  desc: "Classify all 12 rocks" },
+        { id: "lava_streak", icon: "🔥", name: "Lava Streak",       desc: "Reach a 5-in-a-row streak" },
+        { id: "groudon_geo", icon: "🏆", name: "Groudon Geologist", desc: "Earn 150+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 383,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        eruptedCount: 0,
+        hotspotsExplored: [],
+        hsBonusGiven: false,
+        rocksClassified: [],
+        quizCorrect: 0,
+        nightMode: false,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "volcano";
+      let activeHsId = "crater_vent";
+      let activeCycleType = "Igneous";
+      let rockIdx = 0;
+      let rockAnswered = false;
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+      let currentBannerSpeak = "";
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._volcanoUtterance = null;
+
+      // ================= WEB AUDIO & SPEECH =================
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playRockClink() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.1);
+        } catch (e) {}
+      }
+
+      function playVolcanoRumble(isExplosive) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const dur = isExplosive ? 1.2 : 0.85;
+          const bufLen = Math.floor(ctx.sampleRate * dur);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(isExplosive ? 320 : 190, ctx.currentTime);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(isExplosive ? 0.28 : 0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          src.start();
+        } catch (e) {}
+      }
+
+      function playTone(freqs, type, dur) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          freqs.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._volcanoUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_volcano_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_volcano_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.hotspotsExplored)) stats.hotspotsExplored = [];
+              if (!Array.isArray(stats.rocksClassified)) stats.rocksClassified = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.eruptedCount >= 1) stats.badges.first_erupt = true;
+        if (stats.hotspotsExplored.length >= 6) stats.badges.earth_exp = true;
+        if (stats.rocksClassified.length >= 6) stats.badges.rock_hound = true;
+        if (stats.rocksClassified.length >= 12) stats.badges.master_coll = true;
+        if (stats.bestStreak >= 5) stats.badges.lava_streak = true;
+        if (stats.stars >= 150) stats.badges.groudon_geo = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("hsCountVal").textContent = stats.hotspotsExplored.length;
+        document.getElementById("rockCollVal").textContent = stats.rocksClassified.length;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          const img = document.createElement("img");
+          img.alt = p.name;
+          setPokeImg(img, p.id);
+          btn.appendChild(img);
+          const sp = document.createElement("span");
+          sp.textContent = p.name;
+          btn.appendChild(sp);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+            playRockClink();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        setPokeImg(document.getElementById("partnerImg"), stats.partnerId);
+      }
+
+      // ================= MODE 1: VOLCANO & EARTH LAYERS =================
+      function selectHotspot(hsId, fromClick) {
+        const hs = HOTSPOTS.find(function (h) { return h.id === hsId; }) || HOTSPOTS[0];
+        activeHsId = hs.id;
+
+        if (fromClick) {
+          if (stats.hotspotsExplored.indexOf(hs.id) === -1) {
+            stats.hotspotsExplored.push(hs.id);
+            playTone([523.25, 659.25], "triangle", 0.16);
+            if (stats.hotspotsExplored.length === 6 && !stats.hsBonusGiven) {
+              stats.hsBonusGiven = true;
+              stats.stars += 20;
+              document.getElementById("bannerPrompt").textContent = "🎉 All 6 Earth & Volcano Hotspots Explored! Bonus +20 ⭐!";
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.24);
+            }
+            saveStats();
+            renderStatsAndBadges();
+          } else {
+            playRockClink();
+          }
+        }
+
+        document.querySelectorAll(".hs-node").forEach(function (g) {
+          g.classList.toggle("active", g.getAttribute("data-hs") === hs.id);
+        });
+
+        document.getElementById("hsTitle").textContent = hs.icon + " " + hs.name;
+        document.getElementById("hsDesc").textContent = hs[stats.level];
+        currentBannerSpeak = hs.name + ". " + hs[stats.level];
+        renderHotspotPills();
+      }
+
+      function renderHotspotPills() {
+        const wrap = document.getElementById("hsPills");
+        wrap.innerHTML = "";
+        HOTSPOTS.forEach(function (h) {
+          const done = stats.hotspotsExplored.indexOf(h.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hs-pill" + (h.id === activeHsId ? " active" : "") + (done ? " done" : "");
+          btn.textContent = h.icon + " " + h.name + (done ? " ✓" : "");
+          btn.addEventListener("click", function () { selectHotspot(h.id, true); });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function updateEruptionPreview() {
+        const heat = parseInt(document.getElementById("heatSlider").value, 10);
+        const gas = parseInt(document.getElementById("gasSlider").value, 10);
+        document.getElementById("heatVal").textContent = heat + "%";
+        document.getElementById("gasVal").textContent = gas + "%";
+
+        const isExplosive = gas >= 55;
+        document.getElementById("eruptionPreview").textContent = isExplosive
+          ? "💥 Preview: Explosive Stratovolcano Blast!"
+          : "🌋 Preview: Gentle Shield Flow";
+      }
+
+      function triggerEruption() {
+        const heat = parseInt(document.getElementById("heatSlider").value, 10);
+        const gas = parseInt(document.getElementById("gasSlider").value, 10);
+        const isExplosive = gas >= 55;
+
+        playVolcanoRumble(isExplosive);
+
+        const wrap = document.getElementById("volcanoSvgWrap");
+        wrap.classList.remove("shaking");
+        void wrap.offsetWidth;
+        wrap.classList.add("shaking");
+
+        const layer = document.getElementById("eruptionLayer");
+        layer.innerHTML = "";
+        const blobCount = isExplosive ? 12 : 6;
+
+        for (let i = 0; i < blobCount; i++) {
+          const dx = (Math.random() - 0.5) * (isExplosive ? 190 : 100);
+          const dy = -(isExplosive ? 45 + Math.random() * 55 : 18 + Math.random() * 25);
+          const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", "230");
+          c.setAttribute("cy", "54");
+          c.setAttribute("r", String(isExplosive ? 7 + Math.random() * 5 : 6));
+          c.setAttribute("fill", i % 2 === 0 ? "#fde047" : "#f97316");
+          c.setAttribute("class", "lava-blob");
+          c.style.setProperty("--dx", dx.toFixed(0) + "px");
+          c.style.setProperty("--dy", dy.toFixed(0) + "px");
+          c.style.setProperty("--dx2", (dx * 1.4).toFixed(0) + "px");
+          c.style.setProperty("--dy2", "75px");
+          layer.appendChild(c);
+        }
+
+        if (isExplosive) {
+          for (let j = 0; j < 5; j++) {
+            const puff = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            puff.setAttribute("cx", String(200 + j * 15));
+            puff.setAttribute("cy", "46");
+            puff.setAttribute("r", "16");
+            puff.setAttribute("fill", "rgba(148,163,184,0.75)");
+            puff.setAttribute("class", "ash-puff");
+            layer.appendChild(puff);
+          }
+        }
+
+        stats.eruptedCount += 1;
+        stats.stars += 10;
+        saveStats();
+        renderStatsAndBadges();
+
+        const msg = isExplosive
+          ? "💥 BOOM! High trapped gas (" + gas + "%) blasted glowing lava and ash clouds high into the sky—an Explosive Stratovolcano Blast! (+10 ⭐)"
+          : "🌋 WHOOSH! Low trapped gas (" + gas + "%) and " + heat + "% magma heat created a smooth, glowing Gentle Shield Flow! (+10 ⭐)";
+        document.getElementById("eruptResult").textContent = msg;
+        document.getElementById("partnerImg").classList.add("bounce");
+        setTimeout(function () { document.getElementById("partnerImg").classList.remove("bounce"); }, 1300);
+      }
+
+      // ================= MODE 2: ROCK CYCLE & CLASSIFIER =================
+      function setCycleType(typeKey, animate) {
+        activeCycleType = typeKey;
+        const info = CYCLE_INFO[typeKey];
+
+        ["Igneous", "Sedimentary", "Metamorphic"].forEach(function (k) {
+          document.getElementById("node-" + k.toLowerCase()).classList.toggle("active", k === typeKey);
+        });
+
+        const box = document.getElementById("morphSvgBox");
+        box.innerHTML = info.svg;
+        if (animate) {
+          box.classList.remove("morph-pop");
+          void box.offsetWidth;
+          box.classList.add("morph-pop");
+          playRockClink();
+        }
+        document.getElementById("morphTitle").textContent = info.title;
+        document.getElementById("morphCaption").textContent = info[stats.level];
+      }
+
+      function renderRockShelf() {
+        const shelf = document.getElementById("rockShelf");
+        shelf.innerHTML = "";
+        ROCKS.forEach(function (r) {
+          const found = stats.rocksClassified.indexOf(r.id) !== -1;
+          const div = document.createElement("div");
+          div.className = "shelf-rock" + (found ? " found" : "");
+          div.innerHTML =
+            '<div style="width:48px; height:38px; margin:0 auto 4px;">' + (found ? r.svg : '<svg viewBox="0 0 120 96"><circle cx="60" cy="48" r="28" fill="#cbd5e1"/></svg>') + '</div>' +
+            '<span>' + (found ? r.name : "???") + '</span>';
+          shelf.appendChild(div);
+        });
+      }
+
+      function loadClassifierRock() {
+        rockAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("classFeedback").classList.add("hidden");
+        document.getElementById("classNextBtn").classList.add("hidden");
+
+        const r = ROCKS[rockIdx % ROCKS.length];
+        document.getElementById("classRockSvg").innerHTML = r.svg;
+        document.getElementById("classRockName").textContent = r.name;
+        const clue = stats.level === "hard" ? r.clueHard : r.clueEasy;
+        document.getElementById("classRockClue").textContent = "Clue: " + clue;
+        currentBannerSpeak = r.name + ". " + clue;
+
+        document.querySelectorAll(".class-btn").forEach(function (btn) {
+          btn.disabled = false;
+          btn.classList.remove("correct", "wrong");
+        });
+        renderRockShelf();
+      }
+
+      function handleRockGuess(pickedType, btnEl) {
+        if (rockAnswered) return;
+        rockAnswered = true;
+        const r = ROCKS[rockIdx % ROCKS.length];
+
+        document.querySelectorAll(".class-btn").forEach(function (b) {
+          b.disabled = true;
+          if (b.getAttribute("data-type") === r.type) b.classList.add("correct");
+        });
+
+        const fb = document.getElementById("classFeedback");
+        if (pickedType === r.type) {
+          stats.stars += 10;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+          if (stats.rocksClassified.indexOf(r.id) === -1) {
+            stats.rocksClassified.push(r.id);
+          }
+          document.getElementById("partnerImg").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "🪨 Rock On! +10 ⭐ — " + r.name + " is " + r.type + "! " + r.fact;
+          playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+        } else {
+          btnEl.classList.add("wrong");
+          stats.streak = 0;
+          fb.className = "feedback-box bad";
+          fb.textContent = "🌋 Good try! " + r.name + " is " + r.type + ". " + r.fact;
+          playTone([240, 190], "sawtooth", 0.16);
+        }
+        fb.classList.remove("hidden");
+        document.getElementById("classNextBtn").classList.remove("hidden");
+        saveStats();
+        renderRockShelf();
+        renderStatsAndBadges();
+      }
+
+      // ================= MODE 3: GEOLOGIST QUIZ =================
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("bannerKicker").textContent = "🎓 Geologist Quiz (" + (idx + 1) + "/" + pool.length + ")";
+        document.getElementById("bannerPrompt").textContent = "Answer volcano & rock cycle questions to earn +10 ⭐ Stars!";
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentBannerSpeak = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = currentQuiz.opts.slice().sort(function () { return Math.random() - 0.5; });
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🌋 Brilliant Geologist! +10 ⭐ — Geologist Tip: " + currentQuiz.exp;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🪨 Good try! Geologist Tip: " + currentQuiz.exp;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB & LEVEL SWITCHING =================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("panel-volcano").classList.toggle("hidden", tab !== "volcano");
+        document.getElementById("panel-rocks").classList.toggle("hidden", tab !== "rocks");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-volcano").className = "mode-tab" + (tab === "volcano" ? " active-volcano" : "");
+        document.getElementById("tab-rocks").className = "mode-tab" + (tab === "rocks" ? " active-rocks" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "volcano") {
+          document.getElementById("bannerKicker").textContent = "🌋 Volcano & Earth Layers Lab";
+          document.getElementById("bannerPrompt").textContent = "Tap all 6 glowing hotspots to explore inside Earth, then trigger a safe virtual eruption!";
+          selectHotspot(activeHsId, false);
+        } else if (tab === "rocks") {
+          document.getElementById("bannerKicker").textContent = "🪨 Rock Cycle & Classifier";
+          document.getElementById("bannerPrompt").textContent = "Transform rocks through the Rock Cycle and classify all 12 real-world rocks!";
+          setCycleType(activeCycleType, false);
+          loadClassifierRock();
+        } else {
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "volcano") selectHotspot(activeHsId, false);
+        else if (activeTab === "rocks") { setCycleType(activeCycleType, false); loadClassifierRock(); }
+        else loadQuizQuestion();
+      }
+
+      // ================= INITIALIZATION =================
+      loadStats();
+
+      if (stats.nightMode) {
+        document.body.classList.add("night");
+        document.getElementById("nightBtn").textContent = "☀️ Day";
+      }
+
+      document.getElementById("nightBtn").addEventListener("click", function () {
+        const isNight = !document.body.classList.contains("night");
+        document.body.classList.toggle("night", isNight);
+        this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+        stats.nightMode = isNight;
+        saveStats();
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        if (currentBannerSpeak) speakText(currentBannerSpeak);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-volcano").addEventListener("click", function () { switchTab("volcano"); });
+      document.getElementById("tab-rocks").addEventListener("click", function () { switchTab("rocks"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Mode 1 listeners
+      document.querySelectorAll(".hs-node").forEach(function (g) {
+        g.addEventListener("click", function () { selectHotspot(g.getAttribute("data-hs"), true); });
+      });
+      document.getElementById("hsReadBtn").addEventListener("click", function () {
+        const hs = HOTSPOTS.find(function (h) { return h.id === activeHsId; });
+        if (hs) speakText(hs.name + ". " + hs[stats.level]);
+      });
+      document.getElementById("heatSlider").addEventListener("input", updateEruptionPreview);
+      document.getElementById("gasSlider").addEventListener("input", updateEruptionPreview);
+      document.getElementById("eruptBtn").addEventListener("click", triggerEruption);
+
+      // Mode 2 listeners
+      document.getElementById("actIgneous").addEventListener("click", function () { setCycleType("Igneous", true); });
+      document.getElementById("actSedimentary").addEventListener("click", function () { setCycleType("Sedimentary", true); });
+      document.getElementById("actMetamorphic").addEventListener("click", function () { setCycleType("Metamorphic", true); });
+
+      document.querySelectorAll(".class-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          handleRockGuess(btn.getAttribute("data-type"), btn);
+        });
+      });
+      document.getElementById("classNextBtn").addEventListener("click", function () {
+        rockIdx += 1;
+        loadClassifierRock();
+      });
+
+      // Mode 3 listeners
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+      });
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Render
+      renderPartners();
+      renderStatsAndBadges();
+      updateEruptionPreview();
+      setLevel(stats.level);
+      switchTab("volcano");
+    });
+  </script>
+</body>
+</html>
