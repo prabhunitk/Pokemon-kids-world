@@ -1,1 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Pidgeot's World Capitals &amp; Flags Flight — Pokémon Kids World</title>
+  <style>
+    /* ================= AVIATION ATLAS DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 44%, #fef9c3 100%);
+      --card-bg: #ffffff;
+      --card-border: #bae6fd;
+      --surface-soft: #f0f9ff;
+      --text-main: #0c4a6e;
+      --text-muted: #0369a1;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --coral: #f43f5e;
+      --coral-dark: #be123c;
+      --shadow: 0 12px 28px rgba(12, 74, 110, 0.16);
+      --radius: 24px;
+    }
 
+    body.night {
+      --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 58%, #020617 100%);
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --surface-soft: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --indigo: #818cf8;
+      --indigo-dark: #4f46e5;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --gold-soft: #451a03;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.14rem, 3vw, 1.44rem);
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--sky);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= CONTROLS BAR ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.96);
+    }
+
+    .mode-tab.active-atlas {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 4px 0 #1e3a8a;
+    }
+
+    .mode-tab.active-match {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 4px 0 #9a3412;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 4px 0 #312e81;
+    }
+
+    .lvl-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 3px 0 #1e40af;
+    }
+
+    .stat-pill {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    body.night .stat-pill {
+      color: #fde68a;
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px 4px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .partner-chip svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .partner-chip.active {
+      border-color: var(--sky);
+      background: rgba(2, 132, 199, 0.16);
+      transform: scale(1.04);
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .flight-banner {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 52%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .partner-stage-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .partner-stage-img svg {
+      width: 74px;
+      height: 74px;
+      display: block;
+    }
+
+    .partner-stage-img.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fef08a;
+    }
+
+    .banner-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.28rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-read   { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.55); }
+    .btn-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 0 #15803d; }
+    .btn-amber  { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #b45309; }
+    .btn-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 4px 0 #3730a3; }
+
+    /* ================= MODE 1: WORLD FLIGHT ATLAS ================= */
+    .continent-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .cont-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cont-btn.active {
+      background: var(--sky);
+      color: #ffffff;
+      border-color: var(--sky-dark);
+      box-shadow: 0 3px 0 var(--sky-dark);
+    }
+
+    .map-frame {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid var(--sky);
+      background: #0284c7;
+      box-shadow: 0 10px 24px rgba(12, 74, 110, 0.22);
+    }
+
+    .world-svg {
+      position: relative;
+      z-index: 5;
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .map-bg-layer,
+    .map-bg-layer * {
+      pointer-events: none;
+    }
+
+    .pin-group {
+      cursor: pointer;
+      pointer-events: all;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .pin-group:hover {
+      transform: scale(1.22);
+    }
+
+    .pin-group.dimmed {
+      opacity: 0.25;
+    }
+
+    .pin-group.selected circle.pin-dot {
+      stroke: #fef08a;
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 6px #fde047);
+    }
+
+    .quick-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 8px 10px;
+    }
+
+    .qj-btn {
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .qj-btn:hover {
+      border-color: var(--sky);
+      transform: translateY(-1px);
+    }
+
+    .qj-btn.visited {
+      border-color: var(--green);
+    }
+
+    .qj-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .flight-arc {
+      fill: none;
+      stroke: #fef08a;
+      stroke-width: 3;
+      stroke-dasharray: 7 5;
+      pointer-events: none;
+      animation: dashMove 1.2s linear infinite;
+    }
+
+    #flightOverlayGroup,
+    #flightOverlayGroup * {
+      pointer-events: none;
+    }
+
+    @keyframes dashMove {
+      from { stroke-dashoffset: 24; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    /* Boarding Pass Card */
+    .boarding-pass {
+      background: linear-gradient(135deg, #f0f9ff 0%, #fef9c3 100%);
+      border: 3px solid var(--sky);
+      border-radius: 22px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    body.night .boarding-pass {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    @media (max-width: 720px) {
+      .boarding-pass {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+
+    .bp-flag-box {
+      width: 120px;
+      height: 80px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid var(--card-border);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .bp-flag-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bp-title {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 900;
+    }
+
+    .bp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0;
+    }
+
+    @media (max-width: 720px) {
+      .bp-tags {
+        justify-content: center;
+      }
+    }
+
+    .bp-tag {
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .tag-cap  { background: #0284c7; }
+    .tag-cont { background: #16a34a; }
+    .tag-land { background: #d97706; }
+
+    .bp-fact {
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .bp-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Passport Progress Tracker */
+    .passport-tracker {
+      background: var(--surface-soft);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pt-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ================= MODE 2 & MODE 3: MATCH & QUIZ ================= */
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--card-border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border-color: #c2410c;
+      box-shadow: 0 3px 0 #9a3412;
+    }
+
+    .quiz-stage {
+      background: var(--surface-soft);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .match-flag-big {
+      width: 180px;
+      height: 120px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 4px solid var(--card-border);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      background: #ffffff;
+    }
+
+    .match-flag-big svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .quiz-q {
+      margin: 0;
+      max-width: 650px;
+      font-size: clamp(1.12rem, 2.7vw, 1.34rem);
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(12, 74, 110, 0.16);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card.flag-opt {
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .opt-flag-mini {
+      width: 110px;
+      height: 74px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--card-border);
+      background: #ffffff;
+    }
+
+    .opt-flag-mini svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--sky);
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(2, 132, 199, 0.16);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+    }
+
+    body.night .feedback-box.hint {
+      color: #fde68a;
+    }
+
+    /* ================= BADGES TRAY ================= */
+    .badges-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .badges-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 900;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed var(--card-border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-icon {
+      font-size: 1.75rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🗺️</div>
+        <div>
+          <h1>Pidgeot's World Capitals &amp; Flags Flight</h1>
+          <p>Fly around the world to master continents, flags, capitals, and landmarks!</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="../">🏠 Home</a>
+        <button id="nightBtn" class="pill-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- Controls Bar: 3 Modes, 3 Age Levels, Live Stats -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="tab-atlas" class="mode-tab active-atlas" type="button">🌍 World Flight Atlas</button>
+          <button id="tab-match" class="mode-tab" type="button">🚩 Flag &amp; Capital Match</button>
+          <button id="tab-quiz" class="mode-tab" type="button">🧭 Geography Quiz</button>
+        </div>
+        <div class="pill-group">
+          <span class="stat-pill">⭐ Stars: <span id="starsVal">0</span></span>
+          <span class="stat-pill">🔥 Streak: <span id="streakVal">0</span></span>
+          <span class="stat-pill">✈️ Visited: <span id="visitedVal">0</span>/24</span>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="pill-group">
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selectable Flying Pokémon Partner Bar -->
+    <section class="partner-bar">
+      <span class="partner-label">✈️ Flying Partner:</span>
+      <div id="partnerList" class="partner-list"></div>
+    </section>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Flight Banner -->
+      <div class="flight-banner">
+        <div class="banner-left">
+          <div id="partnerImg" class="partner-stage-img" role="img" aria-label="Flying Partner"></div>
+          <div>
+            <div id="bannerKicker" class="banner-kicker">🌍 World Flight Atlas</div>
+            <p id="bannerPrompt" class="banner-prompt">Tap any glowing pin on the World Map to fly there, explore its flag &amp; capital, and stamp your passport!</p>
+          </div>
+        </div>
+        <button id="readAloudBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= MODE 1: WORLD FLIGHT ATLAS ================= -->
+      <section id="panel-atlas" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="continentPills" class="continent-pills"></div>
+
+        <!-- Interactive 640x320 World Map SVG -->
+        <div class="map-frame">
+          <svg id="worldMapSvg" class="world-svg" viewBox="0 0 640 320" role="img" aria-label="Interactive World Flight Map">
+            <defs>
+              <linearGradient id="oceanBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0284c7" />
+                <stop offset="100%" stop-color="#0369a1" />
+              </linearGradient>
+            </defs>
+            <!-- Non-interactive Background Layers -->
+            <g class="map-bg-layer" pointer-events="none">
+              <!-- Ocean -->
+              <rect x="0" y="0" width="640" height="320" fill="url(#oceanBg)" />
+
+              <!-- Subtle Latitude / Equator Line -->
+              <line x1="0" y1="175" x2="640" y2="175" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="6 6" />
+              <text x="12" y="171" font-size="9" font-weight="900" fill="rgba(255,255,255,0.55)">EQUATOR</text>
+
+              <!-- Ocean Labels -->
+              <g font-size="10" font-weight="900" fill="rgba(186,230,253,0.7)" letter-spacing="1">
+                <text x="28" y="210">PACIFIC OCEAN</text>
+                <text x="200" y="135">ATLANTIC</text>
+                <text x="205" y="147">OCEAN</text>
+                <text x="395" y="220">INDIAN OCEAN</text>
+                <text x="280" y="20">ARCTIC OCEAN</text>
+              </g>
+
+              <!-- Stylized Colorful Continents -->
+              <!-- North America -->
+              <path d="M42,56 Q95,32 162,48 Q190,62 178,94 Q158,118 144,132 Q128,150 116,144 Q98,128 84,110 Q50,92 42,56 Z" fill="#4ade80" stroke="#15803d" stroke-width="2" />
+              <!-- South America -->
+              <path d="M148,156 Q182,154 206,184 Q212,218 184,256 Q168,284 156,274 Q148,236 140,198 Q136,170 148,156 Z" fill="#a3e635" stroke="#4d7c0f" stroke-width="2" />
+              <!-- Europe -->
+              <path d="M278,52 Q324,38 364,54 Q370,80 348,96 Q314,104 282,94 Q270,74 278,52 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2" />
+              <!-- Africa -->
+              <path d="M278,108 Q326,102 364,126 Q380,158 362,202 Q346,246 322,250 Q302,226 292,188 Q270,152 278,108 Z" fill="#fb923c" stroke="#c2410c" stroke-width="2" />
+              <!-- Asia -->
+              <path d="M366,46 Q456,32 544,58 Q568,94 548,136 Q504,162 454,158 Q408,144 374,114 Q360,82 366,46 Z" fill="#f472b6" stroke="#be185d" stroke-width="2" />
+              <!-- Oceania (Australia + Islands) -->
+              <path d="M484,202 Q530,192 554,218 Q552,252 518,256 Q486,248 484,202 Z" fill="#c084fc" stroke="#7e22ce" stroke-width="2" />
+              <ellipse cx="584" cy="256" rx="14" ry="8" fill="#c084fc" stroke="#7e22ce" stroke-width="1.5" />
+              <ellipse cx="534" cy="182" rx="16" ry="7" fill="#c084fc" stroke="#7e22ce" stroke-width="1.5" />
+              <!-- Antarctica -->
+              <path d="M120,308 Q320,290 520,308 L520,320 L120,320 Z" fill="#e0f2fe" stroke="#94a3b8" stroke-width="2" />
+            </g>
+
+            <!-- Flight Path Overlay rendered BEFORE pinsLayer so paths never block pin clicks -->
+            <g id="flightOverlayGroup" pointer-events="none">
+              <g id="flightPathLayer" pointer-events="none"></g>
+            </g>
+            <!-- 24 Country Pin Markers rendered LAST so they sit cleanly on top -->
+            <g id="pinsLayer"></g>
+          </svg>
+        </div>
+
+        <!-- Quick-Jump Country Pill Bar (filtered by active continent) -->
+        <div id="quickJumpBar" class="quick-jump-bar" aria-label="Quick jump to country"></div>
+
+        <!-- Destination Boarding Pass Card -->
+        <div class="boarding-pass">
+          <div id="bpFlagBox" class="bp-flag-box"></div>
+          <div>
+            <h2 id="bpCountry" class="bp-title">United States</h2>
+            <div class="bp-tags">
+              <span id="bpCapital" class="bp-tag tag-cap">🏛️ Washington, D.C.</span>
+              <span id="bpContinent" class="bp-tag tag-cont">🌎 North America</span>
+              <span id="bpLandmark" class="bp-tag tag-land">🗽 Statue of Liberty</span>
+            </div>
+            <p id="bpFact" class="bp-fact"></p>
+          </div>
+          <div class="bp-actions">
+            <button id="stampBtn" class="big-btn btn-green" type="button">✈️ Stamp Passport (+10 ⭐)</button>
+            <button id="bpReadBtn" class="big-btn btn-blue" type="button">🔊 Read Fact</button>
+          </div>
+        </div>
+
+        <!-- Passport Progress Tracker -->
+        <div class="passport-tracker">
+          <div class="pt-head">
+            <span>🛂 World Passport Progress</span>
+            <span>Countries: <span id="ptCountries">0</span>/24 • Continents: <span id="ptContinents">0</span>/6</span>
+          </div>
+          <div class="prog-track">
+            <div id="ptFill" class="prog-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODE 2: FLAG & CAPITAL MATCH ================= -->
+      <section id="panel-match" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-flag" class="sub-btn active" type="button">🚩 Flag Match</button>
+          <button id="sub-capital" class="sub-btn" type="button">🏛️ Capital Flight</button>
+          <button id="sub-continent" class="sub-btn" type="button">🗺️ Continent Finder</button>
+        </div>
+
+        <div class="quiz-stage">
+          <div id="matchFlagBig" class="match-flag-big hidden"></div>
+          <p id="matchPrompt" class="quiz-q">Loading flight match...</p>
+          <div id="matchOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="matchHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="matchNextBtn" class="big-btn btn-green hidden" type="button">🚀 Next Flight →</button>
+          </div>
+          <div id="matchFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= MODE 3: GEOGRAPHY QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="quiz-stage">
+          <p id="quizQText" class="quiz-q">Loading question...</p>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="quizNextBtn" class="big-btn btn-indigo hidden" type="button">🧭 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6 Collectible Pilot Badges -->
+    <section class="badges-card">
+      <h2>🏅 World Flight Pilot Badges (<span id="badgeCountVal">0</span> / 6 Unlocked)</h2>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      // Offline Poké Ball SVG fallback
+      const POKEBALL_SVG = '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>' +
+        '<line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>' +
+        '<circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="6"/>' +
+        '<circle cx="50" cy="50" r="6" fill="#e2e8f0"/>' +
+        '</svg>';
+
+      // Rich, custom-drawn inline SVG Pokémon Avatars (100% offline-safe, zero external network dependencies)
+      const POKE_AVATARS = {
+        18: // Pidgeot
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>' +
+          '<!-- Flowing golden-crimson head crest -->' +
+          '<path d="M36,36 Q18,12 52,14 Q76,15 84,30 Q68,26 58,34 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>' +
+          '<path d="M40,34 Q30,18 58,20 Q72,22 78,34 Q62,30 52,36 Z" fill="#facc15" stroke="#b45309" stroke-width="2"/>' +
+          '<!-- Feathered head & chest -->' +
+          '<ellipse cx="50" cy="56" rx="24" ry="26" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>' +
+          '<ellipse cx="50" cy="64" rx="17" ry="18" fill="#fef3c7"/>' +
+          '<!-- Wings -->' +
+          '<path d="M26,52 Q8,38 14,66 Q24,72 30,64 Z" fill="#b45309" stroke="#78350f" stroke-width="2"/>' +
+          '<path d="M74,52 Q92,38 86,66 Q76,72 70,64 Z" fill="#b45309" stroke="#78350f" stroke-width="2"/>' +
+          '<!-- Fierce eye markings & eyes -->' +
+          '<path d="M34,44 L44,48 L36,52 Z" fill="#1e293b"/>' +
+          '<path d="M66,44 L56,48 L64,52 Z" fill="#1e293b"/>' +
+          '<circle cx="41" cy="47" r="3.2" fill="#0f172a"/><circle cx="42" cy="46" r="1.2" fill="#ffffff"/>' +
+          '<circle cx="59" cy="47" r="3.2" fill="#0f172a"/><circle cx="60" cy="46" r="1.2" fill="#ffffff"/>' +
+          '<!-- Hooked beak -->' +
+          '<polygon points="44,52 56,52 50,63" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>' +
+          '</svg>',
+        25: // Pikachu
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef9c3" stroke="#eab308" stroke-width="4"/>' +
+          '<!-- Long pointed ears with black tips -->' +
+          '<path d="M32,42 L18,12 L42,32 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<polygon points="18,12 24,25 31,21" fill="#0f172a"/>' +
+          '<path d="M68,42 L82,12 L58,32 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<polygon points="82,12 76,25 69,21" fill="#0f172a"/>' +
+          '<!-- Face & body -->' +
+          '<ellipse cx="50" cy="60" rx="26" ry="24" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>' +
+          '<!-- Eyes -->' +
+          '<circle cx="39" cy="53" r="4.5" fill="#0f172a"/><circle cx="40.5" cy="51.5" r="1.6" fill="#ffffff"/>' +
+          '<circle cx="61" cy="53" r="4.5" fill="#0f172a"/><circle cx="62.5" cy="51.5" r="1.6" fill="#ffffff"/>' +
+          '<!-- Red cheeks -->' +
+          '<circle cx="31" cy="63" r="5.5" fill="#ef4444"/>' +
+          '<circle cx="69" cy="63" r="5.5" fill="#ef4444"/>' +
+          '<!-- Nose & happy smile -->' +
+          '<polygon points="48,58 52,58 50,60.5" fill="#0f172a"/>' +
+          '<path d="M43,64 Q46.5,68 50,64 Q53.5,68 57,64" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>' +
+          '</svg>',
+        149: // Dragonite
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ffedd5" stroke="#f97316" stroke-width="4"/>' +
+          '<!-- Teal-lined wings -->' +
+          '<path d="M26,56 Q8,36 18,24 Q30,36 34,50 Z" fill="#0d9488" stroke="#134e4a" stroke-width="2"/>' +
+          '<path d="M74,56 Q92,36 82,24 Q70,36 66,50 Z" fill="#0d9488" stroke="#134e4a" stroke-width="2"/>' +
+          '<!-- Curly antennae & horn -->' +
+          '<path d="M41,30 Q30,14 24,22" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M59,30 Q70,14 76,22" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>' +
+          '<polygon points="47,28 53,28 50,15" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' +
+          '<!-- Friendly orange head & snout -->' +
+          '<ellipse cx="50" cy="54" rx="22" ry="26" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/>' +
+          '<ellipse cx="50" cy="64" rx="18" ry="14" fill="#fdba74" stroke="#9a3412" stroke-width="2"/>' +
+          '<!-- Eyes & smile -->' +
+          '<circle cx="41" cy="46" r="4" fill="#0f172a"/><circle cx="42" cy="44.8" r="1.4" fill="#ffffff"/>' +
+          '<circle cx="59" cy="46" r="4" fill="#0f172a"/><circle cx="60" cy="44.8" r="1.4" fill="#ffffff"/>' +
+          '<circle cx="45" cy="59" r="1.5" fill="#7c2d12"/><circle cx="55" cy="59" r="1.5" fill="#7c2d12"/>' +
+          '<path d="M41,66 Q50,73 59,66" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>' +
+          '</svg>',
+        6: // Charizard
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>' +
+          '<!-- Teal dragon wings -->' +
+          '<path d="M28,52 L8,24 L26,34 L34,46 Z" fill="#0284c7" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<path d="M72,52 L92,24 L74,34 L66,46 Z" fill="#0284c7" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<!-- Two swept-back horns -->' +
+          '<polygon points="35,34 26,12 44,28" fill="#f97316" stroke="#9a3412" stroke-width="2"/>' +
+          '<polygon points="65,34 74,12 56,28" fill="#f97316" stroke="#9a3412" stroke-width="2"/>' +
+          '<!-- Dragon head & snout -->' +
+          '<ellipse cx="50" cy="54" rx="22" ry="25" fill="#f97316" stroke="#9a3412" stroke-width="2.5"/>' +
+          '<ellipse cx="50" cy="64" rx="17" ry="13" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>' +
+          '<!-- Fierce teal eyes & fangs -->' +
+          '<polygon points="35,45 45,48 37,51" fill="#0ea5e9"/><circle cx="40" cy="48" r="2" fill="#0f172a"/>' +
+          '<polygon points="65,45 55,48 63,51" fill="#0ea5e9"/><circle cx="60" cy="48" r="2" fill="#0f172a"/>' +
+          '<path d="M39,65 Q50,72 61,65" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<polygon points="41,66 44,71 46,66" fill="#ffffff"/>' +
+          '<polygon points="59,66 56,71 54,66" fill="#ffffff"/>' +
+          '</svg>',
+        468: // Togekiss
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#e0f2fe" stroke="#38bdf8" stroke-width="4"/>' +
+          '<!-- Wide white wings -->' +
+          '<path d="M26,56 Q6,42 12,64 Q22,74 32,66 Z" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>' +
+          '<path d="M74,56 Q94,42 88,64 Q78,74 68,66 Z" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>' +
+          '<!-- Three crown spikes (Red, White, Blue) -->' +
+          '<polygon points="32,36 28,16 42,32" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>' +
+          '<polygon points="44,31 50,12 56,31" fill="#ffffff" stroke="#64748b" stroke-width="2"/>' +
+          '<polygon points="68,36 72,16 58,32" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<!-- Round body with red & blue triangles -->' +
+          '<ellipse cx="50" cy="58" rx="24" ry="26" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>' +
+          '<polygon points="36,68 44,64 41,74" fill="#ef4444"/>' +
+          '<polygon points="64,68 56,64 59,74" fill="#2563eb"/>' +
+          '<!-- Happy eyes & smile -->' +
+          '<circle cx="41" cy="48" r="3.8" fill="#0f172a"/><circle cx="42" cy="47" r="1.3" fill="#ffffff"/>' +
+          '<circle cx="59" cy="48" r="3.8" fill="#0f172a"/><circle cx="60" cy="47" r="1.3" fill="#ffffff"/>' +
+          '<path d="M45,55 Q50,60 55,55" fill="none" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>' +
+          '</svg>'
+      };
+
+      function getPartnerSvg(id) {
+        return POKE_AVATARS[id] || POKEBALL_SVG;
+      }
+
+      // 5 Selectable Flying Pokémon Partners
+      const PARTNERS = [
+        { id: 18,  name: "Pidgeot" },
+        { id: 25,  name: "Pikachu" },
+        { id: 149, name: "Dragonite" },
+        { id: 6,   name: "Charizard" },
+        { id: 468, name: "Togekiss" }
+      ];
+
+      // Crisp Inline SVG Flag Generator with explicit width, height, and viewBox="0 0 90 60"
+      function getFlagSvg(id) {
+        const open = '<svg width="90" height="60" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg">';
+        switch (id) {
+          case "usa":
+            return open + '<rect width="90" height="60" fill="#ffffff"/>' +
+              '<g fill="#dc2626"><rect y="0" width="90" height="5"/><rect y="10" width="90" height="5"/><rect y="20" width="90" height="5"/><rect y="30" width="90" height="5"/><rect y="40" width="90" height="5"/><rect y="50" width="90" height="5"/></g>' +
+              '<rect width="38" height="32" fill="#1d4ed8"/>' +
+              '<g fill="#ffffff"><circle cx="8" cy="8" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="30" cy="8" r="2"/><circle cx="13" cy="16" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="8" cy="24" r="2"/><circle cx="19" cy="24" r="2"/><circle cx="30" cy="24" r="2"/></g></svg>';
+          case "canada":
+            return open + '<rect width="90" height="60" fill="#ffffff"/><rect width="23" height="60" fill="#dc2626"/><rect x="67" width="23" height="60" fill="#dc2626"/><path d="M45,14 L49,25 L58,23 L52,32 L59,36 L47,38 L47,48 L43,48 L43,38 L31,36 L38,32 L32,23 L41,25 Z" fill="#dc2626"/></svg>';
+          case "mexico":
+            return open + '<rect width="30" height="60" fill="#16a34a"/><rect x="30" width="30" height="60" fill="#ffffff"/><rect x="60" width="30" height="60" fill="#dc2626"/><circle cx="45" cy="30" r="8" fill="#92400e"/><circle cx="45" cy="29" r="4" fill="#f59e0b"/></svg>';
+          case "jamaica":
+            return open + '<rect width="90" height="60" fill="#16a34a"/><polygon points="0,0 45,30 0,60" fill="#0f172a"/><polygon points="90,0 45,30 90,60" fill="#0f172a"/><path d="M0,0 L90,60 M90,0 L0,60" stroke="#facc15" stroke-width="10"/></svg>';
+          case "brazil":
+            return open + '<rect width="90" height="60" fill="#16a34a"/><polygon points="45,8 80,30 45,52 10,30" fill="#facc15"/><circle cx="45" cy="30" r="13" fill="#1d4ed8"/><path d="M33,27 Q45,23 57,31" fill="none" stroke="#ffffff" stroke-width="3"/></svg>';
+          case "peru":
+            return open + '<rect width="30" height="60" fill="#dc2626"/><rect x="30" width="30" height="60" fill="#ffffff"/><rect x="60" width="30" height="60" fill="#dc2626"/></svg>';
+          case "argentina":
+            return open + '<rect width="90" height="20" fill="#38bdf8"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#38bdf8"/><circle cx="45" cy="30" r="7" fill="#facc15" stroke="#d97706" stroke-width="1.5"/></svg>';
+          case "chile":
+            return open + '<rect width="90" height="30" fill="#ffffff"/><rect y="30" width="90" height="30" fill="#dc2626"/><rect width="30" height="30" fill="#1d4ed8"/><polygon points="15,7 17,13 23,13 18,17 20,23 15,19 10,23 12,17 7,13 13,13" fill="#ffffff"/></svg>';
+          case "france":
+            return open + '<rect width="30" height="60" fill="#1d4ed8"/><rect x="30" width="30" height="60" fill="#ffffff"/><rect x="60" width="30" height="60" fill="#dc2626"/></svg>';
+          case "italy":
+            return open + '<rect width="30" height="60" fill="#16a34a"/><rect x="30" width="30" height="60" fill="#ffffff"/><rect x="60" width="30" height="60" fill="#dc2626"/></svg>';
+          case "uk":
+            return open + '<rect width="90" height="60" fill="#1e3a8a"/><path d="M0,0 L90,60 M90,0 L0,60" stroke="#ffffff" stroke-width="10"/><path d="M0,0 L90,60 M90,0 L0,60" stroke="#dc2626" stroke-width="4"/><path d="M45,0 L45,60 M0,30 L90,30" stroke="#ffffff" stroke-width="14"/><path d="M45,0 L45,60 M0,30 L90,30" stroke="#dc2626" stroke-width="8"/></svg>';
+          case "spain":
+            return open + '<rect width="90" height="15" fill="#dc2626"/><rect y="15" width="90" height="30" fill="#facc15"/><rect y="45" width="90" height="15" fill="#dc2626"/><rect x="20" y="21" width="12" height="18" rx="3" fill="#b91c1c" stroke="#92400e" stroke-width="2"/></svg>';
+          case "egypt":
+            return open + '<rect width="90" height="20" fill="#dc2626"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#0f172a"/><polygon points="45,23 51,33 45,37 39,33" fill="#d97706"/></svg>';
+          case "kenya":
+            return open + '<rect width="90" height="18" fill="#0f172a"/><rect y="18" width="90" height="3" fill="#ffffff"/><rect y="21" width="90" height="18" fill="#dc2626"/><rect y="39" width="90" height="3" fill="#ffffff"/><rect y="42" width="90" height="18" fill="#16a34a"/><ellipse cx="45" cy="30" rx="8" ry="13" fill="#991b1b" stroke="#ffffff" stroke-width="2"/></svg>';
+          case "southafrica":
+            return open + '<rect width="90" height="30" fill="#dc2626"/><rect y="30" width="90" height="30" fill="#1d4ed8"/><path d="M0,0 L38,30 L0,60" fill="#0f172a" stroke="#facc15" stroke-width="6"/><path d="M0,4 L34,30 L0,56 M34,30 L90,30" fill="none" stroke="#16a34a" stroke-width="10"/></svg>';
+          case "morocco":
+            return open + '<rect width="90" height="60" fill="#dc2626"/><polygon points="45,16 49,27 60,27 51,34 54,45 45,38 36,45 39,34 30,27 41,27" fill="none" stroke="#15803d" stroke-width="3"/></svg>';
+          case "japan":
+            return open + '<rect width="90" height="60" fill="#ffffff"/><circle cx="45" cy="30" r="16" fill="#dc2626"/></svg>';
+          case "india":
+            return open + '<rect width="90" height="20" fill="#f97316"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#16a34a"/><circle cx="45" cy="30" r="7" fill="none" stroke="#1d4ed8" stroke-width="2"/><circle cx="45" cy="30" r="2" fill="#1d4ed8"/></svg>';
+          case "china":
+            return open + '<rect width="90" height="60" fill="#dc2626"/><polygon points="18,12 21,20 29,20 22,25 25,33 18,28 11,33 14,25 7,20 15,20" fill="#facc15"/><g fill="#facc15"><circle cx="34" cy="11" r="2.2"/><circle cx="38" cy="17" r="2.2"/><circle cx="38" cy="25" r="2.2"/><circle cx="34" cy="31" r="2.2"/></g></svg>';
+          case "southkorea":
+            return open + '<rect width="90" height="60" fill="#ffffff"/><path d="M45,16 A14,14 0 0,1 45,44 A7,7 0 0,1 45,30 A7,7 0 0,0 45,16 Z" fill="#dc2626"/><path d="M45,44 A14,14 0 0,1 45,16 A7,7 0 0,1 45,30 A7,7 0 0,0 45,44 Z" fill="#1d4ed8"/><g stroke="#0f172a" stroke-width="2.5"><line x1="14" y1="14" x2="24" y2="20"/><line x1="66" y1="20" x2="76" y2="14"/><line x1="14" y1="46" x2="24" y2="40"/><line x1="66" y1="40" x2="76" y2="46"/></g></svg>';
+          case "australia":
+            return open + '<rect width="90" height="60" fill="#1e3a8a"/><rect width="40" height="28" fill="#1e3a8a"/><path d="M0,0 L40,28 M40,0 L0,28" stroke="#ffffff" stroke-width="4"/><path d="M20,0 L20,28 M0,14 L40,14" stroke="#ffffff" stroke-width="6"/><path d="M20,0 L20,28 M0,14 L40,14" stroke="#dc2626" stroke-width="3"/><g fill="#ffffff"><circle cx="20" cy="44" r="4"/><circle cx="66" cy="16" r="2.5"/><circle cx="76" cy="28" r="2.5"/><circle cx="64" cy="34" r="2.5"/><circle cx="68" cy="48" r="3"/></g></svg>';
+          case "newzealand":
+            return open + '<rect width="90" height="60" fill="#1e3a8a"/><path d="M0,0 L40,28 M40,0 L0,28" stroke="#ffffff" stroke-width="4"/><path d="M20,0 L20,28 M0,14 L40,14" stroke="#ffffff" stroke-width="6"/><path d="M20,0 L20,28 M0,14 L40,14" stroke="#dc2626" stroke-width="3"/><g fill="#ef4444" stroke="#ffffff" stroke-width="1"><circle cx="66" cy="16" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="30" r="2.5"/><circle cx="66" cy="46" r="3.5"/></g></svg>';
+          case "fiji":
+            return open + '<rect width="90" height="60" fill="#38bdf8"/><rect width="38" height="26" fill="#1e3a8a"/><path d="M19,0 L19,26 M0,13 L38,13" stroke="#ffffff" stroke-width="5"/><path d="M19,0 L19,26 M0,13 L38,13" stroke="#dc2626" stroke-width="2.5"/><rect x="56" y="20" width="18" height="22" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/></svg>';
+          case "png":
+            return open + '<polygon points="0,0 90,0 90,60" fill="#dc2626"/><polygon points="0,0 0,60 90,60" fill="#0f172a"/><circle cx="64" cy="20" r="9" fill="#facc15"/><g fill="#ffffff"><circle cx="22" cy="34" r="2.2"/><circle cx="30" cy="42" r="2.2"/><circle cx="16" cy="44" r="2"/><circle cx="24" cy="52" r="2.5"/></g></svg>';
+          default:
+            return open + '<rect width="90" height="60" fill="#0284c7"/></svg>';
+        }
+      }
+
+      // ================= 24 COUNTRIES ACROSS 6 CONTINENTS =================
+      const COUNTRIES = [
+        // North America (4)
+        {
+          id: "usa", name: "United States", capital: "Washington, D.C.", continent: "North America", landmark: "🗽 Statue of Liberty", mapX: 112, mapY: 96, tier: 1,
+          facts: {
+            easy: "The United States has 50 states and the famous green Statue of Liberty!",
+            med:  "Washington, D.C. is the U.S. capital, home to the White House and giant Smithsonian museums!",
+            hard: "Stretching from the Atlantic to the Pacific, the U.S. spans 6 time zones and features ecosystems from Alaska's tundra to Hawaii's volcanoes."
+          }
+        },
+        {
+          id: "canada", name: "Canada", capital: "Ottawa", continent: "North America", landmark: "🌊 Niagara Falls", mapX: 116, mapY: 66, tier: 1,
+          facts: {
+            easy: "Canada has a red maple leaf right on its flag and is famous for sweet maple syrup!",
+            med:  "Canada is the 2nd largest country on Earth and shares roaring Niagara Falls with the U.S.!",
+            hard: "Ottawa is Canada's capital, and Canada has more freshwater lakes than all other countries in the world combined!"
+          }
+        },
+        {
+          id: "mexico", name: "Mexico", capital: "Mexico City", continent: "North America", landmark: "🏛️ Chichen Itza", mapX: 108, mapY: 126, tier: 1,
+          facts: {
+            easy: "Mexico is home to ancient stone pyramids and delicious foods like tacos and chocolate!",
+            med:  "Chichen Itza is a famous Mayan pyramid in Mexico, and millions of Monarch butterflies fly there every winter!",
+            hard: "Mexico City sits high in a mountain valley over 7,000 feet above sea level, built where the ancient Aztec capital Tenochtitlan once stood."
+          }
+        },
+        {
+          id: "jamaica", name: "Jamaica", capital: "Kingston", continent: "North America", landmark: "⛰️ Blue Mountains", mapX: 146, mapY: 138, tier: 3,
+          facts: {
+            easy: "Jamaica is a sunny Caribbean island famous for reggae music and super fast sprinters!",
+            med:  "Jamaica's flag is the only national flag in the world that has NO red, white, or blue!",
+            hard: "Kingston is Jamaica's capital, nestled near the misty Blue Mountains and surrounded by warm Caribbean coral reefs."
+          }
+        },
+        // South America (4)
+        {
+          id: "brazil", name: "Brazil", capital: "Brasília", continent: "South America", landmark: "🌳 Amazon Rainforest", mapX: 186, mapY: 196, tier: 1,
+          facts: {
+            easy: "Brazil has the giant Amazon Rainforest full of colorful toucans, monkeys, and jaguars!",
+            med:  "Brazil is the largest country in South America and is famous for soccer and Christ the Redeemer!",
+            hard: "Brasília was specially designed from scratch in the shape of an airplane to become Brazil's modern capital in 1960."
+          }
+        },
+        {
+          id: "peru", name: "Peru", capital: "Lima", continent: "South America", landmark: "🏔️ Machu Picchu", mapX: 154, mapY: 196, tier: 2,
+          facts: {
+            easy: "Peru is home to fluffy llamas and the sky-high stone city of Machu Picchu!",
+            med:  "Machu Picchu was built high in the Andes Mountains by the ancient Inca civilization!",
+            hard: "Peru's geography spans dry Pacific coastal deserts, snowy Andes peaks, and lush Amazon jungle—with Lima on the Pacific coast."
+          }
+        },
+        {
+          id: "argentina", name: "Argentina", capital: "Buenos Aires", continent: "South America", landmark: "💦 Iguazu Falls", mapX: 174, mapY: 244, tier: 2,
+          facts: {
+            easy: "Argentina has roaring Iguazu Falls and is where some of the biggest dinosaur fossils were found!",
+            med:  "Buenos Aires is Argentina's lively capital, and Patagonia in the south has giant blue glaciers!",
+            hard: "Argentina stretches all the way to Tierra del Fuego near Antarctica and contains Aconcagua, the tallest mountain in the Americas."
+          }
+        },
+        {
+          id: "chile", name: "Chile", capital: "Santiago", continent: "South America", landmark: "🗿 Easter Island", mapX: 156, mapY: 248, tier: 3,
+          facts: {
+            easy: "Chile is a super long, skinny country by the ocean with giant stone statues on Easter Island!",
+            med:  "Chile's Atacama Desert is one of the driest places on Earth—so clear that giant space telescopes sit there!",
+            hard: "Running over 2,600 miles north-to-south along the Andes, Chile's capital Santiago sits in a sunny valley."
+          }
+        },
+        // Europe (4)
+        {
+          id: "france", name: "France", capital: "Paris", continent: "Europe", landmark: "🗼 Eiffel Tower", mapX: 296, mapY: 82, tier: 1,
+          facts: {
+            easy: "France is home to the tall Eiffel Tower in Paris and yummy flaky croissants!",
+            med:  "Paris is called the City of Light and houses the famous Louvre Museum!",
+            hard: "France is the most-visited country in the world, famous for art, astronomy, and high-speed TGV trains."
+          }
+        },
+        {
+          id: "italy", name: "Italy", capital: "Rome", continent: "Europe", landmark: "🏟️ Colosseum", mapX: 318, mapY: 92, tier: 1,
+          facts: {
+            easy: "Italy is shaped like a giant boot on the map and invented pizza and gelato!",
+            med:  "Rome is Italy's capital, where the ancient Colosseum still stands after nearly 2,000 years!",
+            hard: "Italy is a Mediterranean peninsula containing two tiny independent countries inside its borders: Vatican City and San Marino."
+          }
+        },
+        {
+          id: "uk", name: "United Kingdom", capital: "London", continent: "Europe", landmark: "🕰️ Big Ben", mapX: 286, mapY: 66, tier: 1,
+          facts: {
+            easy: "The United Kingdom has red double-decker buses and the giant Big Ben clock tower in London!",
+            med:  "The UK is made up of England, Scotland, Wales, and Northern Ireland on islands in Europe!",
+            hard: "London sits on the River Thames, and the Prime Meridian (0° longitude) runs right through Greenwich in London."
+          }
+        },
+        {
+          id: "spain", name: "Spain", capital: "Madrid", continent: "Europe", landmark: "🏰 Sagrada Familia", mapX: 284, mapY: 94, tier: 2,
+          facts: {
+            easy: "Spain has sunny beaches, colorful castles, and lively flamenco dancing!",
+            med:  "Madrid is Spain's capital, and Barcelona's Sagrada Familia has been under construction for over 140 years!",
+            hard: "Located on the Iberian Peninsula, Spain is the birthplace of the Spanish language spoken by over 500 million people worldwide."
+          }
+        },
+        // Africa (4)
+        {
+          id: "egypt", name: "Egypt", capital: "Cairo", continent: "Africa", landmark: "🔺 Great Pyramids", mapX: 344, mapY: 122, tier: 1,
+          facts: {
+            easy: "Egypt has the giant Great Pyramids of Giza and the mighty Nile River!",
+            med:  "Ancient Egyptians built the Pyramids over 4,500 years ago and wrote using picture symbols called hieroglyphics!",
+            hard: "Cairo is Africa's largest metro area, sitting right where the Nile River fans out into its fertile green delta."
+          }
+        },
+        {
+          id: "kenya", name: "Kenya", capital: "Nairobi", continent: "Africa", landmark: "🦁 Maasai Mara Safari", mapX: 362, mapY: 176, tier: 2,
+          facts: {
+            easy: "Kenya is famous for wildlife safaris where lions, giraffes, and elephants roam!",
+            med:  "The Equator runs right through Kenya, and Nairobi even has a wildlife national park right next to the city!",
+            hard: "Kenya's Great Rift Valley holds some of the world's oldest human fossils and hosts the Great Wildebeest Migration."
+          }
+        },
+        {
+          id: "southafrica", name: "South Africa", capital: "Pretoria", continent: "Africa", landmark: "⛰️ Table Mountain", mapX: 334, mapY: 236, tier: 3,
+          facts: {
+            easy: "South Africa has flat-topped Table Mountain and cute African penguins on sunny beaches!",
+            med:  "South Africa is called the 'Rainbow Nation' and has 11+ official languages!",
+            hard: "Unique in the world, South Africa has three capitals—Pretoria (administrative), Cape Town (legislative), and Bloemfontein (judicial)."
+          }
+        },
+        {
+          id: "morocco", name: "Morocco", capital: "Rabat", continent: "Africa", landmark: "🐪 Sahara Desert", mapX: 286, mapY: 118, tier: 3,
+          facts: {
+            easy: "Morocco has golden sand dunes in the Sahara Desert and colorful bustling markets!",
+            med:  "Morocco sits at the northwest corner of Africa, just a short boat ride across from Spain!",
+            hard: "Rabat is Morocco's capital, while the Moroccan city of Fez is home to the world's oldest continually operating university."
+          }
+        },
+        // Asia (4)
+        {
+          id: "japan", name: "Japan", capital: "Tokyo", continent: "Asia", landmark: "🗻 Mount Fuji", mapX: 544, mapY: 96, tier: 1,
+          facts: {
+            easy: "Japan is the birthplace of Pokémon, fast bullet trains, and snowy Mount Fuji!",
+            med:  "Tokyo is the world's most populated city, and pink cherry blossoms bloom across Japan every spring!",
+            hard: "Japan is an archipelago of over 6,800 islands sitting along the Pacific Ring of Fire, known for robotics and origami."
+          }
+        },
+        {
+          id: "india", name: "India", capital: "New Delhi", continent: "Asia", landmark: "🕌 Taj Mahal", mapX: 446, mapY: 128, tier: 1,
+          facts: {
+            easy: "India is home to the sparkling white Taj Mahal, Bengal tigers, and colorful festivals!",
+            med:  "India is where the game of Chess and the number zero (0) were invented long ago!",
+            hard: "New Delhi is India's capital; bordered by the towering Himalayas in the north, India has over 1.4 billion people."
+          }
+        },
+        {
+          id: "china", name: "China", capital: "Beijing", continent: "Asia", landmark: "🧱 Great Wall", mapX: 492, mapY: 98, tier: 2,
+          facts: {
+            easy: "China is home to giant pandas munching bamboo and the super long Great Wall!",
+            med:  "Ancient China invented paper, the compass, silk, and printing—and Beijing is its capital!",
+            hard: "Stretching over 13,000 miles across northern mountains, the Great Wall of China is the longest human-made structure ever built."
+          }
+        },
+        {
+          id: "southkorea", name: "South Korea", capital: "Seoul", continent: "Asia", landmark: "🏯 Gyeongbokgung Palace", mapX: 524, mapY: 98, tier: 2,
+          facts: {
+            easy: "South Korea is the birthplace of Taekwondo, K-pop music, and colorful royal palaces!",
+            med:  "Seoul is South Korea's high-tech capital, where ancient palaces sit right beside glowing skyscrapers!",
+            hard: "South Korea's alphabet, Hangul, was scientifically designed in the 1400s so everyone could learn to read easily."
+          }
+        },
+        // Oceania (4)
+        {
+          id: "australia", name: "Australia", capital: "Canberra", continent: "Oceania", landmark: "🎭 Sydney Opera House", mapX: 518, mapY: 228, tier: 1,
+          facts: {
+            easy: "Australia has hopping kangaroos, sleepy koalas, and the Great Barrier Reef!",
+            med:  "Australia is both a country AND a continent—and its capital is Canberra (not Sydney)!",
+            hard: "Canberra was chosen as a compromise capital between Sydney and Melbourne; over 80% of Australia's wildlife is found nowhere else."
+          }
+        },
+        {
+          id: "newzealand", name: "New Zealand", capital: "Wellington", continent: "Oceania", landmark: "🏞️ Milford Sound", mapX: 584, mapY: 256, tier: 2,
+          facts: {
+            easy: "New Zealand has snowy mountains, emerald fjords, and cute flightless Kiwi birds!",
+            med:  "Wellington is the southernmost capital city in the entire world!",
+            hard: "New Zealand consists of two main islands (North and South) with dramatic glaciers, geysers, and Māori heritage."
+          }
+        },
+        {
+          id: "fiji", name: "Fiji", capital: "Suva", continent: "Oceania", landmark: "🪸 Coral Reefs", mapX: 604, mapY: 204, tier: 3,
+          facts: {
+            easy: "Fiji is made of over 300 sunny tropical islands surrounded by bright coral reefs!",
+            med:  "Suva is Fiji's capital, and Fiji is known as the 'Soft Coral Capital of the World'!",
+            hard: "Located in the South Pacific Ocean, Fiji sits near the International Date Line where each new day begins."
+          }
+        },
+        {
+          id: "png", name: "Papua New Guinea", capital: "Port Moresby", continent: "Oceania", landmark: "🦜 Birds of Paradise", mapX: 534, mapY: 182, tier: 3,
+          facts: {
+            easy: "Papua New Guinea has lush rainforests filled with dazzling colorful Birds of Paradise!",
+            med:  "More than 800 different languages are spoken in Papua New Guinea—more than any other country!",
+            hard: "Port Moresby is its capital on the island of New Guinea, the second-largest island on Earth after Greenland."
+          }
+        }
+      ];
+
+      const CONTINENTS = ["All", "North America", "South America", "Europe", "Africa", "Asia", "Oceania"];
+
+      // ================= 24 HANDCRAFTED AGE-SCALED GEOGRAPHY QUIZ QUESTIONS =================
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "How many continents are there on planet Earth?", opts: ["7 continents", "3 continents", "12 continents", "5 continents"], ans: 0, hint: "North America, South America, Europe, Africa, Asia, Oceania, and Antarctica!", exp: "Earth has 7 continents!" },
+          { q: "Which country is famous for the Eiffel Tower in Paris?", opts: ["France", "Japan", "Brazil", "Egypt"], ans: 0, hint: "It's in Europe and has a blue, white, and red flag!", exp: "The Eiffel Tower stands tall in Paris, France!" },
+          { q: "Which continent is home to hopping kangaroos and koalas?", opts: ["Oceania (Australia)", "Europe", "Antarctica", "North America"], ans: 0, hint: "Down under in the Southern Hemisphere!", exp: "Kangaroos and koalas live wild in Australia (Oceania)!" },
+          { q: "Which country has a big red circle right in the middle of a white flag?", opts: ["Japan", "Canada", "Italy", "Mexico"], ans: 0, hint: "It's the birthplace of Pokémon!", exp: "Japan's red circle represents the bright rising Sun!" },
+          { q: "What is the capital city of the United States?", opts: ["Washington, D.C.", "New York City", "Los Angeles", "Chicago"], ans: 0, hint: "Named after the first U.S. President!", exp: "Washington, D.C. is the capital of the United States!" },
+          { q: "Which country is home to the giant Great Pyramids of Giza?", opts: ["Egypt", "France", "Canada", "Peru"], ans: 0, hint: "It's in Africa by the Nile River!", exp: "Ancient Egyptians built the Great Pyramids in Egypt!" },
+          { q: "Which continent is the coldest and covered in ice at the bottom of the globe?", opts: ["Antarctica", "Africa", "Asia", "South America"], ans: 0, hint: "Emperor penguins love it there!", exp: "Antarctica is Earth's icy southernmost continent!" },
+          { q: "Which country has a bright red maple leaf right in the center of its flag?", opts: ["Canada", "Spain", "Kenya", "India"], ans: 0, hint: "Famous for maple syrup and Niagara Falls!", exp: "The maple leaf is Canada's national symbol!" }
+        ],
+        med: [
+          { q: "What is the LARGEST ocean on Earth?", opts: ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"], ans: 0, hint: "It stretches between the Americas and Asia/Australia!", exp: "The Pacific Ocean covers about one-third of Earth's entire surface!" },
+          { q: "What is the capital city of Japan?", opts: ["Tokyo", "Kyoto", "Seoul", "Beijing"], ans: 0, hint: "It's the most populated city in the world!", exp: "Tokyo is the bustling capital of Japan!" },
+          { q: "Which country is shaped like a boot and has Rome as its capital?", opts: ["Italy", "Spain", "France", "United Kingdom"], ans: 0, hint: "Home to the Colosseum and pizza!", exp: "Italy is a boot-shaped peninsula in southern Europe!" },
+          { q: "What is the imaginary line around the middle of Earth that divides the Northern and Southern Hemispheres?", opts: ["The Equator", "The North Pole", "The Compass", "The Horizon"], ans: 0, hint: "You can see its dashed line on our World Flight Atlas!", exp: "The Equator sits at 0° latitude right around Earth's middle!" },
+          { q: "Which South American country is home to most of the Amazon Rainforest?", opts: ["Brazil", "Chile", "Mexico", "Kenya"], ans: 0, hint: "Its flag is green, yellow, and blue!", exp: "Brazil holds about 60% of the lush Amazon Rainforest!" },
+          { q: "What is the capital city of Egypt?", opts: ["Cairo", "Nairobi", "Rabat", "Pretoria"], ans: 0, hint: "It sits right next to the Great Pyramids of Giza!", exp: "Cairo is Egypt's historic capital on the Nile River!" },
+          { q: "Which continent has the MOST people and the largest land area?", opts: ["Asia", "Europe", "Africa", "North America"], ans: 0, hint: "Home to Japan, India, China, and South Korea!", exp: "Asia is Earth's largest continent by both land area and population!" },
+          { q: "In which country would you visit the sparkling white Taj Mahal?", opts: ["India", "China", "Egypt", "Peru"], ans: 0, hint: "Its capital is New Delhi!", exp: "The Taj Mahal is a world-famous marble landmark in India!" }
+        ],
+        hard: [
+          { q: "Many people guess Sydney, but what is the TRUE capital city of Australia?", opts: ["Canberra", "Melbourne", "Brisbane", "Perth"], ans: 0, hint: "Starts with 'C'!", exp: "Canberra was specially built as Australia's capital between Sydney and Melbourne!" },
+          { q: "What is the capital city of Canada?", opts: ["Ottawa", "Toronto", "Vancouver", "Montreal"], ans: 0, hint: "Starts with 'O'!", exp: "Ottawa, in Ontario, is Canada's capital city!" },
+          { q: "What is the capital city of Brazil, famously designed in the shape of an airplane?", opts: ["Brasília", "Rio de Janeiro", "São Paulo", "Lima"], ans: 0, hint: "It sounds almost like the country's name!", exp: "Brasília became Brazil's planned capital in 1960!" },
+          { q: "Which country's flag is the ONLY national flag in the world with NO red, white, or blue?", opts: ["Jamaica", "Brazil", "Kenya", "India"], ans: 0, hint: "Its flag is green, black, and gold!", exp: "Jamaica's vibrant green, black, and gold flag contains none of those three colors!" },
+          { q: "Which African country uniquely has THREE capital cities (including Pretoria)?", opts: ["South Africa", "Kenya", "Egypt", "Morocco"], ans: 0, hint: "Home to Table Mountain!", exp: "South Africa shares capital duties among Pretoria, Cape Town, and Bloemfontein!" },
+          { q: "In which country are over 800 different languages spoken—the most of any nation on Earth?", opts: ["Papua New Guinea", "India", "China", "Brazil"], ans: 0, hint: "Located in Oceania, home to Birds of Paradise!", exp: "Papua New Guinea's rugged mountains led to over 800 distinct languages!" },
+          { q: "Through which European capital city does the Prime Meridian (0° longitude) run?", opts: ["London", "Paris", "Rome", "Madrid"], ans: 0, hint: "Right through Greenwich!", exp: "The Prime Meridian runs through the Royal Observatory in Greenwich, London!" },
+          { q: "Which country's capital, Wellington, is the southernmost capital city in the world?", opts: ["New Zealand", "Chile", "Argentina", "Australia"], ans: 0, hint: "Home to Milford Sound and Kiwi birds!", exp: "Wellington, New Zealand sits further south than any other national capital!" }
+        ]
+      };
+
+      const BADGES = [
+        { id: "first_takeoff", icon: "✈️", name: "First Takeoff",        desc: "Visit 1 country or answer 1st Q" },
+        { id: "six_cont",      icon: "🌎", name: "6-Continent Explorer", desc: "Visit all 6 continents" },
+        { id: "flag_ace",      icon: "🚩", name: "Flag Ace",             desc: "5 right in Flag & Capital Match" },
+        { id: "streak5",       icon: "🔥", name: "5-Flight Streak",      desc: "Reach a streak of 5" },
+        { id: "geo_whiz",      icon: "🧭", name: "Geography Whiz",       desc: "Solve 8 Geography Quiz Qs" },
+        { id: "world_captain", icon: "🏆", name: "World Captain",        desc: "Earn 200+ total stars" }
+      ];
+
+      // Persistent State
+      let stats = {
+        partnerId: 18,
+        level: "easy",
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        visited: [],
+        allContBonus: false,
+        matchCorrect: 0,
+        quizCorrect: 0,
+        nightMode: false,
+        badges: {}
+      };
+
+      // Runtime State
+      let activeTab = "atlas"; // "atlas" | "match" | "quiz"
+      let activeContinent = "All";
+      let selectedCountry = COUNTRIES[0];
+      let prevCountry = null;
+      let flightAnimId = null;
+
+      let matchSubMode = "flag"; // "flag" | "capital" | "continent"
+      let currentMatchCountry = null;
+      let matchAnswered = false;
+      let matchHintText = "";
+
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let currentSpeakText = "";
+      let audioCtx = null;
+      let speechTimer = null;
+      window._worldUtterance = null;
+
+      // ================= WEB AUDIO & SPEECH =================
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playTakeoff() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(280, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.22);
+        } catch (e) {}
+      }
+
+      function playTone(freqs, type, dur) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          freqs.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + (dur || 0.2));
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._worldUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function getVisitedContinentsCount() {
+        const set = new Set();
+        stats.visited.forEach(function (id) {
+          const c = COUNTRIES.find(function (x) { return x.id === id; });
+          if (c) set.add(c.continent);
+        });
+        return set.size;
+      }
+
+      // ================= PERSISTENCE & BADGES =================
+      function saveStats() {
+        try { localStorage.setItem("pkw_world_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_world_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.visited)) stats.visited = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        const conts = getVisitedContinentsCount();
+        if (stats.visited.length >= 1 || stats.matchCorrect >= 1 || stats.quizCorrect >= 1) stats.badges.first_takeoff = true;
+        if (conts >= 6) stats.badges.six_cont = true;
+        if (stats.matchCorrect >= 5) stats.badges.flag_ace = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.quizCorrect >= 8) stats.badges.geo_whiz = true;
+        if (stats.stars >= 200) stats.badges.world_captain = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        const vCount = stats.visited.length;
+        const cCount = getVisitedContinentsCount();
+
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("visitedVal").textContent = vCount;
+        document.getElementById("ptCountries").textContent = vCount;
+        document.getElementById("ptContinents").textContent = cCount;
+        document.getElementById("ptFill").style.width = Math.round((vCount / 24) * 100) + "%";
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<span class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</span>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      // ================= PARTNERS =================
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = "";
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.innerHTML = getPartnerSvg(p.id) + '<span>' + p.name + '</span>';
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            document.getElementById("partnerImg").innerHTML = getPartnerSvg(stats.partnerId);
+            playTakeoff();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        document.getElementById("partnerImg").innerHTML = getPartnerSvg(stats.partnerId);
+      }
+
+      // ================= MODE 1: WORLD FLIGHT ATLAS =================
+      function renderContinentPills() {
+        const wrap = document.getElementById("continentPills");
+        wrap.innerHTML = "";
+        CONTINENTS.forEach(function (cName) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cont-btn" + (cName === activeContinent ? " active" : "");
+          btn.textContent = cName;
+          btn.addEventListener("click", function () {
+            activeContinent = cName;
+            renderContinentPills();
+            renderMapPins();
+            renderQuickJumpBar();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderQuickJumpBar() {
+        const bar = document.getElementById("quickJumpBar");
+        if (!bar) return;
+        bar.innerHTML = "";
+        const filtered = activeContinent === "All"
+          ? COUNTRIES
+          : COUNTRIES.filter(function (c) { return c.continent === activeContinent; });
+
+        filtered.forEach(function (c) {
+          const isVisited = stats.visited.indexOf(c.id) !== -1;
+          const isSelected = selectedCountry && selectedCountry.id === c.id;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "qj-btn" + (isSelected ? " active" : "") + (isVisited ? " visited" : "");
+          btn.textContent = (isVisited ? "✅ " : "📍 ") + c.name;
+          btn.addEventListener("click", function () {
+            flyToCountry(c, true);
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderFlightArc() {
+        const layer = document.getElementById("flightPathLayer");
+        if (flightAnimId !== null) {
+          cancelAnimationFrame(flightAnimId);
+          flightAnimId = null;
+        }
+        if (!prevCountry || prevCountry.id === selectedCountry.id) {
+          layer.innerHTML = "";
+          return;
+        }
+        const x1 = prevCountry.mapX, y1 = prevCountry.mapY;
+        const x2 = selectedCountry.mapX, y2 = selectedCountry.mapY;
+        const mx = (x1 + x2) / 2;
+        const my = Math.min(y1, y2) - Math.min(65, Math.hypot(x2 - x1, y2 - y1) * 0.25);
+
+        layer.innerHTML =
+          '<path class="flight-arc" d="M ' + x1 + ' ' + y1 + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2 + ' ' + y2 + '"/>' +
+          '<text id="flyingPlane" x="' + x1 + '" y="' + (y1 + 5) + '" font-size="16" text-anchor="middle">✈️</text>';
+
+        animateFlightArc(x1, y1, mx, my, x2, y2);
+      }
+
+      function animateFlightArc(x1, y1, mx, my, x2, y2) {
+        const plane = document.getElementById("flyingPlane");
+        if (!plane) return;
+        const start = performance.now();
+        const duration = 650;
+
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const inv = 1 - t;
+          const px = inv * inv * x1 + 2 * inv * t * mx + t * t * x2;
+          const py = inv * inv * y1 + 2 * inv * t * my + t * t * y2;
+          plane.setAttribute("x", px.toFixed(1));
+          plane.setAttribute("y", (py + 5).toFixed(1));
+          if (t < 1) {
+            flightAnimId = requestAnimationFrame(step);
+          } else {
+            flightAnimId = null;
+          }
+        }
+        flightAnimId = requestAnimationFrame(step);
+      }
+
+      function renderMapPins() {
+        const layer = document.getElementById("pinsLayer");
+        layer.innerHTML = "";
+        const NS = "http://www.w3.org/2000/svg";
+
+        COUNTRIES.forEach(function (c) {
+          const isVisited = stats.visited.indexOf(c.id) !== -1;
+          const isSelected = selectedCountry && selectedCountry.id === c.id;
+          const dimmed = activeContinent !== "All" && c.continent !== activeContinent;
+
+          const g = document.createElementNS(NS, "g");
+          g.setAttribute("class", "pin-group" + (isSelected ? " selected" : "") + (dimmed ? " dimmed" : ""));
+          g.setAttribute("data-country-id", c.id);
+          g.setAttribute("transform", "translate(" + c.mapX + "," + c.mapY + ")");
+          g.setAttribute("pointer-events", "all");
+          g.setAttribute("role", "button");
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("aria-label", "Fly to " + c.name);
+
+          const dot = document.createElementNS(NS, "circle");
+          dot.setAttribute("class", "pin-dot");
+          dot.setAttribute("r", isSelected ? "8" : "6");
+          dot.setAttribute("fill", isVisited ? "#22c55e" : "#ef4444");
+          dot.setAttribute("stroke", "#ffffff");
+          dot.setAttribute("stroke-width", "2");
+          dot.setAttribute("pointer-events", "none");
+          g.appendChild(dot);
+
+          if (isSelected) {
+            const lbl = document.createElementNS(NS, "text");
+            lbl.setAttribute("y", "-12");
+            lbl.setAttribute("font-size", "10");
+            lbl.setAttribute("font-weight", "900");
+            lbl.setAttribute("fill", "#fef08a");
+            lbl.setAttribute("stroke", "#0f172a");
+            lbl.setAttribute("stroke-width", "2.5");
+            lbl.setAttribute("paint-order", "stroke");
+            lbl.setAttribute("text-anchor", "middle");
+            lbl.setAttribute("pointer-events", "none");
+            lbl.textContent = c.name;
+            g.appendChild(lbl);
+          }
+
+          // Large transparent hit circle on top of the pin group
+          const hit = document.createElementNS(NS, "circle");
+          hit.setAttribute("r", "22");
+          hit.setAttribute("fill", "rgba(255,255,255,0.001)");
+          hit.setAttribute("data-country-id", c.id);
+          hit.setAttribute("pointer-events", "all");
+          g.appendChild(hit);
+
+          const selectThisCountry = function (e) {
+            if (e) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            flyToCountry(c, true);
+          };
+
+          hit.addEventListener("click", selectThisCountry);
+          hit.addEventListener("pointerup", selectThisCountry);
+          hit.addEventListener("touchend", selectThisCountry, { passive: false });
+
+          g.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              flyToCountry(c, true);
+            }
+          });
+          layer.appendChild(g);
+        });
+      }
+
+      // Delegated SVG Pin & Nearest-Coordinate Hit Resolver
+      function resolveSvgMapTap(e) {
+        const directEl = e.target && e.target.closest ? e.target.closest("[data-country-id]") : null;
+        if (directEl) {
+          const cid = directEl.getAttribute("data-country-id");
+          const found = COUNTRIES.find(function (x) { return x.id === cid; });
+          if (found) {
+            e.preventDefault();
+            e.stopPropagation();
+            flyToCountry(found, true);
+            return;
+          }
+        }
+
+        // Fallback: convert client coordinates into 640x320 SVG space and match nearest pin within 24 SVG units
+        const svg = document.getElementById("worldMapSvg");
+        if (!svg) return;
+        const ptSrc = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : e;
+        if (typeof ptSrc.clientX !== "number") return;
+
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const svgX = ((ptSrc.clientX - rect.left) / rect.width) * 640;
+        const svgY = ((ptSrc.clientY - rect.top) / rect.height) * 320;
+
+        let nearest = null;
+        let bestDist = 24;
+        COUNTRIES.forEach(function (c) {
+          const d = Math.hypot(c.mapX - svgX, c.mapY - svgY);
+          if (d <= bestDist) {
+            bestDist = d;
+            nearest = c;
+          }
+        });
+        if (nearest) {
+          e.preventDefault();
+          e.stopPropagation();
+          flyToCountry(nearest, true);
+        }
+      }
+
+      function flyToCountry(c, withSound) {
+        if (selectedCountry && selectedCountry.id !== c.id) {
+          prevCountry = selectedCountry;
+        }
+        selectedCountry = c;
+        if (withSound) playTakeoff();
+
+        const isVisited = stats.visited.indexOf(c.id) !== -1;
+        document.getElementById("bpFlagBox").innerHTML = getFlagSvg(c.id);
+        document.getElementById("bpCountry").textContent = c.name;
+        document.getElementById("bpCapital").textContent = "🏛️ Capital: " + c.capital;
+        document.getElementById("bpContinent").textContent = "🌎 " + c.continent;
+        document.getElementById("bpLandmark").textContent = c.landmark;
+        document.getElementById("bpFact").textContent = c.facts[stats.level];
+
+        const stampBtn = document.getElementById("stampBtn");
+        if (isVisited) {
+          stampBtn.textContent = "✅ Passport Stamped!";
+          stampBtn.disabled = true;
+        } else {
+          stampBtn.textContent = "✈️ Stamp Passport (+10 ⭐)";
+          stampBtn.disabled = false;
+        }
+
+        currentSpeakText = c.name + ". Capital: " + c.capital + ", in " + c.continent + ". " + c.facts[stats.level];
+        renderFlightArc();
+        renderMapPins();
+        renderQuickJumpBar();
+      }
+
+      function stampCurrentCountry() {
+        const c = selectedCountry;
+        if (!c || stats.visited.indexOf(c.id) !== -1) return;
+
+        stats.visited.push(c.id);
+        stats.stars += 10;
+
+        let msg = "🛂 Passport stamped for " + c.name + "! +10 ⭐";
+        if (getVisitedContinentsCount() >= 6 && !stats.allContBonus) {
+          stats.allContBonus = true;
+          stats.stars += 25;
+          msg = "🌎 AMAZING! You visited all 6 Continents! Bonus +25 ⭐ Stars!";
+          playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], "triangle", 0.25);
+        } else {
+          playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.2);
+        }
+
+        document.getElementById("bannerPrompt").textContent = msg;
+        document.getElementById("partnerImg").classList.add("bounce");
+        setTimeout(function () { document.getElementById("partnerImg").classList.remove("bounce"); }, 1200);
+
+        saveStats();
+        renderStatsAndBadges();
+        flyToCountry(c, false);
+      }
+
+      // ================= MODE 2: FLAG & CAPITAL MATCH =================
+      function getAgeCountryPool() {
+        if (stats.level === "easy") return COUNTRIES.filter(function (c) { return c.tier === 1; });
+        if (stats.level === "med") return COUNTRIES.filter(function (c) { return c.tier <= 2; });
+        return COUNTRIES;
+      }
+
+      function loadMatchRound() {
+        matchAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("matchFeedback").classList.add("hidden");
+        document.getElementById("matchNextBtn").classList.add("hidden");
+
+        const pool = getAgeCountryPool();
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        currentMatchCountry = target;
+
+        const flagBig = document.getElementById("matchFlagBig");
+        const promptEl = document.getElementById("matchPrompt");
+        const optsWrap = document.getElementById("matchOpts");
+        optsWrap.innerHTML = "";
+
+        const letters = ["A", "B", "C", "D"];
+
+        if (matchSubMode === "flag") {
+          const pickFlagMode = Math.random() < 0.5;
+          const distractors = shuffle(pool.filter(function (c) { return c.id !== target.id; })).slice(0, 3);
+          const choices = shuffle([target].concat(distractors));
+
+          if (pickFlagMode) {
+            flagBig.classList.add("hidden");
+            promptEl.textContent = "Which flag belongs to " + target.name + "?";
+            matchHintText = target.name + " is in " + target.continent + " and its landmark is " + target.landmark + "!";
+            currentSpeakText = "Which flag belongs to " + target.name + "?";
+
+            choices.forEach(function (ch) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "opt-card flag-opt";
+              btn.dataset.correct = ch.id === target.id ? "1" : "0";
+              btn.innerHTML = '<div class="opt-flag-mini">' + getFlagSvg(ch.id) + '</div>';
+              btn.addEventListener("click", function () { handleMatchChoice(ch.id === target.id, btn, target); });
+              optsWrap.appendChild(btn);
+            });
+          } else {
+            flagBig.innerHTML = getFlagSvg(target.id);
+            flagBig.classList.remove("hidden");
+            promptEl.textContent = "Which country does this flag belong to?";
+            matchHintText = "This country is in " + target.continent + " and its capital is " + target.capital + "!";
+            currentSpeakText = "Which country does this flag belong to?";
+
+            choices.forEach(function (ch, i) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "opt-card";
+              btn.dataset.correct = ch.id === target.id ? "1" : "0";
+              btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + ch.name + '</span>';
+              btn.addEventListener("click", function () { handleMatchChoice(ch.id === target.id, btn, target); });
+              optsWrap.appendChild(btn);
+            });
+          }
+        } else if (matchSubMode === "capital") {
+          flagBig.innerHTML = getFlagSvg(target.id);
+          flagBig.classList.remove("hidden");
+          promptEl.textContent = "What is the capital city of " + target.name + "?";
+          matchHintText = "This city starts with the letter '" + target.capital[0] + "'!";
+          currentSpeakText = "What is the capital city of " + target.name + "?";
+
+          const distractors = shuffle(pool.filter(function (c) { return c.id !== target.id; })).slice(0, 3);
+          const choices = shuffle([target].concat(distractors));
+          choices.forEach(function (ch, i) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-card";
+            btn.dataset.correct = ch.id === target.id ? "1" : "0";
+            btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>🏛️ ' + ch.capital + '</span>';
+            btn.addEventListener("click", function () { handleMatchChoice(ch.id === target.id, btn, target); });
+            optsWrap.appendChild(btn);
+          });
+        } else {
+          // Continent Finder
+          flagBig.innerHTML = getFlagSvg(target.id);
+          flagBig.classList.remove("hidden");
+          promptEl.textContent = "Which continent is " + target.name + " located on?";
+          matchHintText = "Famous landmark there: " + target.landmark + "!";
+          currentSpeakText = "Which continent is " + target.name + " located on?";
+
+          const allConts = ["North America", "South America", "Europe", "Africa", "Asia", "Oceania"];
+          const distractors = shuffle(allConts.filter(function (cn) { return cn !== target.continent; })).slice(0, 3);
+          const choices = shuffle([target.continent].concat(distractors));
+          choices.forEach(function (cn, i) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-card";
+            btn.dataset.correct = cn === target.continent ? "1" : "0";
+            btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>🌎 ' + cn + '</span>';
+            btn.addEventListener("click", function () { handleMatchChoice(cn === target.continent, btn, target); });
+            optsWrap.appendChild(btn);
+          });
+        }
+      }
+
+      function handleMatchChoice(isCorrect, btnEl, target) {
+        if (matchAnswered) return;
+        matchAnswered = true;
+
+        document.querySelectorAll("#matchOpts .opt-card").forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "1") b.classList.add("correct");
+        });
+
+        const fb = document.getElementById("matchFeedback");
+        const summary = target.name + " (Capital: " + target.capital + ", " + target.continent + ") — " + target.landmark;
+        if (isCorrect) {
+          stats.stars += 10;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+          stats.matchCorrect += 1;
+          document.getElementById("partnerImg").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "✈️ Smooth Landing! +10 ⭐ — " + summary;
+          playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+        } else {
+          btnEl.classList.add("wrong");
+          stats.streak = 0;
+          fb.className = "feedback-box bad";
+          fb.textContent = "🗺️ Good try! " + summary;
+          playTone([240, 190], "sawtooth", 0.16);
+        }
+        fb.classList.remove("hidden");
+        document.getElementById("matchNextBtn").classList.remove("hidden");
+        saveStats();
+        renderStatsAndBadges();
+      }
+
+      // ================= MODE 3: GEOGRAPHY QUIZ =================
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("bannerKicker").textContent = "🧭 Geography Quiz (" + (idx + 1) + "/" + pool.length + ")";
+        document.getElementById("bannerPrompt").textContent = "Answer world geography questions to earn +10 ⭐ Stars!";
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerImg").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🧭 World Explorer! +10 ⭐ — Pidgeot's Tip: " + currentQuiz.exp;
+              playTone([523.25, 659.25, 783.99, 1046.5], "triangle", 0.22);
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🌍 Good try! Pidgeot's Tip: " + currentQuiz.exp;
+              playTone([240, 190], "sawtooth", 0.16);
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      // ================= TAB & LEVEL SWITCHING =================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerImg").classList.remove("bounce");
+        document.getElementById("panel-atlas").classList.toggle("hidden", tab !== "atlas");
+        document.getElementById("panel-match").classList.toggle("hidden", tab !== "match");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-atlas").className = "mode-tab" + (tab === "atlas" ? " active-atlas" : "");
+        document.getElementById("tab-match").className = "mode-tab" + (tab === "match" ? " active-match" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "atlas") {
+          document.getElementById("bannerKicker").textContent = "🌍 World Flight Atlas";
+          document.getElementById("bannerPrompt").textContent = "Tap any glowing pin on the World Map to fly there, explore its flag & capital, and stamp your passport!";
+          flyToCountry(selectedCountry, false);
+        } else if (tab === "match") {
+          document.getElementById("bannerKicker").textContent = "🚩 Flag & Capital Match";
+          document.getElementById("bannerPrompt").textContent = "Match world flags, capital cities, and continents to earn +10 ⭐ Stars!";
+          loadMatchRound();
+        } else {
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "atlas") flyToCountry(selectedCountry, false);
+        else if (activeTab === "match") loadMatchRound();
+        else loadQuizQuestion();
+      }
+
+      // ================= INITIALIZATION =================
+      loadStats();
+
+      if (stats.nightMode) {
+        document.body.classList.add("night");
+        document.getElementById("nightBtn").textContent = "☀️ Day";
+      }
+
+      document.getElementById("nightBtn").addEventListener("click", function () {
+        const isNight = !document.body.classList.contains("night");
+        document.body.classList.toggle("night", isNight);
+        this.textContent = isNight ? "☀️ Day" : "🌙 Night";
+        stats.nightMode = isNight;
+        saveStats();
+      });
+
+      document.getElementById("readAloudBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-atlas").addEventListener("click", function () { switchTab("atlas"); });
+      document.getElementById("tab-match").addEventListener("click", function () { switchTab("match"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Mode 1 listeners
+      document.getElementById("pinsLayer").addEventListener("click", resolveSvgMapTap);
+      document.getElementById("worldMapSvg").addEventListener("click", resolveSvgMapTap);
+      document.getElementById("worldMapSvg").addEventListener("touchend", resolveSvgMapTap, { passive: false });
+      document.getElementById("stampBtn").addEventListener("click", stampCurrentCountry);
+      document.getElementById("bpReadBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      // Mode 2 listeners
+      ["flag", "capital", "continent"].forEach(function (sub) {
+        document.getElementById("sub-" + sub).addEventListener("click", function () {
+          matchSubMode = sub;
+          ["flag", "capital", "continent"].forEach(function (k) {
+            document.getElementById("sub-" + k).classList.toggle("active", k === sub);
+          });
+          loadMatchRound();
+        });
+      });
+
+      document.getElementById("matchHintBtn").addEventListener("click", function () {
+        if (matchAnswered) return;
+        const fb = document.getElementById("matchFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + matchHintText;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + matchHintText);
+      });
+      document.getElementById("matchNextBtn").addEventListener("click", loadMatchRound);
+
+      // Mode 3 listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Render
+      if (!PARTNERS.some(function (p) { return p.id === stats.partnerId; })) {
+        stats.partnerId = 18;
+      }
+      renderPartners();
+      renderContinentPills();
+      renderStatsAndBadges();
+      setLevel(stats.level);
+      switchTab("atlas");
+    });
+  </script>
+</body>
+</html>
