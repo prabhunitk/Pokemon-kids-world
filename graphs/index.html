@@ -1,1 +1,2692 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#00acc1" />
+  <title>Rotom's Graph &amp; Data Detective — Pokémon Kids World</title>
+  <style>
+    /* ================= ROTOM DEX DATA LAB DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(160deg, #e0f7fa 0%, #fff3e0 48%, #e0f2fe 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-cyan: #ecfeff;
+      --rotom-cyan: #00acc1;
+      --rotom-cyan-dark: #00838f;
+      --rotom-orange: #ff7043;
+      --rotom-orange-dark: #d84315;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-soft: #fef9c3;
+      --navy: #0f172a;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --violet: #7c3aed;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --radius: 22px;
+      --shadow: 0 12px 26px rgba(0, 131, 143, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 56px;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY ROTOM DEX TOP HUD ================= */
+    .top-hud {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
+      background: linear-gradient(135deg, #006064 0%, #00acc1 52%, #e64a19 100%);
+      color: #ffffff;
+      border: 3px solid #67e8f9;
+      border-bottom: 5px solid #0e7490;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: #ffffff;
+      border: 2px solid #ff7043;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.04rem, 2.7vw, 1.38rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #ecfeff;
+      font-weight: 700;
+    }
+
+    .hud-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-link, .hud-toggle {
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 46px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-link:active, .hud-toggle:active {
+      transform: translateY(2px);
+    }
+
+    .hud-toggle.off {
+      opacity: 0.55;
+    }
+
+    .age-bar {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.42);
+      border: 2px solid rgba(103, 232, 249, 0.55);
+      border-radius: 15px;
+      padding: 2px;
+      gap: 3px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #ecfeff;
+      border-radius: 12px;
+      padding: 6px 9px;
+      min-height: 40px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: #facc15;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .rank-pill {
+      background: #0f172a;
+      color: #67e8f9;
+      border: 2px solid #22d3ee;
+      border-bottom: 4px solid #0891b2;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+
+    /* ================= PARTNER SELECTOR STRIP ================= */
+    .partner-strip {
+      background: var(--card-bg);
+      border: 2px solid #67e8f9;
+      border-bottom: 4px solid var(--rotom-cyan);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-btn {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 5px 12px 5px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-btn svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .partner-btn.active {
+      border-color: var(--rotom-orange);
+      border-bottom-color: var(--rotom-orange-dark);
+      background: #fff3e0;
+      transform: translateY(-1px);
+    }
+
+    /* ================= 4 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      border: 2px solid #67e8f9;
+      border-bottom: 4px solid var(--rotom-cyan-dark);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 11px 10px;
+      min-height: 50px;
+      font-size: 0.93rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 131, 143, 0.12);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active {
+      transform: translateY(2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff7043, #e64a19);
+      color: #ffffff;
+      border-color: #ffccbc;
+      border-bottom-color: #bf360c;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2px solid #67e8f9;
+      border-bottom: 5px solid var(--rotom-cyan);
+      border-radius: var(--radius);
+      padding: 16px 14px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #00838f 0%, #0284c7 55%, #ff7043 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      border: 2px solid #a5f3fc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 250px;
+    }
+
+    .partner-portrait {
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+    }
+
+    .partner-portrait svg {
+      width: 74px;
+      height: 74px;
+      display: block;
+    }
+
+    .partner-portrait.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-7px) scale(1.06); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-text {
+      margin: 2px 0 0;
+      font-size: clamp(0.98rem, 2.3vw, 1.18rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 16px;
+      min-height: 46px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .tactile-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.65); }
+    .btn-cyan    { background: #00acc1; border-bottom-color: #006064; }
+    .btn-orange  { background: #ff7043; border-bottom-color: #bf360c; }
+    .btn-gold    { background: #f59e0b; border-bottom-color: #92400e; color: #1e1b18; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-violet  { background: #7c3aed; border-bottom-color: #4c1d95; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--rotom-cyan);
+      border-bottom: 4px solid var(--rotom-cyan-dark);
+      background: var(--surface-cyan);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 46px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #00acc1, #0284c7);
+      color: #ffffff;
+      border-bottom-color: #0c4a6e;
+    }
+
+    /* ================= TAB 1: BAR GRAPH & TALLY LAB ================= */
+    .case-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .case-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .case-pill {
+      border: 2px solid #a5f3fc;
+      border-bottom: 4px solid #0891b2;
+      background: var(--surface-cyan);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 8px;
+      min-height: 46px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .case-pill.solved {
+      border-color: var(--emerald);
+      border-bottom-color: var(--emerald-dark);
+      background: #dcfce7;
+      color: #064e3b;
+    }
+
+    .case-pill.active {
+      background: #0f172a;
+      color: #67e8f9;
+      border-color: #22d3ee;
+      border-bottom-color: #0891b2;
+    }
+
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .lab-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-card {
+      background: #0f172a;
+      border: 3px solid #22d3ee;
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #ffffff;
+    }
+
+    .chart-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .bar-hover {
+      cursor: pointer;
+      transition: opacity 0.14s ease;
+    }
+
+    .bar-hover:hover {
+      opacity: 0.85;
+    }
+
+    /* Tally Table */
+    .tally-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #1e293b;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .tally-table th {
+      background: #00838f;
+      color: #fef08a;
+      padding: 9px 10px;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    .tally-table td {
+      padding: 9px 10px;
+      border-top: 1px solid #334155;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #f8fafc;
+    }
+
+    .tally-row-btn {
+      cursor: pointer;
+    }
+
+    .tally-row-btn:hover {
+      background: rgba(34, 211, 238, 0.14);
+    }
+
+    .detective-panel {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      border-color: var(--rotom-cyan);
+      transform: translateY(-2px);
+    }
+
+    .choice-card.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      border-bottom-color: #047857;
+      color: #064e3b;
+    }
+
+    .choice-card.wrong {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      border-bottom-color: #be123c;
+      color: #881337;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #cffafe;
+      color: #0e7490;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ================= TAB 2: PICTOGRAPH & PIE STUDIO ================= */
+    .picto-board {
+      background: #ffffff;
+      border: 3px solid var(--rotom-cyan);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .picto-key-banner {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      color: #78350f;
+    }
+
+    .picto-key-banner svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+
+    .picto-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+    }
+
+    .picto-icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .picto-icons-row svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .pie-stage {
+      background: #0f172a;
+      border: 3px solid #22d3ee;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+    }
+
+    .pie-stage svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+    }
+
+    .pie-slice {
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.14s ease;
+      transform-origin: 130px 130px;
+    }
+
+    .pie-slice:hover {
+      transform: scale(1.04);
+    }
+
+    /* ================= TAB 3: GRAPH BUILDER & LINE PLOTS ================= */
+    .survey-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #67e8f9;
+    }
+
+    .survey-table th {
+      background: #00838f;
+      color: #ffffff;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+
+    .survey-table td {
+      padding: 8px 10px;
+      border-top: 1px solid #e2e8f0;
+      font-weight: 900;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .builder-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .b-col-ctrl {
+      background: #1e293b;
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-step-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 9px;
+      border: none;
+      background: #00acc1;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mini-step-btn.minus {
+      background: #ff7043;
+    }
+
+    /* Line Plot Interactive Columns */
+    .lineplot-board {
+      background: #ffffff;
+      border: 3px solid var(--rotom-cyan);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lp-cols {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+      min-height: 170px;
+      border-bottom: 4px solid #0f172a;
+      padding: 10px 6px 6px;
+      background: #f8fafc;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .lp-col-btn {
+      border: 2px dashed #cbd5e1;
+      background: transparent;
+      border-radius: 10px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 4px;
+      padding: 6px 2px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .lp-col-btn:hover {
+      background: #ecfeff;
+      border-color: #00acc1;
+    }
+
+    .x-mark {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ff7043;
+      line-height: 1;
+    }
+
+    .lp-labels {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+
+    /* ================= FEEDBACK & TROPHY CASE ================= */
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #d1fae5;
+      border: 2px solid #10b981;
+      color: #064e3b;
+    }
+
+    .feedback-box.bad {
+      background: #ffe4e6;
+      border: 2px solid #f43f5e;
+      color: #881337;
+    }
+
+    .feedback-box.hint {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+    }
+
+    .trophy-card {
+      background: var(--card-bg);
+      border: 2px solid #67e8f9;
+      border-bottom: 5px solid var(--rotom-cyan);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .trophy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .trophy-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: #006064;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      border-bottom: 4px solid #b45309;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      opacity: 1;
+    }
+
+    .badge-svg-wrap {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-svg-wrap svg {
+      width: 42px;
+      height: 42px;
+      display: block;
+    }
+
+    .badge-name {
+      font-size: 0.83rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .badge-desc {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sticky Top HUD -->
+    <header class="top-hud">
+      <div class="brand">
+        <div class="brand-emblem" id="headerEmblem" aria-hidden="true"></div>
+        <div>
+          <h1>Rotom's Graph &amp; Data Detective</h1>
+          <p>Decode bar graphs, tally marks, pictographs, pie charts &amp; line plots!</p>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <a class="hud-link" href="../index.html">⬅️ All Games</a>
+        <div class="age-bar" role="group" aria-label="Age Tier Selector">
+          <button id="lvl-easy" class="age-btn active" type="button">Ages 5–6 • Explorer</button>
+          <button id="lvl-med" class="age-btn" type="button">Ages 7–8 • Analyst</button>
+          <button id="lvl-hard" class="age-btn" type="button">Ages 9–10 • Master</button>
+        </div>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="rank-pill" id="rankPill">Rookie Scout</span>
+        <button id="soundToggleBtn" class="hud-toggle" type="button">🔊 SFX: On</button>
+        <button id="voiceToggleBtn" class="hud-toggle" type="button">🗣️ Read Aloud</button>
+      </div>
+    </header>
+
+    <!-- Partner Selector Strip -->
+    <section class="partner-strip">
+      <div class="partner-list" id="partnerList">
+        <span style="font-weight:900; font-size:0.86rem; color:#006064;">⚡ Data Partner:</span>
+      </div>
+      <span style="font-size:0.84rem; font-weight:900; color:#d84315;">🔥 Streak: <span id="streakVal">0</span></span>
+    </section>
+
+    <!-- 4 Main Interactive Tabs -->
+    <nav class="mode-tabs" aria-label="Data Lab Modes">
+      <button id="tab-bar" class="tab-btn active" type="button">📊 Bar Graph &amp; Tally Lab</button>
+      <button id="tab-picto" class="tab-btn" type="button">🥧 Pictograph &amp; Pie Studio</button>
+      <button id="tab-builder" class="tab-btn" type="button">📈 Graph Builder &amp; Line Plots</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Data Quiz &amp; Trophy Case</button>
+    </nav>
+
+    <!-- Main Stage Card -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerPortrait" class="partner-portrait" role="img" aria-label="Data Partner"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">📊 Bar Graph &amp; Tally Lab</div>
+            <p id="coachText" class="coach-text">Select a Pokémon Center Case File and solve all 3 data clues!</p>
+          </div>
+        </div>
+        <button id="speakBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: BAR GRAPH & TALLY LAB ================= -->
+      <section id="panel-bar" style="display:flex; flex-direction:column; gap:12px;">
+        <div id="caseSelector" class="case-selector"></div>
+
+        <div class="lab-split">
+          <!-- Left: SVG Bar Graph or Tally Table -->
+          <div class="chart-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <strong id="caseChartTitle" style="font-size:1.06rem; color:#fef08a;">Favorite Berries at the Pokémon Center</strong>
+              <div style="display:flex; gap:6px;">
+                <button id="viewBarBtn" class="sub-btn active" style="padding:5px 10px; min-height:38px; font-size:0.8rem;" type="button">📊 Bar Graph</button>
+                <button id="viewTallyBtn" class="sub-btn" style="padding:5px 10px; min-height:38px; font-size:0.8rem;" type="button">📝 Tally Table</button>
+              </div>
+            </div>
+
+            <div id="barSvgWrap"></div>
+            <div id="tallyTableWrap" class="hidden"></div>
+
+            <div id="barTooltip" style="background:#1e293b; border:1.5px solid #22d3ee; border-radius:12px; padding:7px 12px; font-size:0.88rem; font-weight:900; color:#67e8f9; text-align:center;">
+              👆 Tap any bar or tally row to inspect its exact count!
+            </div>
+          </div>
+
+          <!-- Right: 3 Progressive Detective Clues -->
+          <div class="detective-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.82rem; font-weight:900; color:#00838f; text-transform:uppercase;">
+                🔍 Case Clue <span id="caseClueStep">1</span> / 3 (+10 ⭐)
+              </span>
+              <span style="font-size:0.82rem; font-weight:900; color:#d84315;" id="scaleNoteBadge">Scale: ×1</span>
+            </div>
+
+            <h3 id="caseQuestionText" style="margin:0; font-size:1.16rem; color:#0f172a; line-height:1.38;">
+              Loading clue...
+            </h3>
+
+            <div id="caseOpts" class="choices-grid"></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="caseHintBtn" class="tactile-btn btn-gold" type="button">💡 Clue Hint</button>
+              <button id="caseNextBtn" class="tactile-btn btn-emerald hidden" type="button">Next Clue →</button>
+            </div>
+
+            <div id="caseFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: PICTOGRAPH & PIE STUDIO ================= -->
+      <section id="panel-picto" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="sub-tabs">
+          <button id="sub-picto" class="sub-btn active" type="button">🍓 Pictograph Decoder</button>
+          <button id="sub-pie" class="sub-btn" type="button">🥧 Pie Chart Slices</button>
+        </div>
+
+        <!-- Sub-mode A: Pictograph Decoder -->
+        <div id="view-picto" class="lab-split">
+          <div class="picto-board">
+            <div id="pictoKeyBanner" class="picto-key-banner"></div>
+            <div id="pictoRowsWrap" style="display:flex; flex-direction:column; gap:7px;"></div>
+          </div>
+
+          <div class="detective-panel">
+            <span style="font-size:0.82rem; font-weight:900; color:#00838f; text-transform:uppercase;">
+              🍓 Pictograph Mystery (+10 ⭐)
+            </span>
+            <h3 id="pictoQuestionText" style="margin:0; font-size:1.18rem; color:#0f172a;">
+              Loading pictograph clue...
+            </h3>
+            <div id="pictoOpts" class="choices-grid"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="pictoHintBtn" class="tactile-btn btn-gold" type="button">💡 Key Hint</button>
+              <button id="pictoNextBtn" class="tactile-btn btn-cyan hidden" type="button">🍓 Next Pictograph →</button>
+            </div>
+            <div id="pictoFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Sub-mode B: Pie Chart Slices -->
+        <div id="view-pie" class="lab-split hidden">
+          <div class="pie-stage">
+            <strong id="pieTitle" style="color:#fef08a; font-size:1.05rem;">Pokémon Team Type Split</strong>
+            <svg id="pieSvg" viewBox="0 0 260 260" role="img" aria-label="Interactive Pie Chart"></svg>
+            <div id="pieSliceReadout" style="background:#1e293b; border:1.5px solid #facc15; border-radius:12px; padding:7px 12px; font-size:0.88rem; font-weight:900; color:#fef08a; text-align:center;">
+              👆 Tap any colorful pie slice to see its count, fraction &amp; percentage!
+            </div>
+          </div>
+
+          <div class="detective-panel">
+            <span style="font-size:0.82rem; font-weight:900; color:#d84315; text-transform:uppercase;">
+              🥧 Pie Chart Mystery (+10 ⭐)
+            </span>
+            <h3 id="pieQuestionText" style="margin:0; font-size:1.18rem; color:#0f172a;">
+              Loading pie chart clue...
+            </h3>
+            <div id="pieOpts" class="choices-grid"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="pieHintBtn" class="tactile-btn btn-gold" type="button">💡 Slice Hint</button>
+              <button id="pieNextBtn" class="tactile-btn btn-orange hidden" type="button">🥧 Next Pie Chart →</button>
+            </div>
+            <div id="pieFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: GRAPH BUILDER & LINE PLOTS ================= -->
+      <section id="panel-builder" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="sub-tabs">
+          <button id="sub-buildBar" class="sub-btn active" type="button">📊 Build a Bar Graph (+15 ⭐)</button>
+          <button id="sub-linePlot" class="sub-btn" type="button">❌ Line Plot Tracker (+15 ⭐)</button>
+        </div>
+
+        <!-- Sub-mode A: Build a Bar Graph -->
+        <div id="view-buildBar" class="lab-split">
+          <div class="detective-panel">
+            <strong id="buildSurveyTitle" style="font-size:1.12rem; color:#006064;">Pokémon Center Survey Table</strong>
+            <table id="buildSurveyTable" class="survey-table"></table>
+            <p style="margin:0; font-size:0.88rem; font-weight:800; color:#475569;">
+              Tap <strong>+</strong> and <strong>−</strong> below each bar on the right to match every number in the table!
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="checkBuiltBarBtn" class="tactile-btn btn-emerald" type="button">✅ Verify Bar Graph (+15 ⭐)</button>
+              <button id="newBuildBarBtn" class="tactile-btn btn-cyan" type="button">🎲 New Survey</button>
+            </div>
+            <div id="buildBarFeedback" class="feedback-box hidden"></div>
+          </div>
+
+          <div class="chart-card">
+            <div id="buildChartSvgWrap"></div>
+            <div id="builderControls" class="builder-controls"></div>
+          </div>
+        </div>
+
+        <!-- Sub-mode B: Line Plot Tracker -->
+        <div id="view-linePlot" class="lab-split hidden">
+          <div class="lineplot-board">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+              <strong id="lpTitle" style="font-size:1.05rem; color:#006064;">Berry Weights (in grams)</strong>
+              <span style="font-size:0.8rem; font-weight:900; color:#d84315;">Each ❌ = 1 Berry</span>
+            </div>
+
+            <div style="background:#fef3c7; border:2px solid #f59e0b; border-radius:12px; padding:8px 10px; font-weight:900; font-size:0.9rem; color:#78350f;">
+              📋 Dataset: <span id="lpDatasetText">10, 12, 12, 14, 15, 12, 14</span>
+            </div>
+
+            <div id="lpCols" class="lp-cols"></div>
+            <div id="lpLabels" class="lp-labels"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span style="font-size:0.8rem; font-weight:800; color:#475569;">👆 Tap a column to add ❌ (or cycle down if full)</span>
+              <button id="lpAutoFillBtn" class="tactile-btn btn-slate" style="padding:6px 12px; min-height:38px; font-size:0.8rem;" type="button">✨ Auto-Plot Data</button>
+            </div>
+          </div>
+
+          <div class="detective-panel">
+            <span style="font-size:0.82rem; font-weight:900; color:#00838f; text-transform:uppercase;">
+              ❌ Line Plot Question (+15 ⭐)
+            </span>
+            <h3 id="lpQuestionText" style="margin:0; font-size:1.18rem; color:#0f172a;">
+              Loading line plot question...
+            </h3>
+            <div id="lpOpts" class="choices-grid"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="lpHintBtn" class="tactile-btn btn-gold" type="button">💡 Hint</button>
+              <button id="lpNextBtn" class="tactile-btn btn-emerald hidden" type="button">❌ Next Line Plot →</button>
+            </div>
+            <div id="lpFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: DATA QUIZ & TROPHY CASE ================= -->
+      <section id="panel-quiz" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="detective-panel" style="align-items:center; text-align:center;">
+          <div style="font-weight:900; font-size:0.88rem; color:#00838f;">
+            Question <span id="quizNum">1</span> / 8 • Quiz Score: <span id="quizScoreVal">0</span>
+          </div>
+          <h2 id="quizQText" style="margin:0; max-width:660px; font-size:clamp(1.12rem, 2.6vw, 1.34rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid" style="max-width:680px;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="tactile-btn btn-gold" type="button">💡 Hint</button>
+            <button id="quizReadBtn" class="tactile-btn btn-cyan" type="button">🔊 Read Aloud</button>
+            <button id="quizNextBtn" class="tactile-btn btn-violet hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Trophy Case: 6 Collectible Detective Badges -->
+    <section class="trophy-card">
+      <div class="trophy-head">
+        <h2>🏆 Rotom Dex Detective Trophy Case (<span id="badgeCountVal">0</span> / 6 Badges Unlocked)</h2>
+        <span style="font-size:0.84rem; font-weight:900; color:#00838f;">Progress Saved Automatically</span>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= 5 CUSTOM INLINE SVG POKEMON DATA PARTNERS ================= */
+      const PARTNER_SVGS = {
+        rotom:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ecfeff" stroke="#00acc1" stroke-width="4"/>' +
+          '<!-- Electric Blue Lightning Arms -->' +
+          '<polyline points="26,50 10,36 19,56 7,68" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<polyline points="74,50 90,36 81,56 93,68" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<!-- Rotom Dex Plasma Body -->' +
+          '<polygon points="46,26 54,26 50,9" fill="#ff7043"/>' +
+          '<circle cx="50" cy="52" r="24" fill="#38bdf8" opacity="0.45"/>' +
+          '<rect x="30" y="34" width="40" height="36" rx="14" fill="#ff7043" stroke="#bf360c" stroke-width="2.5"/>' +
+          '<circle cx="42" cy="48" r="5.5" fill="#e0f2fe"/><circle cx="42" cy="48" r="2.2" fill="#0284c7"/>' +
+          '<circle cx="58" cy="48" r="5.5" fill="#e0f2fe"/><circle cx="58" cy="48" r="2.2" fill="#0284c7"/>' +
+          '<path d="M41,59 Q50,66 59,59" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</svg>',
+        porygonz:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fce7f3" stroke="#db2777" stroke-width="4"/>' +
+          '<path d="M48,10 Q56,22 48,28" fill="none" stroke="#00acc1" stroke-width="5" stroke-linecap="round"/>' +
+          '<ellipse cx="48" cy="66" rx="22" ry="17" fill="#ec4899" stroke="#831843" stroke-width="2.5"/>' +
+          '<ellipse cx="48" cy="66" rx="12" ry="10" fill="#38bdf8"/>' +
+          '<circle cx="48" cy="36" r="16" fill="#ec4899" stroke="#831843" stroke-width="2.5"/>' +
+          '<polygon points="60,34 86,40 60,46" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>' +
+          '<circle cx="46" cy="33" r="6" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/><circle cx="46" cy="33" r="2.2" fill="#0f172a"/>' +
+          '</svg>',
+        magnezone:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>' +
+          '<path d="M24,46 L12,46 A10,10 0 0,0 12,66 L24,66" fill="none" stroke="#64748b" stroke-width="6"/>' +
+          '<rect x="20" y="43" width="6" height="6" fill="#ef4444"/><rect x="20" y="63" width="6" height="6" fill="#2563eb"/>' +
+          '<path d="M76,46 L88,46 A10,10 0 0,1 88,66 L76,66" fill="none" stroke="#64748b" stroke-width="6"/>' +
+          '<rect x="74" y="43" width="6" height="6" fill="#2563eb"/><rect x="74" y="63" width="6" height="6" fill="#ef4444"/>' +
+          '<line x1="50" y1="28" x2="50" y2="12" stroke="#475569" stroke-width="4"/><circle cx="50" cy="12" r="4" fill="#facc15"/>' +
+          '<ellipse cx="50" cy="54" rx="28" ry="18" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>' +
+          '<circle cx="50" cy="54" r="9" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>' +
+          '<circle cx="32" cy="56" r="4" fill="#facc15"/><circle cx="68" cy="56" r="4" fill="#facc15"/>' +
+          '</svg>',
+        alakazam:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef9c3" stroke="#d97706" stroke-width="4"/>' +
+          '<polygon points="32,36 24,12 44,28" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>' +
+          '<polygon points="68,36 76,12 56,28" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>' +
+          '<polygon points="30,36 70,36 50,68" fill="#facc15" stroke="#92400e" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<path d="M44,54 Q20,62 14,76" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>' +
+          '<path d="M56,54 Q80,62 86,76" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="42" cy="43" r="3" fill="#0f172a"/><circle cx="58" cy="43" r="3" fill="#0f172a"/>' +
+          '</svg>',
+        pikachu:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef9c3" stroke="#eab308" stroke-width="4"/>' +
+          '<path d="M32,42 L18,12 L42,32 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<polygon points="18,12 24,25 31,21" fill="#0f172a"/>' +
+          '<path d="M68,42 L82,12 L58,32 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<polygon points="82,12 76,25 69,21" fill="#0f172a"/>' +
+          '<ellipse cx="50" cy="60" rx="26" ry="24" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>' +
+          '<circle cx="39" cy="53" r="4.5" fill="#0f172a"/><circle cx="40.5" cy="51.5" r="1.6" fill="#ffffff"/>' +
+          '<circle cx="61" cy="53" r="4.5" fill="#0f172a"/><circle cx="62.5" cy="51.5" r="1.6" fill="#ffffff"/>' +
+          '<circle cx="31" cy="63" r="5.5" fill="#ef4444"/><circle cx="69" cy="63" r="5.5" fill="#ef4444"/>' +
+          '<path d="M43,64 Q46.5,68 50,64 Q53.5,68 57,64" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>' +
+          '</svg>'
+      };
+
+      const PARTNERS = [
+        { id: "rotom",     name: "Rotom",     quote: "Bzzzt-zzzt! Scanning Pokémon Center data logs—check the scale on the axis!" },
+        { id: "porygonz",  name: "Porygon-Z", quote: "Data upload complete! Every bar and pie slice tells a story!" },
+        { id: "magnezone", name: "Magnezone", quote: "Locking onto coordinates! Compare the tallest and shortest bars!" },
+        { id: "alakazam",  name: "Alakazam",  quote: "Calculating totals, differences, and mode with 5,000 IQ!" },
+        { id: "pikachu",   name: "Pikachu",   quote: "Pika-pi! Let's count the tally marks and build awesome charts!" }
+      ];
+
+      /* ================= TAB 1: 6 POKEMON CENTER CASE FILES ================= */
+      const CASE_FILES = [
+        {
+          id: "berries", shortName: "Case 1: Berries", title: "Favorite Berries at the Pokémon Center",
+          cats: ["Oran", "Pecha", "Sitrus", "Lum"],
+          colors: ["#38bdf8", "#f472b6", "#facc15", "#4ade80"],
+          baseVals: [4, 6, 3, 5]
+        },
+        {
+          id: "pokeballs", shortName: "Case 2: Poké Balls", title: "Poké Balls Crafted by Kurt",
+          cats: ["Poké", "Great", "Ultra", "Timer"],
+          colors: ["#ef4444", "#2563eb", "#facc15", "#a855f7"],
+          baseVals: [7, 4, 5, 2]
+        },
+        {
+          id: "badges", shortName: "Case 3: Gym Badges", title: "Gym Badges Earned This Month",
+          cats: ["Boulder", "Cascade", "Thunder", "Rainbow"],
+          colors: ["#94a3b8", "#38bdf8", "#facc15", "#ec4899"],
+          baseVals: [5, 8, 6, 3]
+        },
+        {
+          id: "viridian", shortName: "Case 4: Forest", title: "Type Sightings in Viridian Forest",
+          cats: ["Bug", "Grass", "Flying", "Electric"],
+          colors: ["#84cc16", "#16a34a", "#60a5fa", "#facc15"],
+          baseVals: [9, 6, 4, 3]
+        },
+        {
+          id: "candies", shortName: "Case 5: Candies", title: "Rare Candies Collected by Squads",
+          cats: ["Valor", "Mystic", "Instinct", "Rocket"],
+          colors: ["#ef4444", "#3b82f6", "#facc15", "#a855f7"],
+          baseVals: [6, 8, 7, 2]
+        },
+        {
+          id: "harvest", shortName: "Case 6: Harvest", title: "Oran Berry Orchard Harvest",
+          cats: ["Mon", "Tue", "Wed", "Thu"],
+          colors: ["#00acc1", "#ff7043", "#10b981", "#8b5cf6"],
+          baseVals: [3, 5, 8, 6]
+        }
+      ];
+
+      /* ================= TAB 2A: PICTOGRAPH SCENARIOS ================= */
+      const PICTO_ICONS = {
+        berry: {
+          name: "Oran Berry",
+          svg: '<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/><path d="M14,10 L20,4 L26,10" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/></svg>',
+          halfSvg: '<svg viewBox="0 0 40 40"><defs><clipPath id="hb1"><rect x="0" y="0" width="20" height="40"/></clipPath></defs><g clip-path="url(#hb1)"><circle cx="20" cy="22" r="14" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/><path d="M14,10 L20,4 L26,10" fill="none" stroke="#16a34a" stroke-width="3"/></g><line x1="20" y1="6" x2="20" y2="36" stroke="#0369a1" stroke-width="2" stroke-dasharray="3 2"/></svg>'
+        },
+        ball: {
+          name: "Poké Ball",
+          svg: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/><path d="M4,20 A16,16 0 0,1 36,20 Z" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><line x1="4" y1="20" x2="36" y2="20" stroke="#0f172a" stroke-width="2.5"/><circle cx="20" cy="20" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/></svg>',
+          halfSvg: '<svg viewBox="0 0 40 40"><defs><clipPath id="hb2"><rect x="0" y="0" width="20" height="40"/></clipPath></defs><g clip-path="url(#hb2)"><circle cx="20" cy="20" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/><path d="M4,20 A16,16 0 0,1 36,20 Z" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/></g><line x1="20" y1="4" x2="20" y2="36" stroke="#0f172a" stroke-width="2" stroke-dasharray="3 2"/></svg>'
+        },
+        star: {
+          name: "Star Piece",
+          svg: '<svg viewBox="0 0 40 40"><polygon points="20,4 25,15 37,16 28,24 30,36 20,30 10,36 12,24 3,16 15,15" fill="#facc15" stroke="#b45309" stroke-width="2"/></svg>',
+          halfSvg: '<svg viewBox="0 0 40 40"><defs><clipPath id="hb3"><rect x="0" y="0" width="20" height="40"/></clipPath></defs><g clip-path="url(#hb3)"><polygon points="20,4 25,15 37,16 28,24 30,36 20,30 10,36 12,24 3,16 15,15" fill="#facc15" stroke="#b45309" stroke-width="2"/></g><line x1="20" y1="4" x2="20" y2="36" stroke="#b45309" stroke-width="2" stroke-dasharray="3 2"/></svg>'
+        },
+        bolt: {
+          name: "Lightning Bolt",
+          svg: '<svg viewBox="0 0 40 40"><polygon points="23,4 9,22 19,22 16,36 31,18 21,18" fill="#ff7043" stroke="#9a3412" stroke-width="2"/></svg>',
+          halfSvg: '<svg viewBox="0 0 40 40"><defs><clipPath id="hb4"><rect x="0" y="0" width="20" height="40"/></clipPath></defs><g clip-path="url(#hb4)"><polygon points="23,4 9,22 19,22 16,36 31,18 21,18" fill="#ff7043" stroke="#9a3412" stroke-width="2"/></g><line x1="20" y1="4" x2="20" y2="36" stroke="#9a3412" stroke-width="2" stroke-dasharray="3 2"/></svg>'
+        }
+      };
+
+      const PICTO_CASES = [
+        {
+          iconKey: "berry",
+          rows: [
+            { label: "⚡ Pikachu", icons: 3.5 },
+            { label: "🌱 Bulbasaur", icons: 2 },
+            { label: "🔥 Charmander", icons: 4 },
+            { label: "💧 Squirtle", icons: 2.5 }
+          ]
+        },
+        {
+          iconKey: "ball",
+          rows: [
+            { label: "🧢 Ash", icons: 4 },
+            { label: "🌊 Misty", icons: 3 },
+            { label: "🪨 Brock", icons: 2.5 },
+            { label: "🖤 Cynthia", icons: 5 }
+          ]
+        },
+        {
+          iconKey: "star",
+          rows: [
+            { label: "🏥 Ward A", icons: 3 },
+            { label: "🏥 Ward B", icons: 4.5 },
+            { label: "🏥 Ward C", icons: 2 },
+            { label: "🏥 Ward D", icons: 3.5 }
+          ]
+        },
+        {
+          iconKey: "bolt",
+          rows: [
+            { label: "⚡ Rotom", icons: 5 },
+            { label: "🧲 Magnezone", icons: 3.5 },
+            { label: "🦊 Jolteon", icons: 4 },
+            { label: "🐑 Ampharos", icons: 2 }
+          ]
+        }
+      ];
+
+      /* ================= TAB 2B: PIE CHART SCENARIOS ================= */
+      const PIE_CASES = [
+        {
+          title: "Pokémon Center Snack Survey (Total = 20)",
+          slices: [
+            { label: "Oran Berries", val: 10, color: "#38bdf8" },
+            { label: "Poké Puffs",   val: 5,  color: "#f472b6" },
+            { label: "MooMilk",      val: 3,  color: "#facc15" },
+            { label: "Lava Cookies", val: 2,  color: "#ff7043" }
+          ]
+        },
+        {
+          title: "Gym Challenger Types (Total = 16)",
+          slices: [
+            { label: "Water",    val: 8, color: "#0284c7" },
+            { label: "Fire",     val: 4, color: "#ef4444" },
+            { label: "Grass",    val: 2, color: "#22c55e" },
+            { label: "Electric", val: 2, color: "#facc15" }
+          ]
+        },
+        {
+          title: "Poké Ball Inventory Split (Total = 40)",
+          slices: [
+            { label: "Poké Balls",  val: 20, color: "#ef4444" },
+            { label: "Great Balls", val: 10, color: "#2563eb" },
+            { label: "Ultra Balls", val: 6,  color: "#facc15" },
+            { label: "Heal Balls",  val: 4,  color: "#ec4899" }
+          ]
+        }
+      ];
+
+      /* ================= TAB 3B: LINE PLOT SCENARIOS ================= */
+      const LINEPLOT_CASES = [
+        {
+          title: "Oran Berry Weights (in grams)",
+          ticks: [10, 11, 12, 13, 14, 15],
+          data: [10, 12, 12, 12, 14, 14, 15]
+        },
+        {
+          title: "Froakie Jump Distances (in feet)",
+          ticks: [4, 5, 6, 7, 8, 9],
+          data: [5, 6, 7, 7, 7, 8, 9, 9]
+        },
+        {
+          title: "Daily Study Hours in Rotom Lab",
+          ticks: [1, 2, 3, 4, 5, 6],
+          data: [1, 2, 2, 3, 3, 3, 3, 5]
+        }
+      ];
+
+      /* ================= TAB 4: 24 AGE-SCALED DATA DETECTIVE QUIZ QUESTIONS ================= */
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "On a bar graph, how can you tell which category has the MOST items?", opts: ["Look for the TALLEST bar", "Look for the shortest bar", "Count the words in the title", "Pick the first bar on the left"], ans: 0, hint: "Taller bar = higher number!", exp: "The tallest bar reaches the highest number on the vertical axis!" },
+          { q: "How many items does a tally group of 4 vertical lines with 1 diagonal line across them equal?", opts: ["5 items", "4 items", "6 items", "10 items"], ans: 0, hint: "1, 2, 3, 4 — cross the gate makes ___!", exp: "A crossed tally bundle always represents 5 items!" },
+          { q: "On a pictograph where 1 🍓 = 1 Berry, how many berries are shown by 🍓🍓🍓🍓?", opts: ["4 Berries", "1 Berry", "8 Berries", "2 Berries"], ans: 0, hint: "Count each berry icon one by one!", exp: "4 icons × 1 berry each = 4 Berries!" },
+          { q: "If a Pie Chart is split right down the middle into two equal halves, what fraction is each half?", opts: ["1/2 (One-Half)", "1/4 (One-Fourth)", "1/10 (One-Tenth)", "All of it"], ans: 0, hint: "2 equal slices of a pie = halves!", exp: "Half of a pie chart represents 1/2 (or 50%) of the total!" },
+          { q: "What part of a graph tells you what the whole chart is about?", opts: ["The Title", "The Bottom Line", "The Eraser", "The Corner"], ans: 0, hint: "It sits right at the very top of the graph!", exp: "A graph's Title explains what data is being shown!" },
+          { q: "On a Line Plot, what does each ❌ stacked above a number represent?", opts: ["1 item or data point with that value", "Zero items", "100 items", "A wrong answer"], ans: 0, hint: "Count the ❌ marks above a number to see how many times it happened!", exp: "Each ❌ mark on a line plot represents 1 data point!" },
+          { q: "In a tally chart, how do you write the number 7?", opts: ["One group of 5 (卌) plus 2 single marks (||)", "Seven diagonal lines", "Two groups of 5", "Only 2 marks"], ans: 0, hint: "5 + 2 = 7!", exp: "5 + 2 = 7, written as one crossed bundle of 5 plus 2 single tally marks!" },
+          { q: "If the Red Bar has 6 Poké Balls and the Blue Bar has 4 Poké Balls, how many MORE does Red have?", opts: ["2 more", "10 more", "6 more", "4 more"], ans: 0, hint: "Subtract 6 − 4!", exp: "6 − 4 = 2 more Poké Balls!" }
+        ],
+        med: [
+          { q: "On a pictograph, the Key says 1 Poké Ball icon = 2 Poké Balls. How many Poké Balls do 4 icons represent?", opts: ["8 Poké Balls", "4 Poké Balls", "6 Poké Balls", "2 Poké Balls"], ans: 0, hint: "Multiply 4 icons × 2!", exp: "4 icons × 2 Poké Balls per icon = 8 Poké Balls!" },
+          { q: "If 1 🍓 = 2 Berries on a pictograph, what does HALF a berry icon represent?", opts: ["1 Berry", "2 Berries", "4 Berries", "0 Berries"], ans: 0, hint: "What is half of 2?", exp: "Half of 2 berries = 1 berry!" },
+          { q: "A bar graph's vertical axis counts by 5s: 0, 5, 10, 15, 20. If a bar stops halfway between 10 and 15, what is its value?", opts: ["12.5 (or about 12–13)", "10", "20", "5"], ans: 0, hint: "Halfway between 10 and 15!", exp: "Halfway between 10 and 15 is 12.5!" },
+          { q: "In a survey of 20 trainers, 10 picked Pikachu. On a Pie Chart, how much of the circle is Pikachu's slice?", opts: ["Exactly half (1/2 or 50%)", "One-quarter (1/4)", "The whole circle", "A tiny sliver"], ans: 0, hint: "10 out of 20 is half!", exp: "10 ÷ 20 = 1/2 (50%) of the pie chart!" },
+          { q: "What is the MODE of a dataset shown on a Line Plot?", opts: ["The number with the TALLEST stack of ❌ marks (most frequent)", "The smallest number", "The largest number", "The title"], ans: 0, hint: "'Mode' sounds like 'Most'!", exp: "The Mode is the value that appears MOST often in a dataset!" },
+          { q: "On a pictograph where 1 ⭐ = 5 Stars, how many Star icons do you need to show 25 Stars?", opts: ["5 Star icons", "25 Star icons", "10 Star icons", "4 Star icons"], ans: 0, hint: "Divide 25 by 5!", exp: "25 ÷ 5 = 5 Star icons!" },
+          { q: "Oran Bar = 14, Pecha Bar = 9, Sitrus Bar = 11. What is the TOTAL of all three bars combined?", opts: ["34", "23", "25", "14"], ans: 0, hint: "Add 14 + 9 + 11!", exp: "14 + 9 + 11 = 34 total berries!" },
+          { q: "Why is a Pie Chart great for showing data?", opts: ["It shows how each part compares to the whole 100%", "It shows temperature changes over 100 years", "It measures length in inches", "It only works with 2 numbers"], ans: 0, hint: "Think of slices making up one whole pizza!", exp: "Pie charts clearly show parts of a whole!" }
+        ],
+        hard: [
+          { q: "What is the RANGE of this dataset:  12, 15, 18, 22, 29?", opts: ["17 (29 − 12)", "29", "12", "41"], ans: 0, hint: "Subtract the smallest value from the largest value!", exp: "Range = Maximum − Minimum = 29 − 12 = 17!" },
+          { q: "On a pictograph where 1 ⚡ = 10 Volts, how many Volts are shown by 3 full bolts and 1 half bolt?", opts: ["35 Volts", "31 Volts", "40 Volts", "25 Volts"], ans: 0, hint: "(3 × 10) + half of 10 = ?", exp: "30 + 5 = 35 Volts!" },
+          { q: "In a Pie Chart of 40 Pokémon, Water-types make up 25% (1/4) of the circle. How many Water-type Pokémon is that?", opts: ["10 Pokémon", "25 Pokémon", "20 Pokémon", "4 Pokémon"], ans: 0, hint: "Find 1/4 of 40 (40 ÷ 4)!", exp: "25% (1/4) of 40 = 10 Pokémon!" },
+          { q: "What is the MEDIAN (middle number) of this ordered dataset:  4, 7, 9, 12, 20?", opts: ["9", "7", "12", "10"], ans: 0, hint: "Find the number right in the middle of the 5 sorted values!", exp: "With 5 ordered numbers, the 3rd value (9) is the Median!" },
+          { q: "What is the MEAN (average) of these 4 quiz scores:  8, 10, 10, 12?", opts: ["10", "40", "8", "12"], ans: 0, hint: "Add all 4 numbers together (40), then divide by 4!", exp: "(8 + 10 + 10 + 12) ÷ 4 = 40 ÷ 4 = 10!" },
+          { q: "On a Bar Graph, Bar A is 45 and Bar B is 20. How much greater is Bar A than Bar B?", opts: ["25", "65", "20", "15"], ans: 0, hint: "Subtract 45 − 20!", exp: "45 − 20 = 25!" },
+          { q: "Which type of graph is BEST for tracking how a Pokémon's height grows month by month over a year?", opts: ["A Line Graph (showing change over time)", "A Pie Chart", "A Tally Chart", "A Venn Diagram"], ans: 0, hint: "Connecting points over time shows trends clearly!", exp: "Line graphs are ideal for showing continuous change over time!" },
+          { q: "A Line Plot has stacks at 5 (two ❌s), 6 (four ❌s), and 8 (one ❌). How many total items were measured?", opts: ["7 items", "3 items", "19 items", "6 items"], ans: 0, hint: "Count every single ❌ mark across all columns: 2 + 4 + 1!", exp: "2 + 4 + 1 = 7 total data points!" }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE DETECTIVE BADGES ================= */
+      const BADGES = [
+        { id: "data_rookie",  icon: "📊", name: "Data Rookie",         desc: "Answer 3 graph questions" },
+        { id: "tally_track",  icon: "📝", name: "Tally Tracker",       desc: "Solve 2 Bar & Tally Cases" },
+        { id: "picto_pro",    icon: "🍓", name: "Pictograph Pro",      desc: "Solve 3 Pictograph clues" },
+        { id: "pie_det",      icon: "🥧", name: "Pie Chart Detective", desc: "Solve 3 Pie Chart clues" },
+        { id: "chart_arch",   icon: "📈", name: "Chart Architect",     desc: "Build 3 Bar/Line Plot charts" },
+        { id: "rotom_master", icon: "🏆", name: "Rotom Dex Master",    desc: "Earn 150+ total stars" }
+      ];
+
+      function getBadgeSvg(id) {
+        const open = '<svg width="42" height="42" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+        switch (id) {
+          case "data_rookie":
+            return open + '<rect x="10" y="24" width="6" height="14" fill="#38bdf8"/><rect x="21" y="16" width="6" height="22" fill="#ff7043"/><rect x="32" y="10" width="6" height="28" fill="#facc15"/></svg>';
+          case "tally_track":
+            return open + '<g stroke="#00838f" stroke-width="3.5" stroke-linecap="round"><line x1="12" y1="12" x2="12" y2="36"/><line x1="19" y1="12" x2="19" y2="36"/><line x1="26" y1="12" x2="26" y2="36"/><line x1="33" y1="12" x2="33" y2="36"/><line x1="8" y1="30" x2="38" y2="18" stroke="#ff7043"/></g></svg>';
+          case "picto_pro":
+            return open + '<circle cx="24" cy="26" r="14" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/><path d="M18,12 L24,6 L30,12" fill="none" stroke="#16a34a" stroke-width="3"/></svg>';
+          case "pie_det":
+            return open + '<circle cx="24" cy="24" r="17" fill="#00acc1" stroke="#0f172a" stroke-width="2.5"/><path d="M24,24 L24,7 A17,17 0 0,1 41,24 Z" fill="#ff7043"/></svg>';
+          case "chart_arch":
+            return open + '<polyline points="10,34 18,22 28,26 38,12" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="12" r="4" fill="#facc15"/></svg>';
+          default:
+            return open + '<polygon points="10,34 12,16 20,24 24,12 28,24 36,16 38,34" fill="#facc15" stroke="#006064" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+      }
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        partnerId: "rotom",
+        level: "easy",
+        soundOn: true,
+        voiceOn: true,
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        barQsSolved: 0,
+        casesSolved: [],
+        pictoSolved: 0,
+        pieSolved: 0,
+        chartsBuilt: 0,
+        quizScore: 0,
+        badges: {}
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "bar";
+      let currentSpeakText = "";
+
+      // Tab 1 State
+      let activeCaseIdx = 0;
+      let caseViewMode = "bar"; // "bar" | "tally"
+      let caseClueIdx = 0;
+      let caseAnswered = false;
+      let currentCaseQuestions = [];
+
+      // Tab 2 State
+      let pictoSubMode = "picto"; // "picto" | "pie"
+      let pictoCaseIdx = 0;
+      let pictoAnswered = false;
+      let pieCaseIdx = 0;
+      let pieAnswered = false;
+
+      // Tab 3 State
+      let builderSubMode = "buildBar"; // "buildBar" | "linePlot"
+      let buildSurveyIdx = 0;
+      let userBarVals = [0, 0, 0, 0];
+      let buildBarSolved = false;
+
+      let lpCaseIdx = 0;
+      let userLpCounts = [0, 0, 0, 0, 0, 0];
+      let lpAnswered = false;
+
+      // Tab 4 Quiz State
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._dataUtterance = null;
+
+      /* ================= WEB AUDIO & SPEECH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playDexBeep(freq) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq || 720, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime((freq || 720) * 1.3, ctx.currentTime + 0.07);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.09);
+        } catch (e) {}
+      }
+
+      function playFanfare(freqs) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const notes = freqs || [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function playGentleBuzz() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(155, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.17);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!stats.voiceOn) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._dataUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_graphs_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_graphs_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.casesSolved)) stats.casesSolved = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getDetectiveRank(stars) {
+        if (stars >= 150) return "Rotom Dex Master";
+        if (stars >= 80)  return "Lead Data Analyst";
+        if (stars >= 30)  return "Junior Investigator";
+        return "Rookie Scout";
+      }
+
+      function checkBadges() {
+        if (stats.barQsSolved >= 3) stats.badges.data_rookie = true;
+        if (stats.casesSolved.length >= 2) stats.badges.tally_track = true;
+        if (stats.pictoSolved >= 3) stats.badges.picto_pro = true;
+        if (stats.pieSolved >= 3) stats.badges.pie_det = true;
+        if (stats.chartsBuilt >= 3) stats.badges.chart_arch = true;
+        if (stats.stars >= 150) stats.badges.rotom_master = true;
+      }
+
+      function renderHudAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("rankPill").textContent = getDetectiveRank(stats.stars);
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<div class="badge-svg-wrap">' + (unlocked ? getBadgeSvg(b.id) : '<span style="font-size:1.5rem;">🔒</span>') + '</div>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      /* ================= PARTNERS ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#006064;">⚡ Data Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-btn" + (p.id === stats.partnerId ? " active" : "");
+          btn.innerHTML = (PARTNER_SVGS[p.id] || PARTNER_SVGS.rotom) + '<span>' + p.name + '</span>';
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            document.getElementById("partnerPortrait").innerHTML = PARTNER_SVGS[stats.partnerId];
+            document.getElementById("coachText").textContent = p.name + " says: \"" + p.quote + "\"";
+            playDexBeep(760);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        document.getElementById("partnerPortrait").innerHTML = PARTNER_SVGS[stats.partnerId] || PARTNER_SVGS.rotom;
+      }
+
+      /* ================= TAB 1: BAR GRAPH & TALLY LAB ================= */
+      function getScaleFactor() {
+        if (stats.level === "easy") return 1;
+        if (stats.level === "med") return 2;
+        return 5;
+      }
+
+      function renderCaseSelector() {
+        const wrap = document.getElementById("caseSelector");
+        wrap.innerHTML = "";
+        CASE_FILES.forEach(function (cf, idx) {
+          const isSolved = stats.casesSolved.indexOf(cf.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "case-pill" + (idx === activeCaseIdx ? " active" : "") + (isSolved ? " solved" : "");
+          btn.textContent = cf.shortName + (isSolved ? " ✅" : "");
+          btn.addEventListener("click", function () {
+            activeCaseIdx = idx;
+            caseClueIdx = 0;
+            playDexBeep(680);
+            loadCaseFile();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildCaseQuestions(cf, vals) {
+        let maxIdx = 0, minIdx = 0;
+        for (let i = 1; i < vals.length; i++) {
+          if (vals[i] > vals[maxIdx]) maxIdx = i;
+          if (vals[i] < vals[minIdx]) minIdx = i;
+        }
+        const total = vals.reduce(function (s, x) { return s + x; }, 0);
+        const diff = vals[maxIdx] - vals[minIdx];
+
+        if (stats.level === "easy") {
+          return [
+            {
+              q: "Which category has the MOST (tallest bar)?",
+              opts: cf.cats.slice(), ans: maxIdx,
+              hint: "Look for the tallest bar on the graph!",
+              exp: cf.cats[maxIdx] + " has the highest count (" + vals[maxIdx] + ")!"
+            },
+            {
+              q: "Which category has the FEWEST (shortest bar)?",
+              opts: cf.cats.slice(), ans: minIdx,
+              hint: "Look for the shortest bar on the graph!",
+              exp: cf.cats[minIdx] + " has the lowest count (" + vals[minIdx] + ")!"
+            },
+            {
+              q: "Exactly how many are in " + cf.cats[0] + "?",
+              opts: [String(vals[0]), String(vals[0] + 1), String(Math.max(1, vals[0] - 1)), String(vals[1])], ans: 0,
+              hint: "Tap the " + cf.cats[0] + " bar to see its exact number!",
+              exp: cf.cats[0] + " has " + vals[0] + "!"
+            }
+          ];
+        } else if (stats.level === "med") {
+          return [
+            {
+              q: "Using the ×2 scale, how many are in " + cf.cats[maxIdx] + "?",
+              opts: [String(vals[maxIdx]), String(vals[maxIdx] / 2), String(vals[maxIdx] + 2), String(vals[minIdx])], ans: 0,
+              hint: "Each grid line counts by 2s!",
+              exp: cf.cats[maxIdx] + " reaches " + vals[maxIdx] + " on the ×2 axis!"
+            },
+            {
+              q: "How many MORE are in " + cf.cats[maxIdx] + " than in " + cf.cats[minIdx] + "?",
+              opts: [String(diff), String(vals[maxIdx] + vals[minIdx]), String(diff + 2), String(Math.max(1, diff - 2))], ans: 0,
+              hint: "Subtract the shortest bar from the tallest bar: " + vals[maxIdx] + " − " + vals[minIdx] + "!",
+              exp: vals[maxIdx] + " − " + vals[minIdx] + " = " + diff + " more!"
+            },
+            {
+              q: "What is the combined total of " + cf.cats[0] + " and " + cf.cats[1] + "?",
+              opts: [String(vals[0] + vals[1]), String(Math.abs(vals[0] - vals[1])), String(vals[0] + vals[1] + 2), String(total)], ans: 0,
+              hint: "Add " + vals[0] + " + " + vals[1] + "!",
+              exp: vals[0] + " + " + vals[1] + " = " + (vals[0] + vals[1]) + "!"
+            }
+          ];
+        } else {
+          return [
+            {
+              q: "Using the ×5 scale, how many MORE are in " + cf.cats[maxIdx] + " than in " + cf.cats[minIdx] + "?",
+              opts: [String(diff), String(diff / 5), String(vals[maxIdx] + vals[minIdx]), String(diff + 5)], ans: 0,
+              hint: "Subtract " + vals[maxIdx] + " − " + vals[minIdx] + "!",
+              exp: vals[maxIdx] + " − " + vals[minIdx] + " = " + diff + "!"
+            },
+            {
+              q: "What is the GRAND TOTAL across all 4 categories combined?",
+              opts: [String(total), String(total - 5), String(total + 10), String(vals[0] + vals[1])], ans: 0,
+              hint: "Add all four bars: " + vals.join(" + ") + "!",
+              exp: vals.join(" + ") + " = " + total + " total!"
+            },
+            {
+              q: "How many more does " + cf.cats[minIdx] + " need to tie with " + cf.cats[maxIdx] + "?",
+              opts: [String(diff), String(vals[minIdx]), String(vals[maxIdx]), String(diff + 10)], ans: 0,
+              hint: "Find the difference between " + vals[maxIdx] + " and " + vals[minIdx] + "!",
+              exp: vals[minIdx] + " + " + diff + " = " + vals[maxIdx] + "!"
+            }
+          ];
+        }
+      }
+
+      function buildTallySvg(count) {
+        const bundles = Math.floor(count / 5);
+        const rem = count % 5;
+        let x = 4;
+        let out = "";
+        for (let b = 0; b < bundles; b++) {
+          out += '<line x1="' + x + '" y1="4" x2="' + x + '" y2="24" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/>' +
+                 '<line x1="' + (x + 6) + '" y1="4" x2="' + (x + 6) + '" y2="24" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/>' +
+                 '<line x1="' + (x + 12) + '" y1="4" x2="' + (x + 12) + '" y2="24" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/>' +
+                 '<line x1="' + (x + 18) + '" y1="12" x2="' + (x + 18) + '" y2="24" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/>' +
+                 '<line x1="' + (x - 2) + '" y1="20" x2="' + (x + 21) + '" y2="8" stroke="#ff7043" stroke-width="2.8" stroke-linecap="round"/>';
+          x += 28;
+        }
+        for (let r = 0; r < rem; r++) {
+          out += '<line x1="' + x + '" y1="4" x2="' + x + '" y2="24" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/>';
+          x += 6;
+        }
+        const w = Math.max(40, x + 6);
+        return '<svg width="' + w + '" height="28" viewBox="0 0 ' + w + ' 28">' + out + '</svg>';
+      }
+
+      function renderBarGraphSvg(containerEl, cats, vals, colors, maxAxis) {
+        const w = 440, h = 230;
+        const padL = 44, padB = 34, padT = 18, padR = 16;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const step = maxAxis / 5;
+
+        let gridLines = "";
+        for (let i = 0; i <= 5; i++) {
+          const val = Math.round(i * step);
+          const y = padT + plotH - (i / 5) * plotH;
+          gridLines += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y.toFixed(1) + '" stroke="#334155" stroke-width="1.5"/>' +
+                       '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" font-size="11" font-weight="900" fill="#94a3b8" text-anchor="end">' + val + '</text>';
+        }
+
+        const slotW = plotW / cats.length;
+        const barW = Math.min(54, slotW * 0.58);
+        let bars = "";
+        cats.forEach(function (cat, idx) {
+          const v = vals[idx];
+          const bh = (v / maxAxis) * plotH;
+          const bx = padL + idx * slotW + (slotW - barW) / 2;
+          const by = padT + plotH - bh;
+          bars +=
+            '<g class="bar-hover" data-cat="' + cat + '" data-val="' + v + '">' +
+            '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="6" fill="' + colors[idx] + '" stroke="#ffffff" stroke-width="2"/>' +
+            '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (h - 10) + '" font-size="12" font-weight="900" fill="#f8fafc" text-anchor="middle">' + cat + '</text>' +
+            '</g>';
+        });
+
+        containerEl.innerHTML =
+          '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Interactive Bar Graph">' +
+          gridLines +
+          '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (padT + plotH) + '" stroke="#67e8f9" stroke-width="2.5"/>' +
+          '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (w - padR) + '" y2="' + (padT + plotH) + '" stroke="#67e8f9" stroke-width="2.5"/>' +
+          bars +
+          '</svg>';
+
+        containerEl.querySelectorAll(".bar-hover").forEach(function (g) {
+          g.addEventListener("click", function () {
+            const cName = g.getAttribute("data-cat");
+            const cVal = g.getAttribute("data-val");
+            playDexBeep(740);
+            document.getElementById("barTooltip").textContent = "📊 " + cName + ": Exact Count = " + cVal;
+          });
+        });
+      }
+
+      function renderTallyTable(containerEl, cats, vals) {
+        let rows = "";
+        cats.forEach(function (cat, idx) {
+          const v = vals[idx];
+          rows +=
+            '<tr class="tally-row-btn" data-cat="' + cat + '" data-val="' + v + '">' +
+            '<td>' + cat + '</td>' +
+            '<td>' + buildTallySvg(v) + '</td>' +
+            '<td style="color:#fef08a; font-weight:900;">' + v + '</td>' +
+            '</tr>';
+        });
+        containerEl.innerHTML =
+          '<table class="tally-table">' +
+          '<thead><tr><th>Category</th><th>Tally Marks</th><th>Total</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody></table>';
+
+        containerEl.querySelectorAll(".tally-row-btn").forEach(function (tr) {
+          tr.addEventListener("click", function () {
+            const cName = tr.getAttribute("data-cat");
+            const cVal = tr.getAttribute("data-val");
+            playDexBeep(740);
+            document.getElementById("barTooltip").textContent = "📝 " + cName + ": Tally Total = " + cVal;
+          });
+        });
+      }
+
+      function loadCaseFile() {
+        caseAnswered = false;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("caseFeedback").classList.add("hidden");
+        document.getElementById("caseNextBtn").classList.add("hidden");
+
+        renderCaseSelector();
+        const cf = CASE_FILES[activeCaseIdx];
+        const scale = getScaleFactor();
+        const vals = cf.baseVals.map(function (v) { return v * scale; });
+        const maxAxis = scale === 1 ? 10 : scale === 2 ? 20 : 50;
+
+        document.getElementById("caseChartTitle").textContent = cf.title;
+        document.getElementById("scaleNoteBadge").textContent = "Scale: ×" + scale;
+
+        renderBarGraphSvg(document.getElementById("barSvgWrap"), cf.cats, vals, cf.colors, maxAxis);
+        renderTallyTable(document.getElementById("tallyTableWrap"), cf.cats, vals);
+
+        document.getElementById("barSvgWrap").classList.toggle("hidden", caseViewMode !== "bar");
+        document.getElementById("tallyTableWrap").classList.toggle("hidden", caseViewMode !== "tally");
+
+        currentCaseQuestions = buildCaseQuestions(cf, vals);
+        const qObj = currentCaseQuestions[caseClueIdx % 3];
+        document.getElementById("caseClueStep").textContent = (caseClueIdx % 3) + 1;
+        document.getElementById("caseQuestionText").textContent = qObj.q;
+        currentSpeakText = cf.title + ". " + qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("caseOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (caseAnswered) return;
+            caseAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("caseFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.barQsSolved += 1;
+
+              let bonusText = "";
+              if ((caseClueIdx % 3) === 2) {
+                stats.stars += 15;
+                if (stats.casesSolved.indexOf(cf.id) === -1) stats.casesSolved.push(cf.id);
+                bonusText = " 🎉 CASE FILE SOLVED! +15 ⭐ Case Bonus!";
+              }
+              saveStats();
+              renderCaseSelector();
+              renderHudAndBadges();
+              document.getElementById("partnerPortrait").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🔍 Clue Cracked! +10 ⭐ — " + qObj.exp + bonusText;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              saveStats();
+              renderHudAndBadges();
+              fb.className = "feedback-box bad";
+              fb.textContent = "📊 Good try! " + qObj.exp;
+              playGentleBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("caseNextBtn").textContent = (caseClueIdx % 3) === 2 ? "📂 Next Case File →" : "Next Clue →";
+            document.getElementById("caseNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 2A: PICTOGRAPH DECODER ================= */
+      function loadPictoRound() {
+        pictoAnswered = false;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("pictoFeedback").classList.add("hidden");
+        document.getElementById("pictoNextBtn").classList.add("hidden");
+
+        const pCase = PICTO_CASES[pictoCaseIdx % PICTO_CASES.length];
+        const iconObj = PICTO_ICONS[pCase.iconKey];
+        const keyVal = stats.level === "easy" ? 2 : stats.level === "med" ? 4 : 10;
+
+        // Easy uses whole icons only; Med & Hard allow half-icons!
+        const rows = pCase.rows.map(function (r) {
+          const ic = stats.level === "easy" ? Math.ceil(r.icons) : r.icons;
+          return { label: r.label, icons: ic, total: ic * keyVal };
+        });
+
+        document.getElementById("pictoKeyBanner").innerHTML =
+          '<span>🔑 Legend Key:</span>' + iconObj.svg + '<span>= <strong>' + keyVal + ' ' + iconObj.name + 's</strong></span>';
+
+        const rowsWrap = document.getElementById("pictoRowsWrap");
+        rowsWrap.innerHTML = "";
+        rows.forEach(function (r) {
+          const fullCount = Math.floor(r.icons);
+          const hasHalf = (r.icons - fullCount) > 0.1;
+          let iconsHtml = "";
+          for (let i = 0; i < fullCount; i++) iconsHtml += iconObj.svg;
+          if (hasHalf) iconsHtml += iconObj.halfSvg;
+
+          const rowDiv = document.createElement("div");
+          rowDiv.className = "picto-row";
+          rowDiv.innerHTML = '<strong style="font-size:0.92rem;">' + r.label + '</strong><div class="picto-icons-row">' + iconsHtml + '</div>';
+          rowsWrap.appendChild(rowDiv);
+        });
+
+        const targetRow = rows[pictoCaseIdx % rows.length];
+        const qText = "Using the Legend Key (1 icon = " + keyVal + "), how many " + iconObj.name + "s does " + targetRow.label + " have?";
+        document.getElementById("pictoQuestionText").textContent = qText;
+        currentSpeakText = qText;
+
+        const ans = targetRow.total;
+        const raw = [ans, Math.round(targetRow.icons), ans + keyVal, Math.max(1, ans - keyVal)];
+        const unique = [];
+        raw.forEach(function (v) { if (unique.indexOf(v) === -1) unique.push(v); });
+        while (unique.length < 4) unique.push(ans + unique.length * 3 + 1);
+
+        const choices = shuffle(unique);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("pictoOpts");
+        wrap.innerHTML = "";
+
+        choices.forEach(function (val, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = val === ans ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + val + ' ' + iconObj.name + 's</span>';
+          btn.addEventListener("click", function () {
+            if (pictoAnswered) return;
+            pictoAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("pictoFeedback");
+            const exp = targetRow.label + " has " + targetRow.icons + " icons × " + keyVal + " = " + ans + "!";
+            if (val === ans) {
+              stats.stars += 10;
+              stats.pictoSolved += 1;
+              saveStats();
+              renderHudAndBadges();
+              document.getElementById("partnerPortrait").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🍓 Pictograph Decoded! +10 ⭐ — " + exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🔑 Good try! " + exp;
+              playGentleBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("pictoNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 2B: PIE CHART SLICES ================= */
+      function loadPieRound() {
+        pieAnswered = false;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("pieFeedback").classList.add("hidden");
+        document.getElementById("pieNextBtn").classList.add("hidden");
+
+        const pCase = PIE_CASES[pieCaseIdx % PIE_CASES.length];
+        document.getElementById("pieTitle").textContent = pCase.title;
+
+        const total = pCase.slices.reduce(function (s, x) { return s + x.val; }, 0);
+        const cx = 130, cy = 130, r = 104;
+        let startAngle = -Math.PI / 2;
+        let svgHtml = "";
+
+        pCase.slices.forEach(function (sl) {
+          const frac = sl.val / total;
+          const sweep = frac * Math.PI * 2;
+          const endAngle = startAngle + sweep;
+          const x1 = cx + r * Math.cos(startAngle);
+          const y1 = cy + r * Math.sin(startAngle);
+          const x2 = cx + r * Math.cos(endAngle);
+          const y2 = cy + r * Math.sin(endAngle);
+          const largeArc = sweep > Math.PI ? 1 : 0;
+          const midAngle = startAngle + sweep / 2;
+          const lx = cx + (r * 0.6) * Math.cos(midAngle);
+          const ly = cy + (r * 0.6) * Math.sin(midAngle);
+
+          svgHtml +=
+            '<g class="pie-slice" data-label="' + sl.label + '" data-val="' + sl.val + '" data-pct="' + Math.round(frac * 100) + '">' +
+            '<path d="M ' + cx + ' ' + cy + ' L ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' Z" fill="' + sl.color + '" stroke="#0f172a" stroke-width="3"/>' +
+            '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" font-size="11" font-weight="900" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" paint-order="stroke" text-anchor="middle">' + sl.label.split(" ")[0] + '</text>' +
+            '</g>';
+          startAngle = endAngle;
+        });
+
+        const svg = document.getElementById("pieSvg");
+        svg.innerHTML = svgHtml;
+        svg.querySelectorAll(".pie-slice").forEach(function (g) {
+          g.addEventListener("click", function () {
+            const lbl = g.getAttribute("data-label");
+            const val = g.getAttribute("data-val");
+            const pct = g.getAttribute("data-pct");
+            playDexBeep(780);
+            document.getElementById("pieSliceReadout").textContent =
+              "🥧 " + lbl + ": " + val + " out of " + total + " (" + pct + "%)";
+          });
+        });
+
+        const qText = stats.level === "easy"
+          ? "Which slice takes up the BIGGEST part (1/2) of this Pie Chart?"
+          : stats.level === "med"
+          ? "How many items are in the largest slice (" + pCase.slices[0].label + ")?"
+          : "What percentage (%) of the Pie Chart is " + pCase.slices[1].label + " (" + pCase.slices[1].val + " out of " + total + ")?";
+
+        const correctAns = stats.level === "easy"
+          ? pCase.slices[0].label
+          : stats.level === "med"
+          ? String(pCase.slices[0].val)
+          : (Math.round((pCase.slices[1].val / total) * 100) + "%");
+
+        const optPool = stats.level === "easy"
+          ? pCase.slices.map(function (s) { return s.label; })
+          : stats.level === "med"
+          ? [String(pCase.slices[0].val), String(pCase.slices[1].val), String(total), String(pCase.slices[2].val)]
+          : ["25%", "50%", "10%", "75%"];
+
+        document.getElementById("pieQuestionText").textContent = qText;
+        currentSpeakText = qText;
+
+        const choices = shuffle(optPool);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("pieOpts");
+        wrap.innerHTML = "";
+
+        choices.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctAns ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (pieAnswered) return;
+            pieAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("pieFeedback");
+            if (txt === correctAns) {
+              stats.stars += 10;
+              stats.pieSolved += 1;
+              saveStats();
+              renderHudAndBadges();
+              document.getElementById("partnerPortrait").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🥧 Slice Solved! +10 ⭐ — Answer: " + correctAns + "!";
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🥧 Good try! The correct answer is " + correctAns + "!";
+              playGentleBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("pieNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 3A: BUILD A BAR GRAPH ================= */
+      function loadBuildBarRound() {
+        buildBarSolved = false;
+        userBarVals = [0, 0, 0, 0];
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("buildBarFeedback").classList.add("hidden");
+
+        const cf = CASE_FILES[buildSurveyIdx % CASE_FILES.length];
+        const scale = getScaleFactor();
+        const targetVals = cf.baseVals.map(function (v) { return v * scale; });
+
+        document.getElementById("buildSurveyTitle").textContent = cf.title + " (Scale: ×" + scale + ")";
+        const tbl = document.getElementById("buildSurveyTable");
+        let rows = '<thead><tr><th>Category</th><th>Target Count</th></tr></thead><tbody>';
+        cf.cats.forEach(function (cat, idx) {
+          rows += '<tr><td>' + cat + '</td><td style="color:#d84315;">' + targetVals[idx] + '</td></tr>';
+        });
+        tbl.innerHTML = rows + '</tbody>';
+
+        currentSpeakText = "Build a bar graph matching " + cf.title;
+        renderBuildBarChart();
+      }
+
+      function renderBuildBarChart() {
+        const cf = CASE_FILES[buildSurveyIdx % CASE_FILES.length];
+        const scale = getScaleFactor();
+        const maxAxis = scale === 1 ? 10 : scale === 2 ? 20 : 50;
+
+        renderBarGraphSvg(document.getElementById("buildChartSvgWrap"), cf.cats, userBarVals, cf.colors, maxAxis);
+
+        const ctrls = document.getElementById("builderControls");
+        ctrls.innerHTML = "";
+        cf.cats.forEach(function (cat, idx) {
+          const box = document.createElement("div");
+          box.className = "b-col-ctrl";
+          box.innerHTML =
+            '<span style="font-size:0.78rem; font-weight:900; color:#67e8f9;">' + cat + '</span>' +
+            '<span style="font-size:1rem; font-weight:900; color:#fef08a;">' + userBarVals[idx] + '</span>' +
+            '<div style="display:flex; gap:4px;">' +
+            '<button type="button" class="mini-step-btn minus">−</button>' +
+            '<button type="button" class="mini-step-btn plus">+</button>' +
+            '</div>';
+          box.querySelector(".minus").addEventListener("click", function () {
+            if (buildBarSolved) return;
+            userBarVals[idx] = Math.max(0, userBarVals[idx] - scale);
+            playDexBeep(480);
+            renderBuildBarChart();
+          });
+          box.querySelector(".plus").addEventListener("click", function () {
+            if (buildBarSolved) return;
+            userBarVals[idx] = Math.min(maxAxis, userBarVals[idx] + scale);
+            playDexBeep(740);
+            renderBuildBarChart();
+          });
+          ctrls.appendChild(box);
+        });
+      }
+
+      function verifyBuiltBarGraph() {
+        if (buildBarSolved) return;
+        const cf = CASE_FILES[buildSurveyIdx % CASE_FILES.length];
+        const scale = getScaleFactor();
+        const targetVals = cf.baseVals.map(function (v) { return v * scale; });
+        const matches = targetVals.every(function (v, idx) { return userBarVals[idx] === v; });
+        const fb = document.getElementById("buildBarFeedback");
+
+        if (matches) {
+          buildBarSolved = true;
+          stats.stars += 15;
+          stats.chartsBuilt += 1;
+          saveStats();
+          renderHudAndBadges();
+          document.getElementById("partnerPortrait").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "📊 PERFECT BAR GRAPH! Every bar matches the Pokémon Center survey! +15 ⭐";
+          playFanfare();
+          speakText("Perfect bar graph! Every bar matches the survey!");
+        } else {
+          fb.className = "feedback-box bad";
+          fb.textContent = "📈 Almost! Compare each bar's number against the Target Count column in the table.";
+          playGentleBuzz();
+        }
+        fb.classList.remove("hidden");
+      }
+
+      /* ================= TAB 3B: LINE PLOT TRACKER ================= */
+      function loadLinePlotRound() {
+        lpAnswered = false;
+        userLpCounts = [0, 0, 0, 0, 0, 0];
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("lpFeedback").classList.add("hidden");
+        document.getElementById("lpNextBtn").classList.add("hidden");
+
+        const lp = LINEPLOT_CASES[lpCaseIdx % LINEPLOT_CASES.length];
+        document.getElementById("lpTitle").textContent = lp.title;
+        document.getElementById("lpDatasetText").textContent = lp.data.join(", ");
+
+        // Compute mode & range
+        const freq = lp.ticks.map(function (t) {
+          return lp.data.filter(function (v) { return v === t; }).length;
+        });
+        let modeIdx = 0;
+        for (let i = 1; i < freq.length; i++) if (freq[i] > freq[modeIdx]) modeIdx = i;
+        const modeVal = lp.ticks[modeIdx];
+        const rangeVal = lp.ticks[lp.ticks.length - 1] - lp.ticks[0];
+
+        const qText = stats.level === "hard"
+          ? "Plot the dataset above, then find the RANGE (Largest − Smallest) of the data!"
+          : "Plot the dataset above, then find the MODE (the number with the tallest stack of ❌ marks)!";
+        const ans = stats.level === "hard" ? rangeVal : modeVal;
+
+        document.getElementById("lpQuestionText").textContent = qText;
+        currentSpeakText = qText;
+
+        renderLinePlotGrid();
+
+        const raw = [ans, lp.ticks[0], lp.ticks[4], lp.data.length];
+        const unique = [];
+        raw.forEach(function (v) { if (unique.indexOf(v) === -1) unique.push(v); });
+        while (unique.length < 4) unique.push(ans + unique.length + 1);
+
+        const choices = shuffle(unique);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("lpOpts");
+        wrap.innerHTML = "";
+
+        choices.forEach(function (val, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = val === ans ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + val + '</span>';
+          btn.addEventListener("click", function () {
+            if (lpAnswered) return;
+            lpAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("lpFeedback");
+            if (val === ans) {
+              stats.stars += 15;
+              stats.chartsBuilt += 1;
+              saveStats();
+              renderHudAndBadges();
+              document.getElementById("partnerPortrait").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "❌ Line Plot Mastered! +15 ⭐ — Answer: " + ans + "!";
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "📈 Good try! The correct answer is " + ans + "!";
+              playGentleBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("lpNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderLinePlotGrid() {
+        const lp = LINEPLOT_CASES[lpCaseIdx % LINEPLOT_CASES.length];
+        const colsWrap = document.getElementById("lpCols");
+        const lblsWrap = document.getElementById("lpLabels");
+        colsWrap.innerHTML = "";
+        lblsWrap.innerHTML = "";
+
+        lp.ticks.forEach(function (tickVal, idx) {
+          const colBtn = document.createElement("button");
+          colBtn.type = "button";
+          colBtn.className = "lp-col-btn";
+          for (let k = 0; k < userLpCounts[idx]; k++) {
+            const xm = document.createElement("span");
+            xm.className = "x-mark";
+            xm.textContent = "✖";
+            colBtn.appendChild(xm);
+          }
+          colBtn.addEventListener("click", function () {
+            userLpCounts[idx] = (userLpCounts[idx] + 1) % 6;
+            playDexBeep(660 + userLpCounts[idx] * 60);
+            renderLinePlotGrid();
+          });
+          colsWrap.appendChild(colBtn);
+
+          const lbl = document.createElement("div");
+          lbl.textContent = String(tickVal);
+          lblsWrap.appendChild(lbl);
+        });
+      }
+
+      /* ================= TAB 4: DATA DETECTIVE QUIZ ================= */
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("quizNum").textContent = idx + 1;
+        document.getElementById("quizScoreVal").textContent = stats.quizScore;
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizScore += 1;
+              document.getElementById("quizScoreVal").textContent = stats.quizScore;
+              document.getElementById("partnerPortrait").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "⚡ Rotom Dex Verified! +10 ⭐ — " + currentQuiz.exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "📊 Good try! " + currentQuiz.exp;
+              playGentleBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderHudAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & AGE LEVEL SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("panel-bar").classList.toggle("hidden", tab !== "bar");
+        document.getElementById("panel-picto").classList.toggle("hidden", tab !== "picto");
+        document.getElementById("panel-builder").classList.toggle("hidden", tab !== "builder");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        ["bar", "picto", "builder", "quiz"].forEach(function (k) {
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "bar") {
+          document.getElementById("coachKicker").textContent = "📊 Bar Graph & Tally Lab";
+          document.getElementById("coachText").textContent = "Select a Pokémon Center Case File and solve all 3 data clues!";
+          loadCaseFile();
+        } else if (tab === "picto") {
+          document.getElementById("coachKicker").textContent = "🥧 Pictograph & Pie Studio";
+          document.getElementById("coachText").textContent = "Use the Pictograph Legend Key or tap Pie Chart slices to solve data mysteries!";
+          if (pictoSubMode === "picto") loadPictoRound();
+          else loadPieRound();
+        } else if (tab === "builder") {
+          document.getElementById("coachKicker").textContent = "📈 Graph Builder & Line Plots";
+          document.getElementById("coachText").textContent = "Construct bar charts from survey tables or stack ❌ markers on a Line Plot!";
+          if (builderSubMode === "buildBar") loadBuildBarRound();
+          else loadLinePlotRound();
+        } else {
+          document.getElementById("coachKicker").textContent = "🎓 Data Quiz & Trophy Case";
+          document.getElementById("coachText").textContent = "Answer data detective questions to earn +10 ⭐ Stars and unlock badges!";
+          loadQuizQuestion();
+        }
+      }
+
+      function setAgeLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "bar") loadCaseFile();
+        else if (activeTab === "picto") {
+          if (pictoSubMode === "picto") loadPictoRound();
+          else loadPieRound();
+        } else if (activeTab === "builder") {
+          if (builderSubMode === "buildBar") loadBuildBarRound();
+          else loadLinePlotRound();
+        } else if (activeTab === "quiz") {
+          loadQuizQuestion();
+        }
+      }
+
+      /* ================= INITIALIZATION ================= */
+      loadStats();
+      document.getElementById("headerEmblem").innerHTML = PARTNER_SVGS.rotom;
+
+      document.getElementById("soundToggleBtn").textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+      document.getElementById("soundToggleBtn").classList.toggle("off", !stats.soundOn);
+      document.getElementById("voiceToggleBtn").textContent = stats.voiceOn ? "🗣️ Read Aloud" : "🔇 Voice Off";
+      document.getElementById("voiceToggleBtn").classList.toggle("off", !stats.voiceOn);
+
+      document.getElementById("soundToggleBtn").addEventListener("click", function () {
+        stats.soundOn = !stats.soundOn;
+        this.textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !stats.soundOn);
+        saveStats();
+      });
+
+      document.getElementById("voiceToggleBtn").addEventListener("click", function () {
+        stats.voiceOn = !stats.voiceOn;
+        this.textContent = stats.voiceOn ? "🗣️ Read Aloud" : "🔇 Voice Off";
+        this.classList.toggle("off", !stats.voiceOn);
+        if (!stats.voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveStats();
+      });
+
+      document.getElementById("speakBannerBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setAgeLevel(lvl); });
+      });
+
+      ["bar", "picto", "builder", "quiz"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 1 Bar & Tally listeners
+      document.getElementById("viewBarBtn").addEventListener("click", function () {
+        caseViewMode = "bar";
+        this.classList.add("active");
+        document.getElementById("viewTallyBtn").classList.remove("active");
+        document.getElementById("barSvgWrap").classList.remove("hidden");
+        document.getElementById("tallyTableWrap").classList.add("hidden");
+      });
+      document.getElementById("viewTallyBtn").addEventListener("click", function () {
+        caseViewMode = "tally";
+        this.classList.add("active");
+        document.getElementById("viewBarBtn").classList.remove("active");
+        document.getElementById("tallyTableWrap").classList.remove("hidden");
+        document.getElementById("barSvgWrap").classList.add("hidden");
+      });
+      document.getElementById("caseHintBtn").addEventListener("click", function () {
+        if (caseAnswered) return;
+        const qObj = currentCaseQuestions[caseClueIdx % 3];
+        const fb = document.getElementById("caseFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + qObj.hint;
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("caseNextBtn").addEventListener("click", function () {
+        if ((caseClueIdx % 3) === 2) {
+          activeCaseIdx = (activeCaseIdx + 1) % CASE_FILES.length;
+          caseClueIdx = 0;
+        } else {
+          caseClueIdx += 1;
+        }
+        loadCaseFile();
+      });
+
+      // Tab 2 Picto & Pie listeners
+      document.getElementById("sub-picto").addEventListener("click", function () {
+        pictoSubMode = "picto";
+        this.classList.add("active");
+        document.getElementById("sub-pie").classList.remove("active");
+        document.getElementById("view-picto").classList.remove("hidden");
+        document.getElementById("view-pie").classList.add("hidden");
+        loadPictoRound();
+      });
+      document.getElementById("sub-pie").addEventListener("click", function () {
+        pictoSubMode = "pie";
+        this.classList.add("active");
+        document.getElementById("sub-picto").classList.remove("active");
+        document.getElementById("view-pie").classList.remove("hidden");
+        document.getElementById("view-picto").classList.add("hidden");
+        loadPieRound();
+      });
+      document.getElementById("pictoHintBtn").addEventListener("click", function () {
+        if (pictoAnswered) return;
+        const keyVal = stats.level === "easy" ? 2 : stats.level === "med" ? 4 : 10;
+        const fb = document.getElementById("pictoFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: Multiply the number of icons by " + keyVal + " (a half-icon equals " + (keyVal / 2) + ")!";
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("pictoNextBtn").addEventListener("click", function () {
+        pictoCaseIdx += 1;
+        loadPictoRound();
+      });
+
+      document.getElementById("pieHintBtn").addEventListener("click", function () {
+        if (pieAnswered) return;
+        const fb = document.getElementById("pieFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: Tap any slice on the Pie Chart to inspect its exact count and percentage!";
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("pieNextBtn").addEventListener("click", function () {
+        pieCaseIdx += 1;
+        loadPieRound();
+      });
+
+      // Tab 3 Builder & Line Plot listeners
+      document.getElementById("sub-buildBar").addEventListener("click", function () {
+        builderSubMode = "buildBar";
+        this.classList.add("active");
+        document.getElementById("sub-linePlot").classList.remove("active");
+        document.getElementById("view-buildBar").classList.remove("hidden");
+        document.getElementById("view-linePlot").classList.add("hidden");
+        loadBuildBarRound();
+      });
+      document.getElementById("sub-linePlot").addEventListener("click", function () {
+        builderSubMode = "linePlot";
+        this.classList.add("active");
+        document.getElementById("sub-buildBar").classList.remove("active");
+        document.getElementById("view-linePlot").classList.remove("hidden");
+        document.getElementById("view-buildBar").classList.add("hidden");
+        loadLinePlotRound();
+      });
+      document.getElementById("checkBuiltBarBtn").addEventListener("click", verifyBuiltBarGraph);
+      document.getElementById("newBuildBarBtn").addEventListener("click", function () {
+        buildSurveyIdx += 1;
+        loadBuildBarRound();
+      });
+
+      document.getElementById("lpAutoFillBtn").addEventListener("click", function () {
+        const lp = LINEPLOT_CASES[lpCaseIdx % LINEPLOT_CASES.length];
+        userLpCounts = lp.ticks.map(function (t) {
+          return lp.data.filter(function (v) { return v === t; }).length;
+        });
+        playDexBeep(820);
+        renderLinePlotGrid();
+      });
+      document.getElementById("lpHintBtn").addEventListener("click", function () {
+        if (lpAnswered) return;
+        const fb = document.getElementById("lpFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = stats.level === "hard"
+          ? "💡 Hint: Subtract the smallest number on the line from the largest number!"
+          : "💡 Hint: Tap ✨ Auto-Plot Data (or stack the ❌ marks yourself) and look for the tallest stack!";
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("lpNextBtn").addEventListener("click", function () {
+        lpCaseIdx += 1;
+        loadLinePlotRound();
+      });
+
+      // Tab 4 Quiz listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Boot
+      if (!PARTNER_SVGS[stats.partnerId]) stats.partnerId = "rotom";
+      renderPartners();
+      renderHudAndBadges();
+      setAgeLevel(stats.level);
+      switchTab("bar");
+    });
+  </script>
+</body>
+</html>
