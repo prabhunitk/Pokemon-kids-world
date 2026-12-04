@@ -1,1 +1,1626 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#dc2626" />
+  <title>Pokémon Kids World — Master Hub (51 Games)</title>
+  <style>
+    /* ================= DAY & NIGHT MODE DESIGN TOKENS ================= */
+    :root {
+      --bg-page: linear-gradient(160deg, #e0f2fe 0%, #fef9c3 48%, #fce7f3 100%);
+      --bg-dots: radial-gradient(rgba(2, 132, 199, 0.14) 1.5px, transparent 1.5px);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --card-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+      --card-hover-shadow: 0 18px 34px rgba(15, 23, 42, 0.18);
+      --surface-soft: #f8fafc;
+      --surface-pill: #ffffff;
+      --header-bg: linear-gradient(135deg, #b91c1c 0%, #ea580c 48%, #d97706 100%);
+      --header-border: #fde047;
+      --spotlight-bg: linear-gradient(135deg, #0b1437 0%, #1e3a8a 48%, #ea580c 100%);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --input-bg: #ffffff;
+      --input-border: #94a3b8;
+      --accent-blue: #0284c7;
+      --accent-gold: #f59e0b;
+      --radius: 22px;
+    }
+
+    html[data-theme="night"] {
+      --bg-page: linear-gradient(165deg, #070b1e 0%, #11183a 50%, #1e1b4b 100%);
+      --bg-dots: radial-gradient(rgba(254, 240, 138, 0.22) 1.5px, transparent 1.5px);
+      --card-bg: #171f42;
+      --card-border: #33417a;
+      --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --card-hover-shadow: 0 20px 38px rgba(56, 189, 248, 0.25);
+      --surface-soft: #101632;
+      --surface-pill: #202a56;
+      --header-bg: linear-gradient(135deg, #171544 0%, #312e81 52%, #581c87 100%);
+      --header-border: #facc15;
+      --spotlight-bg: linear-gradient(135deg, #090f2b 0%, #1e1b4b 48%, #9a3412 100%);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --input-bg: #101632;
+      --input-border: #4f5d95;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-y: auto;
+      overflow-x: hidden;
+      height: auto;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 76px;
+      transition: background 0.35s ease, color 0.3s ease;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-dots);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid #facc15;
+      outline-offset: 2px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ================= CLEAN TIMELESS HERO BANNER (NORMAL FLOW) ================= */
+    .hero-header {
+      position: relative;
+      background: var(--header-bg);
+      color: #ffffff;
+      border: 3px solid var(--header-border);
+      border-bottom: 6px solid rgba(15, 23, 42, 0.36);
+      border-radius: 26px;
+      padding: 18px 20px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: visible;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pokeball-emblem {
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2.5px solid #fef08a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .pokeball-emblem svg {
+      width: 46px;
+      height: 46px;
+      display: block;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3.6vw, 2.25rem);
+      font-weight: 900;
+      color: #fef08a;
+      letter-spacing: 0.3px;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.34);
+    }
+
+    .brand-text p {
+      margin: 3px 0 0;
+      font-size: clamp(0.84rem, 2vw, 1rem);
+      font-weight: 800;
+      color: #ffffff;
+      opacity: 0.96;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      border: 2px solid rgba(255, 255, 255, 0.84);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.38);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      min-height: 46px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .action-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .action-btn:active { transform: translateY(2px); }
+
+    .action-btn.btn-surprise {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: #a7f3d0;
+      border-bottom-color: #064e3b;
+    }
+
+    /* Kid-Friendly Voice Style Pill */
+    .voice-style-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.76);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      border-radius: 16px;
+      padding: 3px;
+      gap: 3px;
+      min-height: 46px;
+    }
+
+    .voice-style-btn {
+      border: none;
+      background: transparent;
+      color: #fef9c3;
+      border-radius: 12px;
+      padding: 7px 10px;
+      min-height: 36px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .voice-style-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .voice-style-btn.active {
+      background: #fef08a;
+      color: #422006;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 5-Mascot Animated Lineup (Victini Center & Elevated with Golden Glow) */
+    .mascot-lineup {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: clamp(10px, 3vw, 32px);
+      padding: 14px 12px 6px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      border-radius: 20px;
+    }
+
+    .mascot-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      animation: mascotBob 2.8s ease-in-out infinite;
+    }
+
+    .mascot-slot:nth-child(2) { animation-delay: 0.35s; }
+    .mascot-slot:nth-child(3) { animation-delay: 0.7s; }
+    .mascot-slot:nth-child(4) { animation-delay: 1.05s; }
+    .mascot-slot:nth-child(5) { animation-delay: 1.4s; }
+
+    .mascot-slot.victini-center {
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .mascot-slot.victini-center::before {
+      content: "";
+      position: absolute;
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.68) 0%, rgba(250, 204, 21, 0) 72%);
+      top: -6px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .mascot-slot.victini-center img {
+      position: relative;
+      z-index: 1;
+      width: clamp(72px, 13vw, 102px);
+      height: clamp(72px, 13vw, 102px);
+      filter: drop-shadow(0 0 14px rgba(254, 240, 138, 0.85));
+    }
+
+    @keyframes mascotBob {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-9px); }
+    }
+
+    .mascot-slot img {
+      width: clamp(58px, 11vw, 84px);
+      height: clamp(58px, 11vw, 84px);
+      object-fit: contain;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.34));
+      display: block;
+    }
+
+    .mascot-name {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #fef9c3;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ================= LIVE WORLD PROGRESS DASHBOARD ================= */
+    .stats-strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .stats-strip { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-bottom: 5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.5rem;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-value {
+      font-size: 1.32rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= FEATURED #51 BATTLE ARENA SPOTLIGHT ================= */
+    .spotlight-banner {
+      position: relative;
+      background: var(--spotlight-bg);
+      color: #ffffff;
+      border: 3px solid #facc15;
+      border-bottom: 6px solid #b45309;
+      border-radius: 24px;
+      padding: 16px 20px;
+      box-shadow: 0 14px 32px rgba(234, 88, 12, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .spotlight-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 300px;
+    }
+
+    .spotlight-art-wrap {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(255, 255, 255, 0.1) 100%);
+      border: 2.5px solid #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spotlight-art-wrap img {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+      display: block;
+    }
+
+    .spotlight-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #fef08a;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .spotlight-title {
+      margin: 3px 0 4px;
+      font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .spotlight-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffedd5;
+      line-height: 1.4;
+    }
+
+    .spotlight-cta {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      min-height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      font-size: 0.98rem;
+      font-weight: 900;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .spotlight-cta:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    .spotlight-cta:active { transform: translateY(2px); }
+
+    /* ================= SEARCH & CATEGORY FILTERS ================= */
+    .controls-panel {
+      position: relative;
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      min-height: 48px;
+      border-radius: 16px;
+      border: 2.5px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 800;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.18);
+    }
+
+    .quick-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .results-count {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      border: 2px solid var(--card-border);
+      border-bottom: 4px solid var(--card-border);
+      background: var(--surface-pill);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .cat-pill:active { transform: translateY(2px); }
+
+    .cat-pill.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: #38bdf8;
+      border-bottom-color: #1e3a8a;
+    }
+
+    .cat-pill.toggle-active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #422006;
+      border-color: #fef08a;
+      border-bottom-color: #b45309;
+    }
+
+    /* ================= RESPONSIVE 51-GAME GRID ================= */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 920px) {
+      .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1180px) {
+      .games-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .game-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-bottom: 6px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .game-card.finale-card {
+      border-color: #facc15;
+      border-bottom-color: #b45309;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.24);
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--card-hover-shadow);
+      border-color: var(--accent-blue);
+    }
+
+    .game-card.highlight-pick {
+      animation: spotlightPulse 1.05s ease 2;
+      border-color: #facc15 !important;
+      box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.68), 0 18px 36px rgba(245, 158, 11, 0.38) !important;
+    }
+
+    @keyframes spotlightPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.045); }
+    }
+
+    .card-stage {
+      position: relative;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .card-stage::after {
+      content: "";
+      position: absolute;
+      width: 114px;
+      height: 114px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    .poke-art {
+      position: relative;
+      z-index: 2;
+      width: 122px;
+      height: 122px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 12px rgba(15, 23, 42, 0.34));
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: block;
+    }
+
+    .game-card:hover .poke-art {
+      transform: translateY(-7px) scale(1.1);
+    }
+
+    .fallback-svg {
+      position: relative;
+      z-index: 2;
+      width: 90px;
+      height: 90px;
+      filter: drop-shadow(0 8px 10px rgba(15, 23, 42, 0.3));
+      display: block;
+    }
+
+    .num-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fef08a;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .new-ribbon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      background: #ef4444;
+      color: #ffffff;
+      border: 2px solid #fef08a;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    .new-ribbon.finale-rib {
+      background: linear-gradient(135deg, #facc15, #ea580c);
+      color: #ffffff;
+    }
+
+    .card-body {
+      padding: 13px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .card-cat {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--card-border);
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.26;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.83rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .progress-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .prog-pill {
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--card-border);
+      color: var(--text-muted);
+    }
+
+    .prog-pill.earned {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+
+    .prog-pill.badges-earned {
+      background: #ede9fe;
+      border-color: #8b5cf6;
+      color: #4c1d95;
+    }
+
+    .play-btn {
+      margin-top: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 900;
+      border: 2px solid #38bdf8;
+      border-bottom: 4px solid #1e3a8a;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .play-btn.finale-play {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fef08a;
+      border-bottom-color: #9a3412;
+    }
+
+    .play-btn:hover { filter: brightness(1.08); }
+    .play-btn:active { transform: translateY(2px); }
+
+    .empty-state {
+      background: var(--card-bg);
+      border: 2.5px dashed var(--card-border);
+      border-radius: var(--radius);
+      padding: 34px 20px;
+      text-align: center;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast-box {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: #0f172a;
+      color: #fef08a;
+      border: 2.5px solid #facc15;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 150;
+      max-width: 92vw;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-launch {
+      text-decoration: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      border: 2px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .toast-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* ================= FOOTER ================= */
+    .hub-footer {
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #fef9c3, #fde68a);
+      color: #422006;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .back-top-btn {
+      border: 2px solid var(--card-border);
+      border-bottom: 4px solid var(--card-border);
+      background: var(--surface-pill);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 9px 15px;
+      min-height: 44px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .back-top-btn:active { transform: translateY(2px); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container" id="top">
+    <!-- ================= CLEAN, TIMELESS TOP HERO BANNER ================= -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div class="brand-group">
+          <div class="pokeball-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="4.5" />
+              <path d="M4,32 A28,28 0 0,1 60,32 Z" fill="#ef4444" stroke="#0f172a" stroke-width="4.5" />
+              <line x1="4" y1="32" x2="60" y2="32" stroke="#0f172a" stroke-width="5" />
+              <circle cx="32" cy="32" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="4.5" />
+              <circle cx="32" cy="32" r="4.5" fill="#facc15" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Pokémon Kids World</h1>
+            <p>51 Interactive Educational Adventures for Young Trainers</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="voiceWelcomeBtn" class="action-btn" type="button">🔊 Voice Welcome</button>
+
+          <div class="voice-style-pill" role="group" aria-label="Voice Style">
+            <button class="voice-style-btn active" data-style="Sweet" type="button">Sweet</button>
+            <button class="voice-style-btn" data-style="Playful" type="button">Playful</button>
+            <button class="voice-style-btn" data-style="Calm" type="button">Calm</button>
+          </div>
+
+          <button id="randomGameBtn" class="action-btn btn-surprise" type="button">🎲 Random Adventure</button>
+          <button id="themeToggleBtn" class="action-btn" type="button">🌙 Night Mode</button>
+        </div>
+      </div>
+
+      <!-- 5 Animated Floating Mascots (Victini Center & Elevated with Golden Glow) -->
+      <div class="mascot-lineup" id="mascotLineup" aria-label="Featured Pokémon Mascots"></div>
+    </header>
+
+    <!-- ================= LIVE WORLD PROGRESS DASHBOARD ================= -->
+    <section class="stats-strip" aria-label="Live World Progress Dashboard">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#fef3c7; border:2px solid #f59e0b;">⭐</div>
+        <div class="stat-info">
+          <span class="stat-value" id="totalStarsVal">0</span>
+          <span class="stat-label">Total Stars Earned</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#ede9fe; border:2px solid #8b5cf6;">🏅</div>
+        <div class="stat-info">
+          <span class="stat-value" id="totalBadgesVal">0</span>
+          <span class="stat-label">Total Badges Collected</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#d1fae5; border:2px solid #10b981;">🎮</div>
+        <div class="stat-info">
+          <span class="stat-value"><span id="gamesPlayedVal">0</span> / 51</span>
+          <span class="stat-label">Games Played</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#ffedd5; border:2px solid #ea580c;">👑</div>
+        <div class="stat-info">
+          <span class="stat-value" id="worldRankVal" style="font-size:1.1rem;">Beginner Trainer</span>
+          <span class="stat-label">World Trainer Rank</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED #51 BATTLE ARENA SPOTLIGHT ================= -->
+    <section class="spotlight-banner" aria-label="Featured Adventure: Victini's Pokémon Battle Arena">
+      <div class="spotlight-left">
+        <div class="spotlight-art-wrap" id="spotlightArtWrap"></div>
+        <div>
+          <div class="spotlight-kicker">✨ NEW! Featured #51 Adventure</div>
+          <h2 class="spotlight-title">⚔️ Victini's Pokémon Battle Arena</h2>
+          <p class="spotlight-desc">
+            Battle 1v1 or 3v3 with 16 iconic Pokémon, conquer the 4-Round Gym Cup, master Type Matchups in the Type Dojo &amp; explore the Pokédex!
+          </p>
+        </div>
+      </div>
+      <a class="spotlight-cta" href="./battle/index.html">Enter Battle Arena →</a>
+    </section>
+
+    <!-- ================= SEARCH & CATEGORY FILTER BAR ================= -->
+    <section class="controls-panel" aria-label="Search and Filter Games">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search all 51 Pokémon adventures..." aria-label="Search all 51 Pokémon adventures" />
+        </div>
+        <div class="quick-toggles">
+          <button id="toggleNewBtn" class="cat-pill" type="button">✨ Show New (#46–#51)</button>
+          <button id="togglePlayedBtn" class="cat-pill" type="button">⭐ Played Only</button>
+        </div>
+        <span id="resultsCount" class="results-count">Showing 51 of 51 games</span>
+      </div>
+
+      <div id="categoryPills" class="category-pills" role="tablist" aria-label="Category Filters"></div>
+    </section>
+
+    <!-- ================= 51 GAMES RESPONSIVE GRID ================= -->
+    <main>
+      <div id="gamesGrid" class="games-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        🔍 No adventures matched your filter. Try clearing your search or tapping <strong>All (51)</strong>!
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="hub-footer">
+      <div class="footer-pill">
+        <span>🏆</span>
+        <span><strong>51 Interactive Adventures Ready to Play</strong> — Pokémon Kids World</span>
+      </div>
+      <span style="font-size:0.84rem; font-weight:800; color:var(--text-muted);">
+        All progress, badges &amp; voice preferences save automatically on your device!
+      </span>
+      <button id="backTopBtn" class="back-top-btn" type="button">Back to Top ↑</button>
+    </footer>
+  </div>
+
+  <!-- Dismissible Toast Notification -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* =========================================================================
+         COMPLETE 51-GAME CATALOG
+         ========================================================================= */
+      const GAMES = [
+        { id: 1,  folder: "math/",           title: "Pikachu's Math Adventure",                    storageKey: "pkw_math_stats",           category: "Math",                pokemonId: 25,  pokemonName: "Pikachu",    desc: "Addition, subtraction, and victory math challenges with Pikachu." },
+        { id: 2,  folder: "story/",          title: "Eevee's Story & Reading Forest",              storageKey: "pkw_story_stats",          category: "Reading & Language",  pokemonId: 133, pokemonName: "Eevee",      desc: "Multi-character read-aloud adventures and interactive story choices." },
+        { id: 3,  folder: "spelling/",       title: "Unown's Spelling Bee Arena",                  storageKey: "pkw_spelling_stats",       category: "Reading & Language",  pokemonId: 201, pokemonName: "Unown",      desc: "Listen, spell, and catch words across phonics and vocabulary tiers." },
+        { id: 4,  folder: "science/",        title: "Bulbasaur's Science Discovery Lab",           storageKey: "pkw_science_stats",        category: "Science & Nature",    pokemonId: 1,   pokemonName: "Bulbasaur",  desc: "Run fun experiments across energy, nature, and the scientific method." },
+        { id: 5,  folder: "geography/",      title: "Lapras's World Geography Voyage",             storageKey: "pkw_geography_stats",      category: "Geography & Social",  pokemonId: 131, pokemonName: "Lapras",     desc: "Voyage across continents, oceans, landforms, and world regions." },
+        { id: 6,  folder: "coding/",         title: "Porygon's Coding & Algorithm Quest",          storageKey: "pkw_coding_stats",         category: "Logic & Coding",      pokemonId: 137, pokemonName: "Porygon",    desc: "Build loops, sequences, and block commands to guide Porygon." },
+        { id: 7,  folder: "memory/",         title: "Jigglypuff's Memory & Match Studio",          storageKey: "pkw_memory_stats",         category: "Logic & Coding",      pokemonId: 39,  pokemonName: "Jigglypuff", desc: "Boost focus and recall with timed card-flipping brain challenges." },
+        { id: 8,  folder: "typing/",         title: "Rotom's Speed Typing Dojo",                   storageKey: "pkw_typing_stats",         category: "Logic & Coding",      pokemonId: 479, pokemonName: "Rotom",      desc: "Practice home-row keys, accuracy, and electric-fast typing combos." },
+        { id: 9,  folder: "money/",          title: "Meowth's Money & Investing Mart",             storageKey: "pkw_money_stats",          category: "Math",                pokemonId: 52,  pokemonName: "Meowth",     desc: "Counting coins, saving, budgeting, and kid-friendly investing fun." },
+        { id: 10, folder: "clock/",          title: "Celebi's Clock & Telling Time Tower",         storageKey: "pkw_clock_stats",          category: "Math",                pokemonId: 251, pokemonName: "Celebi",     desc: "Read analog and digital clocks, elapsed time, and AM/PM." },
+        { id: 11, folder: "art/",            title: "Smeargle's Color & Art Studio",               storageKey: "pkw_art_stats",            category: "Life Skills & Fun",   pokemonId: 235, pokemonName: "Smeargle",   desc: "Mix primary colors, paint freely, and learn art fundamentals." },
+        { id: 12, folder: "music/",          title: "Meloetta's Music & Rhythm Stage",             storageKey: "pkw_music_stats",          category: "Life Skills & Fun",   pokemonId: 648, pokemonName: "Meloetta",   desc: "Play piano notes, tap rhythms, and compose catchy melodies." },
+        { id: 13, folder: "body/",           title: "Chansey's Human Body & Anatomy Clinic",       storageKey: "pkw_body_stats",           category: "Science & Nature",    pokemonId: 113, pokemonName: "Chansey",    desc: "Explore organs, bones, muscles, and how the human body works." },
+        { id: 14, folder: "space/",          title: "Deoxys's Space & Solar System Explorer",      storageKey: "pkw_space_stats",          category: "Science & Nature",    pokemonId: 386, pokemonName: "Deoxys",     desc: "Journey across planets, moons, constellations, and the solar system." },
+        { id: 15, folder: "taekwondo/",      title: "Lucario's Taekwondo Belt & Forms Dojo",       storageKey: "pkw_taekwondo_stats",      category: "Life Skills & Fun",   pokemonId: 448, pokemonName: "Lucario",    desc: "Master Taekwondo forms, kicks, stances, and belt tests up to black belt." },
+        { id: 16, folder: "ocean/",          title: "Squirtle's Ocean & Marine Life Dive",         storageKey: "pkw_ocean_stats",          category: "Science & Nature",    pokemonId: 7,   pokemonName: "Squirtle",   desc: "Dive through ocean zones and meet incredible marine wildlife." },
+        { id: 17, folder: "weather/",        title: "Castform's Weather & Seasons Station",        storageKey: "pkw_weather_stats",        category: "Science & Nature",    pokemonId: 351, pokemonName: "Castform",   desc: "Forecast storms, identify clouds, and read thermometers & wind vanes." },
+        { id: 18, folder: "dino/",           title: "Tyrunt's Dino Dig & Fossil Lab",              storageKey: "pkw_dino_stats",           category: "Science & Nature",    pokemonId: 696, pokemonName: "Tyrunt",     desc: "Excavate fossils, assemble skeletons, and explore prehistoric eras." },
+        { id: 19, folder: "circuits/",       title: "Magnemite's Electricity & Circuits Lab",      storageKey: "pkw_circuits_stats",       category: "Science & Nature",    pokemonId: 81,  pokemonName: "Magnemite",  desc: "Wire batteries, switches, bulbs, and conductors safely." },
+        { id: 20, folder: "magnets/",        title: "Probopass's Magnets & Forces Playground",     storageKey: "pkw_magnets_stats",        category: "Science & Nature",    pokemonId: 476, pokemonName: "Probopass",  desc: "Test north/south poles, attraction, repulsion, and magnetic materials." },
+        { id: 21, folder: "volcano/",        title: "Groudon's Volcanoes & Rocks Lab",             storageKey: "pkw_volcano_stats",        category: "Science & Nature",    pokemonId: 383, pokemonName: "Groudon",    desc: "Erupt volcanoes and classify igneous, sedimentary, and metamorphic rocks." },
+        { id: 22, folder: "calm/",           title: "Gardevoir's Mindful Calm & Feelings Garden",  storageKey: "pkw_calm_stats",           category: "Life Skills & Fun",   pokemonId: 282, pokemonName: "Gardevoir",  desc: "Guided breathing, mindfulness, gratitude, and emotional regulation." },
+        { id: 23, folder: "plants/",         title: "Oddish's Plant Life & Gardening Lab",         storageKey: "pkw_plants_stats",         category: "Science & Nature",    pokemonId: 43,  pokemonName: "Oddish",     desc: "Grow seeds, learn photosynthesis, and discover parts of a plant." },
+        { id: 24, folder: "chess/",          title: "Pawniard's Chess & Strategy Board",           storageKey: "pkw_chess_stats",          category: "Logic & Coding",      pokemonId: 624, pokemonName: "Pawniard",   desc: "Learn piece moves, captures, checkmate puzzles, and tactics." },
+        { id: 25, folder: "grammar/",        title: "Chatot's Grammar & Sentence Builder",         storageKey: "pkw_grammar_stats",        category: "Reading & Language",  pokemonId: 441, pokemonName: "Chatot",     desc: "Master nouns, verbs, adjectives, punctuation, and sentence building." },
+        { id: 26, folder: "bugs/",           title: "Butterfree's Bug & Insect Safari",            storageKey: "pkw_bugs_stats",           category: "Science & Nature",    pokemonId: 12,  pokemonName: "Butterfree", desc: "Discover metamorphosis, insect anatomy, and backyard pollinators." },
+        { id: 27, folder: "landmarks/",      title: "Dragonite's World Landmarks Express",         storageKey: "pkw_landmarks_stats",      category: "Geography & Social",  pokemonId: 149, pokemonName: "Dragonite",  desc: "Soar over famous world wonders and geography mysteries." },
+        { id: 28, folder: "fractions/",      title: "Slurpuff's Fractions & Pizza Bakery",         storageKey: "pkw_fractions_stats",      category: "Math",                pokemonId: 685, pokemonName: "Slurpuff",   desc: "Slice pizzas, compare halves to twelfths, and solve bakery orders." },
+        { id: 29, folder: "language/",       title: "Mew's World Languages Explorer",              storageKey: "pkw_language_stats",       category: "Reading & Language",  pokemonId: 151, pokemonName: "Mew",        desc: "Learn greetings, numbers, and everyday words from around the world." },
+        { id: 30, folder: "kindness/",       title: "Victini's Kindness & Hero Values Quest",      storageKey: "pkw_kindness_stats",       category: "Life Skills & Fun",   pokemonId: 494, pokemonName: "Victini",    desc: "Practice empathy, teamwork, honesty, and everyday hero habits." },
+        { id: 31, folder: "ancient/",        title: "Relicanth's Ancient Civilizations Quest",     storageKey: "pkw_ancient_stats",        category: "Geography & Social",  pokemonId: 369, pokemonName: "Relicanth",  desc: "Uncover Ancient Egypt, Greece, Rome, Mesopotamia, and more." },
+        { id: 32, folder: "compass/",        title: "Nosepass's Compass & Map Navigation",         storageKey: "pkw_compass_stats",        category: "Geography & Social",  pokemonId: 299, pokemonName: "Nosepass",   desc: "Navigate cardinal directions, map keys, grids, and treasure routes." },
+        { id: 33, folder: "festivals/",      title: "Ho-Oh's World Festivals & Traditions",        storageKey: "pkw_festivals_stats",      category: "Geography & Social",  pokemonId: 250, pokemonName: "Ho-Oh",      desc: "Celebrate cultural holidays, traditions, and festivals worldwide." },
+        { id: 34, folder: "inventors/",      title: "Metagross's Great Inventors & Inventions",    storageKey: "pkw_inventors_stats",      category: "Geography & Social",  pokemonId: 376, pokemonName: "Metagross",  desc: "Meet history's greatest inventors and the breakthroughs they built." },
+        { id: 35, folder: "geometry/",       title: "Starmie's Geometry & Shapes Studio",          storageKey: "pkw_geometry_stats",       category: "Math",                pokemonId: 121, pokemonName: "Starmie",    desc: "2D/3D shapes, interactive protractor angles, symmetry, and tangrams." },
+        { id: 36, folder: "multiplication/", title: "Scizor's Multiplication Master Arena",        storageKey: "pkw_multiplication_stats", category: "Math",                pokemonId: 212, pokemonName: "Scizor",     desc: "Visual arrays, 1x–12x dojo drills, and multiplication boss battles." },
+        { id: 37, folder: "sudoku/",         title: "Slowking's Sudoku & Number Puzzles",          storageKey: "pkw_sudoku_stats",         category: "Logic & Coding",      pokemonId: 199, pokemonName: "Slowking",   desc: "4x4, 6x6, and 9x9 Sudoku, pattern sequences, and deduction grids." },
+        { id: 38, folder: "measurement/",    title: "Wailord's Measurement & Units Lab",           storageKey: "pkw_measurement_stats",    category: "Math",                pokemonId: 321, pokemonName: "Wailord",    desc: "Interactive ruler, balance scale weights, and potion volume lab." },
+        { id: 39, folder: "graphs/",         title: "Rotom's Graph & Data Detective",              storageKey: "pkw_graphs_stats",         category: "Math",                pokemonId: 479, pokemonName: "Rotom",      desc: "Bar graphs, tallies, pictographs, pie charts, and line plot mysteries." },
+        { id: 40, folder: "placevalue/",     title: "Abra's Place Value & Estimation Vault",       storageKey: "pkw_placevalue_stats",     category: "Math",                pokemonId: 63,  pokemonName: "Abra",       desc: "Base-10 blocks, expanded form, number line rounding & Poké Mart estimation." },
+        { id: 41, folder: "machines/",       title: "Tinkaton's Simple Machines Workshop",         storageKey: "pkw_machines_stats",       category: "Science & Nature",    pokemonId: 959, pokemonName: "Tinkaton",   desc: "Levers, pulleys, inclined planes, wheels & gears with interactive physics labs." },
+        { id: 42, folder: "matter/",         title: "Castform's States of Matter & Chemistry Lab", storageKey: "pkw_matter_stats",         category: "Science & Nature",    pokemonId: 351, pokemonName: "Castform",   desc: "Solids, liquids, gases, animated particle microscope & safe mixing lab." },
+        { id: 43, folder: "habitats/",       title: "Torterra's Biomes & Food Chain Explorer",     storageKey: "pkw_habitats_stats",       category: "Science & Nature",    pokemonId: 389, pokemonName: "Torterra",   desc: "6 Earth biomes, interactive food chains, habitat rescue & balance lab." },
+        { id: 44, folder: "nutrition/",      title: "Alcremie's Nutrition & Healthy Plate Kitchen",storageKey: "pkw_nutrition_stats",      category: "Life Skills & Fun",   pokemonId: 869, pokemonName: "Alcremie",   desc: "MyPlate meal builder, smart snack swaps, pantry sorter & kitchen quiz." },
+        { id: 45, folder: "ecology/",        title: "Shaymin's Recycling & Earth Guardians",       storageKey: "pkw_ecology_stats",        category: "Science & Nature",    pokemonId: 492, pokemonName: "Shaymin",    desc: "Recycling & compost bin sorter, clean energy Eco-Town & Guardian missions." },
+        { id: 46, folder: "probability/",    title: "🎲 Togepi's Probability, Spinners & Fair Games Lab", storageKey: "pkw_probability_stats", category: "Math",            pokemonId: 175, pokemonName: "Togepi",     desc: "Chance meter, paintable spinners, mystery Poké-bag & fair carnival games.", isNew: true, ribbon: "NEW" },
+        { id: 47, folder: "lightsound/",     title: "🌈 Ampharos's Light, Sound & Rainbow Lab",    storageKey: "pkw_lightsound_stats",     category: "Science & Nature",    pokemonId: 181, pokemonName: "Ampharos",   desc: "ROYGBIV prism, mirror reflections, shadow theater & rainbow xylophone.", isNew: true, ribbon: "NEW" },
+        { id: 48, folder: "safety/",         title: "🚒 Growlithe's Safety & First Aid Academy",   storageKey: "pkw_safety_stats",         category: "Life Skills & Fun",   pokemonId: 58,  pokemonName: "Growlithe",  desc: "Road & home safety, First Aid Kit builder, safe choices & 911 helper drill.", isNew: true, ribbon: "NEW" },
+        { id: 49, folder: "patterns/",       title: "🔮 Alakazam's Patterns, Riddles & Secret Codes", storageKey: "pkw_patterns_stats",    category: "Logic & Coding",      pokemonId: 65,  pokemonName: "Alakazam",   desc: "Sequence puzzles, mirror symmetry art, secret ciphers & logic riddles.", isNew: true, ribbon: "NEW" },
+        { id: 50, folder: "championship/",   title: "🏆 Victini's Grand 50th Milestone Championship", storageKey: "pkw_championship_stats", category: "Logic & Coding",     pokemonId: 494, pokemonName: "Victini",    desc: "5-Arena Cup, Speed Blitz, Legendary Vaults, World Passport & Certificate!", isNew: true, isFinale: true, ribbon: "🏆 50TH FINALE" },
+        { id: 51, folder: "battle/",         title: "⚔️ Victini's Pokémon Battle Arena",           storageKey: "pkw_battle_stats",         category: "Logic & Coding",      pokemonId: 494, pokemonName: "Victini",    desc: "Turn-based 1v1 & 3v3 Pokémon battles, 4-Round Gym Cup, Type Dojo & Pokédex!", isNew: true, ribbon: "NEW" }
+      ];
+
+      const HERO_MASCOTS = [
+        { name: "Pikachu",    pokemonId: 25 },
+        { name: "Bulbasaur",  pokemonId: 1 },
+        { name: "Victini",    pokemonId: 494, isCenter: true },
+        { name: "Eevee",      pokemonId: 133 },
+        { name: "Charmander", pokemonId: 4 }
+      ];
+
+      const CATEGORIES = [
+        "All",
+        "Math",
+        "Science & Nature",
+        "Reading & Language",
+        "Geography & Social",
+        "Logic & Coding",
+        "Life Skills & Fun"
+      ];
+
+      const CATEGORY_GRADIENTS = {
+        "Math":               "linear-gradient(135deg, #0284c7 0%, #3b82f6 55%, #6366f1 100%)",
+        "Science & Nature":   "linear-gradient(135deg, #10b981 0%, #0d9488 55%, #0284c7 100%)",
+        "Reading & Language": "linear-gradient(135deg, #ec4899 0%, #db2777 55%, #9333ea 100%)",
+        "Geography & Social": "linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #dc2626 100%)",
+        "Logic & Coding":     "linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #1e1b4b 100%)",
+        "Life Skills & Fun":  "linear-gradient(135deg, #f97316 0%, #ec4899 55%, #a855f7 100%)"
+      };
+
+      const ARTWORK_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      /* Offline Inline SVG Pokéball Fallback */
+      const FALLBACK_SVG_MARKUP =
+        '<svg class="fallback-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<circle cx="40" cy="40" r="34" fill="#ffffff" stroke="#0f172a" stroke-width="4.5"/>' +
+        '<path d="M6,40 A34,34 0 0,1 74,40 Z" fill="#ef4444" stroke="#0f172a" stroke-width="4.5"/>' +
+        '<line x1="6" y1="40" x2="74" y2="40" stroke="#0f172a" stroke-width="5"/>' +
+        '<circle cx="40" cy="40" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>' +
+        '<polygon points="40,32 42.5,37.5 48,38 44,41.8 45,47.5 40,44.5 35,47.5 36,41.8 32,38 37.5,37.5" fill="#facc15"/>' +
+        '</svg>';
+
+      /* ================= EMOJI-SANITIZED KID-FRIENDLY VOICE ENGINE ================= */
+      const VOICE_PRESETS = {
+        Sweet:   { pitch: 1.18, rate: 0.96 },
+        Playful: { pitch: 1.28, rate: 1.04 },
+        Calm:    { pitch: 1.06, rate: 0.88 }
+      };
+
+      let preferredVoice = null;
+      let activeVoiceStyle = "Sweet";
+
+      function pickKidFriendlyVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+
+        const priorityNames = [
+          "Microsoft Ana",
+          "Microsoft Aria",
+          "Microsoft Jenny",
+          "Google US English",
+          "Samantha",
+          "Flo",
+          "Sandy",
+          "Karen",
+          "Google UK English Female"
+        ];
+
+        for (let i = 0; i < priorityNames.length; i++) {
+          const target = priorityNames[i];
+          const match = voices.find(function (v) { return v.name && v.name.indexOf(target) !== -1; });
+          if (match) return match;
+        }
+
+        return (
+          voices.find(function (v) { return /en/i.test(v.lang) && /natural|female|samantha|zira|jenny|aria/i.test(v.name); }) ||
+          voices.find(function (v) { return /en/i.test(v.lang); }) ||
+          voices[0]
+        );
+      }
+
+      if ("speechSynthesis" in window) {
+        preferredVoice = pickKidFriendlyVoice();
+        window.speechSynthesis.onvoiceschanged = function () {
+          preferredVoice = pickKidFriendlyVoice();
+        };
+      }
+
+      function speakKidFriendly(text) {
+        if (!text || !("speechSynthesis" in window)) return;
+        // Strip all emojis, pictographs, variation selectors, and ZWJ before speaking
+        const cleanText = String(text)
+          .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D]/gu, "")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!cleanText) return;
+
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          if (!preferredVoice) preferredVoice = pickKidFriendlyVoice();
+          if (preferredVoice) utter.voice = preferredVoice;
+
+          const preset = VOICE_PRESETS[activeVoiceStyle] || VOICE_PRESETS.Sweet;
+          utter.lang = "en-US";
+          utter.pitch = preset.pitch;
+          utter.rate = preset.rate;
+          utter.volume = 1.0;
+
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function applyVoiceStyle(styleName, playSample) {
+        const normalized = VOICE_PRESETS[styleName] ? styleName : "Sweet";
+        activeVoiceStyle = normalized;
+        try { localStorage.setItem("pkw_voice_style", normalized); } catch (e) {}
+
+        document.querySelectorAll(".voice-style-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-style") === normalized);
+        });
+
+        if (playSample) {
+          speakKidFriendly("Yay! This voice sounds super fun!");
+          showToast("🗣️ Voice Style: " + normalized + "!");
+        }
+      }
+
+      function initVoiceStyle() {
+        let saved = "Sweet";
+        try {
+          const s = localStorage.getItem("pkw_voice_style");
+          if (s) {
+            const cap = s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+            if (VOICE_PRESETS[cap]) saved = cap;
+          }
+        } catch (e) {}
+        applyVoiceStyle(saved, false);
+      }
+
+      /* ================= RUNTIME STATE ================= */
+      let activeCategory = "All";
+      let searchQuery = "";
+      let showNewOnly = false;
+      let showPlayedOnly = false;
+      let totalStarsCache = 0;
+      let totalBadgesCache = 0;
+      let gamesPlayedCache = 0;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      /* ================= HELPERS & AUDIO ================= */
+      function attachImageFallback(imgEl) {
+        imgEl.addEventListener("error", function () {
+          if (imgEl.dataset.fallbackApplied) return;
+          imgEl.dataset.fallbackApplied = "1";
+          const wrap = document.createElement("span");
+          wrap.innerHTML = FALLBACK_SVG_MARKUP;
+          if (imgEl.parentNode) imgEl.parentNode.replaceChild(wrap.firstChild, imgEl);
+        });
+      }
+
+      function playChime() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (freq, i) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            const t = audioCtx.currentTime + i * 0.075;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.11, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.24);
+          });
+        } catch (e) {}
+      }
+
+      function showToast(msg, launchHref) {
+        const box = document.getElementById("toastBox");
+        box.innerHTML = "";
+        const span = document.createElement("span");
+        span.textContent = msg;
+        box.appendChild(span);
+
+        if (launchHref) {
+          const link = document.createElement("a");
+          link.className = "toast-launch";
+          link.href = launchHref;
+          link.textContent = "Launch →";
+          box.appendChild(link);
+        }
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "toast-close";
+        closeBtn.setAttribute("aria-label", "Dismiss notification");
+        closeBtn.textContent = "✕";
+        closeBtn.addEventListener("click", function () {
+          box.classList.remove("show");
+          if (toastTimer) clearTimeout(toastTimer);
+        });
+        box.appendChild(closeBtn);
+
+        box.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { box.classList.remove("show"); }, 5200);
+      }
+
+      function speakWelcome() {
+        const progressPart = totalStarsCache > 0 || gamesPlayedCache > 0
+          ? " You have already earned " + totalStarsCache + " stars across " + gamesPlayedCache + " adventures!"
+          : "";
+        const msg =
+          "Hi there, Trainer! Welcome to Pokémon Kids World!" +
+          progressPart +
+          " All fifty-one adventures are ready to play. Pick any game, try Victini's Pokémon Battle Arena, or tap Random Adventure for a fun surprise!";
+
+        speakKidFriendly(msg);
+        showToast("🔊 Welcome, Trainer! " + totalStarsCache + " ⭐ • " + gamesPlayedCache + "/51 games played!");
+      }
+
+      /* ================= SAFE LOCALSTORAGE STATS READER ================= */
+      function readGameStats(storageKey) {
+        let stars = 0;
+        let badges = 0;
+        let played = false;
+
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return { stars: 0, badges: 0, played: false };
+          const data = JSON.parse(raw);
+          if (!data || typeof data !== "object") return { stars: 0, badges: 0, played: false };
+
+          if (typeof data.stars === "number") stars = data.stars;
+          else if (typeof data.totalStars === "number") stars = data.totalStars;
+          else if (typeof data.score === "number") stars = data.score;
+
+          if (typeof data.badges === "number") {
+            badges = data.badges;
+          } else if (Array.isArray(data.unlockedBadges)) {
+            badges = data.unlockedBadges.length;
+          } else if (Array.isArray(data.badges)) {
+            badges = data.badges.length;
+          } else if (data.badges && typeof data.badges === "object") {
+            badges = Object.keys(data.badges).filter(function (k) { return !!data.badges[k]; }).length;
+          }
+
+          played = stars > 0 || badges > 0 || !!data.played || !!data.completed || Object.keys(data).length > 0;
+        } catch (e) {}
+
+        return { stars: stars, badges: badges, played: played };
+      }
+
+      function getWorldRank(stars, gamesPlayed) {
+        if (stars >= 1000 || gamesPlayed >= 35) return "Grand World Champion";
+        if (stars >= 500  || gamesPlayed >= 20) return "Pokémon Professor";
+        if (stars >= 200  || gamesPlayed >= 10) return "Gym Challenger";
+        if (stars >= 50   || gamesPlayed >= 3)  return "Rising Trainer";
+        return "Beginner Trainer";
+      }
+
+      function updateAggregatedStats() {
+        let totalStars = 0;
+        let totalBadges = 0;
+        let gamesPlayed = 0;
+
+        GAMES.forEach(function (g) {
+          const st = readGameStats(g.storageKey);
+          totalStars += st.stars;
+          totalBadges += st.badges;
+          if (st.played) gamesPlayed += 1;
+        });
+
+        totalStarsCache = totalStars;
+        totalBadgesCache = totalBadges;
+        gamesPlayedCache = gamesPlayed;
+
+        document.getElementById("totalStarsVal").textContent = totalStars.toLocaleString();
+        document.getElementById("totalBadgesVal").textContent = totalBadges.toLocaleString();
+        document.getElementById("gamesPlayedVal").textContent = gamesPlayed;
+        document.getElementById("worldRankVal").textContent = getWorldRank(totalStars, gamesPlayed);
+      }
+
+      /* ================= HERO MASCOTS & SPOTLIGHT ART ================= */
+      function renderHeroMascots() {
+        const wrap = document.getElementById("mascotLineup");
+        wrap.innerHTML = "";
+        HERO_MASCOTS.forEach(function (m) {
+          const slot = document.createElement("div");
+          slot.className = "mascot-slot" + (m.isCenter ? " victini-center" : "");
+
+          const img = document.createElement("img");
+          img.src = ARTWORK_BASE + m.pokemonId + ".png";
+          img.alt = m.name;
+          img.loading = "eager";
+          attachImageFallback(img);
+
+          const label = document.createElement("span");
+          label.className = "mascot-name";
+          label.textContent = m.name;
+
+          slot.appendChild(img);
+          slot.appendChild(label);
+          wrap.appendChild(slot);
+        });
+
+        const spotWrap = document.getElementById("spotlightArtWrap");
+        spotWrap.innerHTML = "";
+        const vImg = document.createElement("img");
+        vImg.src = ARTWORK_BASE + "494.png";
+        vImg.alt = "Victini — Pokémon Battle Arena";
+        attachImageFallback(vImg);
+        spotWrap.appendChild(vImg);
+      }
+
+      /* ================= DAY / NIGHT MODE ================= */
+      function applyTheme(theme) {
+        const isNight = theme === "night";
+        document.documentElement.setAttribute("data-theme", isNight ? "night" : "day");
+        document.getElementById("themeToggleBtn").textContent = isNight ? "☀️ Day Mode" : "🌙 Night Mode";
+        try { localStorage.setItem("pkw_theme", isNight ? "night" : "day"); } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = "day";
+        try {
+          const t = localStorage.getItem("pkw_theme");
+          if (t === "night" || t === "day") saved = t;
+        } catch (e) {}
+        applyTheme(saved);
+      }
+
+      /* ================= CATEGORY PILLS ================= */
+      function renderCategoryPills() {
+        const wrap = document.getElementById("categoryPills");
+        wrap.innerHTML = "";
+        CATEGORIES.forEach(function (cat) {
+          const count = cat === "All"
+            ? GAMES.length
+            : GAMES.filter(function (g) { return g.category === cat; }).length;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-pill" + (cat === activeCategory ? " active" : "");
+          btn.textContent = cat + " (" + count + ")";
+          btn.addEventListener("click", function () {
+            activeCategory = cat;
+            renderCategoryPills();
+            renderGamesGrid();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= RENDER 51 GAME CARDS ================= */
+      function padNum(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function getFilteredGames() {
+        const q = searchQuery.trim().toLowerCase();
+        return GAMES.filter(function (g) {
+          if (activeCategory !== "All" && g.category !== activeCategory) return false;
+          if (showNewOnly && !g.isNew) return false;
+          if (showPlayedOnly && !readGameStats(g.storageKey).played) return false;
+          if (!q) return true;
+          return (
+            g.title.toLowerCase().indexOf(q) !== -1 ||
+            g.pokemonName.toLowerCase().indexOf(q) !== -1 ||
+            g.desc.toLowerCase().indexOf(q) !== -1 ||
+            g.category.toLowerCase().indexOf(q) !== -1 ||
+            String(g.id) === q ||
+            ("#" + g.id) === q ||
+            ("#" + padNum(g.id)) === q
+          );
+        });
+      }
+
+      function renderGamesGrid() {
+        const grid = document.getElementById("gamesGrid");
+        const empty = document.getElementById("emptyState");
+        const list = getFilteredGames();
+
+        document.getElementById("resultsCount").textContent =
+          "Showing " + list.length + " of " + GAMES.length + " games";
+
+        grid.innerHTML = "";
+        if (list.length === 0) {
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+
+        list.forEach(function (g) {
+          const st = readGameStats(g.storageKey);
+          const grad = g.isFinale
+            ? "linear-gradient(135deg, #0b1437 0%, #1e3a8a 48%, #ea580c 100%)"
+            : (CATEGORY_GRADIENTS[g.category] || CATEGORY_GRADIENTS["Math"]);
+
+          const card = document.createElement("article");
+          card.className = "game-card" + (g.isFinale ? " finale-card" : "");
+          card.id = "game-card-" + g.id;
+
+          const stage = document.createElement("div");
+          stage.className = "card-stage";
+          stage.style.background = grad;
+
+          const numPill = document.createElement("span");
+          numPill.className = "num-pill";
+          numPill.textContent = "#" + padNum(g.id);
+          stage.appendChild(numPill);
+
+          if (g.ribbon) {
+            const rib = document.createElement("span");
+            rib.className = "new-ribbon" + (g.isFinale ? " finale-rib" : "");
+            rib.textContent = g.ribbon;
+            stage.appendChild(rib);
+          }
+
+          const img = document.createElement("img");
+          img.className = "poke-art";
+          img.src = ARTWORK_BASE + g.pokemonId + ".png";
+          img.alt = g.pokemonName + " — " + g.title;
+          img.loading = "lazy";
+          attachImageFallback(img);
+          stage.appendChild(img);
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+          const progHtml = st.played
+            ? '<div class="progress-pills">' +
+                '<span class="prog-pill' + (st.stars > 0 ? ' earned' : '') + '">⭐ ' + st.stars + ' Stars</span>' +
+                '<span class="prog-pill' + (st.badges > 0 ? ' badges-earned' : '') + '">🏅 ' + st.badges + ' Badges</span>' +
+              '</div>'
+            : '';
+
+          body.innerHTML =
+            '<span class="card-cat">' + g.category + '</span>' +
+            '<h2 class="card-title">' + g.title + '</h2>' +
+            '<p class="card-desc">' + g.desc + '</p>' +
+            progHtml +
+            '<a class="play-btn' + (g.isFinale ? ' finale-play' : '') + '" href="./' + g.folder + 'index.html">Play →</a>';
+
+          card.appendChild(stage);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      }
+
+      /* ================= RANDOM ADVENTURE PICKER ================= */
+      function pickRandomAdventure() {
+        let list = getFilteredGames();
+        if (list.length === 0) {
+          activeCategory = "All";
+          searchQuery = "";
+          showNewOnly = false;
+          showPlayedOnly = false;
+          document.getElementById("searchInput").value = "";
+          document.getElementById("toggleNewBtn").classList.remove("toggle-active");
+          document.getElementById("togglePlayedBtn").classList.remove("toggle-active");
+          renderCategoryPills();
+          renderGamesGrid();
+          list = GAMES;
+        }
+
+        const pick = list[Math.floor(Math.random() * list.length)];
+        const el = document.getElementById("game-card-" + pick.id);
+        if (!el) return;
+
+        document.querySelectorAll(".game-card.highlight-pick").forEach(function (c) {
+          c.classList.remove("highlight-pick");
+        });
+
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        void el.offsetWidth;
+        el.classList.add("highlight-pick");
+        playChime();
+        speakKidFriendly("Ooh, awesome pick! Let's play " + pick.title + "!");
+        showToast("🎲 Surprise Adventure: #" + padNum(pick.id) + " " + pick.title + "!", "./" + pick.folder + "index.html");
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      document.getElementById("voiceWelcomeBtn").addEventListener("click", speakWelcome);
+      document.getElementById("randomGameBtn").addEventListener("click", pickRandomAdventure);
+
+      document.querySelectorAll(".voice-style-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyVoiceStyle(btn.getAttribute("data-style"), true);
+        });
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", function () {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "night" ? "day" : "night");
+      });
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        searchQuery = this.value;
+        renderGamesGrid();
+      });
+
+      document.getElementById("toggleNewBtn").addEventListener("click", function () {
+        showNewOnly = !showNewOnly;
+        this.classList.toggle("toggle-active", showNewOnly);
+        renderGamesGrid();
+      });
+
+      document.getElementById("togglePlayedBtn").addEventListener("click", function () {
+        showPlayedOnly = !showPlayedOnly;
+        this.classList.toggle("toggle-active", showPlayedOnly);
+        renderGamesGrid();
+      });
+
+      document.getElementById("backTopBtn").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      initTheme();
+      initVoiceStyle();
+      renderHeroMascots();
+      updateAggregatedStats();
+      renderCategoryPills();
+      renderGamesGrid();
+    });
+  </script>
+</body>
+</html>
