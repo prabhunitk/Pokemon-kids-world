@@ -1,1 +1,2362 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <title>Abra's Place Value &amp; Estimation Vault — Pokémon Kids World</title>
+  <style>
+    /* ================= PSYCHIC-GOLD & COSMIC-INDIGO DESIGN TOKENS ================= */
+    :root {
+      --bg-cosmos: linear-gradient(160deg, #0f0c29 0%, #1e1b4b 48%, #312e81 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-tint: #eef2ff;
+      --indigo-deep: #1e1b4b;
+      --indigo-mid: #312e81;
+      --indigo-bright: #4f46e5;
+      --violet: #7c3aed;
+      --violet-dark: #4c1d95;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-soft: #fef9c3;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --sky: #0284c7;
+      --rose: #e11d48;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --radius: 20px;
+      --shadow: 0 12px 28px rgba(15, 12, 41, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-cosmos);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 58px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle glowing starfield dots */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(250, 204, 21, 0.22) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(165, 180, 252, 0.18) 1px, transparent 1px);
+      background-size: 44px 44px, 26px 26px;
+      background-position: 0 0, 14px 18px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* ================= STICKY TOP HUD HEADER ================= */
+    .top-hud {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #581c87 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--gold-bright);
+      border-bottom: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.04rem, 2.7vw, 1.38rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #e0e7ff;
+      font-weight: 700;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.65);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.5);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active {
+      transform: translateY(2px);
+    }
+
+    .hud-btn.off {
+      opacity: 0.52;
+    }
+
+    .age-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.5);
+      border: 2px solid rgba(199, 210, 254, 0.45);
+      border-radius: 15px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #e0e7ff;
+      border-radius: 12px;
+      padding: 6px 9px;
+      min-height: 38px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: var(--gold-bright);
+      color: #1e1b4b;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .rank-pill {
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      color: #ffffff;
+      border: 2px solid #e9d5ff;
+      border-bottom: 4px solid #4c1d95;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+
+    /* ================= PARTNER SWITCHER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2.5px solid #c7d2fe;
+      border-bottom: 5px solid #818cf8;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img,
+    .partner-chip svg {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--gold);
+      border-bottom-color: #b45309;
+      background: var(--gold-soft);
+      transform: translateY(-1px);
+    }
+
+    /* ================= 4 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      border: 2px solid #c7d2fe;
+      border-bottom: 4px solid #6366f1;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 11px 10px;
+      min-height: 50px;
+      font-size: 0.93rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 12, 41, 0.2);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active {
+      transform: translateY(2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #1e1b4b;
+      border-color: #fef08a;
+      border-bottom-color: #92400e;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid #c7d2fe;
+      border-bottom: 5px solid #818cf8;
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Coach Banner with Floating Partner Artwork */
+    .coach-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #6d28d9 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      border: 2.5px solid var(--gold-bright);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.32) 0%, rgba(255, 255, 255, 0.08) 100%);
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img,
+    .partner-float-wrap svg {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fde047;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.96rem, 2.2vw, 1.15rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 16px;
+      min-height: 46px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .tactile-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.65); }
+    .btn-indigo  { background: #4338ca; border-bottom-color: #1e1b4b; }
+    .btn-violet  { background: #7c3aed; border-bottom-color: #4c1d95; }
+    .btn-gold    { background: #f59e0b; border-bottom-color: #92400e; color: #1e1b4b; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-rose    { background: #e11d48; border-bottom-color: #881337; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid #818cf8;
+      border-bottom: 4px solid #4338ca;
+      background: var(--surface-tint);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 46px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-bottom-color: #312e81;
+    }
+
+    /* ================= TAB 1: PLACE VALUE VAULT ================= */
+    .vault-door-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #312e81 100%);
+      border: 3px solid var(--gold-bright);
+      border-radius: 20px;
+      padding: 14px 18px;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .vault-door-banner.unlocked-flash {
+      animation: vaultFlash 0.7s ease;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.8);
+      border-color: #4ade80;
+    }
+
+    @keyframes vaultFlash {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .target-code {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 900;
+      color: #fef08a;
+      letter-spacing: 2px;
+    }
+
+    .columns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 11px;
+    }
+
+    .pv-col {
+      background: var(--surface-soft);
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pv-col.hint-glow {
+      border-color: #f59e0b;
+      background: #fef9c3;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+    }
+
+    .pv-col-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pv-digit {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #1e1b4b;
+      line-height: 1;
+    }
+
+    .pv-steppers {
+      display: flex;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      border-bottom: 3px solid rgba(15, 23, 42, 0.3);
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .step-btn:active {
+      transform: translateY(2px);
+    }
+
+    .blocks-tray {
+      min-height: 92px;
+      width: 100%;
+      background: #ffffff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* Visual Base-10 Blocks */
+    .b10-one {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      border: 1.5px solid #0c4a6e;
+    }
+
+    .b10-ten {
+      width: 14px;
+      height: 54px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #34d399 0px,
+        #34d399 4.5px,
+        #065f46 4.5px,
+        #065f46 5.4px
+      );
+      border: 1.5px solid #064e3b;
+    }
+
+    .b10-hundred {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      background:
+        repeating-linear-gradient(to right, rgba(146, 64, 14, 0.35) 0 1px, transparent 1px 6.5px),
+        repeating-linear-gradient(to bottom, rgba(146, 64, 14, 0.35) 0 1px, transparent 1px 6.5px),
+        linear-gradient(135deg, #fde047, #f59e0b);
+      border: 1.5px solid #92400e;
+    }
+
+    .b10-thousand {
+      width: 38px;
+      height: 38px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #c084fc, #7c3aed);
+      border: 2px solid #4c1d95;
+      box-shadow: 3px -3px 0 #a855f7, 4px -4px 0 #4c1d95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 900;
+    }
+
+    .live-readout-card {
+      background: var(--surface-tint);
+      border: 2px solid #a5b4fc;
+      border-radius: 16px;
+      padding: 12px 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      text-align: center;
+    }
+
+    .readout-item {
+      background: #ffffff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .readout-lbl {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #4338ca;
+      text-transform: uppercase;
+    }
+
+    .readout-val {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    /* ================= TAB 2: ROUNDING & ESTIMATION ================= */
+    .numberline-card {
+      background: #0f172a;
+      border: 3px solid var(--gold-bright);
+      border-radius: 20px;
+      padding: 14px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .numberline-card svg {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      display: block;
+    }
+
+    .rule-cue {
+      background: rgba(250, 204, 21, 0.16);
+      border: 1.5px solid #facc15;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #fef08a;
+      text-align: center;
+    }
+
+    .mart-card {
+      background: var(--surface-soft);
+      border: 2.5px solid #a5b4fc;
+      border-radius: 20px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .mart-items-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .mart-item-chip {
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #1e1b4b;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    /* ================= TAB 3: COMPARE & ORDER ================= */
+    .compare-arena {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 660px) {
+      .compare-arena {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .poke-duel-card {
+      background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+      border: 3px solid #818cf8;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .poke-duel-card img,
+    .poke-duel-card svg {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(30, 27, 75, 0.22));
+      display: block;
+    }
+
+    .duel-num-badge {
+      background: #1e1b4b;
+      color: #fef08a;
+      border: 2.5px solid var(--gold-bright);
+      border-radius: 14px;
+      padding: 8px 20px;
+      font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+      font-weight: 900;
+    }
+
+    .symbol-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .symbol-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .sym-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      border: 2.5px solid #4f46e5;
+      border-bottom: 5px solid #1e1b4b;
+      background: #ffffff;
+      color: #1e1b4b;
+      font-size: 1.7rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .sym-btn:active {
+      transform: translateY(2px);
+    }
+
+    .sym-btn.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #064e3b;
+    }
+
+    .sym-btn.wrong {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      color: #881337;
+    }
+
+    .place-helper-table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 2px solid #818cf8;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .place-helper-table th,
+    .place-helper-table td {
+      padding: 7px 14px;
+      border: 1.5px solid #cbd5e1;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .place-helper-table th {
+      background: #312e81;
+      color: #fef08a;
+      font-size: 0.78rem;
+    }
+
+    .place-helper-table td.diff-col {
+      background: #fef08a;
+      color: #991b1b;
+    }
+
+    /* Order the Vaults */
+    .order-cards-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    @media (max-width: 560px) {
+      .order-cards-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .order-card {
+      border: 3px solid #6366f1;
+      border-bottom: 5px solid #312e81;
+      background: #ffffff;
+      color: #1e1b4b;
+      border-radius: 16px;
+      padding: 16px 8px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .order-card:disabled {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #064e3b;
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    /* ================= SHARED CHOICES, FEEDBACK & QUIZ ================= */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      border-color: var(--indigo-bright);
+      transform: translateY(-2px);
+    }
+
+    .choice-card.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      border-bottom-color: #047857;
+      color: #064e3b;
+    }
+
+    .choice-card.wrong {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      border-bottom-color: #be123c;
+      color: #881337;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #d1fae5;
+      border: 2px solid #10b981;
+      color: #064e3b;
+    }
+
+    .feedback-box.bad {
+      background: #ffe4e6;
+      border: 2px solid #f43f5e;
+      color: #881337;
+    }
+
+    .feedback-box.hint {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: #78350f;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #4f46e5, #facc15);
+      transition: width 0.3s ease;
+    }
+
+    /* ================= TROPHY CASE / 6 BADGES ================= */
+    .trophy-card {
+      background: var(--card-bg);
+      border: 2.5px solid #c7d2fe;
+      border-bottom: 5px solid #818cf8;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .trophy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .trophy-head h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--indigo-deep);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      border-bottom: 4px solid #b45309;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      opacity: 1;
+    }
+
+    .badge-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .badge-name {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #1e1b4b;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ================= TOP HUD HEADER ================= -->
+    <header class="top-hud">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔐</div>
+        <div>
+          <h1>Abra's Place Value &amp; Estimation Vault</h1>
+          <p>Build Base-10 blocks, round on number lines &amp; unlock psychic vaults!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">⬅️ Home</a>
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="rank-pill" id="rankPill">Apprentice Counter</span>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 SFX: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Read Aloud: On</button>
+      </div>
+    </header>
+
+    <!-- ================= PARTNER SWITCHER BAR ================= -->
+    <section class="partner-bar" aria-label="Select Psychic Partner">
+      <div class="partner-list" id="partnerList">
+        <span style="font-weight:900; font-size:0.86rem; color:#312e81;">🔮 Vault Partner:</span>
+      </div>
+      <span style="font-size:0.84rem; font-weight:900; color:#7c3aed;">🔓 Vaults Unlocked: <span id="vaultsCountVal">0</span></span>
+    </section>
+
+    <!-- ================= 4 INTERACTIVE TABS ================= -->
+    <nav class="mode-tabs" aria-label="Vault Game Modes">
+      <button id="tab-vault" class="tab-btn active" type="button">🧱 Place Value Vault</button>
+      <button id="tab-round" class="tab-btn" type="button">🎯 Rounding &amp; Estimation</button>
+      <button id="tab-compare" class="tab-btn" type="button">⚖️ Compare &amp; Order</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Vault Quiz &amp; Badges</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Active Partner Pokémon"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🧱 Place Value Vault</div>
+            <p id="coachBubble" class="coach-bubble">Build the target Vault Code using Base-10 blocks, then tap Unlock Vault!</p>
+          </div>
+        </div>
+        <button id="readQuestionBtn" class="tactile-btn btn-speak" type="button">🔊 Read Question</button>
+      </div>
+
+      <!-- ================= TAB 1: PLACE VALUE VAULT ================= -->
+      <section id="panel-vault" style="display:flex; flex-direction:column; gap:13px;">
+        <div id="vaultDoorBanner" class="vault-door-banner">
+          <div>
+            <div style="font-size:0.8rem; font-weight:900; color:#a5b4fc; text-transform:uppercase;">🔐 Target Vault Combination</div>
+            <div class="target-code" id="vaultTargetCode">47</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="vaultHintBtn" class="tactile-btn btn-gold" type="button">💡 Hint</button>
+            <button id="vaultClearBtn" class="tactile-btn btn-slate" type="button">🧹 Clear</button>
+            <button id="vaultUnlockBtn" class="tactile-btn btn-emerald" type="button">🔓 Unlock Vault (+15 ⭐)</button>
+          </div>
+        </div>
+
+        <div id="pvColumnsGrid" class="columns-grid"></div>
+
+        <div class="live-readout-card">
+          <div class="readout-item">
+            <div class="readout-lbl">Standard Form</div>
+            <div class="readout-val" id="stdFormVal">0</div>
+          </div>
+          <div class="readout-item">
+            <div class="readout-lbl">Expanded Form</div>
+            <div class="readout-val" id="expFormVal">0</div>
+          </div>
+          <div class="readout-item">
+            <div class="readout-lbl">Word Form</div>
+            <div class="readout-val" id="wordFormVal">Zero</div>
+          </div>
+        </div>
+
+        <div id="vaultFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- ================= TAB 2: ROUNDING & ESTIMATION ================= -->
+      <section id="panel-round" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="sub-numline" class="sub-btn active" type="button">📏 Number Line Rounding (+10 ⭐)</button>
+          <button id="sub-mart" class="sub-btn" type="button">🏪 Poké Mart Estimator (+15 ⭐)</button>
+        </div>
+
+        <!-- Sub-mode A: Number Line Rounding -->
+        <div id="view-numline" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="numberline-card">
+            <h2 id="nlQuestionText" style="margin:0; font-size:clamp(1.1rem, 2.8vw, 1.42rem); color:#fef08a; text-align:center;">
+              Round 47 to the nearest 10!
+            </h2>
+            <svg id="numberLineSvg" viewBox="0 0 700 170" role="img" aria-label="Interactive Rounding Number Line"></svg>
+            <div class="rule-cue">✨ Rounding Rule: "5 or more, raise the score! 4 or less, let it rest!"</div>
+          </div>
+
+          <div id="nlOpts" class="choices-grid"></div>
+
+          <div style="display:flex; justify-content:center; gap:8px;">
+            <button id="nlNextBtn" class="tactile-btn btn-emerald hidden" type="button">🎯 Next Rounding Challenge →</button>
+          </div>
+          <div id="nlFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-mode B: Poké Mart Estimator -->
+        <div id="view-mart" class="hidden">
+          <div class="mart-card">
+            <div style="font-size:0.82rem; font-weight:900; color:#4f46e5; text-transform:uppercase;">🏪 Poké Mart Estimation Challenge</div>
+            <h3 id="martQuestionText" style="margin:0; max-width:650px; font-size:1.2rem; color:#0f172a; line-height:1.4;">
+              Loading shop problem...
+            </h3>
+            <div id="martItemsRow" class="mart-items-row"></div>
+            <div id="martOpts" class="choices-grid"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="martHintBtn" class="tactile-btn btn-gold" type="button">💡 Rounding Hint</button>
+              <button id="martNextBtn" class="tactile-btn btn-emerald hidden" type="button">🏪 Next Shop Order →</button>
+            </div>
+            <div id="martFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: COMPARE & ORDER ================= -->
+      <section id="panel-compare" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="sub-power" class="sub-btn active" type="button">⚖️ Power Compare (&lt;, =, &gt;) (+10 ⭐)</button>
+          <button id="sub-order" class="sub-btn" type="button">🔢 Order the Vaults (+15 ⭐)</button>
+        </div>
+
+        <!-- Sub-mode A: Power Compare -->
+        <div id="view-power" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="compare-arena">
+            <div class="poke-duel-card">
+              <div id="leftPokeWrap"></div>
+              <strong id="leftPokeName" style="font-size:1rem; color:#1e1b4b;">Pikachu</strong>
+              <div class="duel-num-badge" id="leftNumVal">42</div>
+            </div>
+
+            <div class="symbol-col">
+              <span style="font-size:0.8rem; font-weight:900; color:#4f46e5; text-transform:uppercase;">Pick Symbol</span>
+              <div class="symbol-btns" id="symbolBtns">
+                <button class="sym-btn" data-sym="<" type="button" aria-label="Less than">&lt;</button>
+                <button class="sym-btn" data-sym="=" type="button" aria-label="Equal to">=</button>
+                <button class="sym-btn" data-sym=">" type="button" aria-label="Greater than">&gt;</button>
+              </div>
+              <button id="togglePlaceHelperBtn" class="tactile-btn btn-indigo" style="padding:7px 12px; min-height:40px; font-size:0.82rem;" type="button">🔍 Compare Place-by-Place</button>
+            </div>
+
+            <div class="poke-duel-card">
+              <div id="rightPokeWrap"></div>
+              <strong id="rightPokeName" style="font-size:1rem; color:#1e1b4b;">Charizard</strong>
+              <div class="duel-num-badge" id="rightNumVal">58</div>
+            </div>
+          </div>
+
+          <div id="placeHelperWrap" class="hidden" style="text-align:center;"></div>
+
+          <div style="display:flex; justify-content:center;">
+            <button id="powerNextBtn" class="tactile-btn btn-emerald hidden" type="button">⚖️ Next Power Duel →</button>
+          </div>
+          <div id="powerFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-mode B: Order the Vaults -->
+        <div id="view-order" class="hidden">
+          <div class="mart-card">
+            <h3 id="orderPromptText" style="margin:0; font-size:1.22rem; color:#1e1b4b;">
+              Tap the 4 Vaults in order from LEAST to GREATEST!
+            </h3>
+            <div id="orderProgressText" style="font-weight:900; font-size:0.95rem; color:#047857;">
+              Order: Start tapping!
+            </div>
+            <div id="orderCardsRow" class="order-cards-row"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="orderResetBtn" class="tactile-btn btn-slate" type="button">🔄 Reset Order</button>
+              <button id="orderNextBtn" class="tactile-btn btn-emerald hidden" type="button">🔢 Next Vault Set →</button>
+            </div>
+            <div id="orderFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: VAULT QUIZ & BADGES ================= -->
+      <section id="panel-quiz" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="mart-card">
+          <div style="font-weight:900; font-size:0.9rem; color:#4f46e5;">
+            Question <span id="quizNumVal">1</span> / 8 • Current Score: <span id="quizScoreVal">0</span> / 8 • Best: <span id="quizBestVal">0</span>/8
+          </div>
+          <div class="quiz-progress-track">
+            <div id="quizProgressFill" class="quiz-progress-fill"></div>
+          </div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:660px; font-size:clamp(1.1rem, 2.5vw, 1.32rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-indigo" type="button">🔊 Read Aloud</button>
+            <button id="quizNextBtn" class="tactile-btn btn-violet hidden" type="button">🎓 Next Question →</button>
+            <button id="quizRestartBtn" class="tactile-btn btn-gold hidden" type="button">🔄 Play Quiz Again</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= TROPHY CASE (6 PERSISTENT BADGES) ================= -->
+    <section class="trophy-card" aria-label="Vault Trophy Case">
+      <div class="trophy-head">
+        <h2>🏆 Psychic Vault Trophy Case (<span id="badgeCountVal">0</span> / 6 Badges Unlocked)</h2>
+        <span style="font-size:0.84rem; font-weight:900; color:#4f46e5;">Saved Automatically!</span>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= CONSTANTS & POKEAPI ARTWORK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG =
+        '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<defs><radialGradient id="pglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#7c3aed"/></radialGradient></defs>' +
+        '<circle cx="40" cy="40" r="36" fill="url(#pglow)" stroke="#facc15" stroke-width="3.5"/>' +
+        '<path d="M6,40 A34,34 0 0,1 74,40 Z" fill="#4f46e5" opacity="0.88"/>' +
+        '<line x1="6" y1="40" x2="74" y2="40" stroke="#1e1b4b" stroke-width="4.5"/>' +
+        '<circle cx="40" cy="40" r="11" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>' +
+        '<polygon points="40,32 42.3,37.4 48,38 43.8,41.6 45,47.2 40,44.2 35,47.2 36.2,41.6 32,38 37.7,37.4" fill="#f59e0b"/>' +
+        '</svg>';
+
+      const PARTNERS = [
+        { id: 63,  name: "Abra",      quote: "Teleporting into the Vault! Every digit's place tells you its true power!" },
+        { id: 64,  name: "Kadabra",   quote: "My psychic spoon senses the midpoint—5 or more, raise the score!" },
+        { id: 65,  name: "Alakazam",  quote: "5,000 IQ ready! Compare numbers starting from the largest place value!" },
+        { id: 385, name: "Jirachi",   quote: "Make a wish on the number line star and estimate like a champion!" },
+        { id: 282, name: "Gardevoir", quote: "Stay calm and build each place value column one block at a time!" }
+      ];
+
+      const DUEL_POKEMON = [
+        { id: 25,  name: "Pikachu" },
+        { id: 6,   name: "Charizard" },
+        { id: 9,   name: "Blastoise" },
+        { id: 3,   name: "Venusaur" },
+        { id: 143, name: "Snorlax" },
+        { id: 149, name: "Dragonite" },
+        { id: 448, name: "Lucario" },
+        { id: 133, name: "Eevee" },
+        { id: 94,  name: "Gengar" },
+        { id: 131, name: "Lapras" },
+        { id: 150, name: "Mewtwo" },
+        { id: 248, name: "Tyranitar" },
+        { id: 376, name: "Metagross" },
+        { id: 445, name: "Garchomp" },
+        { id: 658, name: "Greninja" },
+        { id: 384, name: "Rayquaza" }
+      ];
+
+      const BADGES = [
+        { id: "vault_opener",    icon: "🔓", name: "Vault Opener",       desc: "Unlock 3 vaults" },
+        { id: "block_arch",      icon: "🧱", name: "Block Architect",    desc: "Unlock 10 vaults" },
+        { id: "round_ranger",    icon: "🎯", name: "Rounding Ranger",    desc: "Solve 5 rounding/estimation problems" },
+        { id: "scale_balancer",  icon: "⚖️", name: "Scale Balancer",     desc: "Solve 5 compare/order challenges" },
+        { id: "psychic_scholar", icon: "🎓", name: "Psychic Scholar",    desc: "Score 6/8+ on a Vault Quiz" },
+        { id: "grand_master",    icon: "👑", name: "Grand Vault Master", desc: "Earn 250+ Stars" }
+      ];
+
+      /* ================= 24 HANDCRAFTED AGE-SCALED QUIZ QUESTIONS ================= */
+      const QUIZ_BANK = {
+        easy: [
+          { q: "In the number 47, what is the value of the digit 4?", opts: ["40 (4 tens)", "4 (4 ones)", "400", "70"], ans: 0, exp: "The 4 is in the Tens place, so 4 tens = 40!" },
+          { q: "Which number is made of 3 Tens rods and 5 Ones cubes?", opts: ["35", "53", "8", "305"], ans: 0, exp: "3 tens (30) + 5 ones (5) = 35!" },
+          { q: "What is 62 in Expanded Form?", opts: ["60 + 2", "6 + 2", "600 + 2", "20 + 6"], ans: 0, exp: "62 has 6 tens (60) and 2 ones (2), so 60 + 2!" },
+          { q: "Round 28 to the nearest 10.", opts: ["30", "20", "25", "40"], ans: 0, exp: "The ones digit is 8 (5 or more), so round up to 30!" },
+          { q: "Round 43 to the nearest 10.", opts: ["40", "50", "45", "30"], ans: 0, exp: "The ones digit is 3 (4 or less), so let it rest at 40!" },
+          { q: "Which symbol makes this true?  54  ___  45", opts: ["> (Greater than)", "< (Less than)", "= (Equal to)", "+"], ans: 0, exp: "54 has 5 tens while 45 has 4 tens, so 54 > 45!" },
+          { q: "Which number is the GREATEST:  19, 31, 27, 14?", opts: ["31", "27", "19", "14"], ans: 0, exp: "31 has 3 tens, which is more than all the other numbers!" },
+          { q: "If a Potion costs 19 coins and a Berry costs 11 coins, about how many coins is that in total?", opts: ["About 30 coins", "About 10 coins", "About 50 coins", "About 100 coins"], ans: 0, exp: "19 rounds to 20 and 11 rounds to 10; 20 + 10 = 30 coins!" }
+        ],
+        med: [
+          { q: "In the number 583, what is the value of the digit 5?", opts: ["500 (5 hundreds)", "50 (5 tens)", "5 (5 ones)", "5,000"], ans: 0, exp: "The 5 is in the Hundreds place, so its value is 500!" },
+          { q: "What is 400 + 70 + 9 in Standard Form?", opts: ["479", "497", "4,079", "749"], ans: 0, exp: "4 hundreds, 7 tens, and 9 ones make 479!" },
+          { q: "Round 64 to the nearest 10.", opts: ["60", "70", "65", "50"], ans: 0, exp: "4 is less than 5, so 64 rounds down to 60!" },
+          { q: "Round 275 to the nearest 100.", opts: ["300", "200", "270", "280"], ans: 0, exp: "75 is past the midpoint 250, so 275 rounds up to 300!" },
+          { q: "Which symbol makes this true?  389  ___  398", opts: ["< (Less than)", "> (Greater than)", "= (Equal to)", "×"], ans: 0, exp: "Both have 3 hundreds, but 8 tens is less than 9 tens, so 389 < 398!" },
+          { q: "How many Tens rods make 1 Hundreds flat?", opts: ["10 tens", "100 tens", "5 tens", "2 tens"], ans: 0, exp: "10 × 10 = 100, so 10 Tens rods equal 1 Hundreds flat!" },
+          { q: "Estimate the sum by rounding to the nearest 10:  48 + 31 ≈ ?", opts: ["80 (50 + 30)", "70 (40 + 30)", "90 (50 + 40)", "60"], ans: 0, exp: "48 rounds to 50 and 31 rounds to 30; 50 + 30 = 80!" },
+          { q: "Which number has a 0 in the Tens place?", opts: ["604", "640", "460", "64"], ans: 0, exp: "604 has 6 hundreds, 0 tens, and 4 ones!" }
+        ],
+        hard: [
+          { q: "In the number 7,429, what is the value of the digit 7?", opts: ["7,000 (7 thousands)", "700", "70", "7"], ans: 0, exp: "The 7 is in the Thousands place, worth 7,000!" },
+          { q: "What is 3,000 + 500 + 8 in Standard Form?", opts: ["3,508", "3,580", "358", "30,508"], ans: 0, exp: "Notice there are 0 tens: 3,000 + 500 + 0 + 8 = 3,508!" },
+          { q: "Round 4,650 to the nearest 1,000.", opts: ["5,000", "4,000", "4,700", "4,600"], ans: 0, exp: "The hundreds digit is 6 (5 or more), so round up to 5,000!" },
+          { q: "Round 2,349 to the nearest 100.", opts: ["2,300", "2,400", "2,000", "2,350"], ans: 0, exp: "The tens digit is 4 (4 or less), so let it rest at 2,300!" },
+          { q: "Estimate the difference by rounding to the nearest 100:  812 − 289 ≈ ?", opts: ["500 (800 − 300)", "600 (800 − 200)", "400", "700"], ans: 0, exp: "812 rounds to 800 and 289 rounds to 300; 800 − 300 = 500!" },
+          { q: "In 4,400, how many times greater is the 4 in the Thousands place than the 4 in the Hundreds place?", opts: ["10 times greater", "100 times greater", "2 times greater", "Same value"], ans: 0, exp: "Each place value to the left is 10 times greater: 4,000 = 10 × 400!" },
+          { q: "Which list is ordered from GREATEST to LEAST?", opts: ["5,410 → 5,140 → 4,999 → 4,510", "4,510 → 4,999 → 5,140 → 5,410", "5,140 → 5,410 → 4,999 → 4,510", "5,410 → 4,999 → 5,140 → 4,510"], ans: 0, exp: "5,410 > 5,140 > 4,999 > 4,510 goes strictly from greatest to least!" },
+          { q: "Which number rounds to 6,000 when rounded to the nearest 1,000?", opts: ["5,512", "5,499", "6,501", "4,999"], ans: 0, exp: "Numbers from 5,500 to 6,499 round to 6,000!" }
+        ]
+      };
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        vaultsUnlocked: 0,
+        roundsSolved: 0,
+        comparesSolved: 0,
+        quizBest: 0,
+        quizzesCompleted: 0,
+        partnerId: 63,
+        ageTier: "easy"
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let sfxOn = true;
+      let voiceOn = true;
+      let activeTab = "vault";
+      let currentSpeakText = "";
+
+      // Tab 1: Vault
+      let vaultTarget = 47;
+      let blocks = { thousands: 0, hundreds: 0, tens: 0, ones: 0 };
+
+      // Tab 2: Rounding & Mart
+      let roundSub = "numline";
+      let nlChallenge = null;
+      let nlAnswered = false;
+      let martChallenge = null;
+      let martAnswered = false;
+
+      // Tab 3: Compare & Order
+      let compareSub = "power";
+      let powerChallenge = null;
+      let powerAnswered = false;
+      let placeHelperVisible = false;
+
+      let orderNums = [];
+      let orderExpected = [];
+      let orderPicked = [];
+      let orderDescending = false;
+
+      // Tab 4: Quiz
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+
+      /* ================= IMAGE HELPER WITH INLINE SVG FALLBACK ================= */
+      function createPokeImg(pokeId, altText, className) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + pokeId + ".png";
+        img.alt = altText;
+        if (className) img.className = className;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          const span = document.createElement("span");
+          span.innerHTML = FALLBACK_SVG;
+          const svgEl = span.firstChild;
+          if (className) svgEl.setAttribute("class", className);
+          if (img.parentNode) img.parentNode.replaceChild(svgEl, img);
+        };
+        return img;
+      }
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playClick(freq) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq || 640, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime((freq || 640) * 1.25, ctx.currentTime + 0.06);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        } catch (e) {}
+      }
+
+      function playBoop() {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.19);
+        } catch (e) {}
+      }
+
+      function playFanfare(notes) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const seq = notes || [523.25, 659.25, 783.99, 1046.5];
+          seq.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function speak(text) {
+        if (!voiceOn || !text) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US";
+          u.rate = 0.94;
+          u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function randInt(min, max) {
+        return min + Math.floor(Math.random() * (max - min + 1));
+      }
+
+      /* ================= NUMBER TO WORDS (0 - 9,999) ================= */
+      function numberToWords(n) {
+        if (n === 0) return "Zero";
+        const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+        const teens = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+        const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+        const parts = [];
+        const th = Math.floor(n / 1000);
+        const hu = Math.floor((n % 1000) / 100);
+        const rem = n % 100;
+        if (th > 0) parts.push(ones[th] + " Thousand");
+        if (hu > 0) parts.push(ones[hu] + " Hundred");
+        if (rem >= 10 && rem < 20) {
+          parts.push(teens[rem - 10]);
+        } else {
+          const te = Math.floor(rem / 10);
+          const on = rem % 10;
+          if (te > 0 && on > 0) parts.push(tens[te] + "-" + ones[on]);
+          else if (te > 0) parts.push(tens[te]);
+          else if (on > 0) parts.push(ones[on]);
+        }
+        return parts.join(" ");
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_placevalue_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_placevalue_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getVaultRank(stars) {
+        if (stars >= 250) return "Grand Estimation Master";
+        if (stars >= 120) return "Place Value Sage";
+        if (stars >= 45)  return "Vault Keeper";
+        return "Apprentice Counter";
+      }
+
+      function unlockBadge(id) {
+        if (stats.badges.indexOf(id) === -1) stats.badges.push(id);
+      }
+
+      function evaluateBadges() {
+        if (stats.vaultsUnlocked >= 3) unlockBadge("vault_opener");
+        if (stats.vaultsUnlocked >= 10) unlockBadge("block_arch");
+        if (stats.roundsSolved >= 5) unlockBadge("round_ranger");
+        if (stats.comparesSolved >= 5) unlockBadge("scale_balancer");
+        if (stats.quizBest >= 6) unlockBadge("psychic_scholar");
+        if (stats.stars >= 250) unlockBadge("grand_master");
+      }
+
+      function renderHudAndBadges() {
+        evaluateBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("vaultsCountVal").textContent = stats.vaultsUnlocked;
+        document.getElementById("rankPill").textContent = getVaultRank(stats.stars);
+        document.getElementById("quizBestVal").textContent = stats.quizBest;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const isUnlocked = stats.badges.indexOf(b.id) !== -1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (isUnlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<div class="badge-icon">' + (isUnlocked ? b.icon : "🔒") + '</div>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = stats.badges.length;
+      }
+
+      /* ================= PARTNER SWITCHER ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#312e81;">🔮 Vault Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            playClick(740);
+            saveStats();
+            renderPartners();
+            document.getElementById("coachBubble").textContent = p.name + " says: \"" + p.quote + "\"";
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const floatWrap = document.getElementById("partnerFloatWrap");
+        floatWrap.innerHTML = "";
+        floatWrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= TAB 1: PLACE VALUE VAULT ================= */
+      function getVaultColumnsForAge() {
+        if (stats.ageTier === "easy") {
+          return [
+            { key: "tens", label: "Tens (10)", color: "#10b981", cls: "b10-ten" },
+            { key: "ones", label: "Ones (1)",  color: "#0284c7", cls: "b10-one" }
+          ];
+        } else if (stats.ageTier === "med") {
+          return [
+            { key: "hundreds", label: "Hundreds (100)", color: "#d97706", cls: "b10-hundred" },
+            { key: "tens",     label: "Tens (10)",      color: "#10b981", cls: "b10-ten" },
+            { key: "ones",     label: "Ones (1)",       color: "#0284c7", cls: "b10-one" }
+          ];
+        }
+        return [
+          { key: "thousands", label: "Thousands (1,000)", color: "#7c3aed", cls: "b10-thousand" },
+          { key: "hundreds",  label: "Hundreds (100)",    color: "#d97706", cls: "b10-hundred" },
+          { key: "tens",      label: "Tens (10)",         color: "#10b981", cls: "b10-ten" },
+          { key: "ones",      label: "Ones (1)",          color: "#0284c7", cls: "b10-one" }
+        ];
+      }
+
+      function newVaultChallenge() {
+        blocks = { thousands: 0, hundreds: 0, tens: 0, ones: 0 };
+        if (stats.ageTier === "easy") vaultTarget = randInt(12, 99);
+        else if (stats.ageTier === "med") vaultTarget = randInt(112, 989);
+        else vaultTarget = randInt(1112, 9899);
+
+        document.getElementById("vaultTargetCode").textContent = vaultTarget.toLocaleString();
+        document.getElementById("vaultFeedback").classList.add("hidden");
+        document.getElementById("vaultDoorBanner").classList.remove("unlocked-flash");
+        currentSpeakText = "Unlock the vault by building " + vaultTarget + " with Base-10 blocks!";
+        renderVaultColumns();
+        updateVaultReadouts();
+      }
+
+      function renderVaultColumns(hintKey) {
+        const grid = document.getElementById("pvColumnsGrid");
+        grid.innerHTML = "";
+        const cols = getVaultColumnsForAge();
+
+        cols.forEach(function (col) {
+          const count = blocks[col.key];
+          const card = document.createElement("div");
+          card.className = "pv-col" + (hintKey === col.key ? " hint-glow" : "");
+
+          let blocksHtml = "";
+          for (let i = 0; i < count; i++) {
+            blocksHtml += col.key === "thousands"
+              ? '<div class="b10-thousand">1K</div>'
+              : '<div class="' + col.cls + '"></div>';
+          }
+
+          card.innerHTML =
+            '<div class="pv-col-title" style="color:' + col.color + ';">' + col.label + '</div>' +
+            '<div class="pv-digit">' + count + '</div>' +
+            '<div class="pv-steppers">' +
+              '<button type="button" class="step-btn minus" style="background:#ef4444;" aria-label="Remove ' + col.label + '">−</button>' +
+              '<button type="button" class="step-btn plus" style="background:' + col.color + ';" aria-label="Add ' + col.label + '">+</button>' +
+            '</div>' +
+            '<div class="blocks-tray">' + blocksHtml + '</div>';
+
+          card.querySelector(".minus").addEventListener("click", function () {
+            if (blocks[col.key] > 0) {
+              blocks[col.key] -= 1;
+              playClick(460);
+              renderVaultColumns();
+              updateVaultReadouts();
+            }
+          });
+          card.querySelector(".plus").addEventListener("click", function () {
+            if (blocks[col.key] < 9) {
+              blocks[col.key] += 1;
+              playClick(700);
+              renderVaultColumns();
+              updateVaultReadouts();
+            }
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function updateVaultReadouts() {
+        const total = blocks.thousands * 1000 + blocks.hundreds * 100 + blocks.tens * 10 + blocks.ones;
+        document.getElementById("stdFormVal").textContent = total.toLocaleString();
+
+        const expParts = [];
+        if (blocks.thousands > 0) expParts.push((blocks.thousands * 1000).toLocaleString());
+        if (blocks.hundreds > 0)  expParts.push(String(blocks.hundreds * 100));
+        if (blocks.tens > 0)      expParts.push(String(blocks.tens * 10));
+        if (blocks.ones > 0)      expParts.push(String(blocks.ones));
+        document.getElementById("expFormVal").textContent = expParts.length ? expParts.join(" + ") : "0";
+        document.getElementById("wordFormVal").textContent = numberToWords(total);
+      }
+
+      function checkVaultUnlock() {
+        const total = blocks.thousands * 1000 + blocks.hundreds * 100 + blocks.tens * 10 + blocks.ones;
+        const fb = document.getElementById("vaultFeedback");
+        if (total === vaultTarget) {
+          stats.stars += 15;
+          stats.vaultsUnlocked += 1;
+          saveStats();
+          renderHudAndBadges();
+
+          document.getElementById("vaultDoorBanner").classList.add("unlocked-flash");
+          fb.className = "feedback-box good";
+          fb.textContent = "🔓 VAULT UNLOCKED! " + vaultTarget.toLocaleString() + " (" + numberToWords(vaultTarget) + ") is exact! +15 ⭐";
+          fb.classList.remove("hidden");
+          playFanfare([523.25, 659.25, 783.99, 1046.5, 1318.5]);
+          speak("Vault unlocked! Awesome place value!");
+          setTimeout(newVaultChallenge, 1750);
+        } else {
+          playBoop();
+          fb.className = "feedback-box bad";
+          fb.textContent = "🔒 You built " + total.toLocaleString() + ", but the Vault needs " + vaultTarget.toLocaleString() + ". Tap 💡 Hint if you want help!";
+          fb.classList.remove("hidden");
+        }
+      }
+
+      function giveVaultHint() {
+        const targetDigits = {
+          thousands: Math.floor(vaultTarget / 1000),
+          hundreds:  Math.floor((vaultTarget % 1000) / 100),
+          tens:      Math.floor((vaultTarget % 100) / 10),
+          ones:      vaultTarget % 10
+        };
+        const cols = getVaultColumnsForAge();
+        let mismatch = null;
+        for (let i = 0; i < cols.length; i++) {
+          const k = cols[i].key;
+          if (blocks[k] !== targetDigits[k]) {
+            mismatch = cols[i];
+            break;
+          }
+        }
+        const fb = document.getElementById("vaultFeedback");
+        if (!mismatch) {
+          fb.className = "feedback-box good";
+          fb.textContent = "✨ Every column matches! Tap 🔓 Unlock Vault now!";
+        } else {
+          renderVaultColumns(mismatch.key);
+          fb.className = "feedback-box hint";
+          fb.textContent = "💡 Check the glowing " + mismatch.label + " column! You need " + targetDigits[mismatch.key] + " in that place.";
+          speak("Check the " + mismatch.label + " column!");
+        }
+        fb.classList.remove("hidden");
+      }
+
+      /* ================= TAB 2A: NUMBER LINE ROUNDING ================= */
+      function loadNumberLineChallenge() {
+        nlAnswered = false;
+        document.getElementById("nlFeedback").classList.add("hidden");
+        document.getElementById("nlNextBtn").classList.add("hidden");
+
+        let place = 10;
+        let num = 47;
+        if (stats.ageTier === "easy") {
+          place = 10;
+          num = randInt(11, 89);
+        } else if (stats.ageTier === "med") {
+          place = 10;
+          num = randInt(111, 889);
+        } else {
+          const choices = [10, 100, 1000];
+          place = choices[Math.floor(Math.random() * choices.length)];
+          if (place === 10) num = randInt(111, 989);
+          else if (place === 100) num = randInt(115, 8885);
+          else num = randInt(1150, 8850);
+        }
+        if (num % place === 0) num += Math.floor(place * 0.3) || 3;
+
+        const lower = Math.floor(num / place) * place;
+        const upper = lower + place;
+        const mid = lower + place / 2;
+        const ans = (num - lower) >= (place / 2) ? upper : lower;
+
+        nlChallenge = { num: num, place: place, lower: lower, mid: mid, upper: upper, ans: ans };
+        const qStr = "Round " + num.toLocaleString() + " to the nearest " + place.toLocaleString() + "!";
+        document.getElementById("nlQuestionText").textContent = qStr;
+        currentSpeakText = qStr;
+
+        renderNumberLineSvg(false);
+
+        const optVals = shuffle([lower, upper]);
+        const wrap = document.getElementById("nlOpts");
+        wrap.innerHTML = "";
+        optVals.forEach(function (val, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = val === ans ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + (i === 0 ? "A" : "B") + '</span><span>' + val.toLocaleString() + '</span>';
+          btn.addEventListener("click", function () {
+            if (nlAnswered) return;
+            nlAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            renderNumberLineSvg(true);
+            const fb = document.getElementById("nlFeedback");
+            const dir = ans === upper ? "at or past the midpoint, so we round UP" : "below the midpoint, so we round DOWN";
+            if (val === ans) {
+              stats.stars += 10;
+              stats.roundsSolved += 1;
+              saveStats();
+              renderHudAndBadges();
+              fb.className = "feedback-box good";
+              fb.textContent = "🎯 Teleported to " + ans.toLocaleString() + "! +10 ⭐ — " + num.toLocaleString() + " is " + dir + " to " + ans.toLocaleString() + "!";
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "📏 Good try! " + num.toLocaleString() + " is " + dir + " to " + ans.toLocaleString() + ".";
+              playBoop();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("nlNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderNumberLineSvg(showJump) {
+        const c = nlChallenge;
+        const xStart = 70, xEnd = 630, yLine = 110;
+        const frac = (c.num - c.lower) / c.place;
+        const xNum = xStart + frac * (xEnd - xStart);
+        const xMid = (xStart + xEnd) / 2;
+        const xDest = c.ans === c.upper ? xEnd : xStart;
+
+        const jumpArc = showJump
+          ? '<path d="M ' + xNum.toFixed(1) + ' 82 Q ' + ((xNum + xDest) / 2).toFixed(1) + ' 18 ' + xDest + ' 82" fill="none" stroke="#4ade80" stroke-width="4" stroke-dasharray="7 5"/>' +
+            '<circle cx="' + xDest + '" cy="82" r="14" fill="#4ade80" stroke="#ffffff" stroke-width="3"/>' +
+            '<text x="' + xDest + '" y="87" font-size="14" text-anchor="middle">✨</text>'
+          : '';
+
+        document.getElementById("numberLineSvg").innerHTML =
+          '<line x1="' + xStart + '" y1="' + yLine + '" x2="' + xEnd + '" y2="' + yLine + '" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>' +
+          '<!-- Lower, Midpoint Star, Upper -->' +
+          '<line x1="' + xStart + '" y1="94" x2="' + xStart + '" y2="126" stroke="#facc15" stroke-width="4"/>' +
+          '<text x="' + xStart + '" y="150" font-size="16" font-weight="900" fill="#fef08a" text-anchor="middle">' + c.lower.toLocaleString() + '</text>' +
+          '<line x1="' + xMid + '" y1="98" x2="' + xMid + '" y2="122" stroke="#38bdf8" stroke-width="3"/>' +
+          '<text x="' + xMid + '" y="90" font-size="16" text-anchor="middle">⭐</text>' +
+          '<text x="' + xMid + '" y="148" font-size="13" font-weight="900" fill="#7dd3fc" text-anchor="middle">' + c.mid.toLocaleString() + ' (Mid)</text>' +
+          '<line x1="' + xEnd + '" y1="94" x2="' + xEnd + '" y2="126" stroke="#facc15" stroke-width="4"/>' +
+          '<text x="' + xEnd + '" y="150" font-size="16" font-weight="900" fill="#fef08a" text-anchor="middle">' + c.upper.toLocaleString() + '</text>' +
+          '<!-- Target Number Marker -->' +
+          '<circle cx="' + xNum.toFixed(1) + '" cy="' + yLine + '" r="10" fill="#f43f5e" stroke="#ffffff" stroke-width="3"/>' +
+          '<rect x="' + (xNum - 34).toFixed(1) + '" y="46" width="68" height="28" rx="8" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>' +
+          '<text x="' + xNum.toFixed(1) + '" y="65" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">' + c.num.toLocaleString() + '</text>' +
+          jumpArc;
+      }
+
+      /* ================= TAB 2B: POKE MART ESTIMATOR ================= */
+      function loadMartChallenge() {
+        martAnswered = false;
+        document.getElementById("martFeedback").classList.add("hidden");
+        document.getElementById("martNextBtn").classList.add("hidden");
+
+        const items = [
+          { icon: "🧪", name: "Potion" },
+          { icon: "🔴", name: "Poké Ball" },
+          { icon: "🫐", name: "Oran Berry" },
+          { icon: "🍬", name: "Rare Candy" }
+        ];
+        const picked = shuffle(items).slice(0, 2);
+        const place = stats.ageTier === "hard" ? 100 : 10;
+        const isSub = stats.ageTier !== "easy" && Math.random() < 0.4;
+
+        let p1 = place === 100 ? randInt(315, 785) : randInt(22, 68);
+        let p2 = place === 100 ? randInt(115, 285) : randInt(12, 28);
+        if (isSub && p2 > p1) { const t = p1; p1 = p2; p2 = t; }
+
+        const r1 = Math.round(p1 / place) * place;
+        const r2 = Math.round(p2 / place) * place;
+        const ans = isSub ? (r1 - r2) : (r1 + r2);
+
+        const qStr = isSub
+          ? ("Round each price to the nearest " + place + " to estimate HOW MUCH MORE the " + picked[0].name + " costs than the " + picked[1].name + ":")
+          : ("Round each price to the nearest " + place + " to estimate the TOTAL cost of both items:");
+
+        martChallenge = { p1: p1, p2: p2, r1: r1, r2: r2, place: place, isSub: isSub, ans: ans };
+        document.getElementById("martQuestionText").textContent = qStr;
+        currentSpeakText = qStr;
+
+        document.getElementById("martItemsRow").innerHTML =
+          '<div class="mart-item-chip">' + picked[0].icon + ' ' + picked[0].name + ': <strong>' + p1 + ' coins</strong></div>' +
+          '<div class="mart-item-chip">' + picked[1].icon + ' ' + picked[1].name + ': <strong>' + p2 + ' coins</strong></div>';
+
+        const raw = [ans, ans + place, Math.max(place, ans - place), ans + place * 2];
+        const unique = [];
+        raw.forEach(function (v) { if (unique.indexOf(v) === -1) unique.push(v); });
+        while (unique.length < 4) unique.push(ans + unique.length * place);
+
+        const opts = shuffle(unique);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("martOpts");
+        wrap.innerHTML = "";
+
+        opts.forEach(function (val, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = val === ans ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>About ' + val.toLocaleString() + ' coins</span>';
+          btn.addEventListener("click", function () {
+            if (martAnswered) return;
+            martAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("martFeedback");
+            const op = isSub ? " − " : " + ";
+            const exp = p1 + " rounds to " + r1 + ", and " + p2 + " rounds to " + r2 + ". " + r1 + op + r2 + " = " + ans + " coins!";
+            if (val === ans) {
+              stats.stars += 15;
+              stats.roundsSolved += 1;
+              saveStats();
+              renderHudAndBadges();
+              fb.className = "feedback-box good";
+              fb.textContent = "🏪 Smart Shopper! +15 ⭐ — " + exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🏪 Good try! " + exp;
+              playBoop();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("martNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 3A: POWER COMPARE (<, =, >) ================= */
+      function loadPowerCompare() {
+        powerAnswered = false;
+        placeHelperVisible = false;
+        document.getElementById("placeHelperWrap").classList.add("hidden");
+        document.getElementById("powerFeedback").classList.add("hidden");
+        document.getElementById("powerNextBtn").classList.add("hidden");
+        document.querySelectorAll("#symbolBtns .sym-btn").forEach(function (b) {
+          b.disabled = false;
+          b.className = "sym-btn";
+        });
+
+        const pair = shuffle(DUEL_POKEMON).slice(0, 2);
+        let n1, n2;
+        if (stats.ageTier === "easy") { n1 = randInt(12, 99); n2 = randInt(12, 99); }
+        else if (stats.ageTier === "med") { n1 = randInt(110, 990); n2 = randInt(110, 990); }
+        else { n1 = randInt(1100, 9900); n2 = randInt(1100, 9900); }
+        if (Math.random() < 0.16) n2 = n1; // occasional equal duel
+
+        const ans = n1 < n2 ? "<" : n1 > n2 ? ">" : "=";
+        powerChallenge = { p1: pair[0], p2: pair[1], n1: n1, n2: n2, ans: ans };
+
+        const lw = document.getElementById("leftPokeWrap");
+        const rw = document.getElementById("rightPokeWrap");
+        lw.innerHTML = "";
+        rw.innerHTML = "";
+        lw.appendChild(createPokeImg(pair[0].id, pair[0].name));
+        rw.appendChild(createPokeImg(pair[1].id, pair[1].name));
+
+        document.getElementById("leftPokeName").textContent = pair[0].name;
+        document.getElementById("rightPokeName").textContent = pair[1].name;
+        document.getElementById("leftNumVal").textContent = n1.toLocaleString();
+        document.getElementById("rightNumVal").textContent = n2.toLocaleString();
+        currentSpeakText = "Compare " + n1 + " and " + n2 + ". Is " + n1 + " less than, equal to, or greater than " + n2 + "?";
+
+        buildPlaceHelperTable();
+      }
+
+      function buildPlaceHelperTable() {
+        const c = powerChallenge;
+        const maxLen = Math.max(String(c.n1).length, String(c.n2).length);
+        const s1 = String(c.n1).padStart(maxLen, "0");
+        const s2 = String(c.n2).padStart(maxLen, "0");
+        const headers = ["Thousands", "Hundreds", "Tens", "Ones"].slice(4 - maxLen);
+
+        let diffIdx = -1;
+        for (let i = 0; i < maxLen; i++) {
+          if (s1[i] !== s2[i]) { diffIdx = i; break; }
+        }
+
+        let thRow = "<tr><th>Pokémon</th>" + headers.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr>";
+        let r1 = "<tr><td>" + c.p1.name + "</td>" + s1.split("").map(function (d, i) { return '<td class="' + (i === diffIdx ? "diff-col" : "") + '">' + d + '</td>'; }).join("") + "</tr>";
+        let r2 = "<tr><td>" + c.p2.name + "</td>" + s2.split("").map(function (d, i) { return '<td class="' + (i === diffIdx ? "diff-col" : "") + '">' + d + '</td>'; }).join("") + "</tr>";
+
+        document.getElementById("placeHelperWrap").innerHTML =
+          '<table class="place-helper-table">' + thRow + r1 + r2 + '</table>';
+      }
+
+      /* ================= TAB 3B: ORDER THE VAULTS ================= */
+      function loadOrderChallenge() {
+        orderPicked = [];
+        orderDescending = stats.ageTier === "hard";
+        document.getElementById("orderFeedback").classList.add("hidden");
+        document.getElementById("orderNextBtn").classList.add("hidden");
+
+        const set = new Set();
+        while (set.size < 4) {
+          if (stats.ageTier === "easy") set.add(randInt(10, 99));
+          else if (stats.ageTier === "med") set.add(randInt(100, 999));
+          else set.add(randInt(1000, 9999));
+        }
+        orderNums = shuffle(Array.from(set));
+        orderExpected = orderNums.slice().sort(function (a, b) { return orderDescending ? (b - a) : (a - b); });
+
+        const dirLabel = orderDescending ? "GREATEST to LEAST" : "LEAST to GREATEST";
+        document.getElementById("orderPromptText").textContent = "Tap the 4 Vaults in order from " + dirLabel + "!";
+        document.getElementById("orderProgressText").textContent = "Order: Start tapping!";
+        currentSpeakText = "Tap the four numbers in order from " + dirLabel;
+
+        renderOrderCards();
+      }
+
+      function renderOrderCards() {
+        const row = document.getElementById("orderCardsRow");
+        row.innerHTML = "";
+        orderNums.forEach(function (val) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "order-card";
+          btn.textContent = val.toLocaleString();
+          btn.disabled = orderPicked.indexOf(val) !== -1;
+
+          btn.addEventListener("click", function () {
+            const expectedNext = orderExpected[orderPicked.length];
+            const fb = document.getElementById("orderFeedback");
+            if (val === expectedNext) {
+              orderPicked.push(val);
+              playClick(760);
+              document.getElementById("orderProgressText").textContent =
+                "Order: " + orderPicked.map(function (x) { return x.toLocaleString(); }).join(" → ");
+              renderOrderCards();
+
+              if (orderPicked.length === 4) {
+                stats.stars += 15;
+                stats.comparesSolved += 1;
+                saveStats();
+                renderHudAndBadges();
+                fb.className = "feedback-box good";
+                fb.textContent = "🔢 Vaults Ordered Perfectly! +15 ⭐";
+                fb.classList.remove("hidden");
+                document.getElementById("orderNextBtn").classList.remove("hidden");
+                playFanfare();
+              } else {
+                fb.classList.add("hidden");
+              }
+            } else {
+              playBoop();
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Not quite! Look for the " + (orderDescending ? "largest" : "smallest") + " remaining number.";
+              fb.classList.remove("hidden");
+            }
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: VAULT QUIZ ================= */
+      function startQuiz() {
+        quizPos = 0;
+        quizScore = 0;
+        document.getElementById("quizRestartBtn").classList.add("hidden");
+        loadQuizQuestion();
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        const pool = QUIZ_BANK[stats.ageTier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 8) * 100) + "%";
+        document.getElementById("quizQText").textContent = qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 10;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              fb.className = "feedback-box good";
+              fb.textContent = "✨ Psychic Triumph! +10 ⭐ — " + qObj.exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🔮 Good try! " + qObj.exp;
+              playBoop();
+            }
+
+            if (quizPos === 7) {
+              stats.stars += 25;
+              stats.quizzesCompleted += 1;
+              if (quizScore > stats.quizBest) stats.quizBest = quizScore;
+              fb.textContent += " 🏆 Quiz Complete (" + quizScore + "/8)! +25 ⭐ Bonus!";
+              document.getElementById("quizRestartBtn").classList.remove("hidden");
+            } else {
+              document.getElementById("quizNextBtn").classList.remove("hidden");
+            }
+
+            fb.classList.remove("hidden");
+            saveStats();
+            renderHudAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & AGE TIER SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        ["vault", "round", "compare", "quiz"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "vault") {
+          document.getElementById("coachKicker").textContent = "🧱 Place Value Vault";
+          document.getElementById("coachBubble").textContent = "Build the target Vault Code using Base-10 blocks, then tap Unlock Vault!";
+          newVaultChallenge();
+        } else if (tab === "round") {
+          document.getElementById("coachKicker").textContent = "🎯 Rounding & Estimation";
+          document.getElementById("coachBubble").textContent = "Use the glowing midpoint star on the number line or estimate prices at the Poké Mart!";
+          if (roundSub === "numline") loadNumberLineChallenge();
+          else loadMartChallenge();
+        } else if (tab === "compare") {
+          document.getElementById("coachKicker").textContent = "⚖️ Compare & Order";
+          document.getElementById("coachBubble").textContent = "Compare Pokémon power numbers place-by-place or order 4 Vault codes!";
+          if (compareSub === "power") loadPowerCompare();
+          else loadOrderChallenge();
+        } else {
+          document.getElementById("coachKicker").textContent = "🎓 Vault Quiz & Badges";
+          document.getElementById("coachBubble").textContent = "Answer 8 age-scaled Place Value & Estimation questions for bonus stars!";
+          startQuiz();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.ageTier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        switchTab(activeTab);
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        this.textContent = sfxOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !sfxOn);
+      });
+
+      document.getElementById("voiceBtn").addEventListener("click", function () {
+        voiceOn = !voiceOn;
+        this.textContent = voiceOn ? "🗣️ Read Aloud: On" : "🔇 Read Aloud: Off";
+        this.classList.toggle("off", !voiceOn);
+        if (!voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      });
+
+      document.getElementById("readQuestionBtn").addEventListener("click", function () {
+        speak(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+
+      ["vault", "round", "compare", "quiz"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 1 Vault listeners
+      document.getElementById("vaultHintBtn").addEventListener("click", giveVaultHint);
+      document.getElementById("vaultClearBtn").addEventListener("click", function () {
+        blocks = { thousands: 0, hundreds: 0, tens: 0, ones: 0 };
+        playClick(420);
+        renderVaultColumns();
+        updateVaultReadouts();
+      });
+      document.getElementById("vaultUnlockBtn").addEventListener("click", checkVaultUnlock);
+
+      // Tab 2 Rounding & Mart listeners
+      document.getElementById("sub-numline").addEventListener("click", function () {
+        roundSub = "numline";
+        this.classList.add("active");
+        document.getElementById("sub-mart").classList.remove("active");
+        document.getElementById("view-numline").classList.remove("hidden");
+        document.getElementById("view-mart").classList.add("hidden");
+        loadNumberLineChallenge();
+      });
+      document.getElementById("sub-mart").addEventListener("click", function () {
+        roundSub = "mart";
+        this.classList.add("active");
+        document.getElementById("sub-numline").classList.remove("active");
+        document.getElementById("view-mart").classList.remove("hidden");
+        document.getElementById("view-numline").classList.add("hidden");
+        loadMartChallenge();
+      });
+      document.getElementById("nlNextBtn").addEventListener("click", loadNumberLineChallenge);
+      document.getElementById("martHintBtn").addEventListener("click", function () {
+        if (martAnswered || !martChallenge) return;
+        const fb = document.getElementById("martFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + martChallenge.p1 + " rounds to " + martChallenge.r1 + ", and " + martChallenge.p2 + " rounds to " + martChallenge.r2 + "!";
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("martNextBtn").addEventListener("click", loadMartChallenge);
+
+      // Tab 3 Compare & Order listeners
+      document.getElementById("sub-power").addEventListener("click", function () {
+        compareSub = "power";
+        this.classList.add("active");
+        document.getElementById("sub-order").classList.remove("active");
+        document.getElementById("view-power").classList.remove("hidden");
+        document.getElementById("view-order").classList.add("hidden");
+        loadPowerCompare();
+      });
+      document.getElementById("sub-order").addEventListener("click", function () {
+        compareSub = "order";
+        this.classList.add("active");
+        document.getElementById("sub-power").classList.remove("active");
+        document.getElementById("view-order").classList.remove("hidden");
+        document.getElementById("view-power").classList.add("hidden");
+        loadOrderChallenge();
+      });
+      document.querySelectorAll("#symbolBtns .sym-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (powerAnswered || !powerChallenge) return;
+          powerAnswered = true;
+          const sym = btn.getAttribute("data-sym");
+          document.querySelectorAll("#symbolBtns .sym-btn").forEach(function (b) {
+            b.disabled = true;
+            if (b.getAttribute("data-sym") === powerChallenge.ans) b.classList.add("correct");
+          });
+          const fb = document.getElementById("powerFeedback");
+          const statement = powerChallenge.n1.toLocaleString() + " " + powerChallenge.ans + " " + powerChallenge.n2.toLocaleString();
+          if (sym === powerChallenge.ans) {
+            stats.stars += 10;
+            stats.comparesSolved += 1;
+            saveStats();
+            renderHudAndBadges();
+            fb.className = "feedback-box good";
+            fb.textContent = "⚖️ Exact Comparison! " + statement + " (+10 ⭐)";
+            playFanfare();
+          } else {
+            btn.classList.add("wrong");
+            fb.className = "feedback-box bad";
+            fb.textContent = "⚖️ Good try! The true statement is " + statement + ".";
+            playBoop();
+          }
+          fb.classList.remove("hidden");
+          document.getElementById("powerNextBtn").classList.remove("hidden");
+        });
+      });
+      document.getElementById("togglePlaceHelperBtn").addEventListener("click", function () {
+        placeHelperVisible = !placeHelperVisible;
+        document.getElementById("placeHelperWrap").classList.toggle("hidden", !placeHelperVisible);
+        playClick(680);
+      });
+      document.getElementById("powerNextBtn").addEventListener("click", loadPowerCompare);
+      document.getElementById("orderResetBtn").addEventListener("click", function () {
+        orderPicked = [];
+        document.getElementById("orderProgressText").textContent = "Order: Start tapping!";
+        document.getElementById("orderFeedback").classList.add("hidden");
+        renderOrderCards();
+      });
+      document.getElementById("orderNextBtn").addEventListener("click", loadOrderChallenge);
+
+      // Tab 4 Quiz listeners
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        speak(currentSpeakText);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizPos += 1;
+        loadQuizQuestion();
+      });
+      document.getElementById("quizRestartBtn").addEventListener("click", startQuiz);
+
+      // Initial Boot
+      renderPartners();
+      renderHudAndBadges();
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.ageTier);
+      });
+      switchTab("vault");
+    });
+  </script>
+</body>
+</html>
