@@ -1,1 +1,2371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#047857" />
+  <title>🌿 Torterra's Biomes &amp; Food Chain Explorer — Pokémon Kids World</title>
+  <style>
+    /* ================= NATURE EXPLORER DESIGN TOKENS ================= */
+    :root {
+      --bg-nature: linear-gradient(160deg, #dcfce7 0%, #e0f2fe 50%, #fef9c3 100%);
+      --card-bg: #fffdf7;
+      --surface-soft: #f8fafc;
+      --surface-mint: #ecfdf5;
+      --emerald-deep: #064e3b;
+      --emerald-dark: #047857;
+      --emerald: #10b981;
+      --emerald-light: #a7f3d0;
+      --amber-dark: #b45309;
+      --amber: #f59e0b;
+      --amber-bright: #facc15;
+      --amber-soft: #fef3c7;
+      --sky-dark: #0369a1;
+      --sky: #0284c7;
+      --sky-light: #bae6fd;
+      --rose: #e11d48;
+      --rose-dark: #9f1239;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --radius: 20px;
+      --shadow: 0 12px 26px rgba(6, 78, 59, 0.14);
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-nature);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 64px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(4, 120, 87, 0.12) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP HUD HEADER ================= */
+    .top-hud {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
+      background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #0284c7 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--amber-bright);
+      border-bottom: 5px solid var(--amber-dark);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1rem, 2.5vw, 1.38rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #d1fae5;
+      font-weight: 700;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.75);
+      border-bottom: 4px solid rgba(6, 78, 59, 0.6);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .age-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.45);
+      border: 2px solid rgba(167, 243, 208, 0.55);
+      border-radius: 15px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #ecfdf5;
+      border-radius: 12px;
+      padding: 6px 9px;
+      min-height: 38px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: var(--amber-bright);
+      color: #064e3b;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .badge-pill {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid var(--amber-bright);
+      border-bottom: 4px solid var(--amber-dark);
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .rank-pill {
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-bottom: 4px solid #064e3b;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2.5px solid var(--emerald-light);
+      border-bottom: 5px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--emerald-dark);
+      border-bottom-color: var(--emerald-deep);
+      background: var(--surface-mint);
+      transform: translateY(-1px);
+    }
+
+    /* ================= 6 CRISP NAVIGATION TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 920px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid var(--emerald-light);
+      border-bottom: 4px solid var(--emerald-dark);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(6, 78, 59, 0.1);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #422006;
+      border-color: #fef08a;
+      border-bottom-color: #92400e;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--emerald-light);
+      border-bottom: 5px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #065f46 0%, #047857 52%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      border: 2.5px solid var(--amber-bright);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.36) 0%, rgba(255, 255, 255, 0.12) 100%);
+      border: 2px solid rgba(250, 204, 21, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.65); }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-sky     { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-amber   { background: #f59e0b; border-bottom-color: #92400e; color: #422006; }
+    .btn-rose    { background: #e11d48; border-bottom-color: #881337; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--emerald);
+      border-bottom: 4px solid var(--emerald-dark);
+      background: var(--surface-mint);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #047857, #0284c7);
+      color: #ffffff;
+      border-bottom-color: #064e3b;
+    }
+
+    /* ================= TAB 1: BIOME EXPLORER ================= */
+    .biome-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .biome-selector-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .biome-selector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .biome-pill-btn {
+      border: 2.5px solid #cbd5e1;
+      border-bottom: 5px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .biome-pill-btn:hover { transform: translateY(-2px); border-color: var(--emerald); }
+    .biome-pill-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      border-bottom-color: var(--amber-dark);
+    }
+
+    .biome-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .biome-detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .biome-scene-card {
+      background: #0f172a;
+      border: 3px solid var(--amber-bright);
+      border-radius: 22px;
+      padding: 12px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .biome-scene-card svg {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .meter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .meter-box {
+      background: #1e293b;
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #fef08a;
+      margin-bottom: 5px;
+    }
+
+    .meter-track {
+      height: 10px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .biome-info-card {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .buddy-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-mint);
+      border: 2px solid var(--emerald-light);
+      border-radius: 16px;
+      padding: 8px 12px;
+    }
+
+    .buddy-row img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .info-chip {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    /* ================= TAB 2: FOOD CHAIN BUILDER ================= */
+    .chain-slots-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+      border: 3px solid var(--amber-bright);
+      border-radius: 22px;
+      padding: 16px 12px;
+    }
+
+    .chain-slot {
+      width: 132px;
+      min-height: 118px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2.5px dashed rgba(254, 240, 138, 0.75);
+      border-radius: 16px;
+      padding: 8px 6px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .chain-slot.filled {
+      background: #ffffff;
+      color: #0f172a;
+      border-style: solid;
+      border-color: var(--amber-bright);
+    }
+
+    .chain-slot.pulse-win {
+      box-shadow: 0 0 22px #4ade80;
+      border-color: #4ade80;
+      transform: scale(1.06);
+    }
+
+    .chain-arrow {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #fef08a;
+      animation: arrowGlow 1.5s ease-in-out infinite;
+    }
+
+    @keyframes arrowGlow {
+      0%, 100% { opacity: 0.65; transform: translateX(0); }
+      50%      { opacity: 1; transform: translateX(3px); }
+    }
+
+    .pool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 9px;
+    }
+
+    .pool-card {
+      border: 2.5px solid #cbd5e1;
+      border-bottom: 5px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      font-weight: 900;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .pool-card:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--emerald); }
+    .pool-card:disabled { opacity: 0.42; cursor: default; }
+
+    /* ================= TAB 3: HABITAT RESCUE ================= */
+    .rescue-card {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      border: 2.5px solid var(--emerald-light);
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .rescue-pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .rescue-pair-row img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(6, 78, 59, 0.2));
+      display: block;
+    }
+
+    .rescue-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    @media (max-width: 560px) {
+      .rescue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .rescue-btn {
+      border: 2.5px solid #94a3b8;
+      border-bottom: 5px solid #475569;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 8px;
+      min-height: 56px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .rescue-btn.correct { background: #d1fae5; border-color: #10b981; border-bottom-color: #047857; color: #064e3b; }
+    .rescue-btn.wrong   { background: #ffe4e6; border-color: #f43f5e; border-bottom-color: #be123c; color: #881337; }
+
+    /* ================= TAB 4: ECOSYSTEM BALANCE LAB ================= */
+    .balance-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .balance-grid { grid-template-columns: 1fr; }
+    }
+
+    .status-banner {
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      text-align: center;
+    }
+
+    .status-banner.thriving { background: #d1fae5; color: #065f46; border: 2px solid #10b981; }
+    .status-banner.warning  { background: #fef3c7; color: #92400e; border: 2px solid #f59e0b; }
+    .status-banner.danger   { background: #ffe4e6; color: #9f1239; border: 2px solid #f43f5e; }
+
+    .pop-control {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .pop-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pop-step {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      border-bottom: 3px solid rgba(15, 23, 42, 0.3);
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .mission-box {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2.5px solid var(--amber);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: #451a03;
+      font-weight: 900;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ================= TAB 5 & 6: QUIZ & TROPHY CASE ================= */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) { border-color: var(--emerald); transform: translateY(-2px); }
+    .choice-card.correct { background: #d1fae5; border-color: #10b981; border-bottom-color: #047857; color: #064e3b; }
+    .choice-card.wrong   { background: #ffe4e6; border-color: #f43f5e; border-bottom-color: #be123c; color: #881337; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #ecfdf5;
+      color: #047857;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #10b981, #facc15, #0284c7);
+      transition: width 0.3s ease;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good { background: #d1fae5; border: 2px solid #10b981; color: #064e3b; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #f43f5e; color: #881337; }
+    .feedback-box.hint { background: var(--amber-soft); border: 2px solid var(--amber); color: #78350f; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--amber);
+      border-bottom: 5px solid var(--amber-dark);
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+      opacity: 1;
+    }
+
+    .badge-svg-wrap { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+    .badge-name { font-size: 0.92rem; font-weight: 900; color: #064e3b; }
+    .badge-desc { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .metric-pill {
+      background: #064e3b;
+      border: 2px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .metric-lbl { font-size: 0.7rem; font-weight: 900; color: #a7f3d0; text-transform: uppercase; }
+    .metric-val { font-size: 1.15rem; font-weight: 900; color: #fef08a; margin-top: 2px; }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 120;
+      animation: confettiFall 1.35s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(85vh) rotate(540deg); opacity: 0; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ================= TOP HUD HEADER ================= -->
+    <header class="top-hud">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌿</div>
+        <div>
+          <h1>🌿 Torterra's Biomes &amp; Food Chain Explorer</h1>
+          <p>Discover Earth's 6 biomes, build food chains &amp; balance thriving ecosystems!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">⬅️ Home</a>
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="badge-pill">🏆 <span id="hudBadgeCount">0</span>/6</span>
+        <span class="rank-pill" id="rankPill">Nature Scout</span>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 SFX: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Read Aloud: On</button>
+      </div>
+    </header>
+
+    <!-- ================= PARTNER SELECTOR BAR ================= -->
+    <section class="partner-bar" aria-label="Select Nature Explorer Partner">
+      <div class="partner-list" id="partnerList">
+        <span style="font-weight:900; font-size:0.86rem; color:#047857;">🌍 Explorer Partner:</span>
+      </div>
+      <span style="font-size:0.84rem; font-weight:900; color:#0369a1;">🌿 Biomes Explored: <span id="hudBiomesVisited">1</span>/6</span>
+    </section>
+
+    <!-- ================= 6 CRISP NAVIGATION TABS ================= -->
+    <nav class="mode-tabs" aria-label="Explorer Modes">
+      <button id="tab-biomes" class="tab-btn active" type="button">🌍 Biome Explorer</button>
+      <button id="tab-chain" class="tab-btn" type="button">🔗 Food Chain</button>
+      <button id="tab-rescue" class="tab-btn" type="button">🐾 Habitat Rescue</button>
+      <button id="tab-balance" class="tab-btn" type="button">⚖️ Balance Lab</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Eco Quiz</button>
+      <button id="tab-trophy" class="tab-btn" type="button">🏆 Trophy Case</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Selected Explorer Partner"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🌍 Biome Explorer</div>
+            <p id="coachBubble" class="coach-bubble">Tap any of the 6 Earth biomes to explore its climate, plants, animals, and Pokémon buddy!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: BIOME EXPLORER ================= -->
+      <section id="panel-biomes" style="display:flex; flex-direction:column; gap:13px;">
+        <div id="biomeSelectorGrid" class="biome-selector-grid"></div>
+
+        <div class="biome-detail-grid">
+          <div class="biome-scene-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong id="biomeSceneTitle" style="font-size:1.1rem; color:#fef08a;">🌴 Tropical Rainforest</strong>
+              <button id="biomeSoundBtn" class="tactile-btn btn-amber" style="padding:5px 11px; min-height:36px; font-size:0.78rem;" type="button">🎵 Biome Chime</button>
+            </div>
+            <div id="biomeSvgWrap"></div>
+            <div class="meter-row">
+              <div class="meter-box">
+                <div class="meter-head"><span>🌡️ Temperature</span><span id="tempLabel">Warm</span></div>
+                <div class="meter-track"><div id="tempFill" class="meter-fill" style="width:85%; background:#f97316;"></div></div>
+              </div>
+              <div class="meter-box">
+                <div class="meter-head"><span>🌧️ Rainfall</span><span id="rainLabel">Very Wet</span></div>
+                <div class="meter-track"><div id="rainFill" class="meter-fill" style="width:95%; background:#38bdf8;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="biome-info-card">
+            <div class="buddy-row">
+              <div id="biomeBuddyWrap"></div>
+              <div>
+                <div style="font-size:0.72rem; font-weight:900; color:#047857; text-transform:uppercase;">Featured Pokémon Buddy</div>
+                <div id="biomeBuddyName" style="font-size:1.1rem; font-weight:900; color:#064e3b;">Toucannon</div>
+              </div>
+              <button id="biomeReadBtn" class="tactile-btn btn-sky" style="margin-left:auto; padding:6px 12px; min-height:38px; font-size:0.8rem;" type="button">🔊 Read</button>
+            </div>
+
+            <p id="biomeFactText" style="margin:0; font-size:0.94rem; font-weight:700; color:#334155; line-height:1.45;"></p>
+
+            <div style="background:#fef9c3; border:2px solid #f59e0b; border-radius:14px; padding:9px 12px; font-size:0.86rem; font-weight:800; color:#78350f;">
+              ✨ <strong>Adaptation Spotlight:</strong> <span id="biomeAdaptText"></span>
+            </div>
+
+            <div>
+              <div style="font-size:0.78rem; font-weight:900; color:#047857; margin-bottom:5px;">🌱 Real-World Plants &amp; Animals:</div>
+              <div id="biomeChipsWrap" class="chips-wrap"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: FOOD CHAIN BUILDER ================= -->
+      <section id="panel-chain" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div id="chainBiomeTabs" class="sub-tabs"></div>
+
+        <div style="text-align:center; font-weight:900; font-size:0.95rem; color:#064e3b;" id="chainInstruction">
+          Tap organism cards below in order from Energy Source → Producer → Consumers! (Tap a placed card to remove it.)
+        </div>
+
+        <div id="chainSlotsRow" class="chain-slots-row"></div>
+
+        <div id="chainPoolGrid" class="pool-grid"></div>
+
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:9px;">
+          <button id="checkChainBtn" class="tactile-btn btn-emerald" type="button">⚡ Check Food Chain (+15 ⭐)</button>
+          <button id="clearChainBtn" class="tactile-btn btn-slate" type="button">🔄 Clear Slots</button>
+          <button id="nextChainBtn" class="tactile-btn btn-amber hidden" type="button">🔗 Next Biome Chain →</button>
+        </div>
+
+        <div id="chainFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- ================= TAB 3: HABITAT RESCUE ================= -->
+      <section id="panel-rescue" class="hidden">
+        <div class="rescue-card">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:900; font-size:0.9rem; color:#047857;">
+            <span>🔥 Current Streak: <span id="rescueStreakVal">0</span></span>
+            <span>•</span>
+            <span>🐾 Rescues Completed: <span id="rescueTotalVal">0</span></span>
+          </div>
+
+          <div class="rescue-pair-row">
+            <span id="rescueEmoji" style="font-size:3.6rem; line-height:1;">🐻‍❄️</span>
+            <div id="rescuePokeWrap"></div>
+          </div>
+
+          <h2 id="rescueName" style="margin:0; font-size:1.35rem; color:#064e3b;">Polar Bear &amp; Beartic</h2>
+          <p id="rescueClue" style="margin:0; max-width:580px; font-size:0.98rem; font-weight:800; color:#334155; line-height:1.45;">
+            Thick white fur and a warm layer of blubber help us survive freezing snow and ice!
+          </p>
+
+          <div id="rescueGrid" class="rescue-grid"></div>
+
+          <button id="rescueNextBtn" class="tactile-btn btn-emerald hidden" type="button">🐾 Next Organism →</button>
+          <div id="rescueFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: ECOSYSTEM BALANCE LAB ================= -->
+      <section id="panel-balance" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="balFreeBtn" class="sub-btn active" type="button">🧭 Free Explore</button>
+          <button id="balMissionBtn" class="sub-btn" type="button">🎯 Ranger Missions (+15 ⭐)</button>
+          <button id="balEnvToggleBtn" class="sub-btn" type="button">🦁 Biome: Savanna</button>
+        </div>
+
+        <div id="balMissionBox" class="mission-box hidden">
+          <span id="balMissionText">🎯 Ranger Mission: Drought lowered the grass! Rebalance the Savanna ecosystem!</span>
+          <button id="newBalMissionBtn" class="tactile-btn btn-emerald" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🎲 Next Mission</button>
+        </div>
+
+        <div class="balance-grid">
+          <div class="biome-scene-card">
+            <div id="balStatusBanner" class="status-banner thriving">✨ Balanced &amp; Thriving!</div>
+            <svg id="balHabitatSvg" viewBox="0 0 420 210" role="img" aria-label="Ecosystem Balance Visual"></svg>
+            <div class="meter-row" style="grid-template-columns:repeat(3, 1fr);">
+              <div class="meter-box">
+                <div class="meter-head"><span>🌿 Plants</span><span id="barPlantsTxt">7</span></div>
+                <div class="meter-track"><div id="barPlantsFill" class="meter-fill" style="width:70%; background:#10b981;"></div></div>
+              </div>
+              <div class="meter-box">
+                <div class="meter-head"><span>🦌 Grazers</span><span id="barHerbTxt">4</span></div>
+                <div class="meter-track"><div id="barHerbFill" class="meter-fill" style="width:40%; background:#facc15;"></div></div>
+              </div>
+              <div class="meter-box">
+                <div class="meter-head"><span>🦁 Predators</span><span id="barCarnTxt">2</span></div>
+                <div class="meter-track"><div id="barCarnFill" class="meter-fill" style="width:20%; background:#f97316;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="biome-info-card">
+            <div class="pop-control">
+              <div class="pop-head">
+                <span style="color:#047857;">🌿 Producers (Plants)</span>
+                <span id="popPlantsVal">7</span>
+              </div>
+              <div class="pop-btns">
+                <button class="pop-step" data-pop="plants" data-d="-1" style="background:#ef4444;" type="button">−</button>
+                <button class="pop-step" data-pop="plants" data-d="1" style="background:#10b981;" type="button">+</button>
+                <span style="font-size:0.78rem; font-weight:800; color:#475569;">Ideal: 6–9</span>
+              </div>
+            </div>
+
+            <div class="pop-control">
+              <div class="pop-head">
+                <span style="color:#b45309;">🦌 Herbivores (Grazers)</span>
+                <span id="popHerbVal">4</span>
+              </div>
+              <div class="pop-btns">
+                <button class="pop-step" data-pop="herb" data-d="-1" style="background:#ef4444;" type="button">−</button>
+                <button class="pop-step" data-pop="herb" data-d="1" style="background:#f59e0b;" type="button">+</button>
+                <span style="font-size:0.78rem; font-weight:800; color:#475569;">Ideal: 3–5</span>
+              </div>
+            </div>
+
+            <div class="pop-control">
+              <div class="pop-head">
+                <span style="color:#c2410c;">🦁 Carnivores (Predators)</span>
+                <span id="popCarnVal">2</span>
+              </div>
+              <div class="pop-btns">
+                <button class="pop-step" data-pop="carn" data-d="-1" style="background:#ef4444;" type="button">−</button>
+                <button class="pop-step" data-pop="carn" data-d="1" style="background:#ea580c;" type="button">+</button>
+                <span style="font-size:0.78rem; font-weight:800; color:#475569;">Ideal: 1–2</span>
+              </div>
+            </div>
+
+            <div id="balFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: ECO QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="rescue-card">
+          <div style="font-weight:900; font-size:0.9rem; color:#047857;">
+            Question <span id="quizNumVal">1</span> / 8 • Score: <span id="quizScoreVal">0</span> / 8 • Best: <span id="quizBestVal">0</span>/8
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:650px; font-size:clamp(1.08rem, 2.5vw, 1.3rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="tactile-btn btn-emerald hidden" type="button">🎓 Next Question →</button>
+            <button id="quizRestartBtn" class="tactile-btn btn-amber hidden" type="button">🔄 Play Quiz Again</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 6: TROPHY CASE ================= -->
+      <section id="panel-trophy" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="biome-info-card" style="align-items:center; text-align:center;">
+          <div style="font-size:1.15rem; font-weight:900; color:#064e3b;">
+            🎖️ Explorer Rank: <span id="trophyRankName">Nature Scout</span>
+          </div>
+          <div class="progress-track">
+            <div id="rankProgressFill" class="progress-fill" style="width:10%;"></div>
+          </div>
+          <div id="rankNextHint" style="font-size:0.84rem; font-weight:800; color:#475569;">
+            Earn 40 stars to reach Biome Ranger!
+          </div>
+
+          <div class="metrics-row" style="max-width:740px;">
+            <div class="metric-pill"><div class="metric-lbl">Biomes Visited</div><div class="metric-val" id="statBiomes">1/6</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Chains Built</div><div class="metric-val" id="statChains">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Rescues</div><div class="metric-val" id="statRescues">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Balanced</div><div class="metric-val" id="statBalanced">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Best Quiz</div><div class="metric-val" id="statQuizBest">0/8</div></div>
+          </div>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid"></div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="resetInitBtn" class="tactile-btn btn-rose" type="button">🗑️ Reset Progress</button>
+        </div>
+        <div id="resetConfirmBox" class="reset-confirm-box hidden">
+          <span>Reset all explorer stars, stats, and badges?</span>
+          <button id="resetYesBtn" class="tactile-btn btn-rose" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+          <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + DATA-URI INLINE SVG FALLBACK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG_URI =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<circle cx="40" cy="40" r="36" fill="#047857" stroke="#facc15" stroke-width="4"/>' +
+          '<circle cx="40" cy="40" r="24" fill="#ffffff" stroke="#064e3b" stroke-width="3.5"/>' +
+          '<path d="M16,40 A24,24 0 0,1 64,40 Z" fill="#10b981" stroke="#064e3b" stroke-width="3.5"/>' +
+          '<line x1="16" y1="40" x2="64" y2="40" stroke="#064e3b" stroke-width="4"/>' +
+          '<path d="M32,40 Q40,26 48,40 Q40,54 32,40 Z" fill="#fef08a" stroke="#064e3b" stroke-width="2.5"/>' +
+          '</svg>'
+        );
+
+      function createPokeImg(id, altText) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = FALLBACK_SVG_URI;
+        };
+        return img;
+      }
+
+      /* ================= 5 SELECTABLE NATURE EXPLORER PARTNERS ================= */
+      const PARTNERS = [
+        { id: 389, name: "Torterra",  quote: "A whole miniature forest grows on my shell! Let's explore Earth's biomes!" },
+        { id: 460, name: "Abomasnow", quote: "Bundle up! Even the freezing Tundra is full of amazing wildlife!" },
+        { id: 330, name: "Flygon",    quote: "Soaring over desert dunes! Watch how desert plants save every drop of water!" },
+        { id: 131, name: "Lapras",    quote: "Let's dive into the Coral Ocean and trace underwater food chains!" },
+        { id: 25,  name: "Pikachu",   quote: "Pika-pi! Every plant and animal has a special job in its ecosystem!" }
+      ];
+
+      /* ================= 6 EARTH BIOMES DATA ================= */
+      const BIOMES = [
+        {
+          id: "rainforest", name: "Tropical Rainforest", icon: "🌴",
+          buddyId: 733, buddyName: "Toucannon",
+          tempPct: 86, tempLabel: "Hot & Humid", rainPct: 96, rainLabel: "Very Rainy",
+          plantsAnimals: ["Kapok Tree", "Orchids", "Toucan", "Jaguar", "Tree Frog", "Leafcutter Ant"],
+          adapt: "Toucans have huge, lightweight beaks to reach fruit on thin branches, and leaves have drip-tips to shed heavy rain!",
+          fact: {
+            easy: "Rainforests are warm, green, and rainy almost every day! More than half of Earth's animal species live here.",
+            med: "Tropical rainforests have tall canopy trees that block sunlight from the forest floor and receive over 200 cm of rain each year.",
+            hard: "Rainforests boast the highest biodiversity on Earth, with layered habitats (emergent, canopy, understory, forest floor) and rapid nutrient cycling."
+          },
+          svg:
+            '<svg viewBox="0 0 420 190">' +
+            '<rect width="420" height="190" fill="#0284c7"/>' +
+            '<circle cx="360" cy="36" r="22" fill="#facc15"/>' +
+            '<path d="M0,145 Q110,120 220,145 T420,140 L420,190 L0,190 Z" fill="#15803d"/>' +
+            '<rect x="65" y="75" width="18" height="80" fill="#78350f"/><circle cx="74" cy="65" r="38" fill="#16a34a"/>' +
+            '<rect x="285" y="65" width="22" height="90" fill="#78350f"/><circle cx="296" cy="56" r="44" fill="#15803d"/>' +
+            '<text x="165" y="135" font-size="28">🦜</text><text x="225" y="165" font-size="24">🐸</text><text x="120" y="55" font-size="22">🌧️</text>' +
+            '</svg>'
+        },
+        {
+          id: "desert", name: "Hot Desert", icon: "🏜️",
+          buddyId: 331, buddyName: "Cacnea",
+          tempPct: 95, tempLabel: "Scorching Day", rainPct: 10, rainLabel: "Super Dry",
+          plantsAnimals: ["Saguaro Cactus", "Aloe", "Camel", "Fennec Fox", "Rattlesnake", "Scorpion"],
+          adapt: "Cacti store water in thick waxy stems and use sharp spines instead of leaves so they don't lose moisture!",
+          fact: {
+            easy: "Deserts are super dry and sunny! Many desert animals rest in the shade all day and come out at cool night.",
+            med: "Hot deserts get less than 25 cm of rain per year. Camels store fat in their humps and have long eyelashes to block sand.",
+            hard: "Desert organisms use behavioral adaptations (nocturnal activity) and structural adaptations (deep taproots, large heat-radiating ears) to conserve water."
+          },
+          svg:
+            '<svg viewBox="0 0 420 190">' +
+            '<rect width="420" height="190" fill="#38bdf8"/>' +
+            '<circle cx="80" cy="40" r="26" fill="#fde047"/>' +
+            '<path d="M0,130 Q120,90 250,130 T420,120 L420,190 L0,190 Z" fill="#f59e0b"/>' +
+            '<path d="M0,155 Q160,125 310,155 T420,150 L420,190 L0,190 Z" fill="#d97706"/>' +
+            '<text x="110" y="148" font-size="34">🌵</text><text x="270" y="152" font-size="34">🐪</text><text x="345" y="138" font-size="24">🌵</text>' +
+            '</svg>'
+        },
+        {
+          id: "tundra", name: "Frozen Tundra", icon: "❄️",
+          buddyId: 614, buddyName: "Beartic",
+          tempPct: 12, tempLabel: "Freezing Cold", rainPct: 22, rainLabel: "Snowy & Dry",
+          plantsAnimals: ["Arctic Moss", "Lichen", "Polar Bear", "Arctic Fox", "Snowy Owl", "Caribou"],
+          adapt: "Arctic foxes grow thick white winter coats that keep them warm and camouflage them in the snow!",
+          fact: {
+            easy: "The Tundra is icy, snowy, and super chilly! Polar bears have thick fur and blubber to stay cozy.",
+            med: "The Tundra is so cold that the ground underneath stays frozen year-round (permafrost), so tall trees cannot grow.",
+            hard: "Tundra ecosystems have short growing seasons, low-lying mosses and lichens, and animals with compact bodies and insulating fat layers."
+          },
+          svg:
+            '<svg viewBox="0 0 420 190">' +
+            '<rect width="420" height="190" fill="#1e3a8a"/>' +
+            '<polygon points="40,145 125,45 210,145" fill="#cbd5e1"/><polygon points="100,74 125,45 150,74" fill="#ffffff"/>' +
+            '<polygon points="200,145 310,35 410,145" fill="#94a3b8"/><polygon points="278,67 310,35 342,67" fill="#ffffff"/>' +
+            '<rect x="0" y="142" width="420" height="48" fill="#e0f2fe"/>' +
+            '<text x="95" y="165" font-size="30">🐻‍❄️</text><text x="280" y="166" font-size="26">🦉</text><text x="195" y="52" font-size="22">❄️</text>' +
+            '</svg>'
+        },
+        {
+          id: "ocean", name: "Coral Ocean", icon: "🌊",
+          buddyId: 131, buddyName: "Lapras",
+          tempPct: 58, tempLabel: "Cool to Warm", rainPct: 100, rainLabel: "All Water!",
+          plantsAnimals: ["Kelp", "Phytoplankton", "Clownfish", "Sea Turtle", "Shark", "Coral"],
+          adapt: "Fish breathe underwater using gills, and clownfish live safely among stinging sea anemones!",
+          fact: {
+            easy: "Oceans cover most of our planet! Colorful coral reefs are like underwater cities for fish and sea turtles.",
+            med: "Tiny floating plants called phytoplankton make most of Earth's oxygen and start almost every ocean food chain.",
+            hard: "Marine biomes span sunlit coral reefs to the deep abyss, driven by photosynthetic algae and kelp producers at the base of the food web."
+          },
+          svg:
+            '<svg viewBox="0 0 420 190">' +
+            '<rect width="420" height="190" fill="#0369a1"/>' +
+            '<rect x="0" y="152" width="420" height="38" fill="#eab308"/>' +
+            '<circle cx="80" cy="50" r="8" fill="rgba(255,255,255,0.4)"/><circle cx="320" cy="40" r="10" fill="rgba(255,255,255,0.35)"/>' +
+            '<text x="65" y="154" font-size="30">🪸</text><text x="315" y="156" font-size="30">🪸</text>' +
+            '<text x="145" y="95" font-size="30">🐠</text><text x="230" y="122" font-size="32">🐢</text>' +
+            '</svg>'
+        },
+        {
+          id: "savanna", name: "Grassy Savanna", icon: "🦁",
+          buddyId: 203, buddyName: "Girafarig",
+          tempPct: 82, tempLabel: "Warm & Sunny", rainPct: 45, rainLabel: "Wet & Dry Seasons",
+          plantsAnimals: ["Acacia Tree", "Savanna Grass", "Giraffe", "Zebra", "Lion", "Elephant"],
+          adapt: "Giraffes have super long necks to reach tender leaves high up in thorny acacia trees!",
+          fact: {
+            easy: "The Savanna is a wide, sunny grassland with scattered trees where zebras, giraffes, and lions roam!",
+            med: "Savannas have a rainy season and a dry season. Many herbivores travel in big herds to stay safe from predators.",
+            hard: "Tropical grasslands balance grazing herbivores, apex predators, and fire-adapted grasses with deep root systems."
+          },
+          svg:
+            '<svg viewBox="0 0 420 190">' +
+            '<rect width="420" height="190" fill="#fb923c"/>' +
+            '<circle cx="210" cy="70" r="32" fill="#fef08a"/>' +
+            '<rect x="0" y="135" width="420" height="55" fill="#ca8a04"/>' +
+            '<rect x="310" y="88" width="12" height="52" fill="#78350f"/><ellipse cx="316" cy="84" rx="44" ry="14" fill="#15803d"/>' +
+            '<text x="70" y="155" font-size="32">🦒</text><text x="180" y="162" font-size="30">🦓</text><text x="270" y="164" font-size="30">🦁</text>' +
+            '</svg>'
+        },
+        {
+          id: "forest", name: "Temperate Forest", icon: "🌲",
+          buddyId: 722, buddyName: "Rowlet",
+          tempPct: 54, tempLabel: "Four Seasons", rainPct: 68, rainLabel: "Moderate Rain",
+          plantsAnimals: ["Oak Tree", "Ferns", "Deer", "Squirrel", "Owl", "Black Bear"],
+          adapt: "Trees drop their leaves in autumn to save energy, and squirrels bury acorns to eat during snowy winter!",
+          fact: {
+            easy: "Temperate forests have all four seasons—warm summers, colorful autumn leaves, chilly winters, and blooming springs!",
+            med: "Deciduous trees like oaks and maples shed their leaves in fall, while bears hibernate and birds migrate for winter.",
+            hard: "Temperate forests feature rich soil built by decomposers (fungi and worms) breaking down fallen autumn leaf litter."
+          },
+          svg:
+            '<svg viewBox="0 0 420 190">' +
+            '<rect width="420" height="190" fill="#7dd3fc"/>' +
+            '<rect x="0" y="142" width="420" height="48" fill="#16a34a"/>' +
+            '<rect x="75" y="92" width="16" height="54" fill="#78350f"/><polygon points="83,38 45,104 121,104" fill="#15803d"/>' +
+            '<rect x="305" y="90" width="16" height="56" fill="#78350f"/><circle cx="313" cy="76" r="34" fill="#ea580c"/>' +
+            '<text x="155" y="158" font-size="30">🦌</text><text x="235" y="160" font-size="24">🐿️</text><text x="295" y="80" font-size="24">🦉</text>' +
+            '</svg>'
+        }
+      ];
+
+      /* ================= TAB 2: 6 BIOME FOOD CHAINS ================= */
+      const FOOD_CHAINS = {
+        savanna: {
+          name: "Grassy Savanna", icon: "🦁",
+          links: [
+            { id: "sun",  emoji: "☀️", name: "Sun",          role: "Energy Source" },
+            { id: "prod", emoji: "🌿", name: "Savanna Grass",role: "Producer" },
+            { id: "prim", emoji: "🦓", name: "Zebra",        role: "Plant-Eater (Herbivore)" },
+            { id: "sec",  emoji: "🦁", name: "Lion",         role: "Meat-Eater (Carnivore)" },
+            { id: "dec",  emoji: "🍄", name: "Fungi",        role: "Decomposer" }
+          ]
+        },
+        rainforest: {
+          name: "Tropical Rainforest", icon: "🌴",
+          links: [
+            { id: "sun",  emoji: "☀️", name: "Sun",          role: "Energy Source" },
+            { id: "prod", emoji: "🍌", name: "Fruit Tree",   role: "Producer" },
+            { id: "prim", emoji: "🦜", name: "Toucan",       role: "Plant-Eater (Herbivore)" },
+            { id: "sec",  emoji: "🐆", name: "Jaguar",       role: "Meat-Eater (Carnivore)" },
+            { id: "dec",  emoji: "🪱", name: "Earthworm",    role: "Decomposer" }
+          ]
+        },
+        ocean: {
+          name: "Coral Ocean", icon: "🌊",
+          links: [
+            { id: "sun",  emoji: "☀️", name: "Sun",          role: "Energy Source" },
+            { id: "prod", emoji: "🌱", name: "Kelp Algae",   role: "Producer" },
+            { id: "prim", emoji: "🐠", name: "Clownfish",    role: "Plant-Eater (Herbivore)" },
+            { id: "sec",  emoji: "🦈", name: "Shark",        role: "Meat-Eater (Carnivore)" },
+            { id: "dec",  emoji: "🦀", name: "Sea Crab",     role: "Decomposer" }
+          ]
+        },
+        tundra: {
+          name: "Frozen Tundra", icon: "❄️",
+          links: [
+            { id: "sun",  emoji: "☀️", name: "Sun",          role: "Energy Source" },
+            { id: "prod", emoji: "🍀", name: "Arctic Moss",  role: "Producer" },
+            { id: "prim", emoji: "🐇", name: "Arctic Hare",  role: "Plant-Eater (Herbivore)" },
+            { id: "sec",  emoji: "🐻‍❄️", name: "Polar Bear",  role: "Meat-Eater (Carnivore)" },
+            { id: "dec",  emoji: "🦠", name: "Bacteria",     role: "Decomposer" }
+          ]
+        },
+        desert: {
+          name: "Hot Desert", icon: "🏜️",
+          links: [
+            { id: "sun",  emoji: "☀️", name: "Sun",          role: "Energy Source" },
+            { id: "prod", emoji: "🌵", name: "Cactus",       role: "Producer" },
+            { id: "prim", emoji: "🐭", name: "Desert Mouse", role: "Plant-Eater (Herbivore)" },
+            { id: "sec",  emoji: "🐍", name: "Rattlesnake",  role: "Meat-Eater (Carnivore)" },
+            { id: "dec",  emoji: "🪲", name: "Dung Beetle",  role: "Decomposer" }
+          ]
+        },
+        forest: {
+          name: "Temperate Forest", icon: "🌲",
+          links: [
+            { id: "sun",  emoji: "☀️", name: "Sun",          role: "Energy Source" },
+            { id: "prod", emoji: "🌰", name: "Oak Acorn",    role: "Producer" },
+            { id: "prim", emoji: "🐿️", name: "Squirrel",     role: "Plant-Eater (Herbivore)" },
+            { id: "sec",  emoji: "🦉", name: "Owl",          role: "Meat-Eater (Carnivore)" },
+            { id: "dec",  emoji: "🍄", name: "Mushroom",     role: "Decomposer" }
+          ]
+        }
+      };
+
+      /* ================= TAB 3: 18 HABITAT RESCUE ORGANISMS ================= */
+      const RESCUE_ITEMS = [
+        { emoji: "🐻‍❄️", pokeId: 614, name: "Polar Bear & Beartic",      biome: "tundra",     clue: "Thick white fur and warm blubber keep us cozy on freezing ice!", exp: "Polar Bears & Beartic thrive in the Frozen Tundra!" },
+        { emoji: "🐪",   pokeId: 323, name: "Camel & Camerupt",          biome: "desert",     clue: "We store fat in our humps and have long eyelashes to block blowing sand!", exp: "Camels & Camerupt are built for the Hot Desert!" },
+        { emoji: "🐠",   pokeId: 963, name: "Clownfish & Finizen",       biome: "ocean",      clue: "We breathe with gills and swim among colorful coral reefs!", exp: "Clownfish & Finizen live in the Coral Ocean!" },
+        { emoji: "🦜",   pokeId: 733, name: "Toucan & Toucannon",        biome: "rainforest", clue: "Our big, light beaks pluck tropical fruit high in the rainy canopy!", exp: "Toucans & Toucannon soar through the Tropical Rainforest!" },
+        { emoji: "🌵",   pokeId: 331, name: "Cactus & Cacnea",           biome: "desert",     clue: "We store water inside thick waxy stems and use spines instead of leaves!", exp: "Cacti & Cacnea belong in the dry Hot Desert!" },
+        { emoji: "🦒",   pokeId: 203, name: "Giraffe & Girafarig",       biome: "savanna",    clue: "Our tall necks reach tasty leaves at the top of sunny acacia trees!", exp: "Giraffes & Girafarig roam the Grassy Savanna!" },
+        { emoji: "🦊",   pokeId: 37,  name: "Arctic Fox & Vulpix",       biome: "tundra",     clue: "Our fluffy snow-white winter coats camouflage us in icy snowbanks!", exp: "Arctic Foxes thrive in the Frozen Tundra!" },
+        { emoji: "🐢",   pokeId: 564, name: "Sea Turtle & Tirtouga",     biome: "ocean",      clue: "Our strong flippers let us glide gracefully through warm salt water!", exp: "Sea Turtles & Tirtouga swim in the Coral Ocean!" },
+        { emoji: "🐆",   pokeId: 510, name: "Jaguar & Liepard",          biome: "rainforest", clue: "Our spotted coats blend into shady leaves beneath the rainy jungle canopy!", exp: "Jaguars hunt stealthily in the Tropical Rainforest!" },
+        { emoji: "🦉",   pokeId: 722, name: "Owl & Rowlet",              biome: "forest",     clue: "We nest in hollow oak trees and glide silently through leafy autumn woods!", exp: "Owls & Rowlet live in the Temperate Forest!" },
+        { emoji: "🦁",   pokeId: 668, name: "Lion & Pyroar",             biome: "savanna",    clue: "Our golden fur blends right into tall dry grasslands!", exp: "Lions & Pyroar are kings of the Grassy Savanna!" },
+        { emoji: "🐿️",   pokeId: 819, name: "Squirrel & Skwovet",        biome: "forest",     clue: "We gather oak acorns in fall so we have snacks ready for snowy winter!", exp: "Squirrels & Skwovet live in the Temperate Forest!" },
+        { emoji: "🐸",   pokeId: 656, name: "Tree Frog & Froakie",       biome: "rainforest", clue: "Our sticky toe pads help us climb wet leaves in warm daily downpours!", exp: "Tree Frogs love the humid Tropical Rainforest!" },
+        { emoji: "🦓",   pokeId: 522, name: "Zebra & Blitzle",           biome: "savanna",    clue: "We run in striped herds across wide open grassy plains!", exp: "Zebras & Blitzle gallop across the Grassy Savanna!" },
+        { emoji: "🦈",   pokeId: 319, name: "Shark & Sharpedo",          biome: "ocean",      clue: "Our streamlined fins let us speed through deep blue sea water!", exp: "Sharks & Sharpedo patrol the Coral Ocean!" },
+        { emoji: "🐍",   pokeId: 844, name: "Rattlesnake & Sandaconda",  biome: "desert",     clue: "We burrow under cool sand during hot afternoons and hunt at night!", exp: "Rattlesnakes & Sandaconda live in the Hot Desert!" },
+        { emoji: "🦌",   pokeId: 585, name: "Deer & Deerling",           biome: "forest",     clue: "Our coats change color with spring, summer, autumn, and winter!", exp: "Deer & Deerling thrive in the four-season Temperate Forest!" },
+        { emoji: "🐧",   pokeId: 393, name: "Penguin & Piplup",          biome: "tundra",     clue: "Our waterproof feathers and cozy fat layers keep us warm in icy waters!", exp: "Penguins & Piplup love chilly polar climates!" }
+      ];
+
+      /* ================= TAB 4: 6 RANGER BALANCE MISSIONS ================= */
+      const BALANCE_MISSIONS = [
+        { env: "savanna", p: 2, h: 6, c: 2, text: "🎯 Drought lowered the Savanna grass! Grow more plants and calm the overgrazing!" },
+        { env: "forest",  p: 9, h: 1, c: 2, text: "🎯 Forest plants are overgrown and predators are hungry! Add more Deer!" },
+        { env: "savanna", p: 7, h: 4, c: 5, text: "🎯 Too many Lions arrived! Rebalance predators so the Zebra herd stays safe!" },
+        { env: "forest",  p: 3, h: 7, c: 0, text: "🎯 With zero predators, Deer ate almost all the ferns! Restore balance!" },
+        { env: "savanna", p: 1, h: 1, c: 1, text: "🎯 A wildfire cleared the grassland! Rebuild all three levels of the food web!" },
+        { env: "forest",  p: 8, h: 6, c: 4, text: "🎯 The Temperate Forest is overcrowded! Tune plants, grazers, and predators to ideal levels!" }
+      ];
+
+      /* ================= TAB 5: 24-QUESTION ECO QUIZ (8 PER AGE TIER) ================= */
+      const QUIZ_BANK = {
+        easy: [
+          { q: "Which biome is super dry, sandy, and home to cacti and camels?", opts: ["Hot Desert", "Coral Ocean", "Frozen Tundra", "Rainforest"], ans: 0, exp: "Deserts are very dry and sunny—home to cacti and camels!" },
+          { q: "Which animal is a Plant-Eater (Herbivore)?", opts: ["Zebra", "Lion", "Shark", "Owl"], ans: 0, exp: "Zebras eat grass and plants—they are herbivores!" },
+          { q: "Where do Polar Bears live?", opts: ["Frozen Tundra", "Hot Desert", "Tropical Rainforest", "Grassy Savanna"], ans: 0, exp: "Polar bears have thick fur and blubber for the Frozen Tundra!" },
+          { q: "Which living thing makes its own food from sunlight?", opts: ["A Green Plant (Producer)", "A Lion", "A Shark", "A Squirrel"], ans: 0, exp: "Green plants are Producers—they make food from sunlight!" },
+          { q: "Which biome is underwater and full of coral reefs and sea turtles?", opts: ["Coral Ocean", "Hot Desert", "Temperate Forest", "Savanna"], ans: 0, exp: "Coral reefs and sea turtles live in the Coral Ocean!" },
+          { q: "What do Giraffes use to reach leaves high up in tall trees?", opts: ["Their super long necks", "Fins", "Webbed feet", "White snow fur"], ans: 0, exp: "A giraffe's long neck is a special adaptation for eating high leaves!" },
+          { q: "Which animal is a Meat-Eater (Carnivore)?", opts: ["Lion", "Giraffe", "Rabbit", "Deer"], ans: 0, exp: "Lions hunt other animals for food—they are carnivores!" },
+          { q: "What gives energy to plants at the very start of a food chain?", opts: ["The Sun", "A Rock", "A Cloud", "Sand"], ans: 0, exp: "Sunlight powers almost every food chain on Earth!" }
+        ],
+        med: [
+          { q: "In a food chain (Sun → Grass → Zebra → Lion), which organism is the Producer?", opts: ["Grass", "Zebra", "Lion", "Sun"], ans: 0, exp: "Grass produces food using sunlight energy!" },
+          { q: "What do we call an animal that eats BOTH plants and meat (like a bear)?", opts: ["Omnivore", "Herbivore", "Carnivore", "Producer"], ans: 0, exp: "Omnivores eat both plants (berries) and animals (fish)!" },
+          { q: "Why does a Cactus have sharp spines instead of big flat leaves?", opts: ["To save water and protect itself from thirsty animals", "To help it swim", "To catch snow", "To fly in the wind"], ans: 0, exp: "Spines reduce water loss in the dry desert!" },
+          { q: "Which biome has warm weather, daily rain, and the most animal species on Earth?", opts: ["Tropical Rainforest", "Frozen Tundra", "Hot Desert", "Savanna"], ans: 0, exp: "Tropical rainforests have the highest biodiversity on Earth!" },
+          { q: "What happens in a Savanna if there are WAY too many herbivores?", opts: ["The grass gets overgrazed and runs out", "The grass grows taller", "It starts snowing", "The sun stops shining"], ans: 0, exp: "Too many grazers eat the plants faster than they can regrow!" },
+          { q: "Which biome has all four seasons and trees that drop colorful leaves in autumn?", opts: ["Temperate Forest", "Hot Desert", "Coral Ocean", "Tropical Rainforest"], ans: 0, exp: "Temperate forests experience spring, summer, fall, and winter!" },
+          { q: "How does a white winter coat help an Arctic Fox?", opts: ["Camouflage in snow & warmth", "Helps it climb trees", "Helps it breathe underwater", "Stores water"], ans: 0, exp: "White fur hides the fox in snow and insulates it from the cold!" },
+          { q: "What do the arrows (→) in a food chain show?", opts: ["The direction energy flows", "Which animal is bigger", "Which animal runs faster", "How old an animal is"], ans: 0, exp: "Food chain arrows point from the food to the eater, showing energy flow!" }
+        ],
+        hard: [
+          { q: "What is the vital job of Decomposers (like fungi, mushrooms, and earthworms) in an ecosystem?", opts: ["Break down dead matter and recycle nutrients back into the soil", "Make sunlight", "Hunt apex predators", "Freeze lakes in winter"], ans: 0, exp: "Decomposers recycle nutrients so new producers can grow!" },
+          { q: "In the chain Sun → Kelp → Clownfish → Shark, which organism is the Primary Consumer?", opts: ["Clownfish", "Kelp", "Shark", "Sun"], ans: 0, exp: "Primary consumers eat producers directly—here, the Clownfish eats Kelp!" },
+          { q: "Why can't tall oak trees grow in the Arctic Tundra?", opts: ["The permanently frozen soil (permafrost) stops deep roots from growing", "There is too much rain", "It is too hot", "There is no air"], ans: 0, exp: "Permafrost blocks deep tree roots, so only low mosses and lichens thrive!" },
+          { q: "Which tiny ocean producers generate a huge share of Earth's oxygen?", opts: ["Phytoplankton", "Sharks", "Crabs", "Sea Turtles"], ans: 0, exp: "Microscopic phytoplankton photosynthesize and anchor marine food webs!" },
+          { q: "Why does a healthy ecosystem usually need MORE producers than predators?", opts: ["Energy is lost at each step up the food chain, so a wide plant base is needed", "Plants are heavier than lions", "Predators don't need energy", "Producers eat predators"], ans: 0, exp: "Only a fraction of energy transfers to each higher trophic level!" },
+          { q: "Being nocturnal (active at cool night) in the desert is what type of adaptation?", opts: ["Behavioral adaptation", "Structural adaptation", "Decomposer adaptation", "Aquatic adaptation"], ans: 0, exp: "Actions organisms take to survive—like hunting at night—are behavioral adaptations!" },
+          { q: "If all predators were removed from a forest, what would likely happen next?", opts: ["Herbivore numbers would boom and overgraze the plants", "Plants would immediately vanish from lack of predators", "Nothing would change", "The forest would turn into an ocean"], ans: 0, exp: "Predators help keep herbivore populations in healthy balance!" },
+          { q: "Which biome features a distinct wet season, dry season, and fire-adapted grasslands?", opts: ["Grassy Savanna", "Frozen Tundra", "Coral Ocean", "Tropical Rainforest"], ans: 0, exp: "Savannas alternate between rainy and dry seasons!" }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE BADGES WITH INLINE SVG ICONS ================= */
+      const BADGES = [
+        {
+          id: "biome_explorer", name: "Biome Explorer", desc: "Explore all 6 Earth biomes",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="20" fill="#0284c7" stroke="#064e3b" stroke-width="3"/><path d="M12,18 Q20,10 28,16 T38,24 Q30,36 18,32 Z" fill="#10b981"/></svg>'
+        },
+        {
+          id: "chain_master", name: "Chain Master", desc: "Build 3 complete food chains",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="13" cy="24" r="8" fill="#facc15" stroke="#92400e" stroke-width="2.5"/><circle cx="35" cy="24" r="8" fill="#10b981" stroke="#064e3b" stroke-width="2.5"/><line x1="21" y1="24" x2="27" y2="24" stroke="#0f172a" stroke-width="4"/></svg>'
+        },
+        {
+          id: "adaptation_hero", name: "Adaptation Hero", desc: "Rescue 5 organisms in Habitat Rescue",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,4 30,17 44,19 34,29 36,43 24,36 12,43 14,29 4,19 18,17" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "balance_guardian", name: "Balance Guardian", desc: "Complete 2 Ranger Balance Missions",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><line x1="24" y1="10" x2="24" y2="40" stroke="#064e3b" stroke-width="4"/><line x1="8" y1="18" x2="40" y2="18" stroke="#047857" stroke-width="4"/><circle cx="10" cy="28" r="6" fill="#10b981"/><circle cx="38" cy="28" r="6" fill="#facc15"/></svg>'
+        },
+        {
+          id: "quiz_champion", name: "Quiz Champion", desc: "Score 6/8+ on the Eco Quiz",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,8 44,18 24,28 4,18" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/><rect x="14" y="26" width="20" height="10" rx="3" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/></svg>'
+        },
+        {
+          id: "grand_naturalist", name: "Grand Naturalist", desc: "Earn 150+ total stars",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M8,36 L12,14 L24,24 L36,14 L40,36 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/><circle cx="24" cy="12" r="4" fill="#10b981"/></svg>'
+        }
+      ];
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        played: true,
+        biomesVisited: ["rainforest"],
+        chainsBuilt: 0,
+        adaptationsMatched: 0,
+        ecosystemsBalanced: 0,
+        quizCorrect: 0,
+        quizBest: 0,
+        partnerId: 389,
+        ageTier: "easy"
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let sfxOn = true;
+      let voiceOn = true;
+      let activeTab = "biomes";
+      let currentSpeakText = "";
+
+      // Tab 1: Biome Explorer
+      let activeBiomeId = "rainforest";
+
+      // Tab 2: Food Chain
+      let activeChainBiome = "savanna";
+      let chainPlaced = [];
+      let chainPool = [];
+
+      // Tab 3: Habitat Rescue
+      let rescueDeck = [];
+      let rescueIdx = 0;
+      let rescueStreak = 0;
+      let rescueAnswered = false;
+
+      // Tab 4: Balance Lab
+      let balMissionMode = false;
+      let balEnv = "savanna";
+      let pop = { plants: 7, herb: 4, carn: 2 };
+      let activeBalMissionIdx = 0;
+      let balMissionSolved = false;
+
+      // Tab 5: Quiz
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "chirp") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(680, now);
+            osc.frequency.exponentialRampToValueAtTime(1120, now + 0.09);
+            g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.13);
+          } else if (type === "buzz") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.16);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.19);
+          } else {
+            const notes = type === "fanfare" ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37, 659.25];
+            notes.forEach(function (f, i) {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "triangle";
+              const t = now + i * 0.085;
+              osc.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.24);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function speak(text) {
+        if (!voiceOn || !text) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US"; u.rate = 0.95; u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function launchConfetti() {
+        const colors = ["#10b981", "#facc15", "#0284c7", "#f97316", "#ec4899"];
+        for (let i = 0; i < 24; i++) {
+          const el = document.createElement("div");
+          el.className = "confetti-piece";
+          el.style.left = Math.round(10 + Math.random() * 80) + "vw";
+          el.style.top = "12vh";
+          el.style.background = colors[i % colors.length];
+          el.style.animationDelay = (Math.random() * 0.22).toFixed(2) + "s";
+          document.body.appendChild(el);
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1600);
+        }
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        stats.played = true;
+        try { localStorage.setItem("pkw_habitats_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_habitats_stats");
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              stats = Object.assign(stats, p);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+              if (!Array.isArray(stats.biomesVisited)) stats.biomesVisited = ["rainforest"];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 160) return { name: "Eco Guardian", pct: 100, next: "Max Explorer Rank Reached! 🌿👑" };
+        if (stars >= 95)  return { name: "Food Web Master", pct: Math.round(((stars - 95) / 65) * 100), next: "Earn " + (160 - stars) + " more ⭐ to reach Eco Guardian!" };
+        if (stars >= 40)  return { name: "Biome Ranger", pct: Math.round(((stars - 40) / 55) * 100), next: "Earn " + (95 - stars) + " more ⭐ to reach Food Web Master!" };
+        return { name: "Nature Scout", pct: Math.round((stars / 40) * 100), next: "Earn " + (40 - stars) + " more ⭐ to reach Biome Ranger!" };
+      }
+
+      function unlockBadge(id) {
+        if (stats.badges.indexOf(id) === -1) stats.badges.push(id);
+      }
+
+      function evaluateBadges() {
+        if (stats.biomesVisited.length >= 6) unlockBadge("biome_explorer");
+        if (stats.chainsBuilt >= 3) unlockBadge("chain_master");
+        if (stats.adaptationsMatched >= 5) unlockBadge("adaptation_hero");
+        if (stats.ecosystemsBalanced >= 2) unlockBadge("balance_guardian");
+        if (stats.quizBest >= 6) unlockBadge("quiz_champion");
+        if (stats.stars >= 150) unlockBadge("grand_naturalist");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const r = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("hudBadgeCount").textContent = stats.badges.length;
+        document.getElementById("rankPill").textContent = r.name;
+        document.getElementById("hudBiomesVisited").textContent = stats.biomesVisited.length;
+
+        document.getElementById("trophyRankName").textContent = r.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, r.pct) + "%";
+        document.getElementById("rankNextHint").textContent = r.next;
+        document.getElementById("statBiomes").textContent = stats.biomesVisited.length + "/6";
+        document.getElementById("statChains").textContent = stats.chainsBuilt;
+        document.getElementById("statRescues").textContent = stats.adaptationsMatched;
+        document.getElementById("statBalanced").textContent = stats.ecosystemsBalanced;
+        document.getElementById("statQuizBest").textContent = stats.quizBest + "/8";
+        document.getElementById("quizBestVal").textContent = stats.quizBest;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "badge-card" + (unlocked ? " unlocked" : "");
+          card.innerHTML =
+            '<div class="badge-svg-wrap">' + (unlocked ? b.svg : '<span style="font-size:1.8rem;">🔒</span>') + '</div>' +
+            '<div class="badge-name">' + b.name + '</div>' +
+            '<div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      /* ================= PARTNER BAR ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#047857;">🌍 Explorer Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            playSound("chirp");
+            saveStats();
+            renderPartners();
+            document.getElementById("coachBubble").textContent = p.name + " says: \"" + p.quote + "\"";
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const wrap = document.getElementById("partnerFloatWrap");
+        wrap.innerHTML = "";
+        wrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= TAB 1: BIOME EXPLORER ================= */
+      function renderBiomeExplorer() {
+        const selGrid = document.getElementById("biomeSelectorGrid");
+        selGrid.innerHTML = "";
+        BIOMES.forEach(function (b) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "biome-pill-btn" + (b.id === activeBiomeId ? " active" : "");
+          btn.innerHTML = '<span style="font-size:1.55rem;">' + b.icon + '</span><span>' + b.name + '</span>';
+          btn.addEventListener("click", function () {
+            activeBiomeId = b.id;
+            if (stats.biomesVisited.indexOf(b.id) === -1) {
+              stats.biomesVisited.push(b.id);
+              stats.stars += 5;
+              saveStats();
+              renderHudAndTrophies();
+            }
+            playSound("chime");
+            renderBiomeExplorer();
+          });
+          selGrid.appendChild(btn);
+        });
+
+        const b = BIOMES.find(function (x) { return x.id === activeBiomeId; }) || BIOMES[0];
+        document.getElementById("biomeSceneTitle").textContent = b.icon + " " + b.name;
+        document.getElementById("biomeSvgWrap").innerHTML = b.svg;
+        document.getElementById("tempLabel").textContent = b.tempLabel;
+        document.getElementById("tempFill").style.width = b.tempPct + "%";
+        document.getElementById("rainLabel").textContent = b.rainLabel;
+        document.getElementById("rainFill").style.width = b.rainPct + "%";
+
+        const buddyWrap = document.getElementById("biomeBuddyWrap");
+        buddyWrap.innerHTML = "";
+        buddyWrap.appendChild(createPokeImg(b.buddyId, b.buddyName));
+        document.getElementById("biomeBuddyName").textContent = b.buddyName;
+
+        const fact = b.fact[stats.ageTier] || b.fact.easy;
+        document.getElementById("biomeFactText").textContent = fact;
+        document.getElementById("biomeAdaptText").textContent = b.adapt;
+        document.getElementById("biomeChipsWrap").innerHTML = b.plantsAnimals.map(function (pa) {
+          return '<span class="info-chip">' + pa + '</span>';
+        }).join("");
+
+        currentSpeakText = b.name + ". " + fact + " Adaptation spotlight: " + b.adapt;
+      }
+
+      /* ================= TAB 2: FOOD CHAIN BUILDER ================= */
+      function getExpectedChainLinks() {
+        const full = FOOD_CHAINS[activeChainBiome].links;
+        if (stats.ageTier === "easy") return full.slice(1, 4); // Producer -> Herbivore -> Carnivore (3 links)
+        if (stats.ageTier === "med")  return full.slice(0, 4); // Sun -> Producer -> Herbivore -> Carnivore (4 links)
+        return full.slice(0, 5); // Sun -> Producer -> Primary -> Secondary -> Decomposer (5 links)
+      }
+
+      function setupFoodChain() {
+        const expected = getExpectedChainLinks();
+        chainPlaced = new Array(expected.length).fill(null);
+        chainPool = shuffle(expected);
+        document.getElementById("chainFeedback").classList.add("hidden");
+        document.getElementById("nextChainBtn").classList.add("hidden");
+        renderChainBiomeTabs();
+        renderFoodChainUI();
+      }
+
+      function renderChainBiomeTabs() {
+        const wrap = document.getElementById("chainBiomeTabs");
+        wrap.innerHTML = "";
+        Object.keys(FOOD_CHAINS).forEach(function (k) {
+          const fc = FOOD_CHAINS[k];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sub-btn" + (k === activeChainBiome ? " active" : "");
+          btn.textContent = fc.icon + " " + fc.name;
+          btn.addEventListener("click", function () {
+            activeChainBiome = k;
+            playSound("chirp");
+            setupFoodChain();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderFoodChainUI(winPulse) {
+        const expected = getExpectedChainLinks();
+        const slotsRow = document.getElementById("chainSlotsRow");
+        slotsRow.innerHTML = "";
+
+        expected.forEach(function (expItem, idx) {
+          const placed = chainPlaced[idx];
+          const slot = document.createElement("div");
+          slot.className = "chain-slot" + (placed ? " filled" : "") + (winPulse ? " pulse-win" : "");
+          if (placed) {
+            slot.innerHTML =
+              '<span style="font-size:2rem;">' + placed.emoji + '</span>' +
+              '<strong style="font-size:0.86rem;">' + placed.name + '</strong>' +
+              (stats.ageTier !== "hard" ? '<span style="font-size:0.7rem; color:#047857; font-weight:800;">' + placed.role + '</span>' : '');
+            slot.addEventListener("click", function () {
+              chainPlaced[idx] = null;
+              playSound("chirp");
+              renderFoodChainUI();
+            });
+          } else {
+            slot.innerHTML =
+              '<span style="font-size:1.3rem;">' + (idx + 1) + '</span>' +
+              '<span style="font-size:0.74rem; font-weight:900; color:#fef08a;">' + (stats.ageTier === "hard" ? "Step " + (idx + 1) : expItem.role) + '</span>';
+          }
+          slotsRow.appendChild(slot);
+
+          if (idx < expected.length - 1) {
+            const arr = document.createElement("span");
+            arr.className = "chain-arrow";
+            arr.textContent = "➡️";
+            slotsRow.appendChild(arr);
+          }
+        });
+
+        const poolGrid = document.getElementById("chainPoolGrid");
+        poolGrid.innerHTML = "";
+        chainPool.forEach(function (item) {
+          const isUsed = chainPlaced.some(function (p) { return p && p.id === item.id; });
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pool-card";
+          btn.disabled = isUsed;
+          btn.innerHTML =
+            '<span style="font-size:2rem;">' + item.emoji + '</span>' +
+            '<span style="font-size:0.9rem; color:#0f172a;">' + item.name + '</span>' +
+            (stats.ageTier === "easy" ? '<span style="font-size:0.72rem; color:#047857;">' + item.role + '</span>' : '');
+          btn.addEventListener("click", function () {
+            const emptyIdx = chainPlaced.indexOf(null);
+            if (emptyIdx === -1) return;
+            chainPlaced[emptyIdx] = item;
+            playSound("chirp");
+            renderFoodChainUI();
+          });
+          poolGrid.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 3: HABITAT RESCUE ================= */
+      function loadRescueItem() {
+        rescueAnswered = false;
+        if (rescueDeck.length === 0) rescueDeck = shuffle(RESCUE_ITEMS);
+        const item = rescueDeck[rescueIdx % rescueDeck.length];
+
+        document.getElementById("rescueStreakVal").textContent = rescueStreak;
+        document.getElementById("rescueTotalVal").textContent = stats.adaptationsMatched;
+        document.getElementById("rescueEmoji").textContent = item.emoji;
+
+        const pw = document.getElementById("rescuePokeWrap");
+        pw.innerHTML = "";
+        pw.appendChild(createPokeImg(item.pokeId, item.name));
+
+        document.getElementById("rescueName").textContent = item.name;
+        document.getElementById("rescueClue").textContent = item.clue;
+        document.getElementById("rescueFeedback").classList.add("hidden");
+        document.getElementById("rescueNextBtn").classList.add("hidden");
+        currentSpeakText = item.name + ". " + item.clue + " Which biome is our true home?";
+
+        const grid = document.getElementById("rescueGrid");
+        grid.innerHTML = "";
+        BIOMES.forEach(function (b) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rescue-btn";
+          btn.dataset.correct = b.id === item.biome ? "1" : "0";
+          btn.textContent = b.icon + " " + b.name;
+          btn.addEventListener("click", function () {
+            if (rescueAnswered) return;
+            rescueAnswered = true;
+            grid.querySelectorAll(".rescue-btn").forEach(function (x) {
+              x.disabled = true;
+              if (x.dataset.correct === "1") x.classList.add("correct");
+            });
+
+            const fb = document.getElementById("rescueFeedback");
+            if (b.id === item.biome) {
+              stats.stars += 10;
+              stats.adaptationsMatched += 1;
+              rescueStreak += 1;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("rescueStreakVal").textContent = rescueStreak;
+              document.getElementById("rescueTotalVal").textContent = stats.adaptationsMatched;
+              fb.className = "feedback-box good";
+              fb.textContent = "🐾 Habitat Rescued! +10 ⭐ — " + item.exp;
+              playSound("fanfare");
+              if (rescueStreak === 5) launchConfetti();
+            } else {
+              btn.classList.add("wrong");
+              rescueStreak = 0;
+              document.getElementById("rescueStreakVal").textContent = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🌍 Good try! " + item.exp;
+              playSound("buzz");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("rescueNextBtn").classList.remove("hidden");
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: ECOSYSTEM BALANCE LAB ================= */
+      function evaluateEcosystem() {
+        if (pop.plants >= 6 && pop.plants <= 9 && pop.herb >= 3 && pop.herb <= 5 && pop.carn >= 1 && pop.carn <= 2) {
+          return { balanced: true, cls: "thriving", text: "✨ Balanced & Thriving! Plants, grazers, and predators are in harmony!" };
+        }
+        if (pop.herb > pop.plants - 1 || pop.plants <= 3) {
+          return { balanced: false, cls: "danger", text: "⚠️ Overgrazed! Too many herbivores or too few plants!" };
+        }
+        if (pop.carn > 2 || (pop.carn > 0 && pop.herb < 2)) {
+          return { balanced: false, cls: "danger", text: "🦁 Predators Hungry! Too many carnivores for the grazers!" };
+        }
+        if (pop.plants >= 8 && pop.herb <= 2) {
+          return { balanced: false, cls: "warning", text: "🌿 Plants Overgrown! Add more herbivores to keep grass trimmed!" };
+        }
+        return { balanced: false, cls: "warning", text: "⚖️ Almost Balanced! Aim for 6–9 Plants, 3–5 Grazers, and 1–2 Predators!" };
+      }
+
+      function renderBalanceLab() {
+        document.getElementById("popPlantsVal").textContent = pop.plants;
+        document.getElementById("popHerbVal").textContent = pop.herb;
+        document.getElementById("popCarnVal").textContent = pop.carn;
+
+        document.getElementById("barPlantsTxt").textContent = pop.plants;
+        document.getElementById("barHerbTxt").textContent = pop.herb;
+        document.getElementById("barCarnTxt").textContent = pop.carn;
+        document.getElementById("barPlantsFill").style.width = (pop.plants * 10) + "%";
+        document.getElementById("barHerbFill").style.width = (pop.herb * 10) + "%";
+        document.getElementById("barCarnFill").style.width = (pop.carn * 10) + "%";
+
+        const st = evaluateEcosystem();
+        const banner = document.getElementById("balStatusBanner");
+        banner.className = "status-banner " + st.cls;
+        banner.textContent = st.text;
+
+        const isSav = balEnv === "savanna";
+        const sky = isSav ? "#fb923c" : "#7dd3fc";
+        const ground = isSav ? "#ca8a04" : "#16a34a";
+        const pEmoji = isSav ? "🌿" : "🌲";
+        const hEmoji = isSav ? "🦓" : "🦌";
+        const cEmoji = isSav ? "🦁" : "🦉";
+
+        let iconsHtml = "";
+        for (let i = 0; i < pop.plants; i++) {
+          iconsHtml += '<text x="' + (28 + (i % 5) * 82) + '" y="' + (152 + Math.floor(i / 5) * 28) + '" font-size="24">' + pEmoji + '</text>';
+        }
+        for (let i = 0; i < pop.herb; i++) {
+          iconsHtml += '<text x="' + (52 + (i % 5) * 76) + '" y="' + (128 + Math.floor(i / 5) * 22) + '" font-size="26">' + hEmoji + '</text>';
+        }
+        for (let i = 0; i < pop.carn; i++) {
+          iconsHtml += '<text x="' + (85 + i * 74) + '" y="96" font-size="28">' + cEmoji + '</text>';
+        }
+
+        document.getElementById("balHabitatSvg").innerHTML =
+          '<rect width="420" height="210" fill="' + sky + '"/>' +
+          '<circle cx="365" cy="36" r="22" fill="#fef08a"/>' +
+          '<rect x="0" y="128" width="420" height="82" fill="' + ground + '"/>' +
+          iconsHtml;
+
+        if (balMissionMode && st.balanced && !balMissionSolved) {
+          balMissionSolved = true;
+          stats.stars += 15;
+          stats.ecosystemsBalanced += 1;
+          saveStats();
+          renderHudAndTrophies();
+          launchConfetti();
+          playSound("fanfare");
+          const fb = document.getElementById("balFeedback");
+          fb.className = "feedback-box good";
+          fb.textContent = "🎉 RANGER MISSION COMPLETE! You restored a thriving, balanced ecosystem! +15 ⭐";
+          fb.classList.remove("hidden");
+        }
+      }
+
+      function setupBalanceMission() {
+        const m = BALANCE_MISSIONS[activeBalMissionIdx % BALANCE_MISSIONS.length];
+        balEnv = m.env;
+        pop = { plants: m.p, herb: m.h, carn: m.c };
+        balMissionSolved = false;
+        document.getElementById("balEnvToggleBtn").textContent = balEnv === "savanna" ? "🦁 Biome: Savanna" : "🌲 Biome: Forest";
+        document.getElementById("balMissionText").textContent = m.text;
+        document.getElementById("balFeedback").classList.add("hidden");
+        currentSpeakText = m.text;
+        renderBalanceLab();
+      }
+
+      /* ================= TAB 5: ECO QUIZ ================= */
+      function startQuiz() {
+        quizPos = 0; quizScore = 0;
+        document.getElementById("quizRestartBtn").classList.add("hidden");
+        loadQuizQuestion();
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        const pool = QUIZ_BANK[stats.ageTier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 8) * 100) + "%";
+        document.getElementById("quizQText").textContent = qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 10;
+              stats.quizCorrect += 1;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              fb.className = "feedback-box good";
+              fb.textContent = "🌿 Awesome Naturalist! +10 ⭐ — " + qObj.exp;
+              playSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🌍 Good try! " + qObj.exp;
+              playSound("buzz");
+            }
+
+            if (quizPos === 7) {
+              if (quizScore > stats.quizBest) stats.quizBest = quizScore;
+              fb.textContent += " 🏆 Quiz Complete! Final Score: " + quizScore + "/8!";
+              if (quizScore >= 6) launchConfetti();
+              document.getElementById("quizRestartBtn").classList.remove("hidden");
+            } else {
+              document.getElementById("quizNextBtn").classList.remove("hidden");
+            }
+
+            fb.classList.remove("hidden");
+            saveStats();
+            renderHudAndTrophies();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & AGE TIER SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        ["biomes", "chain", "rescue", "balance", "quiz", "trophy"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "biomes") {
+          document.getElementById("coachKicker").textContent = "🌍 Biome Explorer";
+          document.getElementById("coachBubble").textContent = "Tap any of the 6 Earth biomes to explore its climate, plants, animals, and Pokémon buddy!";
+          renderBiomeExplorer();
+        } else if (tab === "chain") {
+          document.getElementById("coachKicker").textContent = "🔗 Food Chain Builder";
+          document.getElementById("coachBubble").textContent = "Arrange the organisms in order to show how energy flows through each biome!";
+          setupFoodChain();
+        } else if (tab === "rescue") {
+          document.getElementById("coachKicker").textContent = "🐾 Habitat Rescue (Adaptations)";
+          document.getElementById("coachBubble").textContent = "Read each creature's adaptation clue and send it back to its true biome home!";
+          loadRescueItem();
+        } else if (tab === "balance") {
+          document.getElementById("coachKicker").textContent = "⚖️ Ecosystem Balance Lab";
+          document.getElementById("coachBubble").textContent = "Adjust Plants, Grazers, and Predators to keep the ecosystem balanced and thriving!";
+          renderBalanceLab();
+        } else if (tab === "quiz") {
+          document.getElementById("coachKicker").textContent = "🎓 Eco Quiz";
+          document.getElementById("coachBubble").textContent = "Answer 8 age-scaled biome & food web questions to earn stars and unlock badges!";
+          startQuiz();
+        } else {
+          document.getElementById("coachKicker").textContent = "🏆 Trophy Case";
+          document.getElementById("coachBubble").textContent = "Collect all 6 Nature Explorer Badges and climb to Eco Guardian!";
+          renderHudAndTrophies();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.ageTier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        if (activeTab === "biomes") renderBiomeExplorer();
+        else if (activeTab === "chain") setupFoodChain();
+        else if (activeTab === "quiz") startQuiz();
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        this.textContent = sfxOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !sfxOn);
+      });
+
+      document.getElementById("voiceBtn").addEventListener("click", function () {
+        voiceOn = !voiceOn;
+        this.textContent = voiceOn ? "🗣️ Read Aloud: On" : "🔇 Read Aloud: Off";
+        this.classList.toggle("off", !voiceOn);
+        if (!voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        speak(currentSpeakText || document.getElementById("coachBubble").textContent);
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+
+      ["biomes", "chain", "rescue", "balance", "quiz", "trophy"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 1 events
+      document.getElementById("biomeSoundBtn").addEventListener("click", function () { playSound("chime"); });
+      document.getElementById("biomeReadBtn").addEventListener("click", function () { speak(currentSpeakText); });
+
+      // Tab 2 events
+      document.getElementById("clearChainBtn").addEventListener("click", function () {
+        chainPlaced = new Array(getExpectedChainLinks().length).fill(null);
+        document.getElementById("chainFeedback").classList.add("hidden");
+        renderFoodChainUI();
+      });
+
+      document.getElementById("checkChainBtn").addEventListener("click", function () {
+        const expected = getExpectedChainLinks();
+        const fb = document.getElementById("chainFeedback");
+        if (chainPlaced.some(function (x) { return !x; })) {
+          playSound("buzz");
+          fb.className = "feedback-box hint";
+          fb.textContent = "🔗 Fill all " + expected.length + " slots before checking your food chain!";
+          fb.classList.remove("hidden");
+          return;
+        }
+        const ok = expected.every(function (exp, i) { return chainPlaced[i].id === exp.id; });
+        if (ok) {
+          stats.stars += 15;
+          stats.chainsBuilt += 1;
+          saveStats();
+          renderHudAndTrophies();
+          renderFoodChainUI(true);
+          launchConfetti();
+          playSound("fanfare");
+          fb.className = "feedback-box good";
+          fb.textContent = "⚡ ENERGY FLOWS PERFECTLY! Food Chain Complete! +15 ⭐";
+          document.getElementById("nextChainBtn").classList.remove("hidden");
+        } else {
+          playSound("buzz");
+          fb.className = "feedback-box bad";
+          fb.textContent = "🔗 Almost! Remember: energy starts with the Sun/Producer, then Plant-Eater, then Meat-Eater" + (stats.ageTier === "hard" ? ", then Decomposer!" : "!");
+        }
+        fb.classList.remove("hidden");
+      });
+
+      document.getElementById("nextChainBtn").addEventListener("click", function () {
+        const keys = Object.keys(FOOD_CHAINS);
+        activeChainBiome = keys[(keys.indexOf(activeChainBiome) + 1) % keys.length];
+        setupFoodChain();
+      });
+
+      // Tab 3 events
+      document.getElementById("rescueNextBtn").addEventListener("click", function () {
+        rescueIdx += 1;
+        loadRescueItem();
+      });
+
+      // Tab 4 events
+      document.getElementById("balFreeBtn").addEventListener("click", function () {
+        balMissionMode = false;
+        this.classList.add("active");
+        document.getElementById("balMissionBtn").classList.remove("active");
+        document.getElementById("balMissionBox").classList.add("hidden");
+        document.getElementById("balFeedback").classList.add("hidden");
+      });
+      document.getElementById("balMissionBtn").addEventListener("click", function () {
+        balMissionMode = true;
+        this.classList.add("active");
+        document.getElementById("balFreeBtn").classList.remove("active");
+        document.getElementById("balMissionBox").classList.remove("hidden");
+        setupBalanceMission();
+      });
+      document.getElementById("newBalMissionBtn").addEventListener("click", function () {
+        activeBalMissionIdx += 1;
+        setupBalanceMission();
+      });
+      document.getElementById("balEnvToggleBtn").addEventListener("click", function () {
+        balEnv = balEnv === "savanna" ? "forest" : "savanna";
+        this.textContent = balEnv === "savanna" ? "🦁 Biome: Savanna" : "🌲 Biome: Forest";
+        renderBalanceLab();
+      });
+      document.querySelectorAll(".pop-step").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const key = btn.getAttribute("data-pop");
+          const d = parseInt(btn.getAttribute("data-d"), 10);
+          pop[key] = Math.max(0, Math.min(10, pop[key] + d));
+          playSound("chirp");
+          renderBalanceLab();
+        });
+      });
+
+      // Tab 5 Quiz events
+      document.getElementById("quizReadBtn").addEventListener("click", function () { speak(currentSpeakText); });
+      document.getElementById("quizNextBtn").addEventListener("click", function () { quizPos += 1; loadQuizQuestion(); });
+      document.getElementById("quizRestartBtn").addEventListener("click", startQuiz);
+
+      // Tab 6 Inline Reset Progress
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = {
+          stars: 0, badges: [], played: true, biomesVisited: ["rainforest"],
+          chainsBuilt: 0, adaptationsMatched: 0, ecosystemsBalanced: 0,
+          quizCorrect: 0, quizBest: 0, partnerId: 389, ageTier: stats.ageTier
+        };
+        rescueStreak = 0;
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderPartners();
+        renderHudAndTrophies();
+        playSound("chirp");
+      });
+
+      // Boot
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.ageTier);
+      });
+      renderPartners();
+      renderHudAndTrophies();
+      switchTab("biomes");
+    });
+  </script>
+</body>
+</html>
