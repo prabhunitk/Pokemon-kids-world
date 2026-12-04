@@ -1,1 +1,2842 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Porygon's Geometry &amp; Shape Architect — Pokémon Kids World</title>
+  <style>
+    /* ================= DIGITAL BLUEPRINT & GEOMETRIC NEON TOKENS ================= */
+    :root {
+      --bg-color: #f0f7ff;
+      --grid-line: rgba(2, 132, 199, 0.14);
+      --card-bg: #ffffff;
+      --card-border: #7dd3fc;
+      --surface-soft: #f8fafc;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --violet: #7c3aed;
+      --violet-dark: #5b21b6;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --amber-soft: #fef3c7;
+      --rose: #f43f5e;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 10px 26px rgba(2, 132, 199, 0.13);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 12px 12px 54px;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= STICKY TOP HUD BAR ================= */
+    .hud-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 55%, #5b21b6 100%);
+      color: #ffffff;
+      border: 3px solid #38bdf8;
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #e0f2fe;
+      border: 2px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.08rem, 2.7vw, 1.42rem);
+      font-weight: 900;
+      color: #fef08a;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.78rem;
+      color: #bae6fd;
+      font-weight: 700;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .star-counter {
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      color: #451a03;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .age-pills {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.45);
+      border: 2px solid rgba(125, 211, 252, 0.5);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #e0f2fe;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hud-btn.off {
+      opacity: 0.55;
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--violet);
+      background: #ede9fe;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+      transform: scale(1.04);
+    }
+
+    /* ================= 4 MAIN NAVIGATION TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 12px 10px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-shapes {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-color: #0c4a6e;
+      box-shadow: 0 4px 0 #0c4a6e;
+    }
+
+    .mode-tab.active-angles {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      color: #ffffff;
+      border-color: #3b0764;
+      box-shadow: 0 4px 0 #3b0764;
+    }
+
+    .mode-tab.active-arch {
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      border-color: #064e3b;
+      box-shadow: 0 4px 0 #064e3b;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      color: #ffffff;
+      border-color: #78350f;
+      box-shadow: 0 4px 0 #78350f;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #0284c7 0%, #7c3aed 55%, #10b981 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 13px 16px;
+      border: 2px solid #bae6fd;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 250px;
+    }
+
+    .partner-avatar-box {
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+    }
+
+    .partner-avatar-box svg {
+      width: 74px;
+      height: 74px;
+      display: block;
+    }
+
+    .partner-avatar-box.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px) scale(1.06); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1rem, 2.4vw, 1.22rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-read    { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.65); }
+    .btn-sky     { background: linear-gradient(135deg, #0284c7, #0369a1); box-shadow: 0 4px 0 #0c4a6e; }
+    .btn-violet  { background: linear-gradient(135deg, #7c3aed, #5b21b6); box-shadow: 0 4px 0 #3b0764; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 4px 0 #064e3b; }
+    .btn-amber   { background: linear-gradient(135deg, #f59e0b, #b45309); box-shadow: 0 4px 0 #78350f; }
+    .btn-slate   { background: linear-gradient(135deg, #64748b, #334155); box-shadow: 0 4px 0 #0f172a; }
+
+    /* ================= TAB 1: 2D & 3D SHAPE LAB ================= */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      border: 2px solid #7dd3fc;
+      background: #f0f9ff;
+      color: #0369a1;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0c4a6e;
+    }
+
+    .shapes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 9px;
+    }
+
+    .shape-tile {
+      border: 3px solid #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      transition: all 0.14s ease;
+    }
+
+    .shape-tile svg {
+      width: 52px;
+      height: 52px;
+      display: block;
+    }
+
+    .shape-tile.stamped {
+      border-color: var(--emerald);
+    }
+
+    .shape-tile.active {
+      border-color: var(--sky);
+      background: #e0f2fe;
+      box-shadow: 0 4px 0 var(--sky-dark);
+      transform: translateY(-2px);
+    }
+
+    .inspector-card {
+      background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 100%);
+      border: 3px solid var(--sky);
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .inspector-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .blueprint-canvas {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.2) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 3px solid #38bdf8;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .blueprint-canvas svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes vertexPulse {
+      0%, 100% { r: 6; fill: #facc15; }
+      50%      { r: 10; fill: #f43f5e; }
+    }
+
+    .pulse-vertex circle.v-dot {
+      animation: vertexPulse 0.65s ease-in-out 3;
+    }
+
+    .stats-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .prop-pill {
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .pill-sides { background: #0284c7; }
+    .pill-verts { background: #7c3aed; }
+    .pill-edges { background: #d97706; }
+
+    .prog-box {
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 13px;
+      background: rgba(16, 185, 129, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ================= SUB-TABS & SHARED STAGES ================= */
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-btn {
+      border: 3px solid var(--violet);
+      background: #f5f3ff;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #3b0764;
+    }
+
+    .lab-panel {
+      background: var(--surface-soft);
+      border: 3px solid #c4b5fd;
+      border-radius: 20px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    /* ================= TAB 2A: ANGLE PROTRACTOR ================= */
+    .protractor-wrap {
+      width: 100%;
+      max-width: 440px;
+      background: #0f172a;
+      border: 3px solid #38bdf8;
+      border-radius: 20px;
+      padding: 10px;
+    }
+
+    .protractor-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+    }
+
+    .angle-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--violet);
+      color: #ffffff;
+      border-color: var(--violet-dark);
+    }
+
+    /* ================= TAB 2B: MIRROR SYMMETRY 8x8 ================= */
+    .sym-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
+      max-width: 352px;
+      background: #0f172a;
+      padding: 8px;
+      border-radius: 18px;
+      border: 3px solid #7c3aed;
+      position: relative;
+    }
+
+    .sym-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 7px;
+      border: 1.5px solid #334155;
+      background: #1e293b;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+      position: relative;
+    }
+
+    .sym-cell.target-ghost {
+      box-shadow: inset 0 0 0 3px rgba(250, 204, 21, 0.65);
+    }
+
+    .sym-cell.right-half {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .sym-cell.col-axis-left {
+      border-right: 3px dashed #facc15;
+    }
+
+    .sym-cell.col-axis-right {
+      border-left: 3px dashed #facc15;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.18);
+      outline: 3px solid #0f172a;
+    }
+
+    /* ================= TAB 3A: POKE-TANGRAM BUILDER ================= */
+    .tangram-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 16px;
+      width: 100%;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .tangram-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tangram-board {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(to right, rgba(16, 185, 129, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 3px solid #10b981;
+      border-radius: 20px;
+      padding: 10px;
+    }
+
+    .tangram-board svg {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      height: auto;
+      display: block;
+    }
+
+    .tan-slot {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .tan-slot:hover {
+      opacity: 0.88;
+    }
+
+    .tan-tray {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tan-piece-btn {
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 10px 12px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tan-piece-btn.selected {
+      border-color: #10b981;
+      background: #d1fae5;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+    }
+
+    .tan-piece-btn.placed {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    /* ================= TAB 3B: PERIMETER & AREA GRID ================= */
+    .pa-grid {
+      display: inline-grid;
+      gap: 3px;
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 18px;
+      border: 3px solid #0284c7;
+    }
+
+    .pa-cell {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .pa-cell.active-rect {
+      background: #38bdf8;
+      border: 2px solid #bae6fd;
+      color: #0f172a;
+    }
+
+    .pa-cell.perim-edge {
+      box-shadow: inset 0 0 0 3px #f59e0b;
+    }
+
+    .pa-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .num-box {
+      border: 3px solid #0284c7;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 8px 12px;
+      width: 110px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    /* ================= QUIZ & FEEDBACK ================= */
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.12);
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--sky);
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-diagram {
+      width: 180px;
+      height: 126px;
+      background: #0f172a;
+      border: 3px solid #f59e0b;
+      border-radius: 18px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-diagram svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: var(--amber-soft);
+      border: 2px solid var(--amber);
+      color: #78350f;
+    }
+
+    /* ================= TROPHY CASE / 6 COLLECTIBLE BADGES ================= */
+    .trophy-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .trophy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .trophy-head h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--sky-dark);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--amber);
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .badge-svg-wrap {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-svg-wrap svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .badge-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sticky Top HUD Bar -->
+    <header class="hud-bar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">📐</div>
+        <div>
+          <h1>Porygon's Geometry &amp; Shape Architect</h1>
+          <p>Explore 2D &amp; 3D shapes, measure angles, build symmetry &amp; master blueprints!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">← All Games</a>
+        <span class="star-counter">⭐ <span id="starsVal">0</span></span>
+        <div class="age-pills" role="group" aria-label="Age Selector">
+          <button id="lvl-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="lvl-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="lvl-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+        <button id="voiceToggleBtn" class="hud-btn" type="button">🗣️ Read Aloud: On</button>
+        <button id="soundToggleBtn" class="hud-btn" type="button">🔊 SFX: On</button>
+      </div>
+    </header>
+
+    <!-- Selectable Geometric Partner Bar -->
+    <section class="partner-bar">
+      <div class="partner-list" id="partnerList">
+        <span style="font-weight:900; font-size:0.86rem; color:#0369a1;">🔷 Shape Partner:</span>
+      </div>
+      <span style="font-size:0.82rem; font-weight:900; color:#5b21b6;">🔥 Quiz Streak: <span id="streakVal">0</span></span>
+    </section>
+
+    <!-- 4 Main Interactive Tabs -->
+    <nav class="mode-tabs" aria-label="Geometry Modes">
+      <button id="tab-shapes" class="mode-tab active-shapes" type="button">🔷 2D &amp; 3D Shape Lab</button>
+      <button id="tab-angles" class="mode-tab" type="button">📐 Angles &amp; Symmetry Studio</button>
+      <button id="tab-arch" class="mode-tab" type="button">🏗️ Shape Architect</button>
+      <button id="tab-quiz" class="mode-tab" type="button">🎓 Geometry Quiz</button>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerAvatarBox" class="partner-avatar-box" role="img" aria-label="Geometric Partner"></div>
+          <div>
+            <div id="bannerKicker" class="coach-kicker">🔷 2D &amp; 3D Shape Lab</div>
+            <p id="bannerPrompt" class="coach-prompt">Select any 2D flat shape or 3D solid below to inspect its vertices, sides, and stamp its Blueprint!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: 2D & 3D SHAPE LAB ================= -->
+      <section id="panel-shapes" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="filter-row">
+          <button id="filt-all" class="filter-pill active" type="button">All Shapes (14)</button>
+          <button id="filt-2d" class="filter-pill" type="button">2D Flat Shapes (8)</button>
+          <button id="filt-3d" class="filter-pill" type="button">3D Solid Shapes (6)</button>
+        </div>
+
+        <div id="shapesGrid" class="shapes-grid"></div>
+
+        <!-- Blueprint Inspector Card -->
+        <div class="inspector-card">
+          <div id="blueprintCanvas" class="blueprint-canvas">
+            <div id="inspectorSvgWrap" style="width:100%; display:flex; justify-content:center;"></div>
+            <button id="pulseCornersBtn" class="big-btn btn-amber" style="padding:8px 14px; font-size:0.84rem; min-height:38px;" type="button">
+              ✨ Count Corners / Faces
+            </button>
+          </div>
+
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <h2 id="inspTitle" style="margin:0; font-size:1.5rem; color:#0369a1;">Triangle</h2>
+              <span id="inspDimTag" style="background:#e0f2fe; color:#0369a1; border-radius:999px; padding:4px 12px; font-size:0.8rem; font-weight:900;">2D Flat Polygon</span>
+            </div>
+
+            <div class="stats-badges">
+              <span id="statSides" class="prop-pill pill-sides">Sides: 3</span>
+              <span id="statVerts" class="prop-pill pill-verts">Vertices (Corners): 3</span>
+              <span id="statEdges" class="prop-pill pill-edges">Edges: 3</span>
+            </div>
+
+            <p id="inspDesc" style="margin:8px 0 14px; font-size:1rem; font-weight:800; line-height:1.5; color:#1e293b;"></p>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button id="stampShapeBtn" class="big-btn btn-emerald" type="button">📐 Stamp Shape Blueprint (+10 ⭐)</button>
+              <button id="inspReadBtn" class="big-btn btn-sky" type="button">🔊 Read Aloud</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prog-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-weight:900; font-size:0.9rem; color:#065f46;">
+            <span>📐 Blueprint Collection Progress</span>
+            <span><span id="stampedCountVal">0</span> / 14 Shapes Stamped</span>
+          </div>
+          <div class="prog-track">
+            <div id="stampedProgFill" class="prog-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: ANGLES & SYMMETRY STUDIO ================= -->
+      <section id="panel-angles" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-protractor" class="sub-btn active" type="button">📐 Angle Protractor Lab</button>
+          <button id="sub-symmetry" class="sub-btn" type="button">🦋 Mirror Symmetry Builder</button>
+        </div>
+
+        <!-- Sub-mode A: Angle Protractor Lab -->
+        <div id="view-protractor" class="lab-panel">
+          <div style="background:#fef3c7; border:2px solid #f59e0b; border-radius:14px; padding:9px 16px; font-weight:900; color:#78350f;">
+            🎯 Angle Target Challenge: <span id="angleTargetText">Set the protractor to a 90° Right Angle!</span> (+10 ⭐)
+          </div>
+
+          <div class="protractor-wrap">
+            <svg id="protractorSvg" viewBox="0 0 360 205" role="img" aria-label="Interactive Semicircle Protractor"></svg>
+          </div>
+
+          <div id="angleReadout" class="angle-readout" style="background:#0284c7;">90° — Right Angle</div>
+
+          <div style="width:100%; max-width:440px; display:flex; align-items:center; gap:10px;">
+            <span style="font-weight:900; font-size:0.86rem;">0°</span>
+            <input id="angleSlider" type="range" min="0" max="180" step="5" value="60" style="flex:1; height:10px; accent-color:#7c3aed; cursor:pointer;" aria-label="Angle degrees slider" />
+            <span style="font-weight:900; font-size:0.86rem;">180°</span>
+          </div>
+
+          <div class="preset-row" id="anglePresets"></div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            <button id="checkAngleBtn" class="big-btn btn-emerald" type="button">✅ Check Angle Target (+10 ⭐)</button>
+            <button id="nextAngleBtn" class="big-btn btn-violet hidden" type="button">📐 Next Angle Target →</button>
+          </div>
+          <div id="angleFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-mode B: Mirror Symmetry Builder -->
+        <div id="view-symmetry" class="lab-panel hidden">
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:7px;" id="symPatternPills"></div>
+          <p id="symInstr" style="margin:0; font-weight:800; font-size:0.94rem; color:#475569;">
+            Tap squares on the <strong>LEFT side</strong> of the dashed golden Line of Symmetry—watch the right side mirror automatically!
+          </p>
+
+          <div id="symGrid" class="sym-grid" role="grid" aria-label="8x8 Mirror Symmetry Grid"></div>
+
+          <div class="swatch-row" id="symSwatches"></div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            <button id="clearSymBtn" class="big-btn btn-slate" type="button">🧹 Clear Grid</button>
+            <button id="completeSymBtn" class="big-btn btn-emerald" type="button">🦋 Complete Symmetry (+15 ⭐)</button>
+          </div>
+          <div id="symFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: SHAPE ARCHITECT ================= -->
+      <section id="panel-arch" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-tangram" class="sub-btn active" style="border-color:#10b981;" type="button">🧩 Poké-Tangram Builder</button>
+          <button id="sub-perim" class="sub-btn" style="border-color:#10b981;" type="button">📏 Perimeter &amp; Area Grid</button>
+        </div>
+
+        <!-- Sub-mode A: Poké-Tangram Builder -->
+        <div id="view-tangram" class="lab-panel" style="border-color:#6ee7b7;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:7px;" id="tanPuzzlePills"></div>
+
+          <div class="tangram-layout">
+            <div class="tangram-board">
+              <svg id="tangramSvg" viewBox="0 0 320 260" role="img" aria-label="Poké-Tangram Blueprint"></svg>
+            </div>
+            <div class="tan-tray">
+              <div style="font-weight:900; font-size:0.92rem; color:#047857;">1. Pick a Polygon Tile, then 2. Tap its matching outline slot!</div>
+              <div id="tanPiecesList" style="display:flex; flex-direction:column; gap:7px;"></div>
+              <button id="resetTanBtn" class="big-btn btn-slate" style="margin-top:4px;" type="button">🔄 Reset Blueprint</button>
+            </div>
+          </div>
+
+          <div id="tanFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-mode B: Perimeter & Area Grid -->
+        <div id="view-perim" class="lab-panel hidden" style="border-color:#38bdf8;">
+          <h3 id="paPrompt" style="margin:0; font-size:1.22rem; color:#0369a1;">
+            Count how many blue unit squares fill the rectangle!
+          </h3>
+
+          <div id="paGridWrap"></div>
+
+          <div class="pa-inputs">
+            <div id="perimInputGroup">
+              <label for="perimInput" style="display:block; font-weight:900; font-size:0.84rem; color:#b45309; margin-bottom:4px;">
+                🟧 Perimeter (outer edges)
+              </label>
+              <input id="perimInput" class="num-box" type="number" min="1" max="100" placeholder="?" />
+            </div>
+            <div>
+              <label for="areaInput" style="display:block; font-weight:900; font-size:0.84rem; color:#0284c7; margin-bottom:4px;">
+                🟦 Area (square units)
+              </label>
+              <input id="areaInput" class="num-box" type="number" min="1" max="100" placeholder="?" />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            <button id="checkPaBtn" class="big-btn btn-emerald" type="button">✅ Check Blueprint (+10 ⭐)</button>
+            <button id="hintPaBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="nextPaBtn" class="big-btn btn-sky hidden" type="button">📏 Next Blueprint →</button>
+          </div>
+          <div id="paFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: GEOMETRY QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="lab-panel" style="border-color:#f59e0b;">
+          <div style="font-weight:900; font-size:0.86rem; color:#b45309;">
+            Question <span id="quizNum">1</span> / 8 • Quiz Score: <span id="quizScoreVal">0</span>
+          </div>
+          <div id="quizDiagram" class="quiz-diagram"></div>
+          <h2 id="quizQText" style="margin:0; max-width:650px; font-size:clamp(1.1rem, 2.6vw, 1.32rem); color:#0f172a; line-height:1.4;">
+            Loading geometry question...
+          </h2>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-amber" type="button">💡 Hint</button>
+            <button id="quizReadBtn" class="big-btn btn-sky" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="big-btn btn-violet hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Trophy Case: 6 Collectible Geometry Badges -->
+    <section class="trophy-card">
+      <div class="trophy-head">
+        <h2>🏆 Architect Trophy Case (<span id="badgeCountVal">0</span> / 6 Badges Unlocked)</h2>
+        <span style="font-size:0.84rem; font-weight:900; color:#0284c7;">Saved Automatically!</span>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= 5 CUSTOM INLINE SVG POKEMON PARTNERS ================= */
+      const PARTNER_SVGS = {
+        porygon:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>' +
+          '<polygon points="32,58 68,58 76,80 24,80" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<polygon points="34,26 62,22 68,54 30,54" fill="#f472b6" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<polygon points="62,32 88,42 64,50" fill="#38bdf8" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/>' +
+          '<polygon points="44,34 55,34 55,43 44,43" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>' +
+          '<circle cx="50" cy="38.5" r="2.2" fill="#0f172a"/>' +
+          '</svg>',
+        porygon2:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fce7f3" stroke="#ec4899" stroke-width="4"/>' +
+          '<ellipse cx="48" cy="64" rx="24" ry="19" fill="#f43f5e" stroke="#9f1239" stroke-width="2.5"/>' +
+          '<ellipse cx="48" cy="66" rx="16" ry="12" fill="#38bdf8"/>' +
+          '<circle cx="48" cy="36" r="17" fill="#f43f5e" stroke="#9f1239" stroke-width="2.5"/>' +
+          '<ellipse cx="69" cy="38" rx="15" ry="7" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>' +
+          '<circle cx="46" cy="33" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><circle cx="47" cy="33" r="2.2" fill="#0f172a"/>' +
+          '</svg>',
+        porygonz:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ede9fe" stroke="#7c3aed" stroke-width="4"/>' +
+          '<path d="M48,10 Q56,22 48,28" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>' +
+          '<ellipse cx="48" cy="66" rx="22" ry="17" fill="#ec4899" stroke="#831843" stroke-width="2.5"/>' +
+          '<ellipse cx="48" cy="66" rx="12" ry="10" fill="#38bdf8"/>' +
+          '<circle cx="48" cy="36" r="16" fill="#ec4899" stroke="#831843" stroke-width="2.5"/>' +
+          '<polygon points="60,34 86,40 60,46" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>' +
+          '<circle cx="46" cy="33" r="6" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/><circle cx="46" cy="33" r="2.2" fill="#0f172a"/>' +
+          '</svg>',
+        starmie:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>' +
+          '<polygon points="50,10 61,36 90,38 68,56 75,84 50,68 25,84 32,56 10,38 39,36" fill="#8b5cf6" stroke="#4c1d95" stroke-width="2.5"/>' +
+          '<circle cx="50" cy="50" r="14" fill="#facc15" stroke="#b45309" stroke-width="2.5"/>' +
+          '<circle cx="50" cy="50" r="8" fill="#ef4444"/>' +
+          '<circle cx="47" cy="47" r="2.5" fill="#ffffff"/>' +
+          '</svg>',
+        claydol:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ffedd5" stroke="#b45309" stroke-width="4"/>' +
+          '<ellipse cx="50" cy="64" rx="22" ry="20" fill="#57534e" stroke="#1c1917" stroke-width="3"/>' +
+          '<ellipse cx="50" cy="34" rx="24" ry="16" fill="#57534e" stroke="#1c1917" stroke-width="3"/>' +
+          '<circle cx="35" cy="34" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>' +
+          '<circle cx="50" cy="34" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>' +
+          '<circle cx="65" cy="34" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>' +
+          '<circle cx="50" cy="64" r="9" fill="none" stroke="#fef3c7" stroke-width="3"/>' +
+          '</svg>'
+      };
+
+      const PARTNERS = [
+        { id: "porygon",  name: "Porygon" },
+        { id: "porygon2", name: "Porygon2" },
+        { id: "porygonz", name: "Porygon-Z" },
+        { id: "starmie",  name: "Starmie" },
+        { id: "claydol",  name: "Claydol" }
+      ];
+
+      /* ================= 14 SHAPES (8 2D FLAT + 6 3D SOLID) ================= */
+      const SHAPES = [
+        // 8 2D Flat Shapes
+        {
+          id: "triangle", name: "Triangle", dim: "2D", dimLabel: "2D Flat Polygon",
+          sides: "3", verts: "3", edges: "3",
+          desc: {
+            easy: "A Triangle has 3 straight sides and 3 pointy corners—just like a slice of pizza or a sailboat sail!",
+            med:  "Triangles are 3-sided polygons whose angles always add up to 180°—architects use them because triangles are super strong!",
+            hard: "Classified by sides (equilateral, isosceles, scalene) or angles (acute, right, obtuse), triangles are the most rigid structural polygons."
+          },
+          svg: '<svg viewBox="0 0 160 140"><polygon points="80,22 26,116 134,116" fill="rgba(56,189,248,0.3)" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round"/><circle class="v-dot" cx="80" cy="22" r="6" fill="#facc15"/><circle class="v-dot" cx="26" cy="116" r="6" fill="#facc15"/><circle class="v-dot" cx="134" cy="116" r="6" fill="#facc15"/></svg>'
+        },
+        {
+          id: "square", name: "Square", dim: "2D", dimLabel: "2D Flat Polygon",
+          sides: "4 equal", verts: "4", edges: "4",
+          desc: {
+            easy: "A Square has 4 equal sides and 4 square corners—just like a checkerboard square or a waffle!",
+            med:  "A Square is a special rectangle where all 4 sides are the exact same length and all 4 corners are 90° right angles!",
+            hard: "A regular quadrilateral with 4 congruent sides, 4 right angles (90°), parallel opposite sides, and 4 lines of symmetry."
+          },
+          svg: '<svg viewBox="0 0 160 140"><rect x="36" y="26" width="88" height="88" fill="rgba(167,139,250,0.3)" stroke="#a78bfa" stroke-width="4"/><circle class="v-dot" cx="36" cy="26" r="6" fill="#facc15"/><circle class="v-dot" cx="124" cy="26" r="6" fill="#facc15"/><circle class="v-dot" cx="124" cy="114" r="6" fill="#facc15"/><circle class="v-dot" cx="36" cy="114" r="6" fill="#facc15"/></svg>'
+        },
+        {
+          id: "rectangle", name: "Rectangle", dim: "2D", dimLabel: "2D Flat Polygon",
+          sides: "4 (2 long, 2 short)", verts: "4", edges: "4",
+          desc: {
+            easy: "A Rectangle has 4 sides and 4 square corners, with two long sides and two short sides—like a door or a book!",
+            med:  "Opposite sides of a Rectangle are parallel and equal in length, and all 4 corners are 90° right angles!",
+            hard: "A quadrilateral with four 90° right angles and opposite sides congruent and parallel; its diagonals are equal in length."
+          },
+          svg: '<svg viewBox="0 0 160 140"><rect x="22" y="38" width="116" height="64" fill="rgba(52,211,153,0.3)" stroke="#34d399" stroke-width="4"/><circle class="v-dot" cx="22" cy="38" r="6" fill="#facc15"/><circle class="v-dot" cx="138" cy="38" r="6" fill="#facc15"/><circle class="v-dot" cx="138" cy="102" r="6" fill="#facc15"/><circle class="v-dot" cx="22" cy="102" r="6" fill="#facc15"/></svg>'
+        },
+        {
+          id: "circle", name: "Circle", dim: "2D", dimLabel: "2D Curved Shape",
+          sides: "0 straight (1 curved)", verts: "0", edges: "0",
+          desc: {
+            easy: "A Circle is completely round with zero corners and zero straight sides—just like a Poké Ball or a bicycle wheel!",
+            med:  "Every single point on a Circle's edge is the exact same distance (the radius) from its center point!",
+            hard: "A closed plane curve where all points are equidistant from the center; its circumference equals π × diameter."
+          },
+          svg: '<svg viewBox="0 0 160 140"><circle cx="80" cy="70" r="46" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="4"/><line x1="80" y1="70" x2="126" y2="70" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/><circle class="v-dot" cx="80" cy="70" r="5" fill="#facc15"/></svg>'
+        },
+        {
+          id: "pentagon", name: "Pentagon", dim: "2D", dimLabel: "2D Flat Polygon",
+          sides: "5", verts: "5", edges: "5",
+          desc: {
+            easy: "A Pentagon has 5 straight sides and 5 corners—just like the black shapes on a classic soccer ball!",
+            med:  "'Penta' means five! A regular Pentagon has 5 equal sides and 5 equal angles, like a little house outline!",
+            hard: "A 5-sided polygon whose interior angles sum to 540° (each angle in a regular pentagon measures 108°)."
+          },
+          svg: '<svg viewBox="0 0 160 140"><polygon points="80,20 130,56 111,114 49,114 30,56" fill="rgba(244,114,182,0.3)" stroke="#f472b6" stroke-width="4" stroke-linejoin="round"/><circle class="v-dot" cx="80" cy="20" r="6" fill="#facc15"/><circle class="v-dot" cx="130" cy="56" r="6" fill="#facc15"/><circle class="v-dot" cx="111" cy="114" r="6" fill="#facc15"/><circle class="v-dot" cx="49" cy="114" r="6" fill="#facc15"/><circle class="v-dot" cx="30" cy="56" r="6" fill="#facc15"/></svg>'
+        },
+        {
+          id: "hexagon", name: "Hexagon", dim: "2D", dimLabel: "2D Flat Polygon",
+          sides: "6", verts: "6", edges: "6",
+          desc: {
+            easy: "A Hexagon has 6 straight sides and 6 corners—honeybees build their wax honeycombs out of hexagons!",
+            med:  "'Hexa' means six! Hexagons fit together with zero wasted gaps, which is why bees and snowflakes love them!",
+            hard: "A 6-sided polygon with an interior angle sum of 720° (120° per angle in a regular hexagon), ideal for tessellations."
+          },
+          svg: '<svg viewBox="0 0 160 140"><polygon points="80,20 126,45 126,95 80,120 34,95 34,45" fill="rgba(45,212,191,0.3)" stroke="#2dd4bf" stroke-width="4" stroke-linejoin="round"/><circle class="v-dot" cx="80" cy="20" r="6" fill="#facc15"/><circle class="v-dot" cx="126" cy="45" r="6" fill="#facc15"/><circle class="v-dot" cx="126" cy="95" r="6" fill="#facc15"/><circle class="v-dot" cx="80" cy="120" r="6" fill="#facc15"/><circle class="v-dot" cx="34" cy="95" r="6" fill="#facc15"/><circle class="v-dot" cx="34" cy="45" r="6" fill="#facc15"/></svg>'
+        },
+        {
+          id: "octagon", name: "Octagon", dim: "2D", dimLabel: "2D Flat Polygon",
+          sides: "8", verts: "8", edges: "8",
+          desc: {
+            easy: "An Octagon has 8 straight sides and 8 corners—just like a red STOP sign on the street!",
+            med:  "'Octo' means eight (just like an octopus!). Every red STOP sign is an 8-sided regular octagon!",
+            hard: "An 8-sided polygon whose interior angles sum to 1,080° (135° per vertex in a regular octagon)."
+          },
+          svg: '<svg viewBox="0 0 160 140"><polygon points="60,20 100,20 130,50 130,90 100,120 60,120 30,90 30,50" fill="rgba(248,113,113,0.3)" stroke="#f87171" stroke-width="4" stroke-linejoin="round"/><circle class="v-dot" cx="60" cy="20" r="5" fill="#facc15"/><circle class="v-dot" cx="100" cy="20" r="5" fill="#facc15"/><circle class="v-dot" cx="130" cy="50" r="5" fill="#facc15"/><circle class="v-dot" cx="130" cy="90" r="5" fill="#facc15"/><circle class="v-dot" cx="100" cy="120" r="5" fill="#facc15"/><circle class="v-dot" cx="60" cy="120" r="5" fill="#facc15"/><circle class="v-dot" cx="30" cy="90" r="5" fill="#facc15"/><circle class="v-dot" cx="30" cy="50" r="5" fill="#facc15"/></svg>'
+        },
+        {
+          id: "rhombus", name: "Rhombus", dim: "2D", dimLabel: "2D Flat Polygon",
+          sides: "4 equal", verts: "4", edges: "4",
+          desc: {
+            easy: "A Rhombus has 4 equal sides tilted like a sparkling diamond or a flying kite!",
+            med:  "A Rhombus is a parallelogram with all 4 sides equal in length—like a square that got gently slanted!",
+            hard: "An equilateral quadrilateral whose opposite sides are parallel and whose diagonals bisect each other at 90° right angles."
+          },
+          svg: '<svg viewBox="0 0 160 140"><polygon points="80,18 130,70 80,122 30,70" fill="rgba(129,140,248,0.3)" stroke="#818cf8" stroke-width="4" stroke-linejoin="round"/><circle class="v-dot" cx="80" cy="18" r="6" fill="#facc15"/><circle class="v-dot" cx="130" cy="70" r="6" fill="#facc15"/><circle class="v-dot" cx="80" cy="122" r="6" fill="#facc15"/><circle class="v-dot" cx="30" cy="70" r="6" fill="#facc15"/></svg>'
+        },
+
+        // 6 3D Solid Shapes
+        {
+          id: "cube", name: "Cube", dim: "3D", dimLabel: "3D Solid Polyhedron",
+          sides: "6 square faces", verts: "8", edges: "12",
+          desc: {
+            easy: "A Cube is a 3D box with 6 flat square faces—just like a number die or an ice cube!",
+            med:  "A Cube has 6 equal square faces, 12 straight edges, and 8 pointy corners (vertices)!",
+            hard: "A regular hexahedron (Platonic solid) composed of 6 congruent square faces meeting at 90° dihedral angles."
+          },
+          svg: '<svg viewBox="0 0 160 140"><polygon points="45,48 95,48 95,108 45,108" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="3.5"/><polygon points="45,48 70,26 120,26 95,48" fill="rgba(125,211,252,0.35)" stroke="#38bdf8" stroke-width="3.5"/><polygon points="95,48 120,26 120,86 95,108" fill="rgba(2,132,199,0.4)" stroke="#38bdf8" stroke-width="3.5"/><line x1="70" y1="26" x2="70" y2="86" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><line x1="45" y1="108" x2="70" y2="86" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><line x1="120" y1="86" x2="70" y2="86" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><circle class="v-dot" cx="45" cy="48" r="5" fill="#facc15"/><circle class="v-dot" cx="95" cy="48" r="5" fill="#facc15"/><circle class="v-dot" cx="120" cy="26" r="5" fill="#facc15"/><circle class="v-dot" cx="70" cy="26" r="5" fill="#facc15"/><circle class="v-dot" cx="95" cy="108" r="5" fill="#facc15"/><circle class="v-dot" cx="45" cy="108" r="5" fill="#facc15"/><circle class="v-dot" cx="120" cy="86" r="5" fill="#facc15"/></svg>'
+        },
+        {
+          id: "sphere", name: "Sphere", dim: "3D", dimLabel: "3D Curved Solid",
+          sides: "0 flat (1 curved)", verts: "0", edges: "0",
+          desc: {
+            easy: "A Sphere is a round 3D ball that rolls in every direction—just like a Poké Ball, basketball, or planet Earth!",
+            med:  "A Sphere has 0 flat faces, 0 edges, and 0 vertices—every point on its surface is equally far from its center!",
+            hard: "A perfectly symmetrical 3D geometric surface defined as the set of all points at a fixed radius r from a central point."
+          },
+          svg: '<svg viewBox="0 0 160 140"><circle cx="80" cy="70" r="46" fill="rgba(244,114,182,0.3)" stroke="#f472b6" stroke-width="4"/><ellipse cx="80" cy="70" rx="46" ry="15" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/><circle class="v-dot" cx="80" cy="70" r="5" fill="#facc15"/></svg>'
+        },
+        {
+          id: "cylinder", name: "Cylinder", dim: "3D", dimLabel: "3D Curved Solid",
+          sides: "2 circular faces", verts: "0", edges: "2 curved",
+          desc: {
+            easy: "A Cylinder has 2 flat round circle ends and a smooth curved middle—just like a soup can or a drum!",
+            med:  "A Cylinder can roll on its curved side and stack flat on its 2 circular faces—with 0 pointy corners!",
+            hard: "A 3D solid formed by two parallel congruent circular bases connected by a curved lateral surface."
+          },
+          svg: '<svg viewBox="0 0 160 140"><ellipse cx="80" cy="36" rx="38" ry="13" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="3.5"/><path d="M42,36 L42,104 A38,13 0 0,0 118,104 L118,36" fill="rgba(16,185,129,0.25)" stroke="#34d399" stroke-width="3.5"/><ellipse cx="80" cy="104" rx="38" ry="13" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/></svg>'
+        },
+        {
+          id: "cone", name: "Cone", dim: "3D", dimLabel: "3D Curved Solid",
+          sides: "1 circular face", verts: "1 apex", edges: "1 curved",
+          desc: {
+            easy: "A Cone has 1 flat circle bottom and narrows smoothly up to 1 pointy tip—just like a party hat or an ice cream cone!",
+            med:  "A Cone has 1 circular flat base, 1 curved surface, and 1 vertex (apex) at the top!",
+            hard: "A 3D solid tapering smoothly from a flat circular base to a single point called the apex."
+          },
+          svg: '<svg viewBox="0 0 160 140"><path d="M80,22 L38,104 A42,14 0 0,0 122,104 Z" fill="rgba(251,191,36,0.3)" stroke="#fbbf24" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="80" cy="104" rx="42" ry="14" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><circle class="v-dot" cx="80" cy="22" r="6" fill="#facc15"/></svg>'
+        },
+        {
+          id: "pyramid", name: "Square Pyramid", dim: "3D", dimLabel: "3D Solid Polyhedron",
+          sides: "5 (1 square, 4 triangles)", verts: "5", edges: "8",
+          desc: {
+            easy: "A Pyramid has a flat square bottom and 4 triangle sides meeting at a point on top—like the Great Pyramids of Egypt!",
+            med:  "A Square Pyramid has 5 faces (1 square base + 4 triangles), 8 straight edges, and 5 vertices!",
+            hard: "A polyhedron formed by connecting a polygonal base (here a square) to a single apex point via triangular lateral faces."
+          },
+          svg: '<svg viewBox="0 0 160 140"><polygon points="80,20 34,98 92,114" fill="rgba(245,158,11,0.35)" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round"/><polygon points="80,20 92,114 132,90" fill="rgba(217,119,6,0.4)" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round"/><line x1="34" y1="98" x2="74" y2="76" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><line x1="132" y1="90" x2="74" y2="76" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><line x1="80" y1="20" x2="74" y2="76" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><circle class="v-dot" cx="80" cy="20" r="6" fill="#facc15"/><circle class="v-dot" cx="34" cy="98" r="5" fill="#facc15"/><circle class="v-dot" cx="92" cy="114" r="5" fill="#facc15"/><circle class="v-dot" cx="132" cy="90" r="5" fill="#facc15"/></svg>'
+        },
+        {
+          id: "prism", name: "Rectangular Prism", dim: "3D", dimLabel: "3D Solid Polyhedron",
+          sides: "6 rectangular faces", verts: "8", edges: "12",
+          desc: {
+            easy: "A Rectangular Prism is a stretched 3D box with 6 rectangle faces—just like a cereal box, brick, or thick book!",
+            med:  "Just like a cube, a Rectangular Prism has 6 faces, 12 edges, and 8 vertices—except its faces are rectangles!",
+            hard: "A right prism with rectangular bases; its volume equals Length × Width × Height."
+          },
+          svg: '<svg viewBox="0 0 160 140"><rect x="24" y="52" width="88" height="58" fill="rgba(167,139,250,0.3)" stroke="#a78bfa" stroke-width="3.5"/><polygon points="24,52 50,30 138,30 112,52" fill="rgba(196,181,253,0.35)" stroke="#a78bfa" stroke-width="3.5"/><polygon points="112,52 138,30 138,88 112,110" fill="rgba(124,58,237,0.4)" stroke="#a78bfa" stroke-width="3.5"/><line x1="50" y1="30" x2="50" y2="88" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><line x1="24" y1="110" x2="50" y2="88" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><line x1="138" y1="88" x2="50" y2="88" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><circle class="v-dot" cx="24" cy="52" r="5" fill="#facc15"/><circle class="v-dot" cx="112" cy="52" r="5" fill="#facc15"/><circle class="v-dot" cx="138" cy="30" r="5" fill="#facc15"/><circle class="v-dot" cx="50" cy="30" r="5" fill="#facc15"/><circle class="v-dot" cx="112" cy="110" r="5" fill="#facc15"/><circle class="v-dot" cx="24" cy="110" r="5" fill="#facc15"/><circle class="v-dot" cx="138" cy="88" r="5" fill="#facc15"/></svg>'
+        }
+      ];
+
+      /* ================= TAB 2A: ANGLE TARGETS ================= */
+      const ANGLE_TARGETS = [
+        { label: "a 90° Right Angle",             check: function (d) { return d === 90; } },
+        { label: "an Acute Angle (less than 90°)", check: function (d) { return d > 0 && d < 90; } },
+        { label: "an Obtuse Angle (between 90° and 180°)", check: function (d) { return d > 90 && d < 180; } },
+        { label: "a 45° Acute Angle",             check: function (d) { return d === 45; } },
+        { label: "a 135° Obtuse Angle",           check: function (d) { return d === 135; } },
+        { label: "a 180° Straight Angle",         check: function (d) { return d === 180; } }
+      ];
+
+      /* ================= TAB 2B: MIRROR SYMMETRY PATTERNS (4x8 LEFT HALF) ================= */
+      const SYM_PATTERNS = {
+        pokeball: {
+          name: "Poké Ball",
+          rows: [
+            [0, 0, 1, 1],
+            [0, 1, 1, 1],
+            [1, 1, 1, 1],
+            [1, 1, 1, 2],
+            [3, 3, 3, 2],
+            [3, 3, 3, 3],
+            [0, 3, 3, 3],
+            [0, 0, 3, 3]
+          ],
+          palette: { 1: "#ef4444", 2: "#0f172a", 3: "#ffffff" }
+        },
+        heart: {
+          name: "Heart",
+          rows: [
+            [0, 0, 0, 0],
+            [0, 1, 1, 0],
+            [1, 1, 1, 1],
+            [1, 1, 1, 1],
+            [0, 1, 1, 1],
+            [0, 0, 1, 1],
+            [0, 0, 0, 1],
+            [0, 0, 0, 0]
+          ],
+          palette: { 1: "#f43f5e" }
+        },
+        star: {
+          name: "Star",
+          rows: [
+            [0, 0, 0, 1],
+            [0, 0, 1, 1],
+            [1, 1, 1, 1],
+            [0, 1, 1, 1],
+            [0, 0, 1, 1],
+            [0, 1, 1, 0],
+            [1, 1, 0, 0],
+            [0, 0, 0, 0]
+          ],
+          palette: { 1: "#facc15" }
+        },
+        butterfly: {
+          name: "Butterfly",
+          rows: [
+            [0, 0, 1, 0],
+            [1, 1, 0, 2],
+            [1, 1, 1, 2],
+            [0, 1, 1, 2],
+            [1, 1, 1, 2],
+            [1, 1, 0, 2],
+            [0, 0, 0, 2],
+            [0, 0, 0, 0]
+          ],
+          palette: { 1: "#38bdf8", 2: "#f59e0b" }
+        },
+        free: {
+          name: "Free Symmetric Art",
+          rows: null
+        }
+      };
+
+      const SYM_SWATCHES = ["#ef4444", "#f59e0b", "#facc15", "#10b981", "#38bdf8", "#a855f7", "#ffffff"];
+
+      /* ================= TAB 3A: POKE-TANGRAM PUZZLES (5 POLYGONS EACH) ================= */
+      const TANGRAM_PUZZLES = [
+        {
+          id: "rocket", name: "🚀 Rocket Ship",
+          pieces: [
+            { id: "nose",   label: "🔺 Nose Cone Triangle", color: "#ef4444", points: "160,18 122,74 198,74" },
+            { id: "body",   label: "🟦 Hull Square",        color: "#38bdf8", points: "122,74 198,74 198,158 122,158" },
+            { id: "finL",   label: "📐 Left Fin Triangle",  color: "#f59e0b", points: "122,108 82,168 122,158" },
+            { id: "finR",   label: "📐 Right Fin Triangle", color: "#10b981", points: "198,108 238,168 198,158" },
+            { id: "thruster",label: "💎 Booster Trapezoid", color: "#a855f7", points: "132,158 188,158 202,196 118,196" }
+          ]
+        },
+        {
+          id: "house", name: "🏠 Cozy House",
+          pieces: [
+            { id: "roof",   label: "🔺 Big Roof Triangle",  color: "#ef4444", points: "160,26 84,96 236,96" },
+            { id: "chimney",label: "🟪 Chimney Rectangle",  color: "#a855f7", points: "196,38 218,38 218,80 196,80" },
+            { id: "wallL",  label: "🟦 Left Wall Square",   color: "#38bdf8", points: "98,96 160,96 160,188 98,188" },
+            { id: "wallR",  label: "🟩 Right Wall Square",  color: "#10b981", points: "160,96 222,96 222,188 160,188" },
+            { id: "door",   label: "🟨 Front Door",         color: "#f59e0b", points: "144,138 176,138 176,188 144,188" }
+          ]
+        },
+        {
+          id: "sailboat", name: "⛵ Sailboat",
+          pieces: [
+            { id: "sailL",  label: "🔺 Main Sail Triangle", color: "#f59e0b", points: "156,22 156,142 82,142" },
+            { id: "sailR",  label: "📐 Front Sail Triangle",color: "#ef4444", points: "164,42 228,142 164,142" },
+            { id: "hullM",  label: "🟦 Center Hull",        color: "#38bdf8", points: "104,152 216,152 216,196 104,196" },
+            { id: "bowL",   label: "◀️ Stern Triangle",     color: "#10b981", points: "68,152 104,152 104,196" },
+            { id: "bowR",   label: "▶️ Bow Triangle",       color: "#a855f7", points: "216,152 252,152 216,196" }
+          ]
+        },
+        {
+          id: "fox", name: "🦊 Eevee / Fox Silhouette",
+          pieces: [
+            { id: "earL",   label: "🔺 Left Ear Triangle",  color: "#f59e0b", points: "112,24 96,74 134,68" },
+            { id: "earR",   label: "🔺 Right Ear Triangle", color: "#f59e0b", points: "208,24 186,68 224,74" },
+            { id: "head",   label: "💎 Fox Head Diamond",   color: "#fb923c", points: "160,56 224,88 160,136 96,88" },
+            { id: "chest",  label: "📐 Chest Triangle",     color: "#fef08a", points: "126,118 194,118 160,192" },
+            { id: "tail",   label: "💠 Fluffy Tail",        color: "#38bdf8", points: "194,156 244,132 254,174 204,196" }
+          ]
+        }
+      ];
+
+      /* ================= TAB 4: 24 AGE-SCALED GEOMETRY QUIZ QUESTIONS ================= */
+      const QUIZ_QUESTIONS = {
+        easy: [
+          {
+            q: "How many sides and corners does a Triangle have?",
+            opts: ["3 sides and 3 corners", "4 sides and 4 corners", "5 sides and 5 corners", "0 sides and 0 corners"], ans: 0,
+            hint: "'Tri' means three—just like a tricycle!",
+            exp: "Every triangle has 3 straight sides and 3 corners (vertices)!",
+            svg: '<svg viewBox="0 0 160 110"><polygon points="80,14 28,96 132,96" fill="rgba(56,189,248,0.35)" stroke="#38bdf8" stroke-width="4"/></svg>'
+          },
+          {
+            q: "Which 3D solid shape looks just like a round Poké Ball or a basketball?",
+            opts: ["Sphere", "Cube", "Cone", "Pyramid"], ans: 0,
+            hint: "It has zero flat faces and rolls smoothly in every direction!",
+            exp: "A Sphere is a 3D round ball with zero corners or edges!",
+            svg: '<svg viewBox="0 0 160 110"><circle cx="80" cy="55" r="38" fill="rgba(244,114,182,0.35)" stroke="#f472b6" stroke-width="4"/><ellipse cx="80" cy="55" rx="38" ry="12" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/></svg>'
+          },
+          {
+            q: "How many sides does a red STOP sign (Octagon) have?",
+            opts: ["8 sides", "6 sides", "4 sides", "3 sides"], ans: 0,
+            hint: "'Octo' means eight—like an octopus!",
+            exp: "An Octagon is an 8-sided polygon!",
+            svg: '<svg viewBox="0 0 160 110"><polygon points="64,14 96,14 120,38 120,72 96,96 64,96 40,72 40,38" fill="rgba(239,68,68,0.45)" stroke="#f87171" stroke-width="4"/></svg>'
+          },
+          {
+            q: "Which 3D solid shape looks like a party hat or an ice cream cone?",
+            opts: ["Cone", "Cylinder", "Cube", "Sphere"], ans: 0,
+            hint: "It has 1 circle on the bottom and 1 pointy tip at the top!",
+            exp: "A Cone tapers smoothly from a circular base to a single point!",
+            svg: '<svg viewBox="0 0 160 110"><path d="M80,14 L44,88 A36,11 0 0,0 116,88 Z" fill="rgba(250,204,21,0.35)" stroke="#facc15" stroke-width="4"/></svg>'
+          },
+          {
+            q: "What makes a Square special compared to other 4-sided shapes?",
+            opts: ["All 4 sides are the exact same length", "It has 5 corners", "It is completely round", "It has 3 sides"], ans: 0,
+            hint: "Measure each of the 4 sides—they match!",
+            exp: "A Square has 4 equal sides and 4 square corners!",
+            svg: '<svg viewBox="0 0 160 110"><rect x="44" y="19" width="72" height="72" fill="rgba(167,139,250,0.35)" stroke="#a78bfa" stroke-width="4"/></svg>'
+          },
+          {
+            q: "Which 2D shape has ZERO straight sides and ZERO corners?",
+            opts: ["Circle", "Rectangle", "Triangle", "Pentagon"], ans: 0,
+            hint: "It's a smooth closed loop!",
+            exp: "A Circle is round with 0 straight sides and 0 vertices!",
+            svg: '<svg viewBox="0 0 160 110"><circle cx="80" cy="55" r="36" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="4"/></svg>'
+          },
+          {
+            q: "Which 3D shape looks like a soup can with 2 flat circle ends?",
+            opts: ["Cylinder", "Pyramid", "Cone", "Cube"], ans: 0,
+            hint: "It can roll on its side or stand flat on its circle base!",
+            exp: "A Cylinder has 2 circular flat faces and a curved middle!",
+            svg: '<svg viewBox="0 0 160 110"><ellipse cx="80" cy="26" rx="30" ry="10" fill="rgba(56,189,248,0.35)" stroke="#38bdf8" stroke-width="3.5"/><path d="M50,26 L50,84 A30,10 0 0,0 110,84 L110,26" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="3.5"/></svg>'
+          },
+          {
+            q: "How many sides does a Pentagon have?",
+            opts: ["5 sides", "6 sides", "8 sides", "4 sides"], ans: 0,
+            hint: "Count the corners: 1, 2, 3, 4, 5!",
+            exp: "A Pentagon has 5 straight sides and 5 vertices!",
+            svg: '<svg viewBox="0 0 160 110"><polygon points="80,14 120,44 104,94 56,94 40,44" fill="rgba(244,114,182,0.35)" stroke="#f472b6" stroke-width="4"/></svg>'
+          }
+        ],
+        med: [
+          {
+            q: "What is an angle that measures LESS than 90° (smaller than a square corner) called?",
+            opts: ["An Acute Angle", "An Obtuse Angle", "A Right Angle", "A Straight Angle"], ans: 0,
+            hint: "Think 'a-CUTE little angle'!",
+            exp: "Any angle between 1° and 89° is an Acute Angle!",
+            svg: '<svg viewBox="0 0 160 110"><line x1="36" y1="86" x2="132" y2="86" stroke="#38bdf8" stroke-width="4"/><line x1="36" y1="86" x2="108" y2="30" stroke="#facc15" stroke-width="4"/><path d="M68,86 A32,32 0 0,0 60,66" fill="none" stroke="#10b981" stroke-width="4"/></svg>'
+          },
+          {
+            q: "How many faces, edges, and vertices does a CUBE have?",
+            opts: ["6 faces, 12 edges, 8 vertices", "4 faces, 6 edges, 4 vertices", "8 faces, 12 edges, 6 vertices", "6 faces, 8 edges, 12 vertices"], ans: 0,
+            hint: "A standard number die has numbers 1 through 6 on its faces!",
+            exp: "A Cube has 6 square faces, 12 edges, and 8 corner vertices!",
+            svg: '<svg viewBox="0 0 160 110"><rect x="46" y="36" width="52" height="52" fill="rgba(56,189,248,0.3)" stroke="#38bdf8" stroke-width="3"/><polygon points="46,36 68,18 120,18 98,36" fill="rgba(125,211,252,0.35)" stroke="#38bdf8" stroke-width="3"/><polygon points="98,36 120,18 120,70 98,88" fill="rgba(2,132,199,0.4)" stroke="#38bdf8" stroke-width="3"/></svg>'
+          },
+          {
+            q: "Which 6-sided polygon do honeybees use to build strong honeycombs?",
+            opts: ["Hexagon", "Pentagon", "Octagon", "Rhombus"], ans: 0,
+            hint: "'Hexa' means six!",
+            exp: "Hexagons have 6 sides and pack together with zero wasted space!",
+            svg: '<svg viewBox="0 0 160 110"><polygon points="80,14 118,35 118,75 80,96 42,75 42,35" fill="rgba(250,204,21,0.35)" stroke="#facc15" stroke-width="4"/></svg>'
+          },
+          {
+            q: "What do we call two lines on a flat plane that NEVER cross, like train tracks?",
+            opts: ["Parallel lines", "Perpendicular lines", "Curved lines", "Intersecting lines"], ans: 0,
+            hint: "Look at the two 'l's in the middle of the word paraLLel!",
+            exp: "Parallel lines stay the exact same distance apart forever and never intersect!",
+            svg: '<svg viewBox="0 0 160 110"><line x1="26" y1="36" x2="134" y2="36" stroke="#38bdf8" stroke-width="5"/><line x1="26" y1="74" x2="134" y2="74" stroke="#38bdf8" stroke-width="5"/></svg>'
+          },
+          {
+            q: "What is the PERIMETER of a rectangle that is 5 units long and 3 units wide?",
+            opts: ["16 units", "15 units", "8 units", "30 units"], ans: 0,
+            hint: "Add all 4 outer sides together: 5 + 3 + 5 + 3!",
+            exp: "Perimeter is the distance all the way around the outside: 5 + 3 + 5 + 3 = 16 units!",
+            svg: '<svg viewBox="0 0 160 110"><rect x="35" y="25" width="90" height="54" fill="rgba(56,189,248,0.25)" stroke="#f59e0b" stroke-width="4"/><text x="80" y="19" font-size="12" font-weight="900" fill="#fef08a" text-anchor="middle">5</text><text x="135" y="56" font-size="12" font-weight="900" fill="#fef08a">3</text></svg>'
+          },
+          {
+            q: "When a shape can be folded down a line so both halves match identically, it has...",
+            opts: ["Line Symmetry", "Zero Angles", "3D Volume", "Curved Edges"], ans: 0,
+            hint: "Just like a butterfly's left and right wings!",
+            exp: "A line of symmetry divides a figure into two mirror-image halves!",
+            svg: '<svg viewBox="0 0 160 110"><path d="M80,26 Q42,10 38,50 Q42,84 80,74 Q118,84 122,50 Q118,10 80,26 Z" fill="rgba(167,139,250,0.35)" stroke="#a78bfa" stroke-width="3.5"/><line x1="80" y1="12" x2="80" y2="98" stroke="#facc15" stroke-width="3" stroke-dasharray="5 4"/></svg>'
+          },
+          {
+            q: "What is an angle measuring MORE than 90° and LESS than 180° called?",
+            opts: ["An Obtuse Angle", "An Acute Angle", "A Right Angle", "A Zero Angle"], ans: 0,
+            hint: "It opens wide—wider than a square 90° corner!",
+            exp: "Angles between 91° and 179° are Obtuse Angles!",
+            svg: '<svg viewBox="0 0 160 110"><line x1="76" y1="84" x2="140" y2="84" stroke="#38bdf8" stroke-width="4"/><line x1="76" y1="84" x2="26" y2="34" stroke="#f43f5e" stroke-width="4"/><path d="M104,84 A28,28 0 0,0 56,64" fill="none" stroke="#facc15" stroke-width="3.5"/></svg>'
+          },
+          {
+            q: "How many faces does a Square Pyramid have in total?",
+            opts: ["5 faces (1 square + 4 triangles)", "4 faces", "6 faces", "3 faces"], ans: 0,
+            hint: "Count the square bottom plus the 4 slanted triangle sides!",
+            exp: "A Square Pyramid has 1 square base + 4 triangular faces = 5 faces!",
+            svg: '<svg viewBox="0 0 160 110"><polygon points="80,14 40,84 88,96" fill="rgba(245,158,11,0.35)" stroke="#f59e0b" stroke-width="3"/><polygon points="80,14 88,96 124,78" fill="rgba(217,119,6,0.4)" stroke="#f59e0b" stroke-width="3"/></svg>'
+          }
+        ],
+        hard: [
+          {
+            q: "What is the AREA of a rectangle that is 7 units long and 4 units wide?",
+            opts: ["28 square units", "22 square units", "11 square units", "14 square units"], ans: 0,
+            hint: "Multiply Length × Width!",
+            exp: "Area measures the inside space: 7 × 4 = 28 square units!",
+            svg: '<svg viewBox="0 0 160 110"><rect x="28" y="24" width="104" height="60" fill="rgba(16,185,129,0.35)" stroke="#10b981" stroke-width="3.5"/><text x="80" y="58" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">7 × 4</text></svg>'
+          },
+          {
+            q: "The three interior angles of ANY triangle ALWAYS add up to how many degrees?",
+            opts: ["180°", "360°", "90°", "100°"], ans: 0,
+            hint: "Equal to a straight line angle!",
+            exp: "In Euclidean geometry, the 3 angles of every triangle sum to exactly 180°!",
+            svg: '<svg viewBox="0 0 160 110"><polygon points="80,14 26,96 134,96" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="3.5"/><text x="80" y="76" font-size="13" font-weight="900" fill="#fef08a" text-anchor="middle">a + b + c = ?</text></svg>'
+          },
+          {
+            q: "How many lines of symmetry does a regular SQUARE have?",
+            opts: ["4 lines of symmetry", "2 lines of symmetry", "1 line of symmetry", "8 lines of symmetry"], ans: 0,
+            hint: "Count vertical, horizontal, AND both diagonal folds!",
+            exp: "A Square has 4 lines of symmetry: 1 vertical, 1 horizontal, and 2 diagonals!",
+            svg: '<svg viewBox="0 0 160 110"><rect x="44" y="19" width="72" height="72" fill="rgba(167,139,250,0.25)" stroke="#a78bfa" stroke-width="3.5"/><line x1="80" y1="10" x2="80" y2="100" stroke="#facc15" stroke-width="2" stroke-dasharray="4 3"/><line x1="35" y1="55" x2="125" y2="55" stroke="#facc15" stroke-width="2" stroke-dasharray="4 3"/><line x1="38" y1="13" x2="122" y2="97" stroke="#facc15" stroke-width="2" stroke-dasharray="4 3"/><line x1="122" y1="13" x2="38" y2="97" stroke="#facc15" stroke-width="2" stroke-dasharray="4 3"/></svg>'
+          },
+          {
+            q: "Two lines that intersect to form a 90° right angle are called...",
+            opts: ["Perpendicular lines", "Parallel lines", "Skew lines", "Tangent arcs"], ans: 0,
+            hint: "Like the corner where a wall meets the floor!",
+            exp: "Perpendicular lines meet at an exact 90° right angle!",
+            svg: '<svg viewBox="0 0 160 110"><line x1="30" y1="86" x2="130" y2="86" stroke="#38bdf8" stroke-width="4"/><line x1="80" y1="18" x2="80" y2="86" stroke="#38bdf8" stroke-width="4"/><rect x="80" y="72" width="14" height="14" fill="none" stroke="#facc15" stroke-width="3"/></svg>'
+          },
+          {
+            q: "What is the VOLUME of a rectangular prism that is 4 cm long, 3 cm wide, and 2 cm tall?",
+            opts: ["24 cubic cm", "9 cubic cm", "12 cubic cm", "18 cubic cm"], ans: 0,
+            hint: "Multiply Length × Width × Height!",
+            exp: "Volume = 4 × 3 × 2 = 24 cubic centimeters!",
+            svg: '<svg viewBox="0 0 160 110"><rect x="40" y="42" width="60" height="44" fill="rgba(56,189,248,0.3)" stroke="#38bdf8" stroke-width="3"/><polygon points="40,42 62,22 122,22 100,42" fill="rgba(125,211,252,0.35)" stroke="#38bdf8" stroke-width="3"/><polygon points="100,42 122,22 122,66 100,86" fill="rgba(2,132,199,0.4)" stroke="#38bdf8" stroke-width="3"/></svg>'
+          },
+          {
+            q: "What is a triangle with ALL THREE sides of different lengths called?",
+            opts: ["Scalene Triangle", "Equilateral Triangle", "Isosceles Triangle", "Regular Triangle"], ans: 0,
+            hint: "Equilateral = 3 equal sides; Isosceles = 2 equal sides; ___ = 0 equal sides!",
+            exp: "A Scalene triangle has three unequal side lengths and three different angle measures!",
+            svg: '<svg viewBox="0 0 160 110"><polygon points="32,92 134,92 104,22" fill="rgba(244,114,182,0.3)" stroke="#f472b6" stroke-width="4"/></svg>'
+          },
+          {
+            q: "If a square has a PERIMETER of 36 inches, how long is each side?",
+            opts: ["9 inches", "6 inches", "12 inches", "18 inches"], ans: 0,
+            hint: "All 4 sides of a square are equal—divide 36 by 4!",
+            exp: "36 inches ÷ 4 equal sides = 9 inches per side!",
+            svg: '<svg viewBox="0 0 160 110"><rect x="44" y="19" width="72" height="72" fill="rgba(16,185,129,0.3)" stroke="#10b981" stroke-width="4"/><text x="80" y="60" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">P = 36</text></svg>'
+          },
+          {
+            q: "What is the sum of all 4 interior angles inside ANY quadrilateral (square, rectangle, or rhombus)?",
+            opts: ["360°", "180°", "270°", "540°"], ans: 0,
+            hint: "Any quadrilateral can be split into 2 triangles (2 × 180°)!",
+            exp: "Every 4-sided polygon has interior angles totaling 360°!",
+            svg: '<svg viewBox="0 0 160 110"><polygon points="40,26 124,20 132,88 30,92" fill="rgba(250,204,21,0.28)" stroke="#facc15" stroke-width="3.5"/><line x1="40" y1="26" x2="132" y2="88" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/></svg>'
+          }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE TROPHY CASE BADGES ================= */
+      const BADGES = [
+        { id: "poly_pioneer", icon: "🔷", name: "Polygon Pioneer",         desc: "Inspect & stamp 5 shapes" },
+        { id: "solid_scout",  icon: "🧊", name: "3D Solid Scout",          desc: "Stamp all 6 3D solid shapes" },
+        { id: "angle_ace",    icon: "📐", name: "Angle Ace",               desc: "Solve 3 angle targets" },
+        { id: "mirror_mast",  icon: "🦋", name: "Mirror Master",           desc: "Complete a symmetry pattern" },
+        { id: "bp_builder",   icon: "🏗️", name: "Blueprint Builder",       desc: "Solve a tangram or area grid" },
+        { id: "grand_arch",   icon: "🏆", name: "Grand Geometry Architect",desc: "Score 8+ in Geometry Quiz" }
+      ];
+
+      function getBadgeSvg(id) {
+        const open = '<svg width="44" height="44" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+        switch (id) {
+          case "poly_pioneer":
+            return open + '<polygon points="24,6 40,16 40,32 24,42 8,32 8,16" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/></svg>';
+          case "solid_scout":
+            return open + '<rect x="12" y="16" width="20" height="20" fill="#a78bfa" stroke="#5b21b6" stroke-width="2.5"/><polygon points="12,16 20,10 40,10 32,16" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2.5"/><polygon points="32,16 40,10 40,30 32,36" fill="#7c3aed" stroke="#5b21b6" stroke-width="2.5"/></svg>';
+          case "angle_ace":
+            return open + '<path d="M10,36 L38,36 M10,36 L32,12" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M22,36 A12,12 0 0,0 19,27" fill="none" stroke="#10b981" stroke-width="3"/></svg>';
+          case "mirror_mast":
+            return open + '<path d="M24,14 Q10,6 10,24 Q10,38 24,32 Q38,38 38,24 Q38,6 24,14 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="2.5"/><line x1="24" y1="8" x2="24" y2="40" stroke="#facc15" stroke-width="3" stroke-dasharray="3 3"/></svg>';
+          case "bp_builder":
+            return open + '<polygon points="24,8 40,22 8,22" fill="#ef4444"/><rect x="12" y="22" width="24" height="18" fill="#10b981" stroke="#065f46" stroke-width="2.5"/></svg>';
+          default:
+            return open + '<polygon points="10,34 12,16 20,24 24,12 28,24 36,16 38,34" fill="#facc15" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+      }
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        partnerId: "porygon",
+        level: "easy",
+        voiceOn: true,
+        soundOn: true,
+        stars: 0,
+        stampedShapes: [],
+        allShapesBonus: false,
+        anglesSolved: 0,
+        symCompleted: 0,
+        archSolved: 0,
+        quizScore: 0,
+        quizStreak: 0,
+        bestStreak: 0,
+        badges: {}
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "shapes";
+      let shapeFilter = "all";
+      let selectedShapeId = "triangle";
+      let currentSpeakText = "";
+
+      let angleSubMode = "protractor";
+      let currentDeg = 60;
+      let angleTargetIdx = 0;
+      let angleRoundSolved = false;
+
+      let activeSymKey = "pokeball";
+      let symLeftColors = createEmptyLeftGrid();
+      let activeSymColor = "#ef4444";
+
+      let archSubMode = "tangram";
+      let activeTanIdx = 0;
+      let selectedTanPieceId = null;
+      let placedTanIds = [];
+
+      let paIdx = 0;
+      let paRows = 3;
+      let paCols = 4;
+      let paSolved = false;
+
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._geoUtterance = null;
+
+      function createEmptyLeftGrid() {
+        const g = [];
+        for (let r = 0; r < 8; r++) g.push([null, null, null, null]);
+        return g;
+      }
+
+      /* ================= WEB AUDIO & SPEECH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playClickTone(freq) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq || 660, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime((freq || 660) * 1.25, ctx.currentTime + 0.07);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.09);
+        } catch (e) {}
+      }
+
+      function playFanfare(freqs) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const notes = freqs || [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function playRetryBuzz() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.17);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!stats.voiceOn) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._geoUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_geometry_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_geometry_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.stampedShapes)) stats.stampedShapes = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        const solids3D = SHAPES.filter(function (s) { return s.dim === "3D"; }).map(function (s) { return s.id; });
+        const all3DStamped = solids3D.every(function (id) { return stats.stampedShapes.indexOf(id) !== -1; });
+
+        if (stats.stampedShapes.length >= 5) stats.badges.poly_pioneer = true;
+        if (all3DStamped) stats.badges.solid_scout = true;
+        if (stats.anglesSolved >= 3) stats.badges.angle_ace = true;
+        if (stats.symCompleted >= 1) stats.badges.mirror_mast = true;
+        if (stats.archSolved >= 1) stats.badges.bp_builder = true;
+        if (stats.quizScore >= 8) stats.badges.grand_arch = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.quizStreak;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let unlockedCount = 0;
+        BADGES.forEach(function (b) {
+          const isUnlocked = !!stats.badges[b.id];
+          if (isUnlocked) unlockedCount += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (isUnlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<div class="badge-svg-wrap">' + (isUnlocked ? getBadgeSvg(b.id) : '<span style="font-size:1.6rem;">🔒</span>') + '</div>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = unlockedCount;
+      }
+
+      /* ================= PARTNERS ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#0369a1;">🔷 Shape Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.innerHTML = (PARTNER_SVGS[p.id] || PARTNER_SVGS.porygon) + '<span>' + p.name + '</span>';
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId];
+            playClickTone(720);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId] || PARTNER_SVGS.porygon;
+      }
+
+      /* ================= TAB 1: 2D & 3D SHAPE LAB ================= */
+      function getFilteredShapes() {
+        if (shapeFilter === "2D") return SHAPES.filter(function (s) { return s.dim === "2D"; });
+        if (shapeFilter === "3D") return SHAPES.filter(function (s) { return s.dim === "3D"; });
+        return SHAPES;
+      }
+
+      function renderShapesGrid() {
+        const grid = document.getElementById("shapesGrid");
+        grid.innerHTML = "";
+        getFilteredShapes().forEach(function (sh) {
+          const isStamped = stats.stampedShapes.indexOf(sh.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "shape-tile" + (sh.id === selectedShapeId ? " active" : "") + (isStamped ? " stamped" : "");
+          btn.innerHTML = sh.svg + '<span>' + sh.name + (isStamped ? ' ✓' : '') + '</span>';
+          btn.addEventListener("click", function () {
+            selectedShapeId = sh.id;
+            playClickTone(620);
+            renderShapesGrid();
+            renderInspector();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderInspector() {
+        const sh = SHAPES.find(function (s) { return s.id === selectedShapeId; }) || SHAPES[0];
+        const isStamped = stats.stampedShapes.indexOf(sh.id) !== -1;
+
+        const svgWrap = document.getElementById("inspectorSvgWrap");
+        svgWrap.classList.remove("pulse-vertex");
+        svgWrap.innerHTML = sh.svg;
+
+        document.getElementById("inspTitle").textContent = sh.name;
+        document.getElementById("inspDimTag").textContent = sh.dimLabel;
+        document.getElementById("statSides").textContent = (sh.dim === "3D" ? "Faces: " : "Sides: ") + sh.sides;
+        document.getElementById("statVerts").textContent = "Vertices (Corners): " + sh.verts;
+        document.getElementById("statEdges").textContent = "Edges: " + sh.edges;
+        document.getElementById("inspDesc").textContent = sh.desc[stats.level];
+
+        const stampBtn = document.getElementById("stampShapeBtn");
+        if (isStamped) {
+          stampBtn.textContent = "✅ Blueprint Stamped!";
+          stampBtn.disabled = true;
+        } else {
+          stampBtn.textContent = "📐 Stamp Shape Blueprint (+10 ⭐)";
+          stampBtn.disabled = false;
+        }
+
+        const count = stats.stampedShapes.length;
+        document.getElementById("stampedCountVal").textContent = count;
+        document.getElementById("stampedProgFill").style.width = Math.round((count / 14) * 100) + "%";
+
+        currentSpeakText = sh.name + ", a " + sh.dimLabel + ". " + sh.desc[stats.level];
+      }
+
+      function stampCurrentShape() {
+        const sh = SHAPES.find(function (s) { return s.id === selectedShapeId; });
+        if (!sh || stats.stampedShapes.indexOf(sh.id) !== -1) return;
+
+        stats.stampedShapes.push(sh.id);
+        stats.stars += 10;
+
+        let msg = "📐 Stamped " + sh.name + " into your Blueprint Collection! +10 ⭐";
+        if (stats.stampedShapes.length >= 14 && !stats.allShapesBonus) {
+          stats.allShapesBonus = true;
+          stats.stars += 25;
+          msg = "🔷 GEOMETRY ARCHITECT! All 14 2D & 3D Shapes Stamped! Bonus +25 ⭐ Stars!";
+          playFanfare([523.25, 659.25, 783.99, 1046.5, 1318.5]);
+        } else {
+          playFanfare();
+        }
+
+        document.getElementById("bannerPrompt").textContent = msg;
+        const avatar = document.getElementById("partnerAvatarBox");
+        avatar.classList.add("bounce");
+        setTimeout(function () { avatar.classList.remove("bounce"); }, 1200);
+
+        saveStats();
+        renderStatsAndBadges();
+        renderShapesGrid();
+        renderInspector();
+      }
+
+      /* ================= TAB 2A: ANGLE PROTRACTOR LAB ================= */
+      function classifyAngle(deg) {
+        if (deg === 0) return { label: "0° — Zero Angle", color: "#64748b" };
+        if (deg < 90) return { label: deg + "° — Acute Angle (< 90°)", color: "#10b981" };
+        if (deg === 90) return { label: "90° — Right Angle (= 90°)", color: "#0284c7" };
+        if (deg < 180) return { label: deg + "° — Obtuse Angle (> 90°)", color: "#f59e0b" };
+        return { label: "180° — Straight Angle (= 180°)", color: "#7c3aed" };
+      }
+
+      function renderProtractorSvg() {
+        const svg = document.getElementById("protractorSvg");
+        const cx = 180, cy = 175, r = 140;
+        const rad = (currentDeg * Math.PI) / 180;
+        const rx = cx + r * Math.cos(rad);
+        const ry = cy - r * Math.sin(rad);
+
+        const info = classifyAngle(currentDeg);
+        const readout = document.getElementById("angleReadout");
+        readout.textContent = info.label;
+        readout.style.background = info.color;
+
+        // Tick marks every 15 degrees
+        let ticks = "";
+        for (let d = 0; d <= 180; d += 15) {
+          const a = (d * Math.PI) / 180;
+          const x1 = cx + (r - 10) * Math.cos(a);
+          const y1 = cy - (r - 10) * Math.sin(a);
+          const x2 = cx + r * Math.cos(a);
+          const y2 = cy - r * Math.sin(a);
+          ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#94a3b8" stroke-width="2"/>';
+          if (d % 30 === 0) {
+            const tx = cx + (r + 14) * Math.cos(a);
+            const ty = cy - (r + 14) * Math.sin(a) + 4;
+            ticks += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" font-size="10" font-weight="900" fill="#bae6fd" text-anchor="middle">' + d + '°</text>';
+          }
+        }
+
+        // Shaded sector arc
+        const ar = 48;
+        const ax = cx + ar * Math.cos(rad);
+        const ay = cy - ar * Math.sin(rad);
+        let sector = "";
+        if (currentDeg > 0 && currentDeg < 180) {
+          sector = '<path d="M ' + cx + ' ' + cy + ' L ' + (cx + ar) + ' ' + cy + ' A ' + ar + ' ' + ar + ' 0 0 0 ' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' Z" fill="' + info.color + '" opacity="0.42"/>';
+        } else if (currentDeg === 180) {
+          sector = '<path d="M ' + (cx - ar) + ' ' + cy + ' A ' + ar + ' ' + ar + ' 0 0 1 ' + (cx + ar) + ' ' + cy + ' Z" fill="' + info.color + '" opacity="0.42"/>';
+        }
+
+        const rightBox = currentDeg === 90
+          ? '<rect x="' + cx + '" y="' + (cy - 22) + '" width="22" height="22" fill="none" stroke="#facc15" stroke-width="3"/>'
+          : '';
+
+        svg.innerHTML =
+          '<path d="M ' + (cx - r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy + ' Z" fill="rgba(30,41,59,0.9)" stroke="#38bdf8" stroke-width="3"/>' +
+          ticks +
+          sector +
+          rightBox +
+          '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + r) + '" y2="' + cy + '" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="' + cx + '" y1="' + cy + '" x2="' + rx.toFixed(1) + '" y2="' + ry.toFixed(1) + '" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="' + rx.toFixed(1) + '" cy="' + ry.toFixed(1) + '" r="9" fill="#facc15" stroke="#ffffff" stroke-width="2.5"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>';
+
+        document.querySelectorAll(".preset-btn").forEach(function (b) {
+          b.classList.toggle("active", parseInt(b.getAttribute("data-deg"), 10) === currentDeg);
+        });
+      }
+
+      function loadAngleChallenge() {
+        angleRoundSolved = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("angleFeedback").classList.add("hidden");
+        document.getElementById("nextAngleBtn").classList.add("hidden");
+        const t = ANGLE_TARGETS[angleTargetIdx % ANGLE_TARGETS.length];
+        document.getElementById("angleTargetText").textContent = "Set the protractor to " + t.label + "!";
+        currentSpeakText = "Set the protractor to " + t.label;
+        renderProtractorSvg();
+      }
+
+      function checkAngleTarget() {
+        if (angleRoundSolved) return;
+        const t = ANGLE_TARGETS[angleTargetIdx % ANGLE_TARGETS.length];
+        const fb = document.getElementById("angleFeedback");
+        if (t.check(currentDeg)) {
+          angleRoundSolved = true;
+          stats.stars += 10;
+          stats.anglesSolved += 1;
+          saveStats();
+          renderStatsAndBadges();
+          document.getElementById("partnerAvatarBox").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "📐 Bullseye! " + currentDeg + "° matches " + t.label + "! +10 ⭐";
+          document.getElementById("nextAngleBtn").classList.remove("hidden");
+          playFanfare();
+          speakText("Bullseye! " + currentDeg + " degrees matches " + t.label);
+        } else {
+          fb.className = "feedback-box bad";
+          fb.textContent = "📐 Currently at " + currentDeg + "°. Adjust the slider or preset buttons to match " + t.label + "!";
+          playRetryBuzz();
+        }
+        fb.classList.remove("hidden");
+      }
+
+      /* ================= TAB 2B: MIRROR SYMMETRY BUILDER ================= */
+      function renderSymmetryGrid() {
+        const grid = document.getElementById("symGrid");
+        grid.innerHTML = "";
+        const patObj = SYM_PATTERNS[activeSymKey];
+
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const isLeft = c < 4;
+            const mirrorCol = isLeft ? c : 7 - c;
+            const paintedColor = symLeftColors[r][mirrorCol];
+
+            // Ghost guide check for pattern challenges
+            let ghostCode = 0;
+            if (patObj && patObj.rows) {
+              ghostCode = patObj.rows[r][mirrorCol];
+            }
+
+            const cell = document.createElement("button");
+            cell.type = "button";
+            cell.className = "sym-cell" +
+              (!isLeft ? " right-half" : "") +
+              (c === 3 ? " col-axis-left" : "") +
+              (c === 4 ? " col-axis-right" : "") +
+              (ghostCode > 0 && !paintedColor ? " target-ghost" : "");
+
+            if (paintedColor) {
+              cell.style.background = paintedColor;
+            } else if (ghostCode > 0 && patObj.palette) {
+              cell.style.background = "rgba(255,255,255,0.12)";
+            }
+
+            if (isLeft) {
+              cell.addEventListener("click", function () {
+                symLeftColors[r][c] = symLeftColors[r][c] === activeSymColor ? null : activeSymColor;
+                playClickTone(540 + r * 35);
+                renderSymmetryGrid();
+              });
+            }
+            grid.appendChild(cell);
+          }
+        }
+      }
+
+      function checkSymmetryComplete() {
+        const patObj = SYM_PATTERNS[activeSymKey];
+        const fb = document.getElementById("symFeedback");
+        let filledCount = 0;
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 4; c++) {
+            if (symLeftColors[r][c]) filledCount += 1;
+          }
+        }
+
+        if (patObj && patObj.rows) {
+          let matches = 0;
+          let totalTargets = 0;
+          for (let r = 0; r < 8; r++) {
+            for (let c = 0; c < 4; c++) {
+              const need = patObj.rows[r][c] > 0;
+              const has = !!symLeftColors[r][c];
+              if (need) totalTargets += 1;
+              if (need === has) matches += 1;
+            }
+          }
+          if (matches < 28) {
+            fb.className = "feedback-box hint";
+            fb.textContent = "💡 Fill in the glowing yellow-outlined squares on the left side to complete the " + patObj.name + " pattern!";
+            fb.classList.remove("hidden");
+            playRetryBuzz();
+            return;
+          }
+        } else if (filledCount < 4) {
+          fb.className = "feedback-box hint";
+          fb.textContent = "🎨 Paint at least 4 squares on the left half to create a symmetric masterpiece!";
+          fb.classList.remove("hidden");
+          return;
+        }
+
+        stats.symCompleted += 1;
+        stats.stars += 15;
+        saveStats();
+        renderStatsAndBadges();
+
+        fb.className = "feedback-box good";
+        fb.textContent = "🦋 Symmetrical Masterpiece! Both sides match across the Line of Symmetry! +15 ⭐";
+        fb.classList.remove("hidden");
+        document.getElementById("partnerAvatarBox").classList.add("bounce");
+        setTimeout(function () { document.getElementById("partnerAvatarBox").classList.remove("bounce"); }, 1200);
+        playFanfare();
+        speakText("Symmetrical masterpiece! Both sides match across the line of symmetry!");
+      }
+
+      /* ================= TAB 3A: POKE-TANGRAM BUILDER ================= */
+      function loadTangramPuzzle() {
+        selectedTanPieceId = null;
+        placedTanIds = [];
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("tanFeedback").classList.add("hidden");
+
+        const puz = TANGRAM_PUZZLES[activeTanIdx % TANGRAM_PUZZLES.length];
+        selectedTanPieceId = puz.pieces[0].id;
+        renderTangramUI();
+      }
+
+      function renderTangramUI() {
+        const puz = TANGRAM_PUZZLES[activeTanIdx % TANGRAM_PUZZLES.length];
+        const svg = document.getElementById("tangramSvg");
+        let svgHtml = "";
+
+        puz.pieces.forEach(function (pc) {
+          const isPlaced = placedTanIds.indexOf(pc.id) !== -1;
+          const fill = isPlaced ? pc.color : "rgba(148,163,184,0.2)";
+          const stroke = isPlaced ? "#ffffff" : "#38bdf8";
+          const dash = isPlaced ? "" : ' stroke-dasharray="6 4"';
+          svgHtml += '<polygon class="tan-slot" data-piece-id="' + pc.id + '" points="' + pc.points + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"' + dash + ' stroke-linejoin="round"/>';
+        });
+        svg.innerHTML = svgHtml;
+
+        svg.querySelectorAll(".tan-slot").forEach(function (poly) {
+          poly.addEventListener("click", function () {
+            const slotId = poly.getAttribute("data-piece-id");
+            if (placedTanIds.indexOf(slotId) !== -1) return;
+            const fb = document.getElementById("tanFeedback");
+
+            if (slotId === selectedTanPieceId) {
+              placedTanIds.push(slotId);
+              playClickTone(780);
+              // Auto-select next unplaced piece
+              const next = puz.pieces.find(function (x) { return placedTanIds.indexOf(x.id) === -1; });
+              selectedTanPieceId = next ? next.id : null;
+              fb.classList.add("hidden");
+
+              if (placedTanIds.length === puz.pieces.length) {
+                stats.archSolved += 1;
+                stats.stars += 15;
+                saveStats();
+                renderStatsAndBadges();
+                document.getElementById("partnerAvatarBox").classList.add("bounce");
+                fb.className = "feedback-box good";
+                fb.textContent = "🏗️ Blueprint Complete! You assembled the " + puz.name + "! +15 ⭐";
+                fb.classList.remove("hidden");
+                playFanfare();
+                speakText("Blueprint complete! You assembled the " + puz.name.replace(/^[^\w]+/, ""));
+              }
+              renderTangramUI();
+            } else {
+              fb.className = "feedback-box hint";
+              fb.textContent = "🧩 Look closely at the shape of that outline—match it to the right polygon tile in your tray!";
+              fb.classList.remove("hidden");
+              playRetryBuzz();
+            }
+          });
+        });
+
+        // Render Tray Pieces
+        const list = document.getElementById("tanPiecesList");
+        list.innerHTML = "";
+        puz.pieces.forEach(function (pc) {
+          const isPlaced = placedTanIds.indexOf(pc.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tan-piece-btn" + (pc.id === selectedTanPieceId ? " selected" : "") + (isPlaced ? " placed" : "");
+          btn.disabled = isPlaced;
+          btn.innerHTML = '<span>' + pc.label + '</span><span>' + (isPlaced ? '✅' : '◀ Pick') + '</span>';
+          btn.addEventListener("click", function () {
+            selectedTanPieceId = pc.id;
+            playClickTone(580);
+            renderTangramUI();
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 3B: PERIMETER & AREA GRID ================= */
+      function loadPerimAreaRound() {
+        paSolved = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("paFeedback").classList.add("hidden");
+        document.getElementById("nextPaBtn").classList.add("hidden");
+        document.getElementById("perimInput").value = "";
+        document.getElementById("areaInput").value = "";
+
+        if (stats.level === "easy") {
+          paRows = 2 + (paIdx % 2);
+          paCols = 3 + (paIdx % 3);
+          document.getElementById("perimInputGroup").classList.add("hidden");
+          document.getElementById("paPrompt").textContent =
+            "Count how many blue unit squares fill this " + paCols + " × " + paRows + " blueprint!";
+        } else if (stats.level === "med") {
+          paRows = 3 + (paIdx % 2);
+          paCols = 4 + (paIdx % 3);
+          document.getElementById("perimInputGroup").classList.remove("hidden");
+          document.getElementById("paPrompt").textContent =
+            "Find the Perimeter (outer edges) and Area (total squares) of this " + paCols + " × " + paRows + " rectangle!";
+        } else {
+          paRows = 4 + (paIdx % 3);
+          paCols = 6 + (paIdx % 3);
+          document.getElementById("perimInputGroup").classList.remove("hidden");
+          document.getElementById("paPrompt").textContent =
+            "Calculate the Perimeter and Area of a " + paCols + " × " + paRows + " Architect Blueprint!";
+        }
+        currentSpeakText = document.getElementById("paPrompt").textContent;
+        renderPaGrid(false);
+      }
+
+      function renderPaGrid(highlightPerim) {
+        const wrap = document.getElementById("paGridWrap");
+        wrap.innerHTML = "";
+        const grid = document.createElement("div");
+        grid.className = "pa-grid";
+        grid.style.gridTemplateColumns = "repeat(" + paCols + ", 32px)";
+
+        let num = 1;
+        for (let r = 0; r < paRows; r++) {
+          for (let c = 0; c < paCols; c++) {
+            const cell = document.createElement("div");
+            const isEdge = r === 0 || r === paRows - 1 || c === 0 || c === paCols - 1;
+            cell.className = "pa-cell active-rect" + (highlightPerim && isEdge ? " perim-edge" : "");
+            cell.textContent = stats.level === "easy" ? String(num++) : "";
+            grid.appendChild(cell);
+          }
+        }
+        wrap.appendChild(grid);
+      }
+
+      function checkPerimArea() {
+        if (paSolved) return;
+        const trueArea = paRows * paCols;
+        const truePerim = 2 * (paRows + paCols);
+        const userArea = parseInt(document.getElementById("areaInput").value, 10);
+        const userPerim = parseInt(document.getElementById("perimInput").value, 10);
+        const fb = document.getElementById("paFeedback");
+
+        const areaOk = userArea === trueArea;
+        const perimOk = stats.level === "easy" ? true : userPerim === truePerim;
+
+        if (areaOk && perimOk) {
+          paSolved = true;
+          stats.stars += 10;
+          stats.archSolved += 1;
+          saveStats();
+          renderStatsAndBadges();
+          renderPaGrid(true);
+          document.getElementById("partnerAvatarBox").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = stats.level === "easy"
+            ? "🎉 Spot On! There are " + trueArea + " square units inside! +10 ⭐"
+            : "🎉 Architect Precision! Perimeter = " + truePerim + " units and Area = " + trueArea + " square units! +10 ⭐";
+          document.getElementById("nextPaBtn").classList.remove("hidden");
+          playFanfare();
+        } else {
+          fb.className = "feedback-box bad";
+          fb.textContent = stats.level === "easy"
+            ? "📏 Count every numbered blue square inside the grid!"
+            : "📏 Check again! Perimeter = " + paCols + "+" + paRows + "+" + paCols + "+" + paRows + ", and Area = " + paCols + " × " + paRows + "!";
+          playRetryBuzz();
+        }
+        fb.classList.remove("hidden");
+      }
+
+      /* ================= TAB 4: GEOMETRY QUIZ ================= */
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("quizNum").textContent = idx + 1;
+        document.getElementById("quizScoreVal").textContent = stats.quizScore;
+        document.getElementById("quizDiagram").innerHTML = currentQuiz.svg;
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.quizScore += 1;
+              stats.quizStreak += 1;
+              if (stats.quizStreak > stats.bestStreak) stats.bestStreak = stats.quizStreak;
+              document.getElementById("quizScoreVal").textContent = stats.quizScore;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🔷 Geometric Genius! +10 ⭐ — Porygon's Tip: " + currentQuiz.exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.quizStreak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "📐 Good try! Porygon's Tip: " + currentQuiz.exp;
+              playRetryBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & LEVEL SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("panel-shapes").classList.toggle("hidden", tab !== "shapes");
+        document.getElementById("panel-angles").classList.toggle("hidden", tab !== "angles");
+        document.getElementById("panel-arch").classList.toggle("hidden", tab !== "arch");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-shapes").className = "mode-tab" + (tab === "shapes" ? " active-shapes" : "");
+        document.getElementById("tab-angles").className = "mode-tab" + (tab === "angles" ? " active-angles" : "");
+        document.getElementById("tab-arch").className = "mode-tab" + (tab === "arch" ? " active-arch" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "shapes") {
+          document.getElementById("bannerKicker").textContent = "🔷 2D & 3D Shape Lab";
+          document.getElementById("bannerPrompt").textContent = "Select any 2D flat shape or 3D solid below to inspect its vertices, sides, and stamp its Blueprint!";
+          renderShapesGrid();
+          renderInspector();
+        } else if (tab === "angles") {
+          document.getElementById("bannerKicker").textContent = "📐 Angles & Symmetry Studio";
+          document.getElementById("bannerPrompt").textContent = "Measure Acute, Right & Obtuse angles on the Protractor, or paint across the Mirror Line of Symmetry!";
+          if (angleSubMode === "protractor") loadAngleChallenge();
+          else renderSymmetryGrid();
+        } else if (tab === "arch") {
+          document.getElementById("bannerKicker").textContent = "🏗️ Shape Architect";
+          document.getElementById("bannerPrompt").textContent = "Assemble Poké-Tangram silhouettes or calculate Perimeter & Area on unit-square blueprints!";
+          if (archSubMode === "tangram") loadTangramPuzzle();
+          else loadPerimAreaRound();
+        } else {
+          document.getElementById("bannerKicker").textContent = "🎓 Geometry Quiz";
+          document.getElementById("bannerPrompt").textContent = "Answer geometry questions to earn +10 ⭐ Stars and unlock Architect Trophy badges!";
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "shapes") renderInspector();
+        else if (activeTab === "arch" && archSubMode === "perim") loadPerimAreaRound();
+        else if (activeTab === "quiz") loadQuizQuestion();
+      }
+
+      /* ================= INITIALIZATION ================= */
+      loadStats();
+
+      document.getElementById("voiceToggleBtn").textContent = stats.voiceOn ? "🗣️ Read Aloud: On" : "🔇 Read Aloud: Off";
+      document.getElementById("voiceToggleBtn").classList.toggle("off", !stats.voiceOn);
+      document.getElementById("soundToggleBtn").textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+      document.getElementById("soundToggleBtn").classList.toggle("off", !stats.soundOn);
+
+      document.getElementById("voiceToggleBtn").addEventListener("click", function () {
+        stats.voiceOn = !stats.voiceOn;
+        this.textContent = stats.voiceOn ? "🗣️ Read Aloud: On" : "🔇 Read Aloud: Off";
+        this.classList.toggle("off", !stats.voiceOn);
+        if (!stats.voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveStats();
+      });
+
+      document.getElementById("soundToggleBtn").addEventListener("click", function () {
+        stats.soundOn = !stats.soundOn;
+        this.textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !stats.soundOn);
+        saveStats();
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-shapes").addEventListener("click", function () { switchTab("shapes"); });
+      document.getElementById("tab-angles").addEventListener("click", function () { switchTab("angles"); });
+      document.getElementById("tab-arch").addEventListener("click", function () { switchTab("arch"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Tab 1 listeners
+      document.getElementById("filt-all").addEventListener("click", function () {
+        shapeFilter = "all";
+        ["filt-all", "filt-2d", "filt-3d"].forEach(function (id) { document.getElementById(id).classList.toggle("active", id === "filt-all"); });
+        renderShapesGrid();
+      });
+      document.getElementById("filt-2d").addEventListener("click", function () {
+        shapeFilter = "2D";
+        ["filt-all", "filt-2d", "filt-3d"].forEach(function (id) { document.getElementById(id).classList.toggle("active", id === "filt-2d"); });
+        if (SHAPES.find(function (s) { return s.id === selectedShapeId; }).dim !== "2D") selectedShapeId = "triangle";
+        renderShapesGrid();
+        renderInspector();
+      });
+      document.getElementById("filt-3d").addEventListener("click", function () {
+        shapeFilter = "3D";
+        ["filt-all", "filt-2d", "filt-3d"].forEach(function (id) { document.getElementById(id).classList.toggle("active", id === "filt-3d"); });
+        if (SHAPES.find(function (s) { return s.id === selectedShapeId; }).dim !== "3D") selectedShapeId = "cube";
+        renderShapesGrid();
+        renderInspector();
+      });
+      document.getElementById("pulseCornersBtn").addEventListener("click", function () {
+        const wrap = document.getElementById("inspectorSvgWrap");
+        wrap.classList.remove("pulse-vertex");
+        void wrap.offsetWidth;
+        wrap.classList.add("pulse-vertex");
+        playClickTone(880);
+      });
+      document.getElementById("stampShapeBtn").addEventListener("click", stampCurrentShape);
+      document.getElementById("inspReadBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      // Tab 2A Protractor listeners
+      document.getElementById("sub-protractor").addEventListener("click", function () {
+        angleSubMode = "protractor";
+        this.classList.add("active");
+        document.getElementById("sub-symmetry").classList.remove("active");
+        document.getElementById("view-protractor").classList.remove("hidden");
+        document.getElementById("view-symmetry").classList.add("hidden");
+        loadAngleChallenge();
+      });
+      document.getElementById("sub-symmetry").addEventListener("click", function () {
+        angleSubMode = "symmetry";
+        this.classList.add("active");
+        document.getElementById("sub-protractor").classList.remove("active");
+        document.getElementById("view-symmetry").classList.remove("hidden");
+        document.getElementById("view-protractor").classList.add("hidden");
+        renderSymmetryGrid();
+      });
+
+      const presetsWrap = document.getElementById("anglePresets");
+      [30, 45, 60, 90, 120, 135, 180].forEach(function (d) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "preset-btn";
+        b.setAttribute("data-deg", String(d));
+        b.textContent = d + "°";
+        b.addEventListener("click", function () {
+          currentDeg = d;
+          document.getElementById("angleSlider").value = String(d);
+          playClickTone(500 + d * 2);
+          renderProtractorSvg();
+        });
+        presetsWrap.appendChild(b);
+      });
+
+      document.getElementById("angleSlider").addEventListener("input", function () {
+        currentDeg = parseInt(this.value, 10);
+        renderProtractorSvg();
+      });
+      document.getElementById("protractorSvg").addEventListener("click", function (e) {
+        const rect = this.getBoundingClientRect();
+        const sx = ((e.clientX - rect.left) / rect.width) * 360;
+        const sy = ((e.clientY - rect.top) / rect.height) * 205;
+        let deg = Math.round((Math.atan2(175 - sy, sx - 180) * 180) / Math.PI);
+        if (deg < 0) deg = deg > -90 ? 0 : 180;
+        deg = Math.max(0, Math.min(180, Math.round(deg / 5) * 5));
+        currentDeg = deg;
+        document.getElementById("angleSlider").value = String(deg);
+        playClickTone(520 + deg * 2);
+        renderProtractorSvg();
+      });
+      document.getElementById("checkAngleBtn").addEventListener("click", checkAngleTarget);
+      document.getElementById("nextAngleBtn").addEventListener("click", function () {
+        angleTargetIdx += 1;
+        loadAngleChallenge();
+      });
+
+      // Tab 2B Symmetry listeners
+      const patPillsWrap = document.getElementById("symPatternPills");
+      Object.keys(SYM_PATTERNS).forEach(function (key) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill" + (key === activeSymKey ? " active" : "");
+        btn.textContent = SYM_PATTERNS[key].name;
+        btn.addEventListener("click", function () {
+          activeSymKey = key;
+          patPillsWrap.querySelectorAll(".filter-pill").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          symLeftColors = createEmptyLeftGrid();
+          document.getElementById("symFeedback").classList.add("hidden");
+          playClickTone(640);
+          renderSymmetryGrid();
+        });
+        patPillsWrap.appendChild(btn);
+      });
+
+      const symSwatchWrap = document.getElementById("symSwatches");
+      SYM_SWATCHES.forEach(function (hex) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "swatch-btn" + (hex === activeSymColor ? " active" : "");
+        b.style.background = hex;
+        b.addEventListener("click", function () {
+          activeSymColor = hex;
+          symSwatchWrap.querySelectorAll(".swatch-btn").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          playClickTone(700);
+        });
+        symSwatchWrap.appendChild(b);
+      });
+
+      document.getElementById("clearSymBtn").addEventListener("click", function () {
+        symLeftColors = createEmptyLeftGrid();
+        document.getElementById("symFeedback").classList.add("hidden");
+        playClickTone(440);
+        renderSymmetryGrid();
+      });
+      document.getElementById("completeSymBtn").addEventListener("click", checkSymmetryComplete);
+
+      // Tab 3 Architect listeners
+      document.getElementById("sub-tangram").addEventListener("click", function () {
+        archSubMode = "tangram";
+        this.classList.add("active");
+        document.getElementById("sub-perim").classList.remove("active");
+        document.getElementById("view-tangram").classList.remove("hidden");
+        document.getElementById("view-perim").classList.add("hidden");
+        loadTangramPuzzle();
+      });
+      document.getElementById("sub-perim").addEventListener("click", function () {
+        archSubMode = "perim";
+        this.classList.add("active");
+        document.getElementById("sub-tangram").classList.remove("active");
+        document.getElementById("view-perim").classList.remove("hidden");
+        document.getElementById("view-tangram").classList.add("hidden");
+        loadPerimAreaRound();
+      });
+
+      const tanPillsWrap = document.getElementById("tanPuzzlePills");
+      TANGRAM_PUZZLES.forEach(function (pz, idx) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-pill" + (idx === 0 ? " active" : "");
+        b.textContent = pz.name;
+        b.addEventListener("click", function () {
+          activeTanIdx = idx;
+          tanPillsWrap.querySelectorAll(".filter-pill").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          loadTangramPuzzle();
+        });
+        tanPillsWrap.appendChild(b);
+      });
+      document.getElementById("resetTanBtn").addEventListener("click", loadTangramPuzzle);
+
+      document.getElementById("checkPaBtn").addEventListener("click", checkPerimArea);
+      document.getElementById("hintPaBtn").addEventListener("click", function () {
+        const fb = document.getElementById("paFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = stats.level === "easy"
+          ? "💡 Hint: Count the numbered blue squares one by one!"
+          : "💡 Hint: Perimeter = " + paCols + " + " + paRows + " + " + paCols + " + " + paRows + ". Area = " + paCols + " rows × " + paRows + " columns!";
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("nextPaBtn").addEventListener("click", function () {
+        paIdx += 1;
+        loadPerimAreaRound();
+      });
+
+      // Tab 4 Quiz listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Boot
+      if (!PARTNER_SVGS[stats.partnerId]) stats.partnerId = "porygon";
+      renderPartners();
+      renderStatsAndBadges();
+      setLevel(stats.level);
+      switchTab("shapes");
+    });
+  </script>
+</body>
+</html>
