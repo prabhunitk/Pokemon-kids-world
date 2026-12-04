@@ -1,1 +1,2204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Chatot's Compass &amp; Map Skills Adventure — Pokémon Kids World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ================= NAUTICAL EXPLORER DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 46%, #fef3c7 100%);
+      --card-bg: #ffffff;
+      --card-border: #93c5fd;
+      --surface-soft: #f8fafc;
+      --parchment: #fef9c3;
+      --parchment-dark: #fde68a;
+      --navy: #0f172a;
+      --ocean: #0284c7;
+      --ocean-dark: #0369a1;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --emerald: #15803d;
+      --emerald-light: #22c55e;
+      --gold: #f59e0b;
+      --gold-dark: #92400e;
+      --violet: #6d28d9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --radius: 24px;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 54px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .fredoka {
+      font-family: "Fredoka", "Nunito", sans-serif;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 58%, #0d9488 100%);
+      color: #ffffff;
+      border: 3px solid #facc15;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #fef9c3;
+      border: 2px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.54rem);
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: #e0f2fe;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: rgba(15, 23, 42, 0.3);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-pill:active {
+      transform: scale(0.95);
+    }
+
+    .nav-pill.off {
+      opacity: 0.55;
+    }
+
+    .stat-badge {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ================= CONTROLS & PARTNER BAR ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .section-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--ocean-dark);
+    }
+
+    .lvl-btn {
+      border: 2px solid #7dd3fc;
+      background: #f0f9ff;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-color: #0c4a6e;
+      box-shadow: 0 3px 0 #0c4a6e;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .partner-chip.active {
+      border-color: #f59e0b;
+      background: #fef3c7;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+      transform: scale(1.04);
+    }
+
+    /* ================= 4 MAIN QUEST TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid #7dd3fc;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 10px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-compass {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 5px 0 #1e3a8a;
+    }
+
+    .mode-tab.active-grid {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #78350f;
+      box-shadow: 0 5px 0 #78350f;
+    }
+
+    .mode-tab.active-scale {
+      background: linear-gradient(135deg, #15803d, #0d9488);
+      color: #ffffff;
+      border-color: #14532d;
+      box-shadow: 0 5px 0 #14532d;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 5px 0 #312e81;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #0369a1 0%, #0d9488 52%, #b45309 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      border: 2px solid #facc15;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 250px;
+    }
+
+    .partner-avatar-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .partner-avatar-box svg {
+      width: 78px;
+      height: 78px;
+      display: block;
+    }
+
+    .partner-avatar-box.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .coach-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-prompt {
+      margin: 3px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.26rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-read    { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.65); }
+    .btn-ocean   { background: linear-gradient(135deg, #0284c7, #1d4ed8); box-shadow: 0 4px 0 #1e3a8a; }
+    .btn-crimson { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 4px 0 #7f1d1d; }
+    .btn-park    { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 4px 0 #14532d; }
+    .btn-gold    { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #92400e; }
+    .btn-violet  { background: linear-gradient(135deg, #8b5cf6, #5b21b6); box-shadow: 0 4px 0 #3b0764; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-btn {
+      border: 3px solid #0284c7;
+      background: #f0f9ff;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 10px 16px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #1e3a8a;
+    }
+
+    /* ================= TAB 1: COMPASS EXPLORER ================= */
+    .compass-grid-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .compass-grid-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compass-box {
+      background: radial-gradient(circle, #fef9c3 0%, #fde68a 100%);
+      border: 4px solid #b45309;
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: inset 0 4px 12px rgba(180, 83, 9, 0.18);
+    }
+
+    .compass-svg {
+      width: 100%;
+      max-width: 270px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .dir-pt {
+      cursor: pointer;
+      transition: transform 0.14s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .dir-pt:hover {
+      transform: scale(1.14);
+    }
+
+    .needle-group {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: 140px 140px;
+    }
+
+    .dir-readout {
+      background: #0f172a;
+      color: #fef08a;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      border: 2px solid #f59e0b;
+    }
+
+    .island-nav-card {
+      background: linear-gradient(135deg, #e0f2fe 0%, #fefce8 100%);
+      border: 3px solid #0284c7;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .island-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      background: #0284c7;
+      padding: 8px;
+      border-radius: 18px;
+      border: 3px solid #0369a1;
+    }
+
+    .isl-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: #bbf7d0;
+      border: 2px solid #4ade80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      position: relative;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .isl-cell.water {
+      background: #38bdf8;
+      border-color: #0ea5e9;
+    }
+
+    .isl-cell.goal {
+      background: #fef08a;
+      border: 3px solid #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+    }
+
+    .isl-cell.player {
+      background: #dbeafe;
+      border: 3px solid #1d4ed8;
+      transform: scale(1.05);
+    }
+
+    .isl-sub {
+      font-size: 0.62rem;
+      font-weight: 900;
+      color: #1e293b;
+      line-height: 1;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      max-width: 310px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .dpad-btn {
+      border: 2px solid #0369a1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 13px;
+      padding: 9px 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .dpad-btn:active {
+      transform: translateY(2px);
+      background: #bae6fd;
+    }
+
+    .dpad-btn.cardinal {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+
+    /* ================= TAB 2: TREASURE GRID HUNT (A1-F6) ================= */
+    .treasure-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .treasure-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .coord-board-wrap {
+      background: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+      border: 4px solid #92400e;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(146, 64, 14, 0.2);
+    }
+
+    .coord-grid {
+      display: grid;
+      grid-template-columns: 28px repeat(6, minmax(0, 1fr));
+      gap: 5px;
+      align-items: center;
+    }
+
+    .coord-hdr {
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: #78350f;
+      padding: 3px 0;
+    }
+
+    .grid-tile {
+      aspect-ratio: 1 / 1;
+      border: 2px solid #b45309;
+      background: #fef9c3;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      padding: 2px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .grid-tile:hover {
+      transform: scale(1.06);
+      border-color: #1d4ed8;
+    }
+
+    .grid-tile.fog {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fef3c7;
+    }
+
+    .grid-tile.dug-empty {
+      background: #e7e5e4;
+      border-color: #78716c;
+      opacity: 0.72;
+    }
+
+    .grid-tile.found {
+      background: #dcfce7;
+      border: 3px solid #16a34a;
+      box-shadow: 0 0 10px rgba(22, 163, 74, 0.45);
+    }
+
+    .tile-code {
+      font-size: 0.58rem;
+      font-weight: 900;
+      opacity: 0.75;
+    }
+
+    .clue-panel {
+      background: var(--surface-soft);
+      border: 3px solid #f59e0b;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chest-shelf {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .chest-slot {
+      border: 2px dashed #cbd5e1;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      opacity: 0.45;
+    }
+
+    .chest-slot.unlocked {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: #fef9c3;
+      opacity: 1;
+    }
+
+    /* ================= TAB 3: MAP LEGEND & SCALE LAB ================= */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+    }
+
+    .sym-card {
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+
+    .sym-card:hover,
+    .sym-card.active {
+      border-color: #15803d;
+      background: #f0fdf4;
+      transform: translateY(-2px);
+    }
+
+    .sym-card svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .scale-lab-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+      border: 3px solid #15803d;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .scale-map-frame {
+      width: 100%;
+      max-width: 620px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #0f766e;
+      background: #bae6fd;
+    }
+
+    .scale-map-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ================= SHARED OPTIONS & FEEDBACK ================= */
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.14);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: #0284c7;
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    /* ================= TROPHY CASE / BADGES ================= */
+    .trophy-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .trophy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .trophy-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #0369a1;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .badge-svg-wrap {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-svg-wrap svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .badge-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🧭</div>
+        <div>
+          <h1>Chatot's Compass &amp; Map Skills Adventure</h1>
+          <p>Master North, South, East, West, grid coordinates, legends &amp; map scales!</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="nav-pill" href="../index.html">← All Games</a>
+        <span class="stat-badge">⭐ <span id="starsVal">0</span></span>
+        <span class="stat-badge">🔥 <span id="streakVal">0</span></span>
+        <button id="voiceToggleBtn" class="nav-pill" type="button">🗣️ Voice: On</button>
+        <button id="soundToggleBtn" class="nav-pill" type="button">🔊 SFX: On</button>
+      </div>
+    </header>
+
+    <!-- Age Tier & Navigator Partner Bar -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="pill-group">
+          <span class="section-label">🎓 Navigator Age:</span>
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+        <div class="pill-group" id="partnerList">
+          <span class="section-label">🧭 Navigator Partner:</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Main Quest Tabs -->
+    <nav class="mode-tabs" aria-label="Compass and Map Modes">
+      <button id="tab-compass" class="mode-tab active-compass" type="button">🧭 Compass Explorer</button>
+      <button id="tab-grid" class="mode-tab" type="button">🗺️ Treasure Grid Hunt</button>
+      <button id="tab-scale" class="mode-tab" type="button">📏 Map Legend &amp; Scale</button>
+      <button id="tab-quiz" class="mode-tab" type="button">🎓 Map Skills Quiz</button>
+    </nav>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerAvatarBox" class="partner-avatar-box" role="img" aria-label="Navigator Partner"></div>
+          <div>
+            <div id="bannerKicker" class="coach-kicker">🧭 Compass Explorer</div>
+            <p id="bannerPrompt" class="coach-prompt">Tap any direction on the Compass Rose, or steer your partner across the island to reach the goal!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: COMPASS EXPLORER ================= -->
+      <section id="panel-compass" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="compass-grid-layout">
+          <!-- Interactive 8-Point SVG Compass Rose -->
+          <div class="compass-box">
+            <svg id="compassRoseSvg" class="compass-svg" viewBox="0 0 280 280" role="img" aria-label="Interactive 8-Point Compass Rose">
+              <!-- Outer Brass Ring -->
+              <circle cx="140" cy="140" r="130" fill="#fef3c7" stroke="#92400e" stroke-width="6" />
+              <circle cx="140" cy="140" r="112" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="140" cy="140" r="78" fill="#ffffff" stroke="#b45309" stroke-width="2" />
+
+              <!-- Ordinal Star Points (NE, SE, SW, NW) -->
+              <g fill="#f59e0b" stroke="#78350f" stroke-width="2">
+                <polygon points="140,140 185,78 158,140" />
+                <polygon points="140,140 185,202 158,140" />
+                <polygon points="140,140 95,202 122,140" />
+                <polygon points="140,140 95,78 122,140" />
+              </g>
+
+              <!-- Cardinal Star Points (N, E, S, W) -->
+              <polygon points="140,28 156,140 124,140" fill="#dc2626" stroke="#7f1d1d" stroke-width="2" />
+              <polygon points="140,252 156,140 124,140" fill="#0284c7" stroke="#0c4a6e" stroke-width="2" />
+              <polygon points="252,140 140,124 140,156" fill="#0284c7" stroke="#0c4a6e" stroke-width="2" />
+              <polygon points="28,140 140,124 140,156" fill="#0284c7" stroke="#0c4a6e" stroke-width="2" />
+
+              <!-- Animated Rotating Needle -->
+              <g id="compassNeedle" class="needle-group">
+                <polygon points="140,42 148,140 132,140" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                <polygon points="140,238 148,140 132,140" fill="#1e293b" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="140" cy="140" r="12" fill="#facc15" stroke="#78350f" stroke-width="3" />
+              </g>
+
+              <!-- 8 Clickable Direction Buttons on the Rose -->
+              <g id="roseButtonsLayer"></g>
+            </svg>
+            <div id="dirReadout" class="dir-readout">🧭 Pointing: North (N) • 0°</div>
+          </div>
+
+          <!-- Island Navigation Mission Board -->
+          <div class="island-nav-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <h2 id="navMissionTitle" style="margin:0; font-size:1.22rem; color:#0c4a6e;">🏝️ Mission 1: Steer to the Lighthouse!</h2>
+              <button id="newNavMissionBtn" class="big-btn btn-gold" style="padding:7px 12px; min-height:38px; font-size:0.84rem;" type="button">🔄 New Mission</button>
+            </div>
+            <p id="navMissionHint" style="margin:0; font-size:0.92rem; font-weight:800; color:#1e293b;">
+              Use the directional buttons below to guide your Pokémon partner to the target landmark!
+            </p>
+
+            <!-- 5x5 Island Navigation Grid -->
+            <div id="islandGrid" class="island-grid" role="grid" aria-label="Island Navigation Grid"></div>
+
+            <!-- 8-Way D-Pad Controls -->
+            <div class="dpad-grid">
+              <button class="dpad-btn" data-dir="NW" type="button">↖️ NW</button>
+              <button class="dpad-btn cardinal" data-dir="N" type="button">⬆️ North (N)</button>
+              <button class="dpad-btn" data-dir="NE" type="button">↗️ NE</button>
+
+              <button class="dpad-btn cardinal" data-dir="W" type="button">⬅️ West (W)</button>
+              <button id="dpadCenterReset" class="dpad-btn" style="background:#fef3c7;" type="button">🧭 Reset</button>
+              <button class="dpad-btn cardinal" data-dir="E" type="button">➡️ East (E)</button>
+
+              <button class="dpad-btn" data-dir="SW" type="button">↙️ SW</button>
+              <button class="dpad-btn cardinal" data-dir="S" type="button">⬇️ South (S)</button>
+              <button class="dpad-btn" data-dir="SE" type="button">↘️ SE</button>
+            </div>
+
+            <div id="navFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: TREASURE GRID HUNT ================= -->
+      <section id="panel-grid" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-coordFind" class="sub-btn active" type="button">📍 Find by Coordinate (A1–F6)</button>
+          <button id="sub-clueFog" class="sub-btn" type="button">🌫️ Clue &amp; Legend Fog Hunt</button>
+        </div>
+
+        <div class="treasure-layout">
+          <!-- A1 to F6 Coordinate Treasure Map -->
+          <div class="coord-board-wrap">
+            <div id="coordGrid" class="coord-grid" role="grid" aria-label="A1 to F6 Treasure Map"></div>
+          </div>
+
+          <!-- Clue & Treasure Chest Panel -->
+          <div class="clue-panel">
+            <div style="font-weight:900; font-size:0.84rem; color:#92400e; text-transform:uppercase;">
+              🏴‍☠️ Pirate Treasure Clue
+            </div>
+            <h3 id="treasureTargetTitle" style="margin:0; font-size:1.25rem; color:#0f172a;">Dig at Coordinate B4!</h3>
+            <p id="treasureClueDesc" style="margin:0; font-size:0.94rem; font-weight:800; color:#475569; line-height:1.45;">
+              Find column B across the top and row 4 down the side, then tap where they meet!
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="gridHintBtn" class="big-btn btn-gold" style="padding:9px 14px; font-size:0.88rem;" type="button">💡 Clue Hint</button>
+              <button id="gridNextBtn" class="big-btn btn-park hidden" style="padding:9px 14px; font-size:0.88rem;" type="button">Next Treasure →</button>
+            </div>
+            <div id="gridFeedback" class="feedback-box hidden"></div>
+
+            <!-- 12 Discovered Treasures Shelf -->
+            <div>
+              <div style="font-weight:900; font-size:0.86rem; color:#78350f; margin-bottom:6px;">
+                💎 Pirate Treasure Chest (<span id="chestCountVal">0</span> / 12 Found):
+              </div>
+              <div id="chestShelf" class="chest-shelf"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: MAP LEGEND & SCALE LAB ================= -->
+      <section id="panel-scale" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <!-- Interactive Map Legend Key -->
+        <div>
+          <h3 style="margin:0 0 8px; font-size:1.12rem; color:#0369a1;">🔑 Interactive Map Legend (Tap any symbol to learn what it means!)</h3>
+          <div id="legendGrid" class="legend-grid"></div>
+          <div id="legendReadout" class="feedback-box hint" style="margin-top:10px;">
+            ⛰️ <strong>Mountain Range:</strong> Triangles on a map show tall rocky mountains and peaks!
+          </div>
+        </div>
+
+        <!-- Map Scale Calculator Lab -->
+        <div class="scale-lab-box">
+          <div style="font-weight:900; font-size:0.88rem; color:#14532d; text-transform:uppercase;">
+            📏 Map Scale Calculator • <span id="scaleKeyPill">1 inch = 2 miles</span> (+10 ⭐)
+          </div>
+          <h2 id="scalePrompt" style="margin:0; font-size:1.28rem; color:#0f172a;">
+            The dashed path from Camp to the Waterfall measures 3 inches on the map. How many real miles is that?
+          </h2>
+
+          <div class="scale-map-frame">
+            <svg id="scaleSvg" viewBox="0 0 560 175" role="img" aria-label="Map Scale Ruler Diagram"></svg>
+          </div>
+
+          <div id="scaleOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="scaleHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="scaleNextBtn" class="big-btn btn-park hidden" type="button">📏 Next Scale Challenge →</button>
+          </div>
+          <div id="scaleFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: MAP SKILLS QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="scale-lab-box" style="background:var(--surface-soft); border-color:#7c3aed;">
+          <div style="font-weight:900; font-size:0.88rem; color:#5b21b6;">
+            Question <span id="quizNum">1</span> / 8
+          </div>
+          <h2 id="quizQText" style="margin:0; max-width:660px; font-size:clamp(1.12rem, 2.7vw, 1.36rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="quizReadBtn" class="big-btn btn-ocean" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="big-btn btn-violet hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Trophy Case: 6 Collectible Explorer Badges -->
+    <section class="trophy-card">
+      <div class="trophy-head">
+        <h2>🏆 Navigator Trophy Case (<span id="badgeCountVal">0</span> / 6 Badges Unlocked)</h2>
+        <span style="font-size:0.85rem; font-weight:900; color:#0284c7;">Saved Automatically!</span>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= 5 CUSTOM INLINE SVG POKEMON NAVIGATOR PARTNERS ================= */
+      const PARTNER_SVGS = {
+        chatot:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>' +
+          '<!-- Eighth-Note Musical Head Crest -->' +
+          '<path d="M52,32 L52,10 L74,16 L74,24 L58,20 L58,34 Z" fill="#0f172a"/>' +
+          '<circle cx="48" cy="30" r="8" fill="#0f172a"/>' +
+          '<!-- Blue & Green Parrot Body -->' +
+          '<ellipse cx="50" cy="60" rx="22" ry="24" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/>' +
+          '<ellipse cx="50" cy="68" rx="16" ry="14" fill="#22c55e"/>' +
+          '<!-- White Collar & Pink Cheeks -->' +
+          '<path d="M30,52 Q50,62 70,52" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="34" cy="46" r="4.5" fill="#f472b6"/>' +
+          '<circle cx="66" cy="46" r="4.5" fill="#f472b6"/>' +
+          '<!-- Eyes & Yellow Beak -->' +
+          '<circle cx="41" cy="41" r="3.5" fill="#0f172a"/><circle cx="42" cy="40" r="1.2" fill="#ffffff"/>' +
+          '<circle cx="59" cy="41" r="3.5" fill="#0f172a"/><circle cx="60" cy="40" r="1.2" fill="#ffffff"/>' +
+          '<polygon points="44,45 56,45 50,55" fill="#facc15" stroke="#b45309" stroke-width="2"/>' +
+          '</svg>',
+        noctowl:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef3c7" stroke="#92400e" stroke-width="4"/>' +
+          '<!-- Clock-Hand Brow Horns -->' +
+          '<polygon points="36,34 22,14 44,28" fill="#78350f"/>' +
+          '<polygon points="64,34 78,14 56,28" fill="#78350f"/>' +
+          '<!-- Owl Head & Chest -->' +
+          '<ellipse cx="50" cy="56" rx="26" ry="27" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>' +
+          '<ellipse cx="50" cy="64" rx="18" ry="17" fill="#fde68a"/>' +
+          '<!-- Big Red Owl Eyes -->' +
+          '<circle cx="40" cy="45" r="7" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>' +
+          '<circle cx="40" cy="45" r="3" fill="#0f172a"/>' +
+          '<circle cx="60" cy="45" r="7" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>' +
+          '<circle cx="60" cy="45" r="3" fill="#0f172a"/>' +
+          '<polygon points="46,50 54,50 50,58" fill="#facc15"/>' +
+          '</svg>',
+        pelipper:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>' +
+          '<!-- Blue Crest & White Head -->' +
+          '<polygon points="44,24 50,10 56,24" fill="#2563eb"/>' +
+          '<ellipse cx="50" cy="44" rx="22" ry="20" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>' +
+          '<!-- Giant Yellow Pelican Pouch Beak -->' +
+          '<path d="M26,48 L74,48 Q74,84 50,84 Q26,84 26,48 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/>' +
+          '<circle cx="38" cy="38" r="3.5" fill="#0f172a"/>' +
+          '<circle cx="62" cy="38" r="3.5" fill="#0f172a"/>' +
+          '</svg>',
+        swellow:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ede9fe" stroke="#4f46e5" stroke-width="4"/>' +
+          '<!-- Navy Blue Swallow Head -->' +
+          '<ellipse cx="50" cy="54" rx="24" ry="26" fill="#1e3a8a" stroke="#172554" stroke-width="2.5"/>' +
+          '<!-- Red Throat Patch -->' +
+          '<path d="M34,54 Q50,48 66,54 L60,76 L40,76 Z" fill="#dc2626"/>' +
+          '<circle cx="40" cy="44" r="3.5" fill="#ffffff"/><circle cx="40" cy="44" r="1.8" fill="#0f172a"/>' +
+          '<circle cx="60" cy="44" r="3.5" fill="#ffffff"/><circle cx="60" cy="44" r="1.8" fill="#0f172a"/>' +
+          '<polygon points="45,48 55,48 50,57" fill="#facc15"/>' +
+          '</svg>',
+        wingull:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#f0f9ff" stroke="#38bdf8" stroke-width="4"/>' +
+          '<!-- Gull Wings -->' +
+          '<path d="M24,54 L6,36 L22,64 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>' +
+          '<path d="M76,54 L94,36 L78,64 Z" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>' +
+          '<!-- Round White Seagull Body -->' +
+          '<ellipse cx="50" cy="56" rx="24" ry="22" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>' +
+          '<circle cx="40" cy="48" r="3" fill="#0f172a"/><circle cx="60" cy="48" r="3" fill="#0f172a"/>' +
+          '<polygon points="44,54 56,54 50,63" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>' +
+          '</svg>'
+      };
+
+      const PARTNERS = [
+        { id: "chatot",   name: "Chatot",   tip: "Squawk! Never Eat Soggy Waffles — North, East, South, West!" },
+        { id: "noctowl",  name: "Noctowl",  tip: "Night-vision navigation! Check the Map Legend before you dig!" },
+        { id: "pelipper", name: "Pelipper", tip: "Special delivery! Match column letters and row numbers like B4!" },
+        { id: "swellow",  name: "Swellow",  tip: "Swift flight! Use ordinal directions like Northeast and Southwest!" },
+        { id: "wingull",  name: "Wingull",  tip: "Gliding over the islands! Measure distances with the Map Scale!" }
+      ];
+
+      /* ================= 8 COMPASS DIRECTIONS ================= */
+      const DIRECTIONS = [
+        { code: "N",  name: "North",     deg: 0,   x: 140, y: 22,  dx: 0,  dy: -1, card: true,  desc: "North points straight UP toward the North Pole!" },
+        { code: "NE", name: "Northeast", deg: 45,  x: 222, y: 58,  dx: 1,  dy: -1, card: false, desc: "Northeast is halfway between North and East (up and right)!" },
+        { code: "E",  name: "East",      deg: 90,  x: 258, y: 140, dx: 1,  dy: 0,  card: true,  desc: "East points RIGHT—where the Sun rises each morning!" },
+        { code: "SE", name: "Southeast", deg: 135, x: 222, y: 222, dx: 1,  dy: 1,  card: false, desc: "Southeast is halfway between South and East (down and right)!" },
+        { code: "S",  name: "South",     deg: 180, x: 140, y: 258, dx: 0,  dy: 1,  card: true,  desc: "South points straight DOWN toward the South Pole!" },
+        { code: "SW", name: "Southwest", deg: 225, x: 58,  y: 222, dx: -1, dy: 1,  card: false, desc: "Southwest is halfway between South and West (down and left)!" },
+        { code: "W",  name: "West",      deg: 270, x: 22,  y: 140, dx: -1, dy: 0,  card: true,  desc: "West points LEFT—where the Sun sets each evening!" },
+        { code: "NW", name: "Northwest", deg: 315, x: 58,  y: 58,  dx: -1, dy: -1, card: false, desc: "Northwest is halfway between North and West (up and left)!" }
+      ];
+
+      /* ================= TAB 1: ISLAND NAVIGATION MISSIONS ================= */
+      const NAV_MISSIONS = [
+        { title: "Steer to the Lighthouse!", start: [2, 3], goal: [2, 0], goalIcon: "🗼", goalName: "Lighthouse", hint: "The Lighthouse is straight UP from you—go North!" },
+        { title: "Sail to Palm Beach!",      start: [1, 2], goal: [4, 2], goalIcon: "🌴", goalName: "Palm Beach", hint: "Palm Beach is straight RIGHT—head East!" },
+        { title: "Hike to Dragon Mountain!", start: [3, 1], goal: [3, 4], goalIcon: "⛰️", goalName: "Dragon Mountain", hint: "Dragon Mountain is straight DOWN—travel South!" },
+        { title: "Cross to Sunset Pier!",    start: [4, 3], goal: [1, 3], goalIcon: "⛵", goalName: "Sunset Pier", hint: "Sunset Pier is straight LEFT—move West!" },
+        { title: "Fly to Volcano Peak!",     start: [1, 4], goal: [4, 1], goalIcon: "🌋", goalName: "Volcano Peak", hint: "Volcano Peak is UP and RIGHT—use Northeast (NE) or combine North and East!" },
+        { title: "Reach Crystal Cove!",      start: [4, 1], goal: [1, 4], goalIcon: "💎", goalName: "Crystal Cove", hint: "Crystal Cove is DOWN and LEFT—use Southwest (SW) or combine South and West!" }
+      ];
+
+      /* ================= TAB 2: 12 TREASURE GRID ITEMS (A1-F6) ================= */
+      const TREASURES = [
+        { id: "crown",    coord: "B2", col: 1, row: 1, icon: "👑", name: "Golden Crown",      clueEasy: "Find column B and row 2!", clueHard: "Start at B4 and travel 2 squares NORTH!" },
+        { id: "emerald",  coord: "E4", col: 4, row: 3, icon: "💚", name: "Sea Emerald",       clueEasy: "Find column E and row 4!", clueHard: "Start at C4 and travel 2 squares EAST!" },
+        { id: "compass",  coord: "D1", col: 3, row: 0, icon: "🧭", name: "Captain's Compass", clueEasy: "Find column D and row 1!", clueHard: "Look on the top row (Row 1), 1 square east of column C!" },
+        { id: "ruby",     coord: "A5", col: 0, row: 4, icon: "❤️", name: "Volcano Ruby",      clueEasy: "Find column A and row 5!", clueHard: "Start at C5 and travel 2 squares WEST!" },
+        { id: "chest",    coord: "F6", col: 5, row: 5, icon: "🧰", name: "Pirate Chest",      clueEasy: "Find column F and row 6!", clueHard: "Bottom-right corner of the map (farthest Southeast)!" },
+        { id: "pearl",    coord: "C3", col: 2, row: 2, icon: "🫧", name: "Giant Pearl",       clueEasy: "Find column C and row 3!", clueHard: "Start at B2 and move 1 square SOUTHEAST!" },
+        { id: "spyglass", coord: "E2", col: 4, row: 1, icon: "🔭", name: "Brass Spyglass",    clueEasy: "Find column E and row 2!", clueHard: "Start at E5 and travel 3 squares NORTH!" },
+        { id: "coin",     coord: "B6", col: 1, row: 5, icon: "🪙", name: "Ancient Doubloon",  clueEasy: "Find column B and row 6!", clueHard: "Bottom row (Row 6), 1 square east of column A!" },
+        { id: "anchor",   coord: "F2", col: 5, row: 1, icon: "⚓", name: "Silver Anchor",     clueEasy: "Find column F and row 2!", clueHard: "Start at D2 and travel 2 squares EAST!" },
+        { id: "map",      coord: "A1", col: 0, row: 0, icon: "📜", name: "Secret Scroll",     clueEasy: "Find column A and row 1!", clueHard: "Top-left corner of the map (farthest Northwest)!" },
+        { id: "sapphire", coord: "D5", col: 3, row: 4, icon: "💙", name: "Ocean Sapphire",    clueEasy: "Find column D and row 5!", clueHard: "Start at D2 and travel 3 squares SOUTH!" },
+        { id: "key",      coord: "C1", col: 2, row: 0, icon: "🗝️", name: "Skeleton Key",      clueEasy: "Find column C and row 1!", clueHard: "Start at B2 and travel 1 square NORTHEAST!" }
+      ];
+
+      /* ================= TAB 3: MAP LEGEND SYMBOLS & SCALE LAB ================= */
+      const LEGEND_SYMBOLS = [
+        { id: "mtn",   name: "Mountains",  desc: "Peaked brown triangles mark tall mountains and rocky ridges.", svg: '<svg viewBox="0 0 60 60"><polygon points="8,48 24,14 40,48" fill="#78350f"/><polygon points="24,48 40,18 54,48" fill="#92400e"/><polygon points="20,23 24,14 28,23" fill="#ffffff"/></svg>' },
+        { id: "river", name: "River",      desc: "Winding blue lines show freshwater rivers flowing toward the sea.", svg: '<svg viewBox="0 0 60 60"><path d="M16,8 Q36,22 22,34 T36,54" fill="none" stroke="#0284c7" stroke-width="9" stroke-linecap="round"/></svg>' },
+        { id: "bridge",name: "Bridge",     desc: "Crossed lines over water show where a bridge lets travelers cross safely.", svg: '<svg viewBox="0 0 60 60"><rect x="22" y="6" width="16" height="48" fill="#38bdf8"/><rect x="8" y="22" width="44" height="16" rx="3" fill="#d97706" stroke="#78350f" stroke-width="2.5"/></svg>' },
+        { id: "light", name: "Lighthouse", desc: "A striped tower with yellow rays marks a coastal lighthouse guiding ships.", svg: '<svg viewBox="0 0 60 60"><polygon points="24,52 27,20 33,20 36,52" fill="#dc2626"/><circle cx="30" cy="16" r="5" fill="#facc15"/><line x1="10" y1="14" x2="22" y2="16" stroke="#facc15" stroke-width="3"/><line x1="38" y1="16" x2="50" y2="14" stroke="#facc15" stroke-width="3"/></svg>' },
+        { id: "forest",name: "Forest",     desc: "Clusters of green trees show woods, jungles, and national forests.", svg: '<svg viewBox="0 0 60 60"><circle cx="22" cy="30" r="13" fill="#16a34a"/><circle cx="38" cy="30" r="13" fill="#15803d"/><circle cx="30" cy="20" r="13" fill="#22c55e"/><rect x="27" y="40" width="6" height="12" fill="#78350f"/></svg>' },
+        { id: "xspot", name: "Treasure X", desc: "A bold red X marks a special destination or buried treasure spot!", svg: '<svg viewBox="0 0 60 60"><line x1="14" y1="14" x2="46" y2="46" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/><line x1="46" y1="14" x2="14" y2="46" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/></svg>' }
+      ];
+
+      const SCALE_SCENARIOS = [
+        { from: "⛺ Base Camp", to: "🌊 Waterfall", inches: 2 },
+        { from: "🗼 Lighthouse", to: "🏖️ Sandy Cove", inches: 3 },
+        { from: "🌲 Pine Forest", to: "⛰️ Lookout Peak", inches: 4 },
+        { from: "⛵ Harbor Dock", to: "🏰 Old Fort", inches: 5 },
+        { from: "🌉 Stone Bridge", to: "💎 Crystal Cave", inches: 3 },
+        { from: "🌋 Volcano Camp", to: "🏝️ Coral Pier", inches: 6 }
+      ];
+
+      /* ================= TAB 4: 24 AGE-SCALED MAP SKILLS QUIZ QUESTIONS ================= */
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "Which direction is at the VERY TOP of most maps?", opts: ["North", "South", "East", "West"], ans: 0, hint: "Think of the North Pole at the top of the globe!", exp: "North is at the top of standard maps!" },
+          { q: "Which direction is opposite of North (at the bottom of a map)?", opts: ["South", "East", "West", "Northeast"], ans: 0, hint: "Starts with the letter 'S'!", exp: "South is directly opposite North!" },
+          { q: "What is the symbol on a map that shows North, South, East, and West called?", opts: ["A Compass Rose", "A Thermometer", "A Scale Bar", "A Bookmark"], ans: 0, hint: "Named after a flower and a navigation tool!", exp: "A Compass Rose shows cardinal and ordinal directions on a map!" },
+          { q: "If you face North, which direction is to your RIGHT?", opts: ["East", "West", "South", "Northwest"], ans: 0, hint: "Remember: Never Eat Soggy Waffles (N - E - S - W)!", exp: "Going clockwise from North gives East on your right!" },
+          { q: "What box on a map explains what all the little pictures and colors mean?", opts: ["Map Legend (or Key)", "Compass Needle", "Title Bar", "Equator"], ans: 0, hint: "It unlocks the symbols on a map just like a key!", exp: "A Map Legend (or Map Key) tells you what symbols like trees, rivers, and roads mean!" },
+          { q: "What color is usually used on maps to show oceans, lakes, and rivers?", opts: ["Blue", "Orange", "Purple", "Black"], ans: 0, hint: "Think of sparkling ocean water!", exp: "Blue represents bodies of water on maps!" },
+          { q: "In which direction does the Sun rise every morning?", opts: ["East", "West", "North", "South"], ans: 0, hint: "The Sun rises in the ___ and sets in the West!", exp: "Earth's rotation makes the Sun appear to rise in the East!" },
+          { q: "If a treasure map has a row of little green tree symbols, what is in that area?", opts: ["A Forest or Woods", "An Ocean", "A Highway", "A Desert"], ans: 0, hint: "Green trees together = a ___!", exp: "Tree symbols on a map legend stand for forests and parks!" }
+        ],
+        med: [
+          { q: "What are the 4 main CARDINAL directions?", opts: ["North, South, East, West", "Up, Down, Left, Right", "Northeast, Northwest, Southeast, Southwest", "Top, Bottom, Center, Side"], ans: 0, hint: "N, S, E, and W!", exp: "North, South, East, and West are the four cardinal directions!" },
+          { q: "What direction is halfway between North and East?", opts: ["Northeast (NE)", "Northwest (NW)", "Southeast (SE)", "Southwest (SW)"], ans: 0, hint: "Combine the words North + East!", exp: "Northeast (NE) is an ordinal direction halfway between North and East!" },
+          { q: "If 1 inch on a map scale equals 5 miles, how many real miles is 3 inches?", opts: ["15 miles", "8 miles", "5 miles", "30 miles"], ans: 0, hint: "Multiply 3 inches × 5 miles!", exp: "3 inches × 5 miles per inch = 15 real miles!" },
+          { q: "Why does a real magnetic compass needle always point toward North?", opts: ["Earth acts like a giant magnet that pulls the needle", "Wind blows the needle North", "The Sun pulls it", "Gravity only pulls North"], ans: 0, hint: "Probopass knows all about Earth's magnetic field!", exp: "The magnetized needle lines up with Earth's magnetic field!" },
+          { q: "On a grid map with columns A–F and rows 1–6, how do you find square D3?", opts: ["Go across to column D, then down to row 3", "Go to row D and column 3", "Look in the top-left corner", "Count 34 squares"], ans: 0, hint: "Letters are columns across; numbers are rows down!", exp: "Grid coordinates combine a column letter (D) and row number (3)!" },
+          { q: "Which direction is halfway between South and West?", opts: ["Southwest (SW)", "Southeast (SE)", "Northwest (NW)", "Northeast (NE)"], ans: 0, hint: "Down and to the left!", exp: "Southwest (SW) sits halfway between South and West!" },
+          { q: "What is the imaginary line at 0° latitude around Earth's middle called?", opts: ["The Equator", "The Prime Meridian", "The North Pole", "The Map Scale"], ans: 0, hint: "It divides Earth into Northern and Southern Hemispheres!", exp: "The Equator circles the middle of Earth halfway between the poles!" },
+          { q: "What is the difference between a GLOBE and a flat MAP?", opts: ["A globe is a 3D sphere model of Earth; a map is a flat drawing", "A globe only shows oceans", "A map has no directions", "They are the exact same shape"], ans: 0, hint: "One is round like a ball, and one folds flat!", exp: "A globe shows Earth's true spherical shape, while a flat map is easy to carry and zoom in on!" }
+        ],
+        hard: [
+          { q: "If 1 inch on a map equals 10 miles, how many inches apart are two towns that are 45 miles apart?", opts: ["4.5 inches", "450 inches", "10 inches", "3.5 inches"], ans: 0, hint: "Divide 45 miles by 10 miles per inch!", exp: "45 ÷ 10 = 4.5 inches on the map!" },
+          { q: "What do lines of LATITUDE measure on a world map?", opts: ["Distance North or South of the Equator", "Distance East or West of the Prime Meridian", "Height of mountains", "Depth of oceans"], ans: 0, hint: "Latitude lines run flat like ladder rungs!", exp: "Latitude lines run east-west and measure degrees North or South of the Equator!" },
+          { q: "What do lines of LONGITUDE measure on a world map?", opts: ["Distance East or West of the Prime Meridian", "Distance North or South of the Equator", "Temperature of cities", "Wind speed"], ans: 0, hint: "Longitude lines are long lines running from North Pole to South Pole!", exp: "Longitude lines run pole-to-pole and measure degrees East or West of the Prime Meridian (0°)!" },
+          { q: "If you are walking Southwest (SW) and turn 180° completely around, which direction are you now facing?", opts: ["Northeast (NE)", "Northwest (NW)", "Southeast (SE)", "North (N)"], ans: 0, hint: "The exact opposite of South is North, and opposite of West is East!", exp: "Turning 180° reverses both parts: Southwest becomes Northeast!" },
+          { q: "What kind of map shows mountains, valleys, rivers, and deserts using colors and shading?", opts: ["A Physical Map", "A Political Map", "A Subway Map", "A Star Chart"], ans: 0, hint: "It shows Earth's natural physical features!", exp: "Physical maps highlight landforms and elevation, while political maps show country/state borders and cities!" },
+          { q: "What are the 4 ORDINAL (intermediate) directions on an 8-point compass?", opts: ["Northeast, Southeast, Southwest, Northwest", "North, South, East, West", "Left, Right, Forward, Back", "Arctic, Antarctic, Tropic, Equator"], ans: 0, hint: "They sit between the 4 cardinal directions!", exp: "NE, SE, SW, and NW are the four ordinal (intercardinal) directions!" },
+          { q: "Why do flat world maps slightly stretch areas near the North and South Poles (like Greenland)?", opts: ["Because stretching a round 3D globe onto a flat rectangle causes distortion", "Because Greenland keeps growing", "Because oceans shrink on paper", "Because compasses break near the poles"], ans: 0, hint: "Try peeling an orange and pressing the peel completely flat!", exp: "Flattening a 3D sphere onto a 2D map (like the Mercator projection) stretches shapes near the poles!" },
+          { q: "On a topographic map, what do closely packed CONTOUR LINES tell a hiker?", opts: ["The hill or mountain slope is very steep", "The ground is completely flat", "There is a river underneath", "It is snowing"], ans: 0, hint: "Close lines = elevation changes fast!", exp: "Closely spaced contour lines indicate a steep climb, while wide spaces show gentle slopes!" }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE NAVIGATOR BADGES ================= */
+      const BADGES = [
+        { id: "compass_cad", icon: "🧭", name: "Compass Cadet",        desc: "Complete 1st Island Nav Mission" },
+        { id: "true_north",  icon: "⭐", name: "True North Navigator", desc: "Complete 4 Island Nav Missions" },
+        { id: "grid_hunter", icon: "🗺️", name: "Grid Hunter",          desc: "Find 4 buried treasures" },
+        { id: "pirate_capt", icon: "🏴‍☠️", name: "Treasure Captain",     desc: "Discover all 12 treasures" },
+        { id: "scale_whiz",  icon: "📏", name: "Scale & Legend Whiz",  desc: "Solve 3 Map Scale challenges" },
+        { id: "master_cart", icon: "👑", name: "Master Cartographer",  desc: "Earn 150+ total stars" }
+      ];
+
+      function getBadgeSvg(id) {
+        const open = '<svg width="44" height="44" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+        switch (id) {
+          case "compass_cad":
+            return open + '<circle cx="24" cy="24" r="18" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><polygon points="24,10 28,24 24,38 20,24" fill="#dc2626"/></svg>';
+          case "true_north":
+            return open + '<polygon points="24,6 29,18 42,18 32,26 35,39 24,31 13,39 16,26 6,18 19,18" fill="#facc15" stroke="#b45309" stroke-width="2.5"/></svg>';
+          case "grid_hunter":
+            return open + '<rect x="10" y="10" width="28" height="28" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><line x1="24" y1="10" x2="24" y2="38" stroke="#0284c7" stroke-width="2"/><line x1="10" y1="24" x2="38" y2="24" stroke="#0284c7" stroke-width="2"/></svg>';
+          case "pirate_capt":
+            return open + '<rect x="10" y="18" width="28" height="20" rx="4" fill="#d97706" stroke="#78350f" stroke-width="3"/><rect x="10" y="24" width="28" height="4" fill="#facc15"/></svg>';
+          case "scale_whiz":
+            return open + '<rect x="8" y="18" width="32" height="12" rx="3" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/><line x1="16" y1="18" x2="16" y2="24" stroke="#ffffff" stroke-width="2"/><line x1="24" y1="18" x2="24" y2="24" stroke="#ffffff" stroke-width="2"/><line x1="32" y1="18" x2="32" y2="24" stroke="#ffffff" stroke-width="2"/></svg>';
+          default:
+            return open + '<polygon points="10,34 12,16 20,24 24,12 28,24 36,16 38,34" fill="#facc15" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+      }
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        partnerId: "chatot",
+        level: "easy",
+        voiceOn: true,
+        soundOn: true,
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        navSolved: 0,
+        treasuresFound: [],
+        allTreasuresBonus: false,
+        scaleSolved: 0,
+        quizCorrect: 0,
+        badges: {}
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "compass";
+      let currentSpeakText = "";
+
+      let navMissionIdx = 0;
+      let playerPos = [2, 3];
+      let navGoalPos = [2, 0];
+      let navSolvedRound = false;
+
+      let gridSubMode = "coordFind"; // "coordFind" | "clueFog"
+      let targetTreasure = TREASURES[0];
+      let dugCells = [];
+      let gridSolvedRound = false;
+
+      let scaleIdx = 0;
+      let scaleAnswered = false;
+      let currentScaleAns = 0;
+
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._compassUtterance = null;
+
+      /* ================= WEB AUDIO & SPEECH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playCompassTick() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(640, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.06);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        } catch (e) {}
+      }
+
+      function playFanfare(freqs) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const notes = freqs || [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function playRetryBuzz() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.17);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!stats.voiceOn) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._compassUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.04;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_compass_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_compass_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.treasuresFound)) stats.treasuresFound = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.navSolved >= 1) stats.badges.compass_cad = true;
+        if (stats.navSolved >= 4) stats.badges.true_north = true;
+        if (stats.treasuresFound.length >= 4) stats.badges.grid_hunter = true;
+        if (stats.treasuresFound.length >= 12) stats.badges.pirate_capt = true;
+        if (stats.scaleSolved >= 3) stats.badges.scale_whiz = true;
+        if (stats.stars >= 150) stats.badges.master_cart = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let unlockedCount = 0;
+        BADGES.forEach(function (b) {
+          const isUnlocked = !!stats.badges[b.id];
+          if (isUnlocked) unlockedCount += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (isUnlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<div class="badge-svg-wrap">' + (isUnlocked ? getBadgeSvg(b.id) : '<span style="font-size:1.6rem;">🔒</span>') + '</div>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = unlockedCount;
+      }
+
+      /* ================= PARTNERS ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span class="section-label">🧭 Navigator Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.innerHTML = (PARTNER_SVGS[p.id] || PARTNER_SVGS.chatot) + '<span>' + p.name + '</span>';
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId];
+            document.getElementById("bannerPrompt").textContent = p.name + " says: \"" + p.tip + "\"";
+            playCompassTick();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId] || PARTNER_SVGS.chatot;
+      }
+
+      /* ================= TAB 1: COMPASS ROSE & ISLAND NAVIGATION ================= */
+      function renderCompassRoseButtons() {
+        const layer = document.getElementById("roseButtonsLayer");
+        layer.innerHTML = "";
+        const NS = "http://www.w3.org/2000/svg";
+
+        DIRECTIONS.forEach(function (d) {
+          const g = document.createElementNS(NS, "g");
+          g.setAttribute("class", "dir-pt");
+          g.setAttribute("transform", "translate(" + d.x + "," + d.y + ")");
+          g.setAttribute("role", "button");
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("aria-label", d.name);
+
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("r", d.card ? "18" : "14");
+          c.setAttribute("fill", d.code === "N" ? "#dc2626" : d.card ? "#0284c7" : "#f59e0b");
+          c.setAttribute("stroke", "#ffffff");
+          c.setAttribute("stroke-width", "2.5");
+          g.appendChild(c);
+
+          const t = document.createElementNS(NS, "text");
+          t.setAttribute("y", d.card ? "5" : "4");
+          t.setAttribute("font-size", d.card ? "13" : "10");
+          t.setAttribute("font-weight", "900");
+          t.setAttribute("fill", "#ffffff");
+          t.setAttribute("text-anchor", "middle");
+          t.textContent = d.code;
+          g.appendChild(t);
+
+          g.addEventListener("click", function () {
+            pointCompassTo(d, true);
+          });
+          layer.appendChild(g);
+        });
+      }
+
+      function pointCompassTo(dirObj, withSpeech) {
+        playCompassTick();
+        document.getElementById("compassNeedle").setAttribute("transform", "rotate(" + dirObj.deg + ")");
+        document.getElementById("dirReadout").textContent = "🧭 Pointing: " + dirObj.name + " (" + dirObj.code + ") • " + dirObj.deg + "°";
+        document.getElementById("bannerPrompt").textContent = dirObj.name + " (" + dirObj.code + "): " + dirObj.desc;
+        currentSpeakText = dirObj.name + ". " + dirObj.desc;
+        if (withSpeech) speakText(currentSpeakText);
+      }
+
+      function loadNavMission() {
+        navSolvedRound = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("navFeedback").classList.add("hidden");
+
+        // Ages 5-6 stick to cardinal missions (0..3); Ages 7-10 include ordinal missions (0..5)
+        const poolCount = stats.level === "easy" ? 4 : NAV_MISSIONS.length;
+        const m = NAV_MISSIONS[navMissionIdx % poolCount];
+        playerPos = m.start.slice();
+        navGoalPos = m.goal.slice();
+
+        document.getElementById("navMissionTitle").textContent = "🏝️ Mission " + ((navMissionIdx % poolCount) + 1) + ": " + m.title;
+        document.getElementById("navMissionHint").textContent = m.hint;
+        currentSpeakText = m.title + " " + m.hint;
+        renderIslandGrid();
+      }
+
+      function renderIslandGrid() {
+        const poolCount = stats.level === "easy" ? 4 : NAV_MISSIONS.length;
+        const m = NAV_MISSIONS[navMissionIdx % poolCount];
+        const grid = document.getElementById("islandGrid");
+        grid.innerHTML = "";
+
+        const pObj = PARTNERS.find(function (p) { return p.id === stats.partnerId; }) || PARTNERS[0];
+
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const isWater = (r === 0 && c === 0) || (r === 4 && c === 0) || (r === 0 && c === 4) || (r === 4 && c === 4);
+            const isPlayer = playerPos[0] === c && playerPos[1] === r;
+            const isGoal = navGoalPos[0] === c && navGoalPos[1] === r;
+
+            const cell = document.createElement("div");
+            cell.className = "isl-cell" + (isWater ? " water" : "") + (isGoal ? " goal" : "") + (isPlayer ? " player" : "");
+
+            if (isPlayer && isGoal) {
+              cell.innerHTML = '<span>🎉</span><span class="isl-sub">Arrived!</span>';
+            } else if (isPlayer) {
+              cell.innerHTML = '<span>🧭</span><span class="isl-sub">' + pObj.name + '</span>';
+            } else if (isGoal) {
+              cell.innerHTML = '<span>' + m.goalIcon + '</span><span class="isl-sub">Goal</span>';
+            } else if (isWater) {
+              cell.innerHTML = '<span>🌊</span>';
+            } else {
+              cell.innerHTML = '<span>🌿</span>';
+            }
+            grid.appendChild(cell);
+          }
+        }
+      }
+
+      function movePlayerDirection(code) {
+        const dir = DIRECTIONS.find(function (d) { return d.code === code; });
+        if (!dir) return;
+        pointCompassTo(dir, false);
+        if (navSolvedRound) return;
+
+        const nx = Math.max(0, Math.min(4, playerPos[0] + dir.dx));
+        const ny = Math.max(0, Math.min(4, playerPos[1] + dir.dy));
+        playerPos = [nx, ny];
+        renderIslandGrid();
+
+        if (nx === navGoalPos[0] && ny === navGoalPos[1]) {
+          navSolvedRound = true;
+          stats.stars += 15;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+          stats.navSolved += 1;
+          saveStats();
+          renderStatsAndBadges();
+
+          const fb = document.getElementById("navFeedback");
+          fb.className = "feedback-box good";
+          fb.textContent = "🎉 Destination Reached! Great compass navigation! +15 ⭐ — Tap 🔄 New Mission for the next island route!";
+          fb.classList.remove("hidden");
+          document.getElementById("partnerAvatarBox").classList.add("bounce");
+          playFanfare();
+          speakText("Destination reached! Great compass navigation!");
+        }
+      }
+
+      /* ================= TAB 2: TREASURE GRID HUNT (A1-F6) ================= */
+      function renderChestShelf() {
+        const shelf = document.getElementById("chestShelf");
+        shelf.innerHTML = "";
+        document.getElementById("chestCountVal").textContent = stats.treasuresFound.length;
+
+        TREASURES.forEach(function (tr) {
+          const found = stats.treasuresFound.indexOf(tr.id) !== -1;
+          const div = document.createElement("div");
+          div.className = "chest-slot" + (found ? " unlocked" : "");
+          div.innerHTML = '<div style="font-size:1.25rem;">' + (found ? tr.icon : "🔒") + '</div><span>' + (found ? tr.coord : "???") + '</span>';
+          shelf.appendChild(div);
+        });
+      }
+
+      function loadTreasureRound() {
+        gridSolvedRound = false;
+        dugCells = [];
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("gridFeedback").classList.add("hidden");
+        document.getElementById("gridNextBtn").classList.add("hidden");
+
+        // Prefer unfound treasures first
+        const unfound = TREASURES.filter(function (t) { return stats.treasuresFound.indexOf(t.id) === -1; });
+        const pool = unfound.length > 0 ? unfound : TREASURES;
+        targetTreasure = pool[Math.floor(Math.random() * pool.length)];
+
+        if (gridSubMode === "coordFind") {
+          document.getElementById("treasureTargetTitle").textContent = "📍 Dig at Coordinate " + targetTreasure.coord + "!";
+          document.getElementById("treasureClueDesc").textContent = targetTreasure.clueEasy + " Look for the " + targetTreasure.name + " (" + targetTreasure.icon + ")!";
+        } else {
+          document.getElementById("treasureTargetTitle").textContent = "🌫️ Decode the Pirate Clue for " + targetTreasure.name + "!";
+          document.getElementById("treasureClueDesc").textContent = "Clue: " + targetTreasure.clueHard;
+        }
+        currentSpeakText = document.getElementById("treasureTargetTitle").textContent + " " + document.getElementById("treasureClueDesc").textContent;
+
+        renderCoordGrid();
+        renderChestShelf();
+      }
+
+      function renderCoordGrid() {
+        const grid = document.getElementById("coordGrid");
+        grid.innerHTML = "";
+        const cols = ["A", "B", "C", "D", "E", "F"];
+
+        // Top-left corner
+        const corner = document.createElement("div");
+        corner.className = "coord-hdr";
+        corner.textContent = "🧭";
+        grid.appendChild(corner);
+
+        // Column headers A-F
+        cols.forEach(function (letter) {
+          const h = document.createElement("div");
+          h.className = "coord-hdr";
+          h.textContent = letter;
+          grid.appendChild(h);
+        });
+
+        for (let r = 0; r < 6; r++) {
+          const rowHdr = document.createElement("div");
+          rowHdr.className = "coord-hdr";
+          rowHdr.textContent = String(r + 1);
+          grid.appendChild(rowHdr);
+
+          for (let c = 0; c < 6; c++) {
+            const coordStr = cols[c] + String(r + 1);
+            const isTarget = coordStr === targetTreasure.coord;
+            const isDug = dugCells.indexOf(coordStr) !== -1;
+
+            // Check if a previously discovered treasure sits here
+            const savedTr = TREASURES.find(function (t) { return t.coord === coordStr && stats.treasuresFound.indexOf(t.id) !== -1; });
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const useFog = gridSubMode === "clueFog" && !isDug && !savedTr;
+            btn.className = "grid-tile" + (isDug && isTarget ? " found" : isDug ? " dug-empty" : useFog ? " fog" : "");
+
+            if (isDug && isTarget) {
+              btn.innerHTML = '<span>' + targetTreasure.icon + '</span><span class="tile-code">' + coordStr + '</span>';
+            } else if (isDug) {
+              btn.innerHTML = '<span>🕳️</span><span class="tile-code">' + coordStr + '</span>';
+            } else if (savedTr) {
+              btn.innerHTML = '<span>' + savedTr.icon + '</span><span class="tile-code">' + coordStr + '</span>';
+            } else {
+              btn.innerHTML = '<span>' + (useFog ? '❓' : '🌴') + '</span><span class="tile-code">' + coordStr + '</span>';
+            }
+
+            btn.addEventListener("click", function () {
+              handleGridTileClick(coordStr, c, r);
+            });
+            grid.appendChild(btn);
+          }
+        }
+      }
+
+      function handleGridTileClick(coordStr, col, row) {
+        if (gridSolvedRound) return;
+        if (dugCells.indexOf(coordStr) === -1) {
+          dugCells.push(coordStr);
+        }
+
+        const fb = document.getElementById("gridFeedback");
+        if (coordStr === targetTreasure.coord) {
+          gridSolvedRound = true;
+          stats.stars += 10;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+
+          let bonusMsg = "";
+          if (stats.treasuresFound.indexOf(targetTreasure.id) === -1) {
+            stats.treasuresFound.push(targetTreasure.id);
+            if (stats.treasuresFound.length === 12 && !stats.allTreasuresBonus) {
+              stats.allTreasuresBonus = true;
+              stats.stars += 30;
+              bonusMsg = " 🏆 ALL 12 TREASURES FOUND! +30 ⭐ Bonus!";
+            }
+          }
+
+          renderCoordGrid();
+          renderChestShelf();
+          saveStats();
+          renderStatsAndBadges();
+
+          document.getElementById("partnerAvatarBox").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "💎 X Marks the Spot! You unearthed the " + targetTreasure.name + " at " + coordStr + "! +10 ⭐" + bonusMsg;
+          fb.classList.remove("hidden");
+          document.getElementById("gridNextBtn").classList.remove("hidden");
+          playFanfare();
+          speakText("X marks the spot! You found the " + targetTreasure.name + " at " + coordStr + "!");
+        } else {
+          stats.streak = 0;
+          saveStats();
+          renderStatsAndBadges();
+          renderCoordGrid();
+
+          const dx = targetTreasure.col - col;
+          const dy = targetTreasure.row - row;
+          const hintDir = (dy < 0 ? "North" : dy > 0 ? "South" : "") + (dx > 0 ? "East" : dx < 0 ? "West" : "");
+          fb.className = "feedback-box hint";
+          fb.textContent = "🕳️ Empty sand at " + coordStr + "! Compass Hint: Dig further " + hintDir + "!";
+          fb.classList.remove("hidden");
+          playRetryBuzz();
+        }
+      }
+
+      /* ================= TAB 3: MAP LEGEND & SCALE LAB ================= */
+      function renderLegendGrid() {
+        const grid = document.getElementById("legendGrid");
+        grid.innerHTML = "";
+        LEGEND_SYMBOLS.forEach(function (sym, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sym-card" + (idx === 0 ? " active" : "");
+          btn.innerHTML = sym.svg + '<span style="font-weight:900; font-size:0.86rem;">' + sym.name + '</span>';
+          btn.addEventListener("click", function () {
+            grid.querySelectorAll(".sym-card").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            playCompassTick();
+            const ro = document.getElementById("legendReadout");
+            ro.innerHTML = "🔑 <strong>" + sym.name + ":</strong> " + sym.desc;
+            speakText(sym.name + ". " + sym.desc);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function getScaleMilesPerInch() {
+        if (stats.level === "easy") return 2;
+        if (stats.level === "med") return 5;
+        return 10;
+      }
+
+      function loadScaleChallenge() {
+        scaleAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("scaleFeedback").classList.add("hidden");
+        document.getElementById("scaleNextBtn").classList.add("hidden");
+
+        const sc = SCALE_SCENARIOS[scaleIdx % SCALE_SCENARIOS.length];
+        const mpi = getScaleMilesPerInch();
+        const ans = sc.inches * mpi;
+        currentScaleAns = ans;
+
+        document.getElementById("scaleKeyPill").textContent = "1 inch = " + mpi + " miles";
+        document.getElementById("scalePrompt").textContent =
+          "The dashed trail from " + sc.from + " to " + sc.to + " measures " + sc.inches + " inches on the map. How many real miles is that?";
+        currentSpeakText = document.getElementById("scalePrompt").textContent + " Remember, 1 inch equals " + mpi + " miles.";
+
+        // Draw SVG Scale Diagram with Ruler Ticks
+        const svg = document.getElementById("scaleSvg");
+        const startX = 95;
+        const endX = 465;
+        const stepX = (endX - startX) / sc.inches;
+        let ticks = "";
+        for (let i = 0; i <= sc.inches; i++) {
+          const tx = startX + i * stepX;
+          ticks += '<line x1="' + tx + '" y1="115" x2="' + tx + '" y2="135" stroke="#0f172a" stroke-width="3"/>' +
+                   '<text x="' + tx + '" y="152" font-size="12" font-weight="900" fill="#0f172a" text-anchor="middle">' + i + ' in</text>';
+        }
+
+        svg.innerHTML =
+          '<rect width="560" height="175" fill="#dcfce7"/>' +
+          '<rect x="14" y="12" width="165" height="28" rx="8" fill="#0f172a"/>' +
+          '<text x="96" y="30" font-size="12" font-weight="900" fill="#fef08a" text-anchor="middle">Scale: 1 in = ' + mpi + ' miles</text>' +
+          '<line x1="' + startX + '" y1="74" x2="' + endX + '" y2="74" stroke="#dc2626" stroke-width="5" stroke-dasharray="10 7"/>' +
+          '<circle cx="' + startX + '" cy="74" r="12" fill="#0284c7" stroke="#ffffff" stroke-width="3"/>' +
+          '<circle cx="' + endX + '" cy="74" r="12" fill="#f59e0b" stroke="#ffffff" stroke-width="3"/>' +
+          '<text x="' + startX + '" y="54" font-size="13" font-weight="900" fill="#0f172a" text-anchor="middle">' + sc.from + '</text>' +
+          '<text x="' + endX + '" y="54" font-size="13" font-weight="900" fill="#0f172a" text-anchor="middle">' + sc.to + '</text>' +
+          '<rect x="' + startX + '" y="120" width="' + (endX - startX) + '" height="10" fill="#facc15" stroke="#92400e" stroke-width="2"/>' +
+          ticks;
+
+        // Generate 4 choices
+        const rawChoices = [ans, ans + mpi, Math.max(1, ans - mpi), sc.inches + mpi];
+        const unique = [];
+        rawChoices.forEach(function (v) { if (unique.indexOf(v) === -1) unique.push(v); });
+        while (unique.length < 4) unique.push(ans + unique.length * 3);
+
+        const choices = shuffle(unique);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("scaleOpts");
+        wrap.innerHTML = "";
+
+        choices.forEach(function (val, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = val === ans ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + val + ' miles</span>';
+          btn.addEventListener("click", function () {
+            if (scaleAnswered) return;
+            scaleAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("scaleFeedback");
+            if (val === ans) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.scaleSolved += 1;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "📏 Scale Pro! +10 ⭐ — " + sc.inches + " inches × " + mpi + " miles/inch = " + ans + " miles!";
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🧭 Good try! Multiply " + sc.inches + " inches × " + mpi + " miles = " + ans + " miles!";
+              playRetryBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("scaleNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: MAP SKILLS QUIZ ================= */
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("quizNum").textContent = idx + 1;
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🧭 Master Navigator! +10 ⭐ — Chatot's Tip: " + currentQuiz.exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🗺️ Good try! Chatot's Tip: " + currentQuiz.exp;
+              playRetryBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & LEVEL SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("panel-compass").classList.toggle("hidden", tab !== "compass");
+        document.getElementById("panel-grid").classList.toggle("hidden", tab !== "grid");
+        document.getElementById("panel-scale").classList.toggle("hidden", tab !== "scale");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-compass").className = "mode-tab" + (tab === "compass" ? " active-compass" : "");
+        document.getElementById("tab-grid").className = "mode-tab" + (tab === "grid" ? " active-grid" : "");
+        document.getElementById("tab-scale").className = "mode-tab" + (tab === "scale" ? " active-scale" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "compass") {
+          document.getElementById("bannerKicker").textContent = "🧭 Compass Explorer";
+          document.getElementById("bannerPrompt").textContent = "Tap any direction on the Compass Rose, or steer your partner across the island to reach the goal!";
+          loadNavMission();
+        } else if (tab === "grid") {
+          document.getElementById("bannerKicker").textContent = "🗺️ Treasure Grid Hunt (A1–F6)";
+          document.getElementById("bannerPrompt").textContent = "Match column letters (A–F) and row numbers (1–6) to dig up all 12 hidden pirate treasures!";
+          loadTreasureRound();
+        } else if (tab === "scale") {
+          document.getElementById("bannerKicker").textContent = "📏 Map Legend & Scale Lab";
+          document.getElementById("bannerPrompt").textContent = "Explore map legend symbols and use the Map Scale to calculate real-world distances!";
+          renderLegendGrid();
+          loadScaleChallenge();
+        } else {
+          document.getElementById("bannerKicker").textContent = "🎓 Map Skills Quiz";
+          document.getElementById("bannerPrompt").textContent = "Answer compass, grid, and globe questions to earn +10 ⭐ Stars!";
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "compass") loadNavMission();
+        else if (activeTab === "scale") loadScaleChallenge();
+        else if (activeTab === "quiz") loadQuizQuestion();
+      }
+
+      /* ================= INITIALIZATION ================= */
+      loadStats();
+
+      document.getElementById("voiceToggleBtn").textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+      document.getElementById("voiceToggleBtn").classList.toggle("off", !stats.voiceOn);
+      document.getElementById("soundToggleBtn").textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+      document.getElementById("soundToggleBtn").classList.toggle("off", !stats.soundOn);
+
+      document.getElementById("voiceToggleBtn").addEventListener("click", function () {
+        stats.voiceOn = !stats.voiceOn;
+        this.textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+        this.classList.toggle("off", !stats.voiceOn);
+        if (!stats.voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveStats();
+      });
+
+      document.getElementById("soundToggleBtn").addEventListener("click", function () {
+        stats.soundOn = !stats.soundOn;
+        this.textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !stats.soundOn);
+        saveStats();
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-compass").addEventListener("click", function () { switchTab("compass"); });
+      document.getElementById("tab-grid").addEventListener("click", function () { switchTab("grid"); });
+      document.getElementById("tab-scale").addEventListener("click", function () { switchTab("scale"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Tab 1 Compass & Island Nav listeners
+      document.querySelectorAll(".dpad-btn[data-dir]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          movePlayerDirection(btn.getAttribute("data-dir"));
+        });
+      });
+      document.getElementById("dpadCenterReset").addEventListener("click", function () {
+        pointCompassTo(DIRECTIONS[0], false);
+        loadNavMission();
+      });
+      document.getElementById("newNavMissionBtn").addEventListener("click", function () {
+        navMissionIdx += 1;
+        loadNavMission();
+      });
+
+      // Tab 2 Treasure Grid listeners
+      document.getElementById("sub-coordFind").addEventListener("click", function () {
+        gridSubMode = "coordFind";
+        this.classList.add("active");
+        document.getElementById("sub-clueFog").classList.remove("active");
+        loadTreasureRound();
+      });
+      document.getElementById("sub-clueFog").addEventListener("click", function () {
+        gridSubMode = "clueFog";
+        this.classList.add("active");
+        document.getElementById("sub-coordFind").classList.remove("active");
+        loadTreasureRound();
+      });
+      document.getElementById("gridHintBtn").addEventListener("click", function () {
+        if (gridSolvedRound) return;
+        const fb = document.getElementById("gridFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + targetTreasure.clueEasy;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + targetTreasure.clueEasy);
+      });
+      document.getElementById("gridNextBtn").addEventListener("click", loadTreasureRound);
+
+      // Tab 3 Scale Lab listeners
+      document.getElementById("scaleHintBtn").addEventListener("click", function () {
+        if (scaleAnswered) return;
+        const sc = SCALE_SCENARIOS[scaleIdx % SCALE_SCENARIOS.length];
+        const mpi = getScaleMilesPerInch();
+        const fb = document.getElementById("scaleFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: Count " + sc.inches + " inches on the yellow ruler and multiply by " + mpi + " miles!";
+        fb.classList.remove("hidden");
+        speakText("Hint: Multiply " + sc.inches + " inches by " + mpi + " miles.");
+      });
+      document.getElementById("scaleNextBtn").addEventListener("click", function () {
+        scaleIdx += 1;
+        loadScaleChallenge();
+      });
+
+      // Tab 4 Quiz listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Boot
+      if (!PARTNER_SVGS[stats.partnerId]) stats.partnerId = "chatot";
+      renderPartners();
+      renderCompassRoseButtons();
+      renderStatsAndBadges();
+      setLevel(stats.level);
+      switchTab("compass");
+    });
+  </script>
+</body>
+</html>
