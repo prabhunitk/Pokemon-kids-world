@@ -1,1 +1,2415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Braviary's U.S. States &amp; Landmarks Roadtrip — Pokémon Kids World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ================= PATRIOTIC ROADTRIP & PARK DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 45%, #fefce8 100%);
+      --card-bg: #ffffff;
+      --card-border: #bfdbfe;
+      --surface-soft: #f8fafc;
+      --royal: #1d4ed8;
+      --royal-dark: #1e3a8a;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --park: #15803d;
+      --park-light: #22c55e;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-soft: #fef9c3;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 12px 28px rgba(30, 58, 138, 0.14);
+      --radius: 24px;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 54px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .fredoka {
+      font-family: "Fredoka", "Nunito", sans-serif;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 58%, #dc2626 100%);
+      color: #ffffff;
+      border: 3px solid #facc15;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.54rem);
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: #e0f2fe;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: rgba(15, 23, 42, 0.26);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-pill:active {
+      transform: scale(0.95);
+    }
+
+    .nav-pill.off {
+      opacity: 0.55;
+    }
+
+    .stat-badge {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ================= CONTROLS & PARTNER BAR ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .section-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--royal-dark);
+    }
+
+    .lvl-btn {
+      border: 2px solid #93c5fd;
+      background: #eff6ff;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      color: #ffffff;
+      border-color: #172554;
+      box-shadow: 0 3px 0 #172554;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .partner-chip.active {
+      border-color: #dc2626;
+      background: #fee2e2;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+      transform: scale(1.04);
+    }
+
+    /* ================= 4 MAIN ROADTRIP TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid #93c5fd;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 10px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-map {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 5px 0 #1e3a8a;
+    }
+
+    .mode-tab.active-capitals {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      border-color: #7f1d1d;
+      box-shadow: 0 5px 0 #7f1d1d;
+    }
+
+    .mode-tab.active-parks {
+      background: linear-gradient(135deg, #15803d, #16a34a);
+      color: #ffffff;
+      border-color: #14532d;
+      box-shadow: 0 5px 0 #14532d;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #78350f;
+      box-shadow: 0 5px 0 #78350f;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #15803d 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      border: 2px solid #facc15;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 250px;
+    }
+
+    .partner-avatar-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .partner-avatar-box svg {
+      width: 78px;
+      height: 78px;
+      display: block;
+    }
+
+    .partner-avatar-box.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .coach-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-prompt {
+      margin: 3px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.26rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-read    { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.65); }
+    .btn-royal   { background: linear-gradient(135deg, #2563eb, #1e3a8a); box-shadow: 0 4px 0 #172554; }
+    .btn-crimson { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 4px 0 #7f1d1d; }
+    .btn-park    { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 4px 0 #14532d; }
+    .btn-gold    { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #92400e; }
+
+    /* ================= TAB 1: U.S. ROADTRIP MAP ================= */
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .reg-btn {
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .reg-btn.active {
+      background: var(--royal);
+      color: #ffffff;
+      border-color: var(--royal-dark);
+      box-shadow: 0 3px 0 var(--royal-dark);
+    }
+
+    .map-frame {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid #1d4ed8;
+      background: #0284c7;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.2);
+    }
+
+    .usa-svg {
+      position: relative;
+      z-index: 5;
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .map-bg-layer,
+    .map-bg-layer * {
+      pointer-events: none;
+    }
+
+    #flightOverlayGroup,
+    #flightOverlayGroup * {
+      pointer-events: none;
+    }
+
+    .flight-arc {
+      fill: none;
+      stroke: #fef08a;
+      stroke-width: 3.5;
+      stroke-dasharray: 8 5;
+      animation: dashMove 1.1s linear infinite;
+    }
+
+    @keyframes dashMove {
+      from { stroke-dashoffset: 26; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    .pin-group {
+      cursor: pointer;
+      pointer-events: all;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .pin-group:hover {
+      transform: scale(1.22);
+    }
+
+    .pin-group.dimmed {
+      opacity: 0.28;
+    }
+
+    .pin-group.selected circle.pin-dot {
+      stroke: #fef08a;
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 7px #fde047);
+    }
+
+    .quick-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: #eff6ff;
+      border: 2px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 9px 10px;
+    }
+
+    .qj-btn {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .qj-btn:hover {
+      border-color: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .qj-btn.visited {
+      border-color: #16a34a;
+    }
+
+    .qj-btn.active {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      color: #fef08a;
+      border-color: #172554;
+    }
+
+    /* Roadtrip Postcard */
+    .postcard {
+      background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+      border: 3px solid #1d4ed8;
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.12);
+    }
+
+    @media (max-width: 780px) {
+      .postcard {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+
+    .pc-art-box {
+      width: 180px;
+      height: 126px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      background: #e0f2fe;
+      flex-shrink: 0;
+    }
+
+    .pc-art-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 780px) {
+      .pc-tags {
+        justify-content: center;
+      }
+    }
+
+    .pc-tag {
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .tag-cap  { background: #dc2626; }
+    .tag-reg  { background: #15803d; }
+    .tag-nick { background: #d97706; }
+
+    .pc-fact {
+      margin: 6px 0 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .pc-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-tracker {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(21, 128, 61, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #16a34a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ================= TAB 2 & 3 & 4 SHARED ================= */
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-btn {
+      border: 3px solid #dc2626;
+      background: #fef2f2;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 10px 16px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #7f1d1d;
+    }
+
+    .challenge-stage {
+      background: var(--surface-soft);
+      border: 3px solid #bfdbfe;
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      box-shadow: 0 4px 0 rgba(30, 58, 138, 0.16);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ================= TAB 3: LANDMARKS & PARKS ================= */
+    .park-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .park-pill {
+      border: 2px solid #86efac;
+      background: #f0fdf4;
+      color: #14532d;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .park-pill.active {
+      background: linear-gradient(135deg, #15803d, #16a34a);
+      color: #ffffff;
+      border-color: #14532d;
+    }
+
+    .landmark-showcase {
+      background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+      border: 3px solid #16a34a;
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 740px) {
+      .landmark-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lm-svg-frame {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #15803d;
+      background: #bae6fd;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.2);
+    }
+
+    .lm-svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    /* ================= TROPHY CASE / BADGES ================= */
+    .trophy-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .trophy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .trophy-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #1e3a8a;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .badge-svg-wrap {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-svg-wrap svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .badge-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #1e3a8a;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🦅</div>
+        <div>
+          <h1>Braviary's U.S. States &amp; Landmarks Roadtrip</h1>
+          <p>Soar across America to discover states, capitals &amp; famous landmarks!</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="nav-pill" href="../index.html">← All Games</a>
+        <span class="stat-badge">⭐ <span id="starsVal">0</span></span>
+        <span class="stat-badge">🔥 <span id="streakVal">0</span></span>
+        <button id="voiceToggleBtn" class="nav-pill" type="button">🗣️ Voice: On</button>
+        <button id="soundToggleBtn" class="nav-pill" type="button">🔊 SFX: On</button>
+      </div>
+    </header>
+
+    <!-- Age Tier & Roadtrip Partner Bar -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="pill-group">
+          <span class="section-label">🎓 Explorer Age:</span>
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+        <div class="pill-group" id="partnerList">
+          <span class="section-label">🦅 Roadtrip Partner:</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Main Roadtrip Tabs -->
+    <nav class="mode-tabs" aria-label="U.S. Roadtrip Modes">
+      <button id="tab-map" class="mode-tab active-map" type="button">🗺️ U.S. Roadtrip Map</button>
+      <button id="tab-capitals" class="mode-tab" type="button">🏛️ Capitals &amp; Nicknames</button>
+      <button id="tab-parks" class="mode-tab" type="button">🏞️ Landmarks &amp; Parks</button>
+      <button id="tab-quiz" class="mode-tab" type="button">🎓 U.S. Roadtrip Quiz</button>
+    </nav>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerAvatarBox" class="partner-avatar-box" role="img" aria-label="Roadtrip Partner"></div>
+          <div>
+            <div id="bannerKicker" class="coach-kicker">🗺️ U.S. Roadtrip Map</div>
+            <p id="bannerPrompt" class="coach-prompt">Tap any state pin on the U.S. Map or Quick-Jump Bar to fly there and stamp your Roadtrip Log!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: U.S. ROADTRIP MAP ================= -->
+      <section id="panel-map" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="regionPills" class="region-pills"></div>
+
+        <!-- Custom 5-Region U.S. Map SVG -->
+        <div class="map-frame">
+          <svg id="usaMapSvg" class="usa-svg" viewBox="0 0 640 340" role="img" aria-label="Interactive United States Roadtrip Map">
+            <defs>
+              <linearGradient id="usaSea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+
+            <!-- Non-Interactive Map Background & 5 Color-Coded Regions -->
+            <g class="map-bg-layer" pointer-events="none">
+              <rect width="640" height="340" fill="url(#usaSea)" />
+              <g font-size="10" font-weight="900" fill="rgba(255,255,255,0.72)" letter-spacing="1">
+                <text x="18" y="160">PACIFIC OCEAN</text>
+                <text x="530" y="210">ATLANTIC OCEAN</text>
+                <text x="335" y="305">GULF OF MEXICO</text>
+              </g>
+
+              <!-- 1. WEST REGION (Emerald Green) -->
+              <path d="M72,38 L195,46 L192,165 L142,175 L108,195 L74,148 L66,85 Z" fill="#4ade80" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Alaska & Hawaii insets in West -->
+              <path d="M26,232 L78,232 L88,266 L54,284 L24,264 Z" fill="#4ade80" stroke="#14532d" stroke-width="2" />
+              <g fill="#4ade80" stroke="#14532d" stroke-width="1.8">
+                <circle cx="118" cy="264" r="5" /><circle cx="132" cy="270" r="6" /><circle cx="148" cy="278" r="8" />
+              </g>
+
+              <!-- 2. SOUTHWEST REGION (Warm Amber/Orange) -->
+              <path d="M142,175 L192,165 L245,168 L250,206 L338,208 L334,268 L272,292 L226,246 L176,232 L142,195 Z" fill="#fb923c" stroke="#7c2d12" stroke-width="2.5" stroke-linejoin="round" />
+
+              <!-- 3. MIDWEST REGION (Golden Yellow) -->
+              <path d="M195,46 L354,48 L434,88 L430,152 L345,168 L245,168 L192,165 Z" fill="#facc15" stroke="#713f12" stroke-width="2.5" stroke-linejoin="round" />
+
+              <!-- 4. SOUTHEAST REGION (Coral Pink) -->
+              <path d="M338,168 L430,152 L486,154 L468,224 L478,284 L454,288 L436,244 L334,254 L338,208 Z" fill="#f472b6" stroke="#831843" stroke-width="2.5" stroke-linejoin="round" />
+
+              <!-- 5. NORTHEAST REGION (Royal Sky Blue) -->
+              <path d="M434,88 L508,76 L548,26 L576,48 L544,104 L516,138 L486,154 L430,152 Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round" />
+
+              <!-- Region Watermark Labels -->
+              <g font-size="11" font-weight="900" fill="rgba(15,23,42,0.42)" text-anchor="middle">
+                <text x="132" y="108">WEST</text>
+                <text x="262" y="232">SOUTHWEST</text>
+                <text x="312" y="108">MIDWEST</text>
+                <text x="412" y="210">SOUTHEAST</text>
+                <text x="502" y="108">NORTHEAST</text>
+              </g>
+            </g>
+
+            <!-- Flight Path Overlay BEFORE pinsLayer so paths never block pin clicks -->
+            <g id="flightOverlayGroup" pointer-events="none">
+              <g id="flightPathLayer" pointer-events="none"></g>
+            </g>
+
+            <!-- 24 Clickable State Pins -->
+            <g id="pinsLayer"></g>
+          </svg>
+        </div>
+
+        <!-- Quick-Jump State Pill Bar -->
+        <div id="quickJumpBar" class="quick-jump-bar" aria-label="Quick jump to state"></div>
+
+        <!-- Roadtrip Postcard -->
+        <div class="postcard">
+          <div id="pcArtBox" class="pc-art-box"></div>
+          <div>
+            <h2 id="pcStateTitle" style="margin:0; font-size:1.48rem; color:#1e3a8a;">California (CA)</h2>
+            <div class="pc-tags">
+              <span id="pcCapital" class="pc-tag tag-cap">🏛️ Capital: Sacramento</span>
+              <span id="pcRegion" class="pc-tag tag-reg">🧭 West Region</span>
+              <span id="pcNickname" class="pc-tag tag-nick">🌟 The Golden State</span>
+            </div>
+            <p id="pcFact" class="pc-fact"></p>
+          </div>
+          <div class="pc-actions">
+            <button id="stampStateBtn" class="big-btn btn-park" type="button">✈️ Stamp Roadtrip Log (+10 ⭐)</button>
+            <button id="pcReadBtn" class="big-btn btn-royal" type="button">🔊 Read Postcard</button>
+          </div>
+        </div>
+
+        <!-- Roadtrip Log Tracker -->
+        <div class="log-tracker">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-weight:900; font-size:0.92rem;">
+            <span>📓 U.S. Roadtrip Log Progress</span>
+            <span>States Visited: <span id="logStatesCount">0</span>/24 • Regions: <span id="logRegionsCount">0</span>/5</span>
+          </div>
+          <div class="prog-track">
+            <div id="logProgFill" class="prog-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: CAPITALS & NICKNAMES ================= -->
+      <section id="panel-capitals" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-capMatch" class="sub-btn active" type="button">🏛️ State Capitals</button>
+          <button id="sub-nickMatch" class="sub-btn" type="button">🌟 State Nicknames &amp; Clues</button>
+        </div>
+
+        <div class="challenge-stage">
+          <div id="capStateBadge" style="font-size:2.4rem; background:#dbeafe; border:3px solid #1d4ed8; border-radius:20px; padding:10px 22px; font-weight:900; color:#1e3a8a;">
+            CA
+          </div>
+          <h2 id="capPrompt" style="margin:0; max-width:650px; font-size:clamp(1.14rem, 2.7vw, 1.38rem); color:#1e3a8a;">
+            What is the capital city of California?
+          </h2>
+          <div id="capOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="capHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="capReadBtn" class="big-btn btn-royal" type="button">🔊 Read Aloud</button>
+            <button id="capNextBtn" class="big-btn btn-park hidden" type="button">🚀 Next State →</button>
+          </div>
+          <div id="capFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: LANDMARKS & PARKS ================= -->
+      <section id="panel-parks" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-parkTour" class="sub-btn active" style="border-color:#15803d;" type="button">🏞️ Landmark Tour (10)</button>
+          <button id="sub-parkMatch" class="sub-btn" style="border-color:#15803d;" type="button">🎯 Landmark Match (+15 ⭐)</button>
+        </div>
+
+        <!-- Tour View -->
+        <div id="view-parkTour" style="display:flex; flex-direction:column; gap:12px;">
+          <div id="parkPills" class="park-pills"></div>
+          <div class="landmark-showcase">
+            <div id="lmSvgFrame" class="lm-svg-frame"></div>
+            <div>
+              <h2 id="lmTitle" style="margin:0; font-size:1.45rem; color:#14532d;">Statue of Liberty</h2>
+              <div class="pc-tags">
+                <span id="lmStateTag" class="pc-tag tag-cap">📍 New York</span>
+                <span id="lmTypeTag" class="pc-tag tag-reg">🗽 National Monument</span>
+              </div>
+              <p id="lmDesc" class="pc-fact"></p>
+              <button id="lmReadBtn" class="big-btn btn-park" style="margin-top:10px;" type="button">🔊 Read Landmark Story</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark Match Mini-Challenge View -->
+        <div id="view-parkMatch" class="challenge-stage hidden">
+          <div id="pmSvgBox" class="lm-svg-frame" style="max-width:260px;"></div>
+          <h2 id="pmPrompt" style="margin:0; font-size:1.32rem; color:#14532d;">In which U.S. state would you visit this famous landmark?</h2>
+          <div id="pmOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="pmHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="pmNextBtn" class="big-btn btn-park hidden" type="button">🏞️ Next Landmark →</button>
+          </div>
+          <div id="pmFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: U.S. ROADTRIP QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="challenge-stage">
+          <div style="font-weight:900; font-size:0.88rem; color:#b45309;">
+            Question <span id="quizNum">1</span> / 8
+          </div>
+          <h2 id="quizQText" style="margin:0; max-width:660px; font-size:clamp(1.12rem, 2.7vw, 1.36rem); color:#1e3a8a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="quizReadBtn" class="big-btn btn-royal" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="big-btn btn-crimson hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Trophy Case: 6 Collectible Roadtrip Badges -->
+    <section class="trophy-card">
+      <div class="trophy-head">
+        <h2>🏆 U.S. Roadtrip Trophy Case (<span id="badgeCountVal">0</span> / 6 Badges Unlocked)</h2>
+        <span style="font-size:0.85rem; font-weight:900; color:#1d4ed8;">Saved Automatically!</span>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= 5 CUSTOM INLINE SVG POKEMON ROADTRIP PARTNERS ================= */
+      const PARTNER_SVGS = {
+        braviary:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#dbeafe" stroke="#dc2626" stroke-width="4"/>' +
+          '<!-- White & Gold Eagle Head Feathers -->' +
+          '<polygon points="32,34 22,12 42,26" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<polygon points="44,28 50,8 56,28" fill="#facc15" stroke="#b45309" stroke-width="2"/>' +
+          '<polygon points="68,34 78,12 58,26" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<!-- Crimson & Blue Eagle Body -->' +
+          '<ellipse cx="50" cy="56" rx="25" ry="26" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>' +
+          '<path d="M28,58 Q50,48 72,58 L66,78 L34,78 Z" fill="#1e3a8a"/>' +
+          '<!-- White Brow & Fierce Eyes -->' +
+          '<path d="M32,42 Q50,34 68,42 L62,48 Q50,42 38,48 Z" fill="#ffffff"/>' +
+          '<circle cx="40" cy="48" r="3.5" fill="#facc15"/><circle cx="40" cy="48" r="1.8" fill="#0f172a"/>' +
+          '<circle cx="60" cy="48" r="3.5" fill="#facc15"/><circle cx="60" cy="48" r="1.8" fill="#0f172a"/>' +
+          '<!-- Golden Hooked Beak -->' +
+          '<polygon points="43,52 57,52 50,65" fill="#facc15" stroke="#b45309" stroke-width="2"/>' +
+          '</svg>',
+        pikachu:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef9c3" stroke="#eab308" stroke-width="4"/>' +
+          '<path d="M32,42 L18,12 L42,32 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<polygon points="18,12 24,25 31,21" fill="#0f172a"/>' +
+          '<path d="M68,42 L82,12 L58,32 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.5" stroke-linejoin="round"/>' +
+          '<polygon points="82,12 76,25 69,21" fill="#0f172a"/>' +
+          '<ellipse cx="50" cy="60" rx="26" ry="24" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>' +
+          '<circle cx="39" cy="53" r="4.5" fill="#0f172a"/><circle cx="40.5" cy="51.5" r="1.6" fill="#ffffff"/>' +
+          '<circle cx="61" cy="53" r="4.5" fill="#0f172a"/><circle cx="62.5" cy="51.5" r="1.6" fill="#ffffff"/>' +
+          '<circle cx="31" cy="63" r="5.5" fill="#ef4444"/><circle cx="69" cy="63" r="5.5" fill="#ef4444"/>' +
+          '<path d="M43,64 Q46.5,68 50,64 Q53.5,68 57,64" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>' +
+          '</svg>',
+        staraptor:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#f1f5f9" stroke="#475569" stroke-width="4"/>' +
+          '<!-- Swept Red-Tipped Crest -->' +
+          '<path d="M46,32 Q24,10 16,28 Q30,26 42,38 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>' +
+          '<polygon points="16,28 24,20 26,28" fill="#ef4444"/>' +
+          '<ellipse cx="52" cy="56" rx="24" ry="25" fill="#475569" stroke="#1e293b" stroke-width="2.5"/>' +
+          '<ellipse cx="52" cy="64" rx="15" ry="16" fill="#cbd5e1"/>' +
+          '<circle cx="42" cy="48" r="4" fill="#facc15"/><circle cx="42" cy="48" r="2" fill="#0f172a"/>' +
+          '<circle cx="62" cy="48" r="4" fill="#facc15"/><circle cx="62" cy="48" r="2" fill="#0f172a"/>' +
+          '<polygon points="45,53 59,53 52,64" fill="#f97316" stroke="#9a3412" stroke-width="2"/>' +
+          '</svg>',
+        rapidash:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ffedd5" stroke="#ea580c" stroke-width="4"/>' +
+          '<!-- Fiery Flame Mane -->' +
+          '<path d="M30,46 Q14,26 32,16 Q42,8 54,18 Q68,10 74,26 Q86,36 72,50 Z" fill="#f97316" stroke="#dc2626" stroke-width="2"/>' +
+          '<path d="M36,40 Q28,24 44,18 Q56,16 64,28 Z" fill="#facc15"/>' +
+          '<!-- Unicorn Horn & Cream Face -->' +
+          '<polygon points="47,28 53,28 50,10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
+          '<ellipse cx="50" cy="58" rx="20" ry="24" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+          '<circle cx="42" cy="50" r="3.5" fill="#dc2626"/><circle cx="58" cy="50" r="3.5" fill="#dc2626"/>' +
+          '<path d="M43,66 Q50,72 57,66" fill="none" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/>' +
+          '</svg>',
+        bouffalant:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef3c7" stroke="#78350f" stroke-width="4"/>' +
+          '<!-- Curved Bison Horns with Gold Rings -->' +
+          '<path d="M26,44 Q8,36 14,20" fill="none" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M74,44 Q92,36 86,20" fill="none" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>' +
+          '<circle cx="20" cy="36" r="5" fill="#facc15"/><circle cx="80" cy="36" r="5" fill="#facc15"/>' +
+          '<!-- Fluffy Bison Afro & Face -->' +
+          '<circle cx="50" cy="42" r="26" fill="#451a03"/>' +
+          '<ellipse cx="50" cy="64" rx="22" ry="18" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>' +
+          '<circle cx="40" cy="58" r="3" fill="#ffffff"/><circle cx="60" cy="58" r="3" fill="#ffffff"/>' +
+          '<ellipse cx="50" cy="69" rx="11" ry="7" fill="#d97706"/>' +
+          '</svg>'
+      };
+
+      const PARTNERS = [
+        { id: "braviary",   name: "Braviary",   tip: "Let's soar coast-to-coast across all 5 U.S. regions!" },
+        { id: "pikachu",    name: "Pikachu",    tip: "Pika! Tap any state pin to send sparks flying along our route!" },
+        { id: "staraptor",  name: "Staraptor",  tip: "High-altitude view! Look for capitals and state nicknames!" },
+        { id: "rapidash",   name: "Rapidash",   tip: "Galloping across the Great Plains and Rocky Mountains!" },
+        { id: "bouffalant", name: "Bouffalant", tip: "National Park Ranger ready—let's explore Yellowstone and more!" }
+      ];
+
+      /* ================= 10 ICONIC AMERICAN LANDMARKS & PARKS (CUSTOM INLINE SVGs) ================= */
+      const LANDMARKS = [
+        {
+          id: "liberty", name: "Statue of Liberty", state: "New York", type: "National Monument",
+          hint: "She stands in New York Harbor holding a golden torch!",
+          desc: {
+            easy: "The Statue of Liberty stands tall in New York Harbor holding a glowing golden torch to welcome visitors to America!",
+            med:  "Given to the United States as a gift of friendship from France in 1886, Lady Liberty stands 305 feet tall in New York Harbor!",
+            hard: "Designed by Frédéric Auguste Bartholdi with an iron framework by Gustave Eiffel, the copper Statue of Liberty turned green through natural oxidation."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#bae6fd"/><rect y="142" width="260" height="33" fill="#0284c7"/><rect x="102" y="106" width="56" height="38" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/><path d="M114,106 L120,54 L140,54 L146,106 Z" fill="#2dd4bf" stroke="#0f766e" stroke-width="2"/><circle cx="130" cy="46" r="10" fill="#2dd4bf" stroke="#0f766e" stroke-width="2"/><path d="M140,62 L158,34" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round"/><circle cx="159" cy="27" r="7" fill="#facc15" stroke="#ea580c" stroke-width="2"/></svg>'
+        },
+        {
+          id: "grandcanyon", name: "Grand Canyon", state: "Arizona", type: "National Park",
+          hint: "A giant red-rock canyon carved by the Colorado River in the Southwest!",
+          desc: {
+            easy: "The Grand Canyon in Arizona is a giant, colorful red-rock valley so wide you can see miles of striped cliffs!",
+            med:  "Carved over millions of years by the Colorado River in Arizona, the Grand Canyon is 277 miles long and over a mile deep!",
+            hard: "Exposing nearly two billion years of Earth's geological history in layered red sandstone and limestone, the Grand Canyon is one of the Seven Natural Wonders."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#fed7aa"/><circle cx="205" cy="36" r="18" fill="#facc15"/><polygon points="0,78 72,78 106,155 0,155" fill="#dc2626"/><polygon points="260,72 184,72 146,155 260,155" fill="#ea580c"/><polygon points="54,112 108,112 126,162 44,162" fill="#f59e0b"/><path d="M106,155 Q130,145 148,155 L165,175 L92,175 Z" fill="#0284c7"/></svg>'
+        },
+        {
+          id: "yellowstone", name: "Yellowstone & Old Faithful", state: "Wyoming", type: "First National Park",
+          hint: "America's very first national park, famous for spouting geysers!",
+          desc: {
+            easy: "Yellowstone in Wyoming has hot bubbling pools and Old Faithful, a geyser that shoots steaming water high into the sky!",
+            med:  "Established in 1872 as the world's first national park, Yellowstone sits over an active volcanic hotspot with geysers, bison, and grizzly bears!",
+            hard: "Located mainly in Wyoming, Yellowstone National Park contains half of the world's active geysers, powered by magma heat beneath the Yellowstone Caldera."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#bae6fd"/><polygon points="10,132 76,62 142,132" fill="#15803d"/><polygon points="130,132 198,68 256,132" fill="#166534"/><rect y="128" width="260" height="47" fill="#65a30d"/><ellipse cx="130" cy="144" rx="34" ry="10" fill="#38bdf8" stroke="#f59e0b" stroke-width="3"/><path d="M130,142 Q122,74 114,26 M130,142 Q130,66 130,18 M130,142 Q138,74 146,26" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "goldengate", name: "Golden Gate Bridge", state: "California", type: "Famous Landmark",
+          hint: "A giant bright orange-red suspension bridge in San Francisco!",
+          desc: {
+            easy: "The Golden Gate Bridge in California stretches across San Francisco Bay with two tall International Orange towers!",
+            med:  "Completed in 1937, the Golden Gate Bridge uses massive steel suspension cables and is painted 'International Orange' so ships can spot it in fog!",
+            hard: "Spanning the 1.7-mile Golden Gate strait connecting San Francisco to Marin County, its twin Art Deco towers rise 746 feet above the water."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#e0f2fe"/><rect y="138" width="260" height="37" fill="#0284c7"/><rect x="64" y="34" width="12" height="106" fill="#ea580c"/><rect x="184" y="34" width="12" height="106" fill="#ea580c"/><path d="M0,74 Q32,108 64,38 Q130,118 184,38 Q222,108 260,74" fill="none" stroke="#dc2626" stroke-width="4"/><rect y="108" width="260" height="8" fill="#dc2626"/></svg>'
+        },
+        {
+          id: "rushmore", name: "Mount Rushmore", state: "South Dakota", type: "National Memorial",
+          hint: "Four U.S. Presidents carved into a granite mountain in the Black Hills!",
+          desc: {
+            easy: "Mount Rushmore in South Dakota has four giant U.S. Presidents carved right into a rocky mountainside!",
+            med:  "Carved into the Black Hills of South Dakota, Mount Rushmore features 60-foot faces of Washington, Jefferson, Roosevelt, and Lincoln!",
+            hard: "Sculpted by Gutzon Borglum and 400 workers between 1927 and 1941, Mount Rushmore honors four presidents representing America's birth, growth, development, and preservation."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#7dd3fc"/><polygon points="14,160 66,46 196,42 248,160" fill="#94a3b8" stroke="#475569" stroke-width="3"/><g fill="#e2e8f0" stroke="#475569" stroke-width="2"><circle cx="88" cy="84" r="14"/><circle cx="116" cy="88" r="14"/><circle cx="144" cy="92" r="14"/><circle cx="172" cy="94" r="14"/></g><path d="M0,152 Q130,136 260,152 L260,175 L0,175 Z" fill="#15803d"/></svg>'
+        },
+        {
+          id: "whitehouse", name: "The White House", state: "Washington, D.C.", type: "U.S. Capital Landmark",
+          hint: "Where the President of the United States lives and works!",
+          desc: {
+            easy: "The White House in Washington, D.C. is the famous white mansion with tall columns where the U.S. President lives!",
+            med:  "Located at 1600 Pennsylvania Avenue in Washington, D.C., every U.S. President since John Adams has lived in the White House!",
+            hard: "Designed by architect James Hoban in neoclassical style, the White House features 132 rooms, the Oval Office, and the Rose Garden."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#bae6fd"/><rect y="136" width="260" height="39" fill="#22c55e"/><rect x="42" y="72" width="176" height="64" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/><polygon points="94,72 130,46 166,72" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/><g fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"><rect x="102" y="72" width="8" height="64"/><rect x="118" y="72" width="8" height="64"/><rect x="134" y="72" width="8" height="64"/><rect x="150" y="72" width="8" height="64"/></g><line x1="130" y1="46" x2="130" y2="24" stroke="#475569" stroke-width="2"/><rect x="130" y="24" width="16" height="10" fill="#dc2626"/></svg>'
+        },
+        {
+          id: "spaceneedle", name: "Space Needle", state: "Washington", type: "Pacific Northwest Icon",
+          hint: "A futuristic tower shaped like a flying saucer in Seattle!",
+          desc: {
+            easy: "The Space Needle in Seattle, Washington looks like a giant spaceship balanced on tall slender legs!",
+            med:  "Built for the 1962 World's Fair in Seattle, the 605-foot Space Needle has an observation deck with views of snowy Mount Rainier!",
+            hard: "Engineered to withstand 200-mph winds and major earthquakes, Seattle's Space Needle features a rotating glass floor 500 feet above the city."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#e0f2fe"/><polygon points="160,152 214,82 260,152" fill="#94a3b8"/><polygon points="196,105 214,82 232,105" fill="#ffffff"/><rect y="148" width="260" height="27" fill="#15803d"/><path d="M108,148 L124,62 L136,62 L152,148" fill="none" stroke="#475569" stroke-width="5"/><ellipse cx="130" cy="54" rx="44" ry="12" fill="#f8fafc" stroke="#0284c7" stroke-width="3"/><line x1="130" y1="42" x2="130" y2="14" stroke="#dc2626" stroke-width="3"/></svg>'
+        },
+        {
+          id: "everglades", name: "Everglades National Park", state: "Florida", type: "Subtropical Wetland",
+          hint: "A sunny 'River of Grass' in southern Florida where alligators and manatees live!",
+          desc: {
+            easy: "The Everglades in sunny Florida is a giant warm wetland full of sawgrass, alligators, flamingos, and gentle manatees!",
+            med:  "Known as the 'River of Grass,' Florida's Everglades is the only place on Earth where both alligators and crocodiles live side by side!",
+            hard: "Spanning 1.5 million acres of subtropical sawgrass marshes and mangrove forests, the Everglades filters freshwater for millions of Floridians."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#fef9c3"/><circle cx="212" cy="40" r="20" fill="#f59e0b"/><rect y="106" width="260" height="69" fill="#0ea5e9"/><path d="M14,132 Q24,92 34,132 M44,132 Q54,86 64,132 M186,136 Q196,94 206,136 M216,136 Q226,90 236,136" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/><ellipse cx="122" cy="134" rx="34" ry="9" fill="#15803d"/><circle cx="148" cy="129" r="3" fill="#facc15"/></svg>'
+        },
+        {
+          id: "niagara", name: "Niagara Falls", state: "New York", type: "Natural Wonder",
+          hint: "Three roaring waterfalls on the border between New York and Canada!",
+          desc: {
+            easy: "Niagara Falls on the border of New York and Canada is a giant horseshoe waterfall that makes huge misty rainbows!",
+            med:  "More than 700,000 gallons of water rush over Niagara Falls every single second—helping generate clean hydroelectric power!",
+            hard: "Connecting Lake Erie and Lake Ontario between New York State and Ontario, Canada, Niagara Falls comprises Horseshoe, American, and Bridal Veil Falls."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#bae6fd"/><rect x="0" y="54" width="260" height="32" fill="#0284c7"/><rect x="34" y="74" width="192" height="72" fill="#38bdf8"/><g stroke="#ffffff" stroke-width="4" stroke-linecap="round"><line x1="56" y1="78" x2="56" y2="140"/><line x1="94" y1="78" x2="94" y2="140"/><line x1="130" y1="78" x2="130" y2="140"/><line x1="166" y1="78" x2="166" y2="140"/><line x1="204" y1="78" x2="204" y2="140"/></g><circle cx="70" cy="148" r="16" fill="#ffffff" opacity="0.8"/><circle cx="130" cy="152" r="18" fill="#ffffff" opacity="0.85"/><circle cx="190" cy="148" r="16" fill="#ffffff" opacity="0.8"/></svg>'
+        },
+        {
+          id: "kennedy", name: "Kennedy Space Center", state: "Florida", type: "NASA Launchpad",
+          hint: "Where Apollo Moon rockets and space shuttles blast off on Florida's Space Coast!",
+          desc: {
+            easy: "Kennedy Space Center on Florida's Space Coast is where giant rockets blast astronauts up into outer space!",
+            med:  "Located at Cape Canaveral in Florida, Kennedy Space Center launched the Apollo missions that carried astronauts to the Moon!",
+            hard: "Since 1968, NASA's Kennedy Space Center on Merritt Island, Florida has served as America's primary launch site for human spaceflight."
+          },
+          svg: '<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="175" fill="#1e3a8a"/><circle cx="42" cy="34" r="2" fill="#ffffff"/><circle cx="210" cy="28" r="2.5" fill="#fef08a"/><rect y="148" width="260" height="27" fill="#15803d"/><rect x="116" y="44" width="28" height="76" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><polygon points="116,46 130,18 144,46" fill="#dc2626"/><polygon points="116,102 100,122 116,120" fill="#dc2626"/><polygon points="144,102 160,122 144,120" fill="#dc2626"/><polygon points="120,120 140,120 130,148" fill="#facc15"/></svg>'
+        }
+      ];
+
+      function getLandmarkSvg(id) {
+        const found = LANDMARKS.find(function (l) { return l.id === id; });
+        return found ? found.svg : LANDMARKS[0].svg;
+      }
+
+      /* ================= 24 U.S. STATES ACROSS ALL 5 REGIONS ================= */
+      const STATES = [
+        // WEST (5)
+        { id: "CA", name: "California", capital: "Sacramento", region: "West", nickname: "The Golden State", lmId: "goldengate", mapX: 78, mapY: 136, tier: 1,
+          facts: { easy: "California has sunny beaches, giant redwood trees, and the Golden Gate Bridge!", med: "Sacramento is California's capital, and California has more people than any other U.S. state!", hard: "Home to both Mount Whitney (highest peak in the contiguous U.S.) and Death Valley (lowest point in North America)." } },
+        { id: "WA", name: "Washington", capital: "Olympia", region: "West", nickname: "The Evergreen State", lmId: "spaceneedle", mapX: 88, mapY: 54, tier: 1,
+          facts: { easy: "Washington in the Pacific Northwest has green pine forests, rainy days, and Seattle's Space Needle!", med: "Olympia is Washington's capital, and snowy Mount Rainier rises above the state!", hard: "Named after George Washington, the state leads the nation in apple production and hydroelectric power." } },
+        { id: "CO", name: "Colorado", capital: "Denver", region: "West", nickname: "The Centennial State", lmId: "yellowstone", mapX: 168, mapY: 122, tier: 2,
+          facts: { easy: "Colorado is full of towering snowy Rocky Mountains where families love to ski and hike!", med: "Denver is called the 'Mile-High City' because its elevation is exactly 5,280 feet above sea level!", hard: "Colorado contains 58 mountain peaks over 14,000 feet tall—called 'Fourteeners'—and the headwaters of the Colorado River." } },
+        { id: "AK", name: "Alaska", capital: "Juneau", region: "West", nickname: "The Last Frontier", lmId: "yellowstone", mapX: 54, mapY: 256, tier: 1,
+          facts: { easy: "Alaska is the largest U.S. state, home to polar bears, glaciers, and glowing Northern Lights!", med: "Alaska is so big it's more than twice the size of Texas, and Denali is the tallest mountain in North America!", hard: "Purchased in 1867, Alaska has more coastline than all other U.S. states combined; its capital Juneau can only be reached by boat or plane." } },
+        { id: "HI", name: "Hawaii", capital: "Honolulu", region: "West", nickname: "The Aloha State", lmId: "kennedy", mapX: 136, mapY: 272, tier: 1,
+          facts: { easy: "Hawaii is a chain of sunny volcanic islands in the middle of the Pacific Ocean!", med: "Honolulu is Hawaii's capital on Oahu, and Hawaii is the only U.S. state made completely of islands!", hard: "Formed by an undersea volcanic hotspot, Hawaii's Mauna Kea is taller than Mount Everest when measured from its ocean-floor base." } },
+
+        // SOUTHWEST (4)
+        { id: "TX", name: "Texas", capital: "Austin", region: "Southwest", nickname: "The Lone Star State", lmId: "kennedy", mapX: 286, mapY: 242, tier: 1,
+          facts: { easy: "Texas is a huge state famous for cowboys, rodeos, bluebonnet flowers, and NASA Mission Control in Houston!", med: "Austin is Texas's capital, and Texas is the 2nd largest U.S. state in both area and population!", hard: "Once an independent republic from 1836 to 1845, Texas spans deserts, piney woods, and Gulf Coast plains." } },
+        { id: "AZ", name: "Arizona", capital: "Phoenix", region: "Southwest", nickname: "The Grand Canyon State", lmId: "grandcanyon", mapX: 164, mapY: 198, tier: 1,
+          facts: { easy: "Arizona is home to the giant red-rock Grand Canyon and tall saguaro cactuses!", med: "Phoenix is Arizona's sunny capital, and the Grand Canyon was carved by the Colorado River!", hard: "Arizona contains the Painted Desert, Petrified Forest, and the Navajo Nation—the largest Native American reservation in the U.S." } },
+        { id: "NM", name: "New Mexico", capital: "Santa Fe", region: "Southwest", nickname: "Land of Enchantment", lmId: "grandcanyon", mapX: 214, mapY: 202, tier: 3,
+          facts: { easy: "New Mexico has colorful hot-air balloon festivals and starry desert skies!", med: "Santa Fe is the oldest capital city in the United States, founded in 1610!", hard: "New Mexico is home to Carlsbad Caverns and White Sands National Park, the world's largest gypsum dunefield." } },
+        { id: "OK", name: "Oklahoma", capital: "Oklahoma City", region: "Southwest", nickname: "The Sooner State", lmId: "rushmore", mapX: 288, mapY: 188, tier: 3,
+          facts: { easy: "Oklahoma has wide rolling prairies, bison herds, and famous Route 66 roadtrip stops!", med: "Oklahoma City is the capital, and Oklahoma is home to 39 federally recognized Native American tribes!", hard: "Situated in the Great Plains, Oklahoma features diverse terrain from the Ouachita Mountains to tallgrass prairies." } },
+
+        // MIDWEST (5)
+        { id: "IL", name: "Illinois", capital: "Springfield", region: "Midwest", nickname: "The Prairie State", lmId: "whitehouse", mapX: 366, mapY: 124, tier: 1,
+          facts: { easy: "Illinois sits beside Lake Michigan and is where Abraham Lincoln lived before becoming President!", med: "Springfield is Illinois's capital, while Chicago on Lake Michigan is famous for tall skyscrapers!", hard: "Illinois is a major agricultural and transportation hub in the heart of the Midwest." } },
+        { id: "MI", name: "Michigan", capital: "Lansing", region: "Midwest", nickname: "The Great Lakes State", lmId: "niagara", mapX: 398, mapY: 88, tier: 2,
+          facts: { easy: "Michigan is shaped like a cozy winter mitten and touches four of the five Great Lakes!", med: "Lansing is Michigan's capital, and Michigan is divided into two peninsulas connected by the Mackinac Bridge!", hard: "Bordering Lakes Superior, Michigan, Huron, and Erie, Michigan has the longest freshwater coastline in the United States." } },
+        { id: "MN", name: "Minnesota", capital: "Saint Paul", region: "Midwest", nickname: "Land of 10,000 Lakes", lmId: "niagara", mapX: 316, mapY: 72, tier: 2,
+          facts: { easy: "Minnesota actually has over 11,000 sparkling lakes and is where the mighty Mississippi River starts!", med: "Minneapolis and the capital Saint Paul are known together as the 'Twin Cities'!", hard: "Lake Itasca in northern Minnesota is the official headwaters of the 2,340-mile Mississippi River." } },
+        { id: "OH", name: "Ohio", capital: "Columbus", region: "Midwest", nickname: "The Buckeye State", lmId: "kennedy", mapX: 416, mapY: 124, tier: 2,
+          facts: { easy: "Ohio is the birthplace of the Wright brothers who invented the airplane, and astronaut Neil Armstrong!", med: "Columbus is Ohio's capital, and 8 U.S. Presidents were born in Ohio!", hard: "Bordered by Lake Erie to the north and the Ohio River to the south, Ohio is known as the 'Birthplace of Aviation.'" } },
+        { id: "SD", name: "South Dakota", capital: "Pierre", region: "Midwest", nickname: "Mount Rushmore State", lmId: "rushmore", mapX: 256, mapY: 84, tier: 2,
+          facts: { easy: "South Dakota has the giant carved presidents on Mount Rushmore and rugged Badlands cliffs!", med: "Pierre is South Dakota's capital, and the Missouri River flows right through the middle of the state!", hard: "South Dakota's Badlands National Park preserves one of the world's richest deposits of ancient mammal fossils." } },
+
+        // SOUTHEAST (5)
+        { id: "FL", name: "Florida", capital: "Tallahassee", region: "Southeast", nickname: "The Sunshine State", lmId: "everglades", mapX: 454, mapY: 256, tier: 1,
+          facts: { easy: "Florida is a sunny peninsula with sandy beaches, alligators in the Everglades, and NASA rocket launches!", med: "Tallahassee is Florida's capital, and Florida is the flattest state in the U.S. with coral reefs in the Florida Keys!", hard: "St. Augustine, Florida—founded in 1565—is the oldest continuously inhabited European-established settlement in the continental U.S." } },
+        { id: "GA", name: "Georgia", capital: "Atlanta", region: "Southeast", nickname: "The Peach State", lmId: "everglades", mapX: 432, mapY: 214, tier: 2,
+          facts: { easy: "Georgia is famous for sweet juicy peaches, peanuts, and friendly southern cities!", med: "Atlanta is Georgia's capital and is home to the world's busiest passenger airport!", hard: "Founded in 1733 as the last of the original 13 colonies, Georgia stretches from the Blue Ridge Mountains to the Atlantic coast." } },
+        { id: "NC", name: "North Carolina", capital: "Raleigh", region: "Southeast", nickname: "The Tar Heel State", lmId: "kennedy", mapX: 462, mapY: 178, tier: 3,
+          facts: { easy: "North Carolina's windy Outer Banks beach is where the Wright brothers flew the very first airplane!", med: "Raleigh is North Carolina's capital, and the Great Smoky Mountains rise along its western border!", hard: "In 1903 at Kitty Hawk, North Carolina, Orville and Wilbur Wright achieved the first powered, controlled airplane flight." } },
+        { id: "VA", name: "Virginia", capital: "Richmond", region: "Southeast", nickname: "Old Dominion", lmId: "whitehouse", mapX: 464, mapY: 152, tier: 2,
+          facts: { easy: "Virginia has historic Jamestown, green Shenandoah mountains, and Chesapeake Bay beaches!", med: "Richmond is Virginia's capital, and 8 U.S. Presidents—including George Washington—were born in Virginia!", hard: "Jamestown, founded in Virginia in 1607, was the first permanent English settlement in North America." } },
+        { id: "LA", name: "Louisiana", capital: "Baton Rouge", region: "Southeast", nickname: "The Pelican State", lmId: "everglades", mapX: 356, mapY: 238, tier: 3,
+          facts: { easy: "Louisiana is where the Mississippi River meets the sea, famous for jazz music and pelicans!", med: "Baton Rouge is Louisiana's capital, and New Orleans is known as the birthplace of jazz music!", hard: "Louisiana's bayous and wetlands form one of North America's largest river delta ecosystems." } },
+
+        // NORTHEAST (5)
+        { id: "NY", name: "New York", capital: "Albany", region: "Northeast", nickname: "The Empire State", lmId: "liberty", mapX: 494, mapY: 96, tier: 1,
+          facts: { easy: "New York has the towering Statue of Liberty, roaring Niagara Falls, and giant skyscrapers!", med: "Many people guess New York City, but Albany is actually the capital of New York State!", hard: "Connected by the historic Erie Canal, New York stretches from the Atlantic Ocean to the Great Lakes." } },
+        { id: "MA", name: "Massachusetts", capital: "Boston", region: "Northeast", nickname: "The Bay State", lmId: "liberty", mapX: 544, mapY: 94, tier: 2,
+          facts: { easy: "Massachusetts is where the Pilgrims landed at Plymouth Rock and where basketball was invented!", med: "Boston is Massachusetts's capital, famous for the Freedom Trail and whale watching at Cape Cod!", hard: "Home to the nation's first public park (Boston Common) and first university (Harvard, 1636)." } },
+        { id: "PA", name: "Pennsylvania", capital: "Harrisburg", region: "Northeast", nickname: "The Keystone State", lmId: "whitehouse", mapX: 474, mapY: 118, tier: 2,
+          facts: { easy: "Pennsylvania is home to the famous Liberty Bell in Philadelphia and yummy chocolate in Hershey!", med: "Harrisburg is Pennsylvania's capital, and the Declaration of Independence was signed in Philadelphia!", hard: "Nicknamed the 'Keystone State' for its central location among the original 13 colonies." } },
+        { id: "ME", name: "Maine", capital: "Augusta", region: "Northeast", nickname: "The Pine Tree State", lmId: "niagara", mapX: 558, mapY: 54, tier: 3,
+          facts: { easy: "Maine is the farthest northeast state, famous for rocky lighthouses, pine forests, and wild blueberries!", med: "Augusta is Maine's capital, and Acadia National Park is one of the first places in the U.S. to see sunrise!", hard: "Maine produces 90% of the nation's lobster supply and has over 60 historic lighthouses along its jagged coast." } },
+        { id: "DC", name: "Washington, D.C.", capital: "National Capital", region: "Northeast", nickname: "The Nation's Capital", lmId: "whitehouse", mapX: 482, mapY: 136, tier: 1,
+          facts: { easy: "Washington, D.C. is our nation's capital city—home to the White House and the Lincoln Memorial!", med: "Washington, D.C. is not part of any state; it is a special federal district on the Potomac River!", hard: "Established in 1790 and named after George Washington, D.C. houses the White House, U.S. Capitol, and Supreme Court." } }
+      ];
+
+      const REGIONS = ["All", "West", "Southwest", "Midwest", "Southeast", "Northeast"];
+
+      /* ================= 24 AGE-SCALED U.S. ROADTRIP QUIZ QUESTIONS ================= */
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "How many states make up the United States of America?", opts: ["50 states", "25 states", "100 states", "13 states"], ans: 0, hint: "Count the stars on the U.S. flag!", exp: "There are 50 states—48 connected on the mainland plus Alaska and Hawaii!" },
+          { q: "Which U.S. state is shaped like a giant sunny peninsula with alligators and NASA rockets?", opts: ["Florida", "Alaska", "Colorado", "Maine"], ans: 0, hint: "It's called The Sunshine State!", exp: "Florida sticks out into the warm ocean in the Southeast!" },
+          { q: "Which ocean touches California, Oregon, and Washington on the West Coast?", opts: ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"], ans: 0, hint: "It's the largest ocean on Earth!", exp: "The Pacific Ocean borders the West Coast of the United States!" },
+          { q: "What is the capital city of the United States where the White House is located?", opts: ["Washington, D.C.", "New York City", "Los Angeles", "Chicago"], ans: 0, hint: "Named after America's first President!", exp: "Washington, D.C. is the capital of the United States!" },
+          { q: "Which huge U.S. state has polar bears, glaciers, and is the largest state of all?", opts: ["Alaska", "Texas", "Rhode Island", "Ohio"], ans: 0, hint: "It's far to the northwest near the Arctic!", exp: "Alaska is by far the largest U.S. state by land area!" },
+          { q: "Which state is made completely of sunny islands in the Pacific Ocean?", opts: ["Hawaii", "Michigan", "Arizona", "Georgia"], ans: 0, hint: "Say 'Aloha!'", exp: "Hawaii is an island state in the central Pacific Ocean!" },
+          { q: "In which state would you visit the giant red-rock Grand Canyon?", opts: ["Arizona", "New York", "Maine", "Illinois"], ans: 0, hint: "It's in the sunny Southwest!", exp: "The Grand Canyon is in northern Arizona!" },
+          { q: "Which ocean touches New York, Florida, and Maine on the East Coast?", opts: ["Atlantic Ocean", "Pacific Ocean", "Southern Ocean", "Indian Ocean"], ans: 0, hint: "Starts with the letter 'A'!", exp: "The Atlantic Ocean borders the East Coast of the United States!" }
+        ],
+        med: [
+          { q: "What is the capital city of California?", opts: ["Sacramento", "Los Angeles", "San Francisco", "San Diego"], ans: 0, hint: "Starts with 'S'—and it's NOT San Francisco or San Diego!", exp: "Sacramento is the capital city of California!" },
+          { q: "What is the capital city of Texas?", opts: ["Austin", "Houston", "Dallas", "San Antonio"], ans: 0, hint: "Starts with the letter 'A'!", exp: "Austin is the capital of Texas!" },
+          { q: "Which country shares a long northern border with the United States?", opts: ["Canada", "Mexico", "Brazil", "Japan"], ans: 0, hint: "Home to Niagara Falls and maple leaves!", exp: "Canada borders the northern United States and Alaska!" },
+          { q: "Which country borders the southern United States along Texas, New Mexico, Arizona, and California?", opts: ["Mexico", "Canada", "France", "Spain"], ans: 0, hint: "Across the Rio Grande River!", exp: "Mexico shares the southern border with the United States!" },
+          { q: "Which U.S. state is nicknamed 'The Great Lakes State' and is shaped like a mitten?", opts: ["Michigan", "Colorado", "Virginia", "Hawaii"], ans: 0, hint: "It touches four of the five Great Lakes!", exp: "Michigan borders Lakes Superior, Michigan, Huron, and Erie!" },
+          { q: "Which park in Wyoming became the world's VERY FIRST national park in 1872?", opts: ["Yellowstone National Park", "Everglades National Park", "Acadia National Park", "Grand Canyon"], ans: 0, hint: "Famous for Old Faithful geyser!", exp: "Yellowstone was signed into law as the first national park in 1872!" },
+          { q: "What is the capital city of New York State?", opts: ["Albany", "New York City", "Buffalo", "Syracuse"], ans: 0, hint: "Starts with 'A'—not New York City!", exp: "Albany on the Hudson River is the capital of New York State!" },
+          { q: "What is the longest river system in North America, starting in Minnesota and flowing to Louisiana?", opts: ["The Mississippi River", "The Colorado River", "The Hudson River", "The Potomac River"], ans: 0, hint: "M - I - S - S - I - S - S - I - P - P - I!", exp: "The Mississippi River flows 2,340 miles from Minnesota to the Gulf of Mexico!" }
+        ],
+        hard: [
+          { q: "Which mountain in Alaska is the TALLEST peak in all of North America at 20,310 feet?", opts: ["Denali", "Mount Rainier", "Mount Rushmore", "Pikes Peak"], ans: 0, hint: "Its Koyukon Athabascan name means 'The High One'!", exp: "Denali in the Alaska Range is North America's highest mountain peak!" },
+          { q: "What is the capital city of Florida?", opts: ["Tallahassee", "Miami", "Orlando", "Tampa"], ans: 0, hint: "Located in Florida's northern panhandle!", exp: "Tallahassee is the capital of Florida!" },
+          { q: "Which U.S. state has the MOST shoreline—more than all other 49 states combined?", opts: ["Alaska", "California", "Florida", "Hawaii"], ans: 0, hint: "Over 33,000 miles of bays, fjords, and islands!", exp: "Alaska has over 33,000 miles of tidal shoreline!" },
+          { q: "At what famous North Carolina beach did the Wright brothers make the first powered airplane flight in 1903?", opts: ["Kitty Hawk (Outer Banks)", "Miami Beach", "Cape Cod", "Malibu"], ans: 0, hint: "Named after a bird and a cat!", exp: "Orville and Wilbur Wright flew at Kitty Hawk, North Carolina on December 17, 1903!" },
+          { q: "What is the capital city of Illinois?", opts: ["Springfield", "Chicago", "Peoria", "Rockford"], ans: 0, hint: "Abraham Lincoln practiced law there!", exp: "Springfield is the capital of Illinois!" },
+          { q: "Which U.S. region includes Maine, Massachusetts, New York, and Pennsylvania?", opts: ["The Northeast", "The Southwest", "The Midwest", "The West"], ans: 0, hint: "Look at the blue region in the upper right of our map!", exp: "The Northeast includes New England and the Mid-Atlantic states!" },
+          { q: "What is the ONLY U.S. state whose border is formed completely by ocean water (an archipelago)?", opts: ["Hawaii", "Florida", "Michigan", "Alaska"], ans: 0, hint: "Eight main volcanic islands in the Pacific!", exp: "Hawaii is the only state composed entirely of islands!" },
+          { q: "Which four U.S. states meet at a single point called the 'Four Corners'?", opts: ["Arizona, New Mexico, Utah, and Colorado", "Texas, Oklahoma, Kansas, and Missouri", "California, Nevada, Oregon, and Idaho", "New York, Pennsylvania, Ohio, and Michigan"], ans: 0, hint: "You can stand in 4 Southwest/Mountain states at once!", exp: "Arizona, New Mexico, Utah, and Colorado meet at the Four Corners Monument!" }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE ROADTRIP BADGES ================= */
+      const BADGES = [
+        { id: "first_flight",  icon: "🦅", name: "First Flight",            desc: "Stamp 1st state in Roadtrip Log" },
+        { id: "reg_explorer",  icon: "🗺️", name: "Regional Explorer",       desc: "Visit all 5 U.S. regions" },
+        { id: "cap_master",    icon: "🏛️", name: "Capital Master",          desc: "Solve 5 Capitals/Nicknames Qs" },
+        { id: "park_ranger",   icon: "🏞️", name: "Park Ranger",             desc: "Win 3 Landmark Match challenges" },
+        { id: "streak5",       icon: "🔥", name: "5-Star Streak",           desc: "Reach a streak of 5" },
+        { id: "coast_champ",   icon: "🏆", name: "Coast-to-Coast Champion", desc: "Earn 150+ total stars" }
+      ];
+
+      function getBadgeSvg(id) {
+        const open = '<svg width="44" height="44" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+        switch (id) {
+          case "first_flight":
+            return open + '<path d="M8,28 Q24,10 40,28 Q24,22 8,28 Z" fill="#dc2626" stroke="#1e3a8a" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="#facc15"/></svg>';
+          case "reg_explorer":
+            return open + '<circle cx="24" cy="24" r="18" fill="#1d4ed8" stroke="#facc15" stroke-width="3"/><polygon points="24,10 28,24 24,38 20,24" fill="#ef4444"/></svg>';
+          case "cap_master":
+            return open + '<polygon points="10,20 24,10 38,20" fill="#dc2626" stroke="#1e3a8a" stroke-width="2.5"/><rect x="13" y="20" width="22" height="16" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/></svg>';
+          case "park_ranger":
+            return open + '<polygon points="24,8 38,24 31,24 40,38 8,38 17,24 10,24" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/></svg>';
+          case "streak5":
+            return open + '<polygon points="24,6 29,18 42,18 32,26 35,39 24,31 13,39 16,26 6,18 19,18" fill="#facc15" stroke="#b45309" stroke-width="2.5"/></svg>';
+          default:
+            return open + '<polygon points="10,34 12,16 20,24 24,12 28,24 36,16 38,34" fill="#facc15" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+      }
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        partnerId: "braviary",
+        level: "easy",
+        voiceOn: true,
+        soundOn: true,
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        visitedStates: [],
+        allRegBonus: false,
+        capSolved: 0,
+        parkMatched: 0,
+        quizCorrect: 0,
+        badges: {}
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "map";
+      let activeRegion = "All";
+      let selectedState = STATES[0];
+      let prevState = null;
+      let flightAnimId = null;
+
+      let capSubMode = "capMatch";
+      let currentCapState = null;
+      let capAnswered = false;
+      let capHintText = "";
+
+      let parkSubMode = "parkTour";
+      let activeLandmarkIdx = 0;
+      let currentPmLandmark = null;
+      let pmAnswered = false;
+
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let currentSpeakText = "";
+      let audioCtx = null;
+      let speechTimer = null;
+      window._usaUtterance = null;
+
+      /* ================= WEB AUDIO & SPEECH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSoarChime() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(320, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(720, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.22);
+        } catch (e) {}
+      }
+
+      function playStampThud() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(190, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(75, ctx.currentTime + 0.11);
+          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.13);
+        } catch (e) {}
+      }
+
+      function playFanfare(freqs) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const notes = freqs || [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function playRetryBuzz() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.17);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!stats.voiceOn) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._usaUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.04;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function getVisitedRegionsCount() {
+        const set = new Set();
+        stats.visitedStates.forEach(function (id) {
+          const s = STATES.find(function (x) { return x.id === id; });
+          if (s) set.add(s.region);
+        });
+        return set.size;
+      }
+
+      /* ================= PERSISTENCE & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_usa_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_usa_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.visitedStates)) stats.visitedStates = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.visitedStates.length >= 1) stats.badges.first_flight = true;
+        if (getVisitedRegionsCount() >= 5) stats.badges.reg_explorer = true;
+        if (stats.capSolved >= 5) stats.badges.cap_master = true;
+        if (stats.parkMatched >= 3) stats.badges.park_ranger = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.stars >= 150) stats.badges.coast_champ = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        const stCount = stats.visitedStates.length;
+        const regCount = getVisitedRegionsCount();
+
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+        document.getElementById("logStatesCount").textContent = stCount;
+        document.getElementById("logRegionsCount").textContent = regCount;
+        document.getElementById("logProgFill").style.width = Math.round((stCount / 24) * 100) + "%";
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let unlockedCount = 0;
+        BADGES.forEach(function (b) {
+          const isUnlocked = !!stats.badges[b.id];
+          if (isUnlocked) unlockedCount += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (isUnlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<div class="badge-svg-wrap">' + (isUnlocked ? getBadgeSvg(b.id) : '<span style="font-size:1.6rem;">🔒</span>') + '</div>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = unlockedCount;
+      }
+
+      /* ================= PARTNERS ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span class="section-label">🦅 Roadtrip Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.innerHTML = (PARTNER_SVGS[p.id] || PARTNER_SVGS.braviary) + '<span>' + p.name + '</span>';
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId];
+            document.getElementById("bannerPrompt").textContent = p.name + " says: \"" + p.tip + "\"";
+            playSoarChime();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId] || PARTNER_SVGS.braviary;
+      }
+
+      /* ================= TAB 1: U.S. ROADTRIP MAP ================= */
+      function renderRegionPills() {
+        const wrap = document.getElementById("regionPills");
+        wrap.innerHTML = "";
+        REGIONS.forEach(function (rName) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "reg-btn" + (rName === activeRegion ? " active" : "");
+          btn.textContent = rName === "All" ? "🇺🇸 All Regions (24)" : rName;
+          btn.addEventListener("click", function () {
+            activeRegion = rName;
+            renderRegionPills();
+            renderMapPins();
+            renderQuickJumpBar();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderQuickJumpBar() {
+        const bar = document.getElementById("quickJumpBar");
+        bar.innerHTML = "";
+        const filtered = activeRegion === "All"
+          ? STATES
+          : STATES.filter(function (s) { return s.region === activeRegion; });
+
+        filtered.forEach(function (s) {
+          const isVisited = stats.visitedStates.indexOf(s.id) !== -1;
+          const isSelected = selectedState && selectedState.id === s.id;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "qj-btn" + (isSelected ? " active" : "") + (isVisited ? " visited" : "");
+          btn.textContent = (isVisited ? "✅ " : "📍 ") + s.name;
+          btn.addEventListener("click", function () {
+            flyToState(s, true);
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderFlightArc() {
+        const layer = document.getElementById("flightPathLayer");
+        if (flightAnimId !== null) {
+          cancelAnimationFrame(flightAnimId);
+          flightAnimId = null;
+        }
+        if (!prevState || prevState.id === selectedState.id) {
+          layer.innerHTML = "";
+          return;
+        }
+        const x1 = prevState.mapX, y1 = prevState.mapY;
+        const x2 = selectedState.mapX, y2 = selectedState.mapY;
+        const mx = (x1 + x2) / 2;
+        const my = Math.min(y1, y2) - Math.min(60, Math.hypot(x2 - x1, y2 - y1) * 0.25);
+
+        layer.innerHTML =
+          '<path class="flight-arc" d="M ' + x1 + ' ' + y1 + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2 + ' ' + y2 + '"/>' +
+          '<text id="flyingEagle" x="' + x1 + '" y="' + (y1 + 5) + '" font-size="18" text-anchor="middle">🦅</text>';
+
+        const eagle = document.getElementById("flyingEagle");
+        if (!eagle) return;
+        const start = performance.now();
+        const duration = 620;
+
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const inv = 1 - t;
+          const px = inv * inv * x1 + 2 * inv * t * mx + t * t * x2;
+          const py = inv * inv * y1 + 2 * inv * t * my + t * t * y2;
+          eagle.setAttribute("x", px.toFixed(1));
+          eagle.setAttribute("y", (py + 5).toFixed(1));
+          if (t < 1) {
+            flightAnimId = requestAnimationFrame(step);
+          } else {
+            flightAnimId = null;
+          }
+        }
+        flightAnimId = requestAnimationFrame(step);
+      }
+
+      function renderMapPins() {
+        const layer = document.getElementById("pinsLayer");
+        layer.innerHTML = "";
+        const NS = "http://www.w3.org/2000/svg";
+
+        STATES.forEach(function (s) {
+          const isVisited = stats.visitedStates.indexOf(s.id) !== -1;
+          const isSelected = selectedState && selectedState.id === s.id;
+          const dimmed = activeRegion !== "All" && s.region !== activeRegion;
+
+          const g = document.createElementNS(NS, "g");
+          g.setAttribute("class", "pin-group" + (isSelected ? " selected" : "") + (dimmed ? " dimmed" : ""));
+          g.setAttribute("data-state-id", s.id);
+          g.setAttribute("transform", "translate(" + s.mapX + "," + s.mapY + ")");
+          g.setAttribute("pointer-events", "all");
+          g.setAttribute("role", "button");
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("aria-label", "Fly to " + s.name);
+
+          const dot = document.createElementNS(NS, "circle");
+          dot.setAttribute("class", "pin-dot");
+          dot.setAttribute("r", isSelected ? "8.5" : "6.5");
+          dot.setAttribute("fill", isVisited ? "#16a34a" : "#dc2626");
+          dot.setAttribute("stroke", "#ffffff");
+          dot.setAttribute("stroke-width", "2");
+          dot.setAttribute("pointer-events", "none");
+          g.appendChild(dot);
+
+          if (isSelected) {
+            const lbl = document.createElementNS(NS, "text");
+            lbl.setAttribute("y", "-13");
+            lbl.setAttribute("font-size", "10.5");
+            lbl.setAttribute("font-weight", "900");
+            lbl.setAttribute("fill", "#fef08a");
+            lbl.setAttribute("stroke", "#0f172a");
+            lbl.setAttribute("stroke-width", "2.8");
+            lbl.setAttribute("paint-order", "stroke");
+            lbl.setAttribute("text-anchor", "middle");
+            lbl.setAttribute("pointer-events", "none");
+            lbl.textContent = s.name;
+            g.appendChild(lbl);
+          }
+
+          // Large r="20" transparent hit target for effortless mobile & desktop tapping
+          const hit = document.createElementNS(NS, "circle");
+          hit.setAttribute("r", "20");
+          hit.setAttribute("fill", "rgba(255,255,255,0.001)");
+          hit.setAttribute("data-state-id", s.id);
+          hit.setAttribute("pointer-events", "all");
+          g.appendChild(hit);
+
+          const selectState = function (e) {
+            if (e) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            flyToState(s, true);
+          };
+
+          hit.addEventListener("click", selectState);
+          hit.addEventListener("pointerup", selectState);
+          hit.addEventListener("touchend", selectState, { passive: false });
+          g.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              flyToState(s, true);
+            }
+          });
+          layer.appendChild(g);
+        });
+      }
+
+      function resolveUsaMapTap(e) {
+        const directEl = e.target && e.target.closest ? e.target.closest("[data-state-id]") : null;
+        if (directEl) {
+          const sid = directEl.getAttribute("data-state-id");
+          const found = STATES.find(function (x) { return x.id === sid; });
+          if (found) {
+            e.preventDefault();
+            e.stopPropagation();
+            flyToState(found, true);
+            return;
+          }
+        }
+
+        const svg = document.getElementById("usaMapSvg");
+        if (!svg) return;
+        const ptSrc = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : e;
+        if (typeof ptSrc.clientX !== "number") return;
+
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const svgX = ((ptSrc.clientX - rect.left) / rect.width) * 640;
+        const svgY = ((ptSrc.clientY - rect.top) / rect.height) * 340;
+
+        let nearest = null;
+        let bestDist = 24;
+        STATES.forEach(function (s) {
+          const d = Math.hypot(s.mapX - svgX, s.mapY - svgY);
+          if (d <= bestDist) {
+            bestDist = d;
+            nearest = s;
+          }
+        });
+        if (nearest) {
+          e.preventDefault();
+          e.stopPropagation();
+          flyToState(nearest, true);
+        }
+      }
+
+      function flyToState(s, withSound) {
+        if (selectedState && selectedState.id !== s.id) {
+          prevState = selectedState;
+        }
+        selectedState = s;
+        if (withSound) playSoarChime();
+
+        const isVisited = stats.visitedStates.indexOf(s.id) !== -1;
+        document.getElementById("pcArtBox").innerHTML = getLandmarkSvg(s.lmId);
+        document.getElementById("pcStateTitle").textContent = s.name + " (" + s.id + ")";
+        document.getElementById("pcCapital").textContent = "🏛️ Capital: " + s.capital;
+        document.getElementById("pcRegion").textContent = "🧭 " + s.region + " Region";
+        document.getElementById("pcNickname").textContent = "🌟 " + s.nickname;
+        document.getElementById("pcFact").textContent = s.facts[stats.level];
+
+        const stampBtn = document.getElementById("stampStateBtn");
+        if (isVisited) {
+          stampBtn.textContent = "✅ Stamped in Log!";
+          stampBtn.disabled = true;
+        } else {
+          stampBtn.textContent = "✈️ Stamp Roadtrip Log (+10 ⭐)";
+          stampBtn.disabled = false;
+        }
+
+        currentSpeakText = s.name + ", " + s.nickname + ". Capital: " + s.capital + ", in the " + s.region + " region. " + s.facts[stats.level];
+        renderFlightArc();
+        renderMapPins();
+        renderQuickJumpBar();
+      }
+
+      function stampCurrentState() {
+        const s = selectedState;
+        if (!s || stats.visitedStates.indexOf(s.id) !== -1) return;
+
+        stats.visitedStates.push(s.id);
+        stats.stars += 10;
+        playStampThud();
+
+        let msg = "📓 Roadtrip Log stamped for " + s.name + "! +10 ⭐";
+        if (getVisitedRegionsCount() >= 5 && !stats.allRegBonus) {
+          stats.allRegBonus = true;
+          stats.stars += 30;
+          msg = "🦅 COAST-TO-COAST! You visited all 5 U.S. Regions! Bonus +30 ⭐ Stars!";
+          setTimeout(function () { playFanfare([523.25, 659.25, 783.99, 1046.5, 1318.5]); }, 140);
+        } else {
+          setTimeout(function () { playFanfare(); }, 140);
+        }
+
+        document.getElementById("bannerPrompt").textContent = msg;
+        const avatar = document.getElementById("partnerAvatarBox");
+        avatar.classList.add("bounce");
+        setTimeout(function () { avatar.classList.remove("bounce"); }, 1200);
+
+        saveStats();
+        renderStatsAndBadges();
+        flyToState(s, false);
+      }
+
+      /* ================= TAB 2: CAPITALS & NICKNAMES ================= */
+      function getAgeStatePool() {
+        if (stats.level === "easy") return STATES.filter(function (s) { return s.tier === 1 && s.id !== "DC"; });
+        if (stats.level === "med") return STATES.filter(function (s) { return s.tier <= 2 && s.id !== "DC"; });
+        return STATES.filter(function (s) { return s.id !== "DC"; });
+      }
+
+      function loadCapitalRound() {
+        capAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("capFeedback").classList.add("hidden");
+        document.getElementById("capNextBtn").classList.add("hidden");
+
+        const pool = getAgeStatePool();
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        currentCapState = target;
+
+        const badgeEl = document.getElementById("capStateBadge");
+        const promptEl = document.getElementById("capPrompt");
+        const optsWrap = document.getElementById("capOpts");
+        optsWrap.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        const distractors = shuffle(pool.filter(function (s) { return s.id !== target.id; })).slice(0, 3);
+        const choices = shuffle([target].concat(distractors));
+
+        if (capSubMode === "capMatch") {
+          const askStateFromCap = stats.level !== "easy" && Math.random() < 0.45;
+          if (askStateFromCap) {
+            badgeEl.textContent = "🏛️ " + target.capital;
+            promptEl.textContent = target.capital + " is the capital city of which U.S. state?";
+            capHintText = "This state is in the " + target.region + " region and is nicknamed '" + target.nickname + "'!";
+            currentSpeakText = promptEl.textContent;
+
+            choices.forEach(function (ch, i) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "opt-card";
+              btn.dataset.correct = ch.id === target.id ? "1" : "0";
+              btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + ch.name + ' (' + ch.id + ')</span>';
+              btn.addEventListener("click", function () { handleCapChoice(ch.id === target.id, btn, target); });
+              optsWrap.appendChild(btn);
+            });
+          } else {
+            badgeEl.textContent = target.name + " (" + target.id + ")";
+            promptEl.textContent = "What is the capital city of " + target.name + "?";
+            capHintText = "This capital city starts with the letter '" + target.capital[0] + "'!";
+            currentSpeakText = promptEl.textContent;
+
+            choices.forEach(function (ch, i) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "opt-card";
+              btn.dataset.correct = ch.id === target.id ? "1" : "0";
+              btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>🏛️ ' + ch.capital + '</span>';
+              btn.addEventListener("click", function () { handleCapChoice(ch.id === target.id, btn, target); });
+              optsWrap.appendChild(btn);
+            });
+          }
+        } else {
+          // State Nicknames & Clues
+          badgeEl.textContent = "🌟 " + target.nickname;
+          promptEl.textContent = "Which U.S. state is nicknamed \"" + target.nickname + "\"?";
+          capHintText = "Its capital is " + target.capital + " in the " + target.region + " region!";
+          currentSpeakText = promptEl.textContent;
+
+          choices.forEach(function (ch, i) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-card";
+            btn.dataset.correct = ch.id === target.id ? "1" : "0";
+            btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + ch.name + ' (' + ch.id + ')</span>';
+            btn.addEventListener("click", function () { handleCapChoice(ch.id === target.id, btn, target); });
+            optsWrap.appendChild(btn);
+          });
+        }
+      }
+
+      function handleCapChoice(isCorrect, btnEl, target) {
+        if (capAnswered) return;
+        capAnswered = true;
+
+        document.querySelectorAll("#capOpts .opt-card").forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "1") b.classList.add("correct");
+        });
+
+        const fb = document.getElementById("capFeedback");
+        const detail = target.name + " (" + target.id + ") • Capital: " + target.capital + " • " + target.nickname;
+        if (isCorrect) {
+          stats.stars += 10;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+          stats.capSolved += 1;
+          document.getElementById("partnerAvatarBox").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "🎉 Capital Star! +10 ⭐ — " + detail;
+          playFanfare();
+        } else {
+          btnEl.classList.add("wrong");
+          stats.streak = 0;
+          fb.className = "feedback-box bad";
+          fb.textContent = "🗺️ Good try! " + detail;
+          playRetryBuzz();
+        }
+        fb.classList.remove("hidden");
+        document.getElementById("capNextBtn").classList.remove("hidden");
+        saveStats();
+        renderStatsAndBadges();
+      }
+
+      /* ================= TAB 3: LANDMARKS & PARKS ================= */
+      function renderParkPills() {
+        const wrap = document.getElementById("parkPills");
+        wrap.innerHTML = "";
+        LANDMARKS.forEach(function (lm, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "park-pill" + (idx === activeLandmarkIdx ? " active" : "");
+          btn.textContent = lm.name;
+          btn.addEventListener("click", function () {
+            activeLandmarkIdx = idx;
+            playSoarChime();
+            renderParkPills();
+            renderLandmarkTour();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderLandmarkTour() {
+        const lm = LANDMARKS[activeLandmarkIdx];
+        document.getElementById("lmSvgFrame").innerHTML = lm.svg;
+        document.getElementById("lmTitle").textContent = lm.name;
+        document.getElementById("lmStateTag").textContent = "📍 " + lm.state;
+        document.getElementById("lmTypeTag").textContent = "🏞️ " + lm.type;
+        document.getElementById("lmDesc").textContent = lm.desc[stats.level];
+        currentSpeakText = lm.name + ", located in " + lm.state + ". " + lm.desc[stats.level];
+      }
+
+      function loadParkMatchRound() {
+        pmAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("pmFeedback").classList.add("hidden");
+        document.getElementById("pmNextBtn").classList.add("hidden");
+
+        const target = LANDMARKS[Math.floor(Math.random() * LANDMARKS.length)];
+        currentPmLandmark = target;
+
+        document.getElementById("pmSvgBox").innerHTML = target.svg;
+        document.getElementById("pmPrompt").textContent = "In which U.S. state or district would you visit the " + target.name + "?";
+        currentSpeakText = document.getElementById("pmPrompt").textContent;
+
+        const uniqueStates = ["New York", "Arizona", "Wyoming", "California", "South Dakota", "Washington, D.C.", "Washington", "Florida"];
+        const distractors = shuffle(uniqueStates.filter(function (st) { return st !== target.state; })).slice(0, 3);
+        const choices = shuffle([target.state].concat(distractors));
+        const letters = ["A", "B", "C", "D"];
+
+        const wrap = document.getElementById("pmOpts");
+        wrap.innerHTML = "";
+        choices.forEach(function (stName, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = stName === target.state ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>📍 ' + stName + '</span>';
+          btn.addEventListener("click", function () {
+            if (pmAnswered) return;
+            pmAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("pmFeedback");
+            if (stName === target.state) {
+              stats.stars += 15;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.parkMatched += 1;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🏞️ Junior Park Ranger! +15 ⭐ — " + target.desc[stats.level];
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🧭 Good try! " + target.name + " is in " + target.state + ". " + target.desc[stats.level];
+              playRetryBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("pmNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: U.S. ROADTRIP QUIZ ================= */
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("quizNum").textContent = idx + 1;
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🦅 Sky-High Genius! +10 ⭐ — Braviary's Tip: " + currentQuiz.exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🗺️ Good try! Braviary's Tip: " + currentQuiz.exp;
+              playRetryBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & LEVEL SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("panel-map").classList.toggle("hidden", tab !== "map");
+        document.getElementById("panel-capitals").classList.toggle("hidden", tab !== "capitals");
+        document.getElementById("panel-parks").classList.toggle("hidden", tab !== "parks");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-map").className = "mode-tab" + (tab === "map" ? " active-map" : "");
+        document.getElementById("tab-capitals").className = "mode-tab" + (tab === "capitals" ? " active-capitals" : "");
+        document.getElementById("tab-parks").className = "mode-tab" + (tab === "parks" ? " active-parks" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "map") {
+          document.getElementById("bannerKicker").textContent = "🗺️ U.S. Roadtrip Map";
+          document.getElementById("bannerPrompt").textContent = "Tap any state pin on the U.S. Map or Quick-Jump Bar to fly there and stamp your Roadtrip Log!";
+          flyToState(selectedState, false);
+        } else if (tab === "capitals") {
+          document.getElementById("bannerKicker").textContent = "🏛️ Capitals & Nicknames";
+          document.getElementById("bannerPrompt").textContent = "Match U.S. states to their capital cities and famous nicknames for +10 ⭐ Stars!";
+          loadCapitalRound();
+        } else if (tab === "parks") {
+          document.getElementById("bannerKicker").textContent = "🏞️ Landmarks & National Parks";
+          document.getElementById("bannerPrompt").textContent = "Tour 10 iconic American landmarks or test your skills in Landmark Match!";
+          if (parkSubMode === "parkTour") {
+            renderParkPills();
+            renderLandmarkTour();
+          } else {
+            loadParkMatchRound();
+          }
+        } else {
+          document.getElementById("bannerKicker").textContent = "🎓 U.S. Roadtrip Quiz";
+          document.getElementById("bannerPrompt").textContent = "Answer U.S. geography & national park questions to earn +10 ⭐ Stars!";
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "map") flyToState(selectedState, false);
+        else if (activeTab === "capitals") loadCapitalRound();
+        else if (activeTab === "parks" && parkSubMode === "parkTour") renderLandmarkTour();
+        else if (activeTab === "quiz") loadQuizQuestion();
+      }
+
+      /* ================= INITIALIZATION ================= */
+      loadStats();
+
+      document.getElementById("voiceToggleBtn").textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+      document.getElementById("voiceToggleBtn").classList.toggle("off", !stats.voiceOn);
+      document.getElementById("soundToggleBtn").textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+      document.getElementById("soundToggleBtn").classList.toggle("off", !stats.soundOn);
+
+      document.getElementById("voiceToggleBtn").addEventListener("click", function () {
+        stats.voiceOn = !stats.voiceOn;
+        this.textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+        this.classList.toggle("off", !stats.voiceOn);
+        if (!stats.voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveStats();
+      });
+
+      document.getElementById("soundToggleBtn").addEventListener("click", function () {
+        stats.soundOn = !stats.soundOn;
+        this.textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !stats.soundOn);
+        saveStats();
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-map").addEventListener("click", function () { switchTab("map"); });
+      document.getElementById("tab-capitals").addEventListener("click", function () { switchTab("capitals"); });
+      document.getElementById("tab-parks").addEventListener("click", function () { switchTab("parks"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Tab 1 Map listeners
+      document.getElementById("pinsLayer").addEventListener("click", resolveUsaMapTap);
+      document.getElementById("usaMapSvg").addEventListener("click", resolveUsaMapTap);
+      document.getElementById("usaMapSvg").addEventListener("touchend", resolveUsaMapTap, { passive: false });
+      document.getElementById("stampStateBtn").addEventListener("click", stampCurrentState);
+      document.getElementById("pcReadBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      // Tab 2 Capitals & Nicknames listeners
+      document.getElementById("sub-capMatch").addEventListener("click", function () {
+        capSubMode = "capMatch";
+        this.classList.add("active");
+        document.getElementById("sub-nickMatch").classList.remove("active");
+        loadCapitalRound();
+      });
+      document.getElementById("sub-nickMatch").addEventListener("click", function () {
+        capSubMode = "nickMatch";
+        this.classList.add("active");
+        document.getElementById("sub-capMatch").classList.remove("active");
+        loadCapitalRound();
+      });
+      document.getElementById("capHintBtn").addEventListener("click", function () {
+        if (capAnswered) return;
+        const fb = document.getElementById("capFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + capHintText;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + capHintText);
+      });
+      document.getElementById("capReadBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+      document.getElementById("capNextBtn").addEventListener("click", loadCapitalRound);
+
+      // Tab 3 Landmarks & Parks listeners
+      document.getElementById("sub-parkTour").addEventListener("click", function () {
+        parkSubMode = "parkTour";
+        this.classList.add("active");
+        document.getElementById("sub-parkMatch").classList.remove("active");
+        document.getElementById("view-parkTour").classList.remove("hidden");
+        document.getElementById("view-parkMatch").classList.add("hidden");
+        renderParkPills();
+        renderLandmarkTour();
+      });
+      document.getElementById("sub-parkMatch").addEventListener("click", function () {
+        parkSubMode = "parkMatch";
+        this.classList.add("active");
+        document.getElementById("sub-parkTour").classList.remove("active");
+        document.getElementById("view-parkMatch").classList.remove("hidden");
+        document.getElementById("view-parkTour").classList.add("hidden");
+        loadParkMatchRound();
+      });
+      document.getElementById("lmReadBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+      document.getElementById("pmHintBtn").addEventListener("click", function () {
+        if (pmAnswered || !currentPmLandmark) return;
+        const fb = document.getElementById("pmFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentPmLandmark.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentPmLandmark.hint);
+      });
+      document.getElementById("pmNextBtn").addEventListener("click", loadParkMatchRound);
+
+      // Tab 4 Quiz listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Boot
+      if (!PARTNER_SVGS[stats.partnerId]) stats.partnerId = "braviary";
+      renderPartners();
+      renderRegionPills();
+      renderStatsAndBadges();
+      setLevel(stats.level);
+      switchTab("map");
+    });
+  </script>
+</body>
+</html>
