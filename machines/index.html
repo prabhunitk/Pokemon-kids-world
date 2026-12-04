@@ -1,1 +1,2525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>⚙️ Tinkaton's Simple Machines Workshop — Pokémon Kids World</title>
+  <style>
+    /* ================= WORKSHOP BLUEPRINT, AMBER & TINKATON PINK TOKENS ================= */
+    :root {
+      --bg-workshop: linear-gradient(160deg, #e0f2fe 0%, #fef3c7 52%, #fce7f3 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-blueprint: #f0f9ff;
+      --teal-deep: #115e59;
+      --teal-dark: #0f766e;
+      --teal-mid: #14b8a6;
+      --teal-light: #99f6e4;
+      --pink-tink: #ec4899;
+      --pink-dark: #be185d;
+      --pink-soft: #fce7f3;
+      --amber-dark: #b45309;
+      --amber: #f59e0b;
+      --amber-bright: #facc15;
+      --amber-soft: #fef9c3;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --rose: #e11d48;
+      --slate-dark: #1e293b;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --radius: 20px;
+      --shadow: 0 12px 26px rgba(15, 118, 110, 0.16);
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-workshop);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 60px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle blueprint grid background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(14, 116, 144, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 116, 144, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP HUD HEADER ================= */
+    .top-hud {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 50%, #9d174d 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--amber-bright);
+      border-bottom: 5px solid var(--amber-dark);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1rem, 2.6vw, 1.38rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #ccfbf1;
+      font-weight: 700;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.7);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.5);
+      background: rgba(15, 23, 42, 0.3);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .age-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.45);
+      border: 2px solid rgba(153, 246, 228, 0.5);
+      border-radius: 15px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #f0fdfa;
+      border-radius: 12px;
+      padding: 6px 9px;
+      min-height: 38px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: var(--amber-bright);
+      color: #1e293b;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .badge-pill {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid var(--amber-bright);
+      border-bottom: 4px solid var(--amber-dark);
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .rank-pill {
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: #ffffff;
+      border: 2px solid #fbcfe8;
+      border-bottom: 4px solid #831843;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2.5px solid var(--teal-light);
+      border-bottom: 5px solid var(--teal-mid);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--pink-tink);
+      border-bottom-color: var(--pink-dark);
+      background: var(--pink-soft);
+      transform: translateY(-1px);
+    }
+
+    /* ================= 5 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid var(--teal-light);
+      border-bottom: 4px solid var(--teal-dark);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.1);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #422006;
+      border-color: #fef08a;
+      border-bottom-color: #92400e;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--teal-light);
+      border-bottom: 5px solid var(--teal-mid);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 52%, #be185d 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      border: 2.5px solid var(--amber-bright);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.36) 0%, rgba(255, 255, 255, 0.12) 100%);
+      border: 2px solid rgba(250, 204, 21, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.65); }
+    .btn-teal    { background: #0f766e; border-bottom-color: #115e59; }
+    .btn-pink    { background: #ec4899; border-bottom-color: #9d174d; }
+    .btn-amber   { background: #f59e0b; border-bottom-color: #92400e; color: #422006; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-sky     { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-rose    { background: #e11d48; border-bottom-color: #881337; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--teal-mid);
+      border-bottom: 4px solid var(--teal-dark);
+      background: #f0fdfa;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 46px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      border-bottom-color: #115e59;
+    }
+
+    /* ================= TAB 1: MACHINE EXPLORER ================= */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .machine-card {
+      background: var(--surface-soft);
+      border: 2.5px solid #cbd5e1;
+      border-bottom: 5px solid #94a3b8;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .machine-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--teal-mid);
+    }
+
+    .machine-svg-box {
+      background: #0f172a;
+      border: 2.5px solid var(--amber-bright);
+      border-radius: 16px;
+      padding: 10px;
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .machine-svg-box svg {
+      width: 100%;
+      height: 100%;
+      max-width: 240px;
+      display: block;
+    }
+
+    /* Machine Explorer SVG animations */
+    .anim-lever-bar { transform-origin: 120px 92px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .is-active .anim-lever-bar { transform: rotate(-16deg); }
+
+    .anim-pulley-load { transition: transform 0.65s ease-in-out; }
+    .is-active .anim-pulley-load { transform: translateY(-34px); }
+
+    .anim-ramp-cart { transition: transform 0.7s ease-in-out; }
+    .is-active .anim-ramp-cart { transform: translate(86px, -44px); }
+
+    .anim-wheel-spin { transform-origin: 120px 68px; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .is-active .anim-wheel-spin { transform: rotate(360deg); }
+
+    .anim-wedge-blade { transition: transform 0.45s ease-in-out; }
+    .is-active .anim-wedge-blade { transform: translateY(22px); }
+    .anim-wedge-left { transition: transform 0.45s ease-in-out; }
+    .is-active .anim-wedge-left { transform: translateX(-14px) rotate(-8deg); transform-origin: 95px 100px; }
+    .anim-wedge-right { transition: transform 0.45s ease-in-out; }
+    .is-active .anim-wedge-right { transform: translateX(14px) rotate(8deg); transform-origin: 145px 100px; }
+
+    .anim-screw-body { transition: transform 0.6s ease-in-out; }
+    .is-active .anim-screw-body { transform: translateY(20px); }
+
+    .examples-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ex-pill {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    /* ================= TAB 2 & 3: PHYSICS LABS ================= */
+    .lab-stage {
+      background: #0f172a;
+      border: 3px solid var(--amber-bright);
+      border-radius: 22px;
+      padding: 14px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lab-stage svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+    }
+
+    .mission-box {
+      width: 100%;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2.5px solid var(--amber);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: #451a03;
+      font-weight: 900;
+      font-size: 0.96rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .controls-box {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .metric-pill {
+      background: #1e293b;
+      border: 2px solid #38bdf8;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .metric-lbl {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+
+    .metric-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fef08a;
+      margin-top: 2px;
+    }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .seg-btn {
+      border: 2px solid #94a3b8;
+      border-bottom: 4px solid #475569;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 9px 14px;
+      min-height: 44px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: #ffffff;
+      border-color: #fbcfe8;
+      border-bottom-color: #831843;
+    }
+
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: #ec4899;
+      height: 28px;
+      cursor: pointer;
+    }
+
+    /* ================= TAB 4: MACHINE SPOTTER ================= */
+    .spotter-card {
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border: 2.5px solid #7dd3fc;
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .spotter-emoji {
+      font-size: 4rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.14));
+    }
+
+    .spotter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    @media (max-width: 560px) {
+      .spotter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .spot-btn {
+      border: 2.5px solid #94a3b8;
+      border-bottom: 5px solid #475569;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 8px;
+      min-height: 56px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .spot-btn:hover:not(:disabled) {
+      border-color: var(--teal-mid);
+      transform: translateY(-2px);
+    }
+
+    .spot-btn.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      border-bottom-color: #047857;
+      color: #064e3b;
+    }
+
+    .spot-btn.wrong {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      border-bottom-color: #be123c;
+      color: #881337;
+    }
+
+    /* ================= TAB 5: QUIZ & TROPHIES ================= */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      border-color: var(--teal-mid);
+      transform: translateY(-2px);
+    }
+
+    .choice-card.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      border-bottom-color: #047857;
+      color: #064e3b;
+    }
+
+    .choice-card.wrong {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      border-bottom-color: #be123c;
+      color: #881337;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #f0fdfa;
+      color: #0f766e;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #14b8a6, #facc15, #ec4899);
+      transition: width 0.3s ease;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good { background: #d1fae5; border: 2px solid #10b981; color: #064e3b; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #f43f5e; color: #881337; }
+    .feedback-box.hint { background: var(--amber-soft); border: 2px solid var(--amber); color: #78350f; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.58;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--amber);
+      border-bottom: 5px solid var(--amber-dark);
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+      opacity: 1;
+    }
+
+    .badge-icon { font-size: 2rem; line-height: 1; }
+    .badge-name { font-size: 0.92rem; font-weight: 900; color: #0f172a; }
+    .badge-desc { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 120;
+      animation: confettiFall 1.35s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(85vh) rotate(540deg); opacity: 0; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ================= TOP HUD HEADER ================= -->
+    <header class="top-hud">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚙️</div>
+        <div>
+          <h1>⚙️ Tinkaton's Simple Machines Workshop</h1>
+          <p>Explore levers, pulleys, ramps, wheels, wedges, screws &amp; gear trains!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">⬅️ Home</a>
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="badge-pill">🏆 <span id="hudBadgeCount">0</span>/6</span>
+        <span class="rank-pill" id="rankPill">Apprentice Tinkerer</span>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 SFX: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Read Aloud: On</button>
+      </div>
+    </header>
+
+    <!-- ================= PARTNER SELECTOR BAR ================= -->
+    <section class="partner-bar" aria-label="Select Workshop Partner">
+      <div class="partner-list" id="partnerList">
+        <span style="font-weight:900; font-size:0.86rem; color:#0f766e;">🔨 Workshop Partner:</span>
+      </div>
+      <span style="font-size:0.84rem; font-weight:900; color:#be185d;">🔥 Spotter Best Streak: <span id="hudBestStreak">0</span></span>
+    </section>
+
+    <!-- ================= 5 INTERACTIVE TABS ================= -->
+    <nav class="mode-tabs" aria-label="Workshop Modes">
+      <button id="tab-explorer" class="tab-btn active" type="button">🔧 Machine Explorer</button>
+      <button id="tab-lever" class="tab-btn" type="button">⚖️ Lever &amp; Pulley Lab</button>
+      <button id="tab-ramp" class="tab-btn" type="button">📐 Ramp &amp; Gear Lab</button>
+      <button id="tab-spotter" class="tab-btn" type="button">🔍 Machine Spotter</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Quiz &amp; 🏆 Trophies</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Selected Workshop Partner"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🔧 Machine Explorer</div>
+            <p id="coachBubble" class="coach-bubble">Tap "Test Action!" on each of the 6 classic simple machines to see how they make work easier!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: MACHINE EXPLORER ================= -->
+      <section id="panel-explorer">
+        <div id="explorerGrid" class="explorer-grid"></div>
+      </section>
+
+      <!-- ================= TAB 2: LEVER & PULLEY LAB ================= -->
+      <section id="panel-lever" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="sub-seesaw" class="sub-btn active" type="button">⚖️ Tinkaton's Lever Seesaw</button>
+          <button id="sub-pulley" class="sub-btn" type="button">🪝 Machoke's Pulley Hoist</button>
+        </div>
+
+        <!-- Sub-mode A: Tinkaton's Lever Seesaw -->
+        <div id="view-seesaw" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="sub-tabs">
+            <button id="leverFreeBtn" class="seg-btn active" type="button">🧪 Free Play</button>
+            <button id="leverMissionBtn" class="seg-btn" type="button">🎯 Lever Missions (+15 ⭐)</button>
+          </div>
+
+          <div id="leverMissionBox" class="mission-box hidden">
+            <span id="leverMissionText">Mission: Lift Snorlax (120 kg) using 60 N or less of push force!</span>
+            <button id="newLeverMissionBtn" class="tactile-btn btn-teal" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🎲 New Mission</button>
+          </div>
+
+          <div class="lab-stage">
+            <svg id="seesawSvg" viewBox="0 0 640 230" role="img" aria-label="Interactive Lever Seesaw"></svg>
+            <div class="metrics-row">
+              <div class="metric-pill">
+                <div class="metric-lbl">Heavy Load</div>
+                <div class="metric-val" id="leverLoadVal">Snorlax (120 kg)</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Force Needed</div>
+                <div class="metric-val" id="leverNeededVal">120 N</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Tinkaton's Push</div>
+                <div class="metric-val" id="leverPushVal">80 N</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-box">
+            <div style="text-align:center; font-weight:900; font-size:0.9rem; color:#0f766e;">
+              1. Slide the Fulcrum Position:
+            </div>
+            <div class="option-row">
+              <button class="seg-btn fulcrum-btn" data-pos="close" type="button">⬅️ Close to Load (Easy!)</button>
+              <button class="seg-btn fulcrum-btn active" data-pos="mid" type="button">⏺️ Middle (Equal)</button>
+              <button class="seg-btn fulcrum-btn" data-pos="far" type="button">➡️ Far from Load (Hard!)</button>
+            </div>
+
+            <div class="slider-wrap">
+              <label for="pushForceSlider" style="font-weight:900; font-size:0.9rem; color:#be185d;">
+                2. Tinkaton's Push Force: <span id="pushSliderLabel">80</span> N
+              </label>
+              <input id="pushForceSlider" type="range" min="20" max="240" step="10" value="80" />
+            </div>
+
+            <div class="option-row">
+              <button id="testLiftBtn" class="tactile-btn btn-pink" type="button">🔨 Test Lift!</button>
+              <button id="swapCrateBtn" class="tactile-btn btn-sky" type="button">📦 Swap Pokémon Crate</button>
+            </div>
+            <div id="leverFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Sub-mode B: Machoke's Pulley Hoist -->
+        <div id="view-pulley" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="sub-tabs">
+            <button id="pulleyFreeBtn" class="seg-btn active" type="button">🧪 Free Play</button>
+            <button id="pulleyMissionBtn" class="seg-btn" type="button">🎯 Pulley Missions (+15 ⭐)</button>
+          </div>
+
+          <div id="pulleyMissionBox" class="mission-box hidden">
+            <span id="pulleyMissionText">Machoke's Mission: Lift the 120 kg crate using 40 N or less of effort!</span>
+            <button id="newPulleyMissionBtn" class="tactile-btn btn-teal" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🎲 New Mission</button>
+          </div>
+
+          <div class="lab-stage">
+            <svg id="pulleySvg" viewBox="0 0 640 240" role="img" aria-label="Interactive Pulley Crane"></svg>
+            <div class="metrics-row">
+              <div class="metric-pill">
+                <div class="metric-lbl">Crate Weight</div>
+                <div class="metric-val" id="pulleyLoadVal">120 kg</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Force Required</div>
+                <div class="metric-val" id="pulleyForceVal">120 N</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Rope to Pull (Height 2m)</div>
+                <div class="metric-val" id="pulleyRopeVal">2 m</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-box">
+            <div style="text-align:center; font-weight:900; font-size:0.9rem; color:#0f766e;">
+              Choose Number of Pulleys:
+            </div>
+            <div class="option-row">
+              <button class="seg-btn pulley-num-btn active" data-num="1" type="button">1 Pulley</button>
+              <button class="seg-btn pulley-num-btn" data-num="2" type="button">2 Pulleys (÷2)</button>
+              <button class="seg-btn pulley-num-btn" data-num="3" type="button">3 Pulleys (÷3)</button>
+              <button class="seg-btn pulley-num-btn" data-num="4" type="button">4 Pulleys (÷4)</button>
+            </div>
+            <div class="option-row">
+              <button id="hoistCrateBtn" class="tactile-btn btn-emerald" type="button">🪝 Hoist Crate!</button>
+            </div>
+            <div id="pulleyFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: RAMP & GEAR LAB ================= -->
+      <section id="panel-ramp" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="sub-ramp" class="sub-btn active" type="button">📐 Inclined Plane Ramp</button>
+          <button id="sub-gears" class="sub-btn" type="button">⚙️ Klinklang's Gear Train</button>
+        </div>
+
+        <!-- Sub-mode A: Inclined Plane Ramp -->
+        <div id="view-ramp" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="mission-box">
+            <span id="rampMissionText">🎯 Ramp Mission: Choose the ramp that takes the LEAST push force to reach the platform (+10 ⭐)!</span>
+            <button id="newRampMissionBtn" class="tactile-btn btn-teal" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🎲 Next Mission</button>
+          </div>
+
+          <div class="lab-stage">
+            <svg id="rampSvg" viewBox="0 0 640 220" role="img" aria-label="Interactive Inclined Plane Ramp"></svg>
+            <div class="metrics-row">
+              <div class="metric-pill">
+                <div class="metric-lbl">Ramp Slope</div>
+                <div class="metric-val" id="rampSlopeVal">Medium</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Push Force Needed</div>
+                <div class="metric-val" id="rampForceVal">50 N</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Distance Travelled</div>
+                <div class="metric-val" id="rampDistVal">4 meters</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-box">
+            <div class="option-row">
+              <button class="seg-btn ramp-len-btn" data-len="short" type="button">📐 Short &amp; Steep (High Force)</button>
+              <button class="seg-btn ramp-len-btn active" data-len="med" type="button">📐 Medium Ramp</button>
+              <button class="seg-btn ramp-len-btn" data-len="long" type="button">📐 Long &amp; Gentle (Low Force)</button>
+            </div>
+            <div class="option-row">
+              <button id="pushCartBtn" class="tactile-btn btn-amber" type="button">🛒 Push Poké-Cart!</button>
+            </div>
+            <div id="rampFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Sub-mode B: Klinklang's Gear Train -->
+        <div id="view-gears" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="mission-box">
+            <span id="gearMissionText">🎯 Gear Challenge: Make the FINAL gear spin CLOCKWISE (same direction as Driver)! (+10 ⭐)</span>
+            <button id="newGearMissionBtn" class="tactile-btn btn-teal" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🎲 Next Challenge</button>
+          </div>
+
+          <div class="lab-stage">
+            <svg id="gearSvg" viewBox="0 0 640 230" role="img" aria-label="Interactive Interlocking Gear Train"></svg>
+            <div class="metrics-row">
+              <div class="metric-pill">
+                <div class="metric-lbl">Driver Gear (Left)</div>
+                <div class="metric-val" id="driverInfoVal">12 Teeth • CW</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Final Output Gear</div>
+                <div class="metric-val" id="outputInfoVal">12 Teeth • CCW</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Output Speed</div>
+                <div class="metric-val" id="outputSpeedVal">1.0× Driver</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-box">
+            <div class="option-row">
+              <button id="gearCount2Btn" class="seg-btn active" type="button">⚙️ 2 Gears</button>
+              <button id="gearCount3Btn" class="seg-btn" type="button">⚙️⚙️ 3 Gears</button>
+            </div>
+            <div class="option-row">
+              <span style="font-weight:900; font-size:0.85rem; color:#0f766e; align-self:center;">Driver Size:</span>
+              <button class="seg-btn driver-size-btn" data-t="8" type="button">Small (8T)</button>
+              <button class="seg-btn driver-size-btn active" data-t="12" type="button">Medium (12T)</button>
+              <button class="seg-btn driver-size-btn" data-t="16" type="button">Large (16T)</button>
+            </div>
+            <div class="option-row">
+              <span style="font-weight:900; font-size:0.85rem; color:#be185d; align-self:center;">Output Size:</span>
+              <button class="seg-btn out-size-btn" data-t="8" type="button">Small (8T)</button>
+              <button class="seg-btn out-size-btn active" data-t="12" type="button">Medium (12T)</button>
+              <button class="seg-btn out-size-btn" data-t="16" type="button">Large (16T)</button>
+            </div>
+            <div class="option-row">
+              <button id="spinGearsBtn" class="tactile-btn btn-emerald" type="button">⚙️ Spin Driver Gear!</button>
+            </div>
+            <div id="gearFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: MACHINE SPOTTER ================= -->
+      <section id="panel-spotter" class="hidden">
+        <div class="spotter-card">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:900; font-size:0.9rem; color:#0f766e;">
+            <span>🔥 Current Streak: <span id="spotStreakVal">0</span></span>
+            <span>•</span>
+            <span>🏆 Best Streak: <span id="spotBestVal">0</span></span>
+          </div>
+
+          <div id="spotEmoji" class="spotter-emoji">✂️</div>
+          <h2 id="spotItemName" style="margin:0; font-size:1.35rem; color:#0f172a;">Scissors</h2>
+          <p id="spotClueText" style="margin:0; max-width:560px; font-size:0.98rem; font-weight:800; color:#475569;">
+            Snipping paper with two blades joined at a center pivot!
+          </p>
+
+          <div id="spotterGrid" class="spotter-grid"></div>
+
+          <button id="spotNextBtn" class="tactile-btn btn-teal hidden" type="button">🔍 Next Object →</button>
+          <div id="spotFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: QUIZ & TROPHIES ================= -->
+      <section id="panel-quiz" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-quiz" class="sub-btn active" type="button">🎓 Engineer Quiz</button>
+          <button id="sub-trophies" class="sub-btn" type="button">🏆 Trophy Case</button>
+        </div>
+
+        <!-- Sub-mode A: Engineer Quiz -->
+        <div id="view-quiz" class="spotter-card">
+          <div style="font-weight:900; font-size:0.9rem; color:#0f766e;">
+            Question <span id="quizNumVal">1</span> / 8 • Score: <span id="quizScoreVal">0</span> / 8 • Best: <span id="quizBestVal">0</span>/8
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:650px; font-size:clamp(1.08rem, 2.5vw, 1.3rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="tactile-btn btn-emerald hidden" type="button">🎓 Next Question →</button>
+            <button id="quizRestartBtn" class="tactile-btn btn-amber hidden" type="button">🔄 Play Quiz Again</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-mode B: Trophy Case -->
+        <div id="view-trophies" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="controls-box" style="align-items:center; text-align:center;">
+            <div style="font-size:1.1rem; font-weight:900; color:#0f766e;">
+              🎖️ Current Rank: <span id="trophyRankName">Apprentice Tinkerer</span>
+            </div>
+            <div class="progress-track">
+              <div id="rankProgressFill" class="progress-fill" style="width:10%;"></div>
+            </div>
+            <div style="font-size:0.84rem; font-weight:800; color:#475569;" id="rankNextHint">
+              Earn 25 stars to reach Gear Sprout!
+            </div>
+            <div class="metrics-row" style="max-width:680px;">
+              <div class="metric-pill">
+                <div class="metric-lbl">Lever Wins</div>
+                <div class="metric-val" id="statLeverWins">0</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Pulley Wins</div>
+                <div class="metric-val" id="statPulleyWins">0</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Ramp &amp; Gear Wins</div>
+                <div class="metric-val" id="statRampGearWins">0</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Spotter Correct</div>
+                <div class="metric-val" id="statSpotterCorrect">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="badgesGrid" class="badges-grid"></div>
+
+          <div style="display:flex; justify-content:center;">
+            <button id="resetInitBtn" class="tactile-btn btn-rose" type="button">🗑️ Reset Progress</button>
+          </div>
+          <div id="resetConfirmBox" class="reset-confirm-box hidden">
+            <span>Reset all workshop stars, streaks, and badges?</span>
+            <button id="resetYesBtn" class="tactile-btn btn-rose" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+            <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + DATA-URI INLINE SVG FALLBACK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG_URI =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<circle cx="40" cy="40" r="36" fill="#0f766e" stroke="#facc15" stroke-width="4"/>' +
+          '<circle cx="40" cy="40" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>' +
+          '<path d="M16,40 A24,24 0 0,1 64,40 Z" fill="#ec4899" stroke="#0f172a" stroke-width="3.5"/>' +
+          '<line x1="16" y1="40" x2="64" y2="40" stroke="#0f172a" stroke-width="4"/>' +
+          '<circle cx="40" cy="40" r="8" fill="#fef08a" stroke="#0f172a" stroke-width="3"/>' +
+          '</svg>'
+        );
+
+      function createPokeImg(id, altText) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = FALLBACK_SVG_URI;
+        };
+        return img;
+      }
+
+      /* ================= 5 WORKSHOP PARTNERS ================= */
+      const PARTNERS = [
+        { id: 959, name: "Tinkaton",  quote: "Let's smash through tough jobs with levers and wedges!" },
+        { id: 601, name: "Klinklang", quote: "Spin those gears and wheels in perfect harmony!" },
+        { id: 67,  name: "Machoke",   quote: "Pulleys make lifting heavy crates way easier!" },
+        { id: 376, name: "Metagross", quote: "Calculating force, distance, and mechanical advantage!" },
+        { id: 25,  name: "Pikachu",   quote: "Pika! Ready to build and test simple machines?" }
+      ];
+
+      /* ================= 6 CLASSIC SIMPLE MACHINES (EXPLORER) ================= */
+      const MACHINES = [
+        {
+          id: "lever", name: "Lever", icon: "⚖️", sound: "clank",
+          desc: {
+            easy: "A sturdy bar that tips on a point (fulcrum) to help lift heavy things!",
+            med: "A rigid bar resting on a fulcrum. Moving the fulcrum closer to the load makes lifting much easier!",
+            hard: "A beam pivoting on a fulcrum that trades distance for force—longer effort arm means greater mechanical advantage!"
+          },
+          examples: ["Seesaw", "Crowbar", "Scissors"],
+          svg:
+            '<svg viewBox="0 0 240 130">' +
+            '<polygon points="120,92 104,120 136,120" fill="#facc15" stroke="#ffffff" stroke-width="2.5"/>' +
+            '<g class="anim-lever-bar">' +
+            '<rect x="30" y="84" width="180" height="12" rx="5" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>' +
+            '<rect x="40" y="54" width="34" height="30" rx="5" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>' +
+            '<text x="57" y="74" font-size="11" font-weight="900" fill="#0f172a" text-anchor="middle">LOAD</text>' +
+            '<text x="192" y="74" font-size="18" text-anchor="middle">⬇️</text>' +
+            '</g></svg>'
+        },
+        {
+          id: "pulley", name: "Pulley", icon: "🪝", sound: "chime",
+          desc: {
+            easy: "A wheel with a rope around it that helps pull heavy loads up high!",
+            med: "A grooved wheel and rope. Adding more pulleys splits the weight so you pull with less force!",
+            hard: "A wheel-and-rope system that changes force direction and multiplies lifting force by the number of supporting ropes."
+          },
+          examples: ["Flagpole", "Crane", "Well Bucket"],
+          svg:
+            '<svg viewBox="0 0 240 130">' +
+            '<rect x="60" y="10" width="120" height="8" rx="4" fill="#94a3b8"/>' +
+            '<circle cx="120" cy="34" r="16" fill="#facc15" stroke="#ffffff" stroke-width="3"/>' +
+            '<line x1="105" y1="34" x2="105" y2="96" stroke="#e2e8f0" stroke-width="3"/>' +
+            '<line x1="135" y1="34" x2="135" y2="112" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="5 3"/>' +
+            '<g class="anim-pulley-load">' +
+            '<rect x="86" y="88" width="38" height="32" rx="6" fill="#14b8a6" stroke="#ffffff" stroke-width="2"/>' +
+            '<text x="105" y="109" font-size="10" font-weight="900" fill="#ffffff" text-anchor="middle">BOX</text>' +
+            '</g></svg>'
+        },
+        {
+          id: "ramp", name: "Inclined Plane", icon: "📐", sound: "slide",
+          desc: {
+            easy: "A slanted ramp that lets you roll things up instead of lifting straight up!",
+            med: "A flat sloped surface. A longer, gentler ramp takes less push force than a short, steep ramp!",
+            hard: "A sloped plane that reduces effort force by spreading the climb over a longer distance (MA = Length ÷ Height)."
+          },
+          examples: ["Playground Slide", "Wheelchair Ramp", "Moving Ramp"],
+          svg:
+            '<svg viewBox="0 0 240 130">' +
+            '<polygon points="35,112 205,112 205,46" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"/>' +
+            '<g class="anim-ramp-cart">' +
+            '<rect x="52" y="84" width="32" height="18" rx="5" fill="#facc15" stroke="#0f172a" stroke-width="2" transform="rotate(-21 68 93)"/>' +
+            '<circle cx="58" cy="104" r="5" fill="#ec4899"/><circle cx="78" cy="96" r="5" fill="#ec4899"/>' +
+            '</g></svg>'
+        },
+        {
+          id: "wheel", name: "Wheel & Axle", icon: "🛞", sound: "gear",
+          desc: {
+            easy: "A big wheel attached to a center rod (axle) so heavy things roll smoothly!",
+            med: "Turning the big outer wheel turns the center axle with extra twisting power!",
+            hard: "A circular wheel fixed to a central shaft; turning the larger wheel radius multiplies torque on the smaller axle."
+          },
+          examples: ["Doorknob", "Bicycle Wheels", "Pizza Cutter"],
+          svg:
+            '<svg viewBox="0 0 240 130">' +
+            '<g class="anim-wheel-spin">' +
+            '<circle cx="120" cy="68" r="44" fill="none" stroke="#facc15" stroke-width="9"/>' +
+            '<line x1="120" y1="24" x2="120" y2="112" stroke="#38bdf8" stroke-width="5"/>' +
+            '<line x1="76" y1="68" x2="164" y2="68" stroke="#38bdf8" stroke-width="5"/>' +
+            '<circle cx="120" cy="68" r="12" fill="#ec4899" stroke="#ffffff" stroke-width="3"/>' +
+            '</g></svg>'
+        },
+        {
+          id: "wedge", name: "Wedge", icon: "🪓", sound: "clank",
+          desc: {
+            easy: "A pointy triangle shape that pushes things apart or cuts right through!",
+            med: "Two inclined planes back-to-back! Pushing down on a wedge pushes sideways to split objects apart.",
+            hard: "A moving double-inclined plane that converts downward input force into strong outward splitting forces."
+          },
+          examples: ["Axe", "Knife", "Doorstop"],
+          svg:
+            '<svg viewBox="0 0 240 130">' +
+            '<g class="anim-wedge-left"><rect x="64" y="72" width="52" height="44" rx="5" fill="#b45309" stroke="#fef08a" stroke-width="2"/></g>' +
+            '<g class="anim-wedge-right"><rect x="124" y="72" width="52" height="44" rx="5" fill="#b45309" stroke="#fef08a" stroke-width="2"/></g>' +
+            '<g class="anim-wedge-blade"><polygon points="104,18 136,18 120,76" fill="#ec4899" stroke="#ffffff" stroke-width="2.5"/></g>' +
+            '</svg>'
+        },
+        {
+          id: "screw", name: "Screw", icon: "🔩", sound: "gear",
+          desc: {
+            easy: "A twisty ramp wrapped around a post that holds things together tightly!",
+            med: "An inclined plane wrapped in a spiral! Turning it converts circular motion into strong gripping force.",
+            hard: "A helical inclined plane; closer threads require more turns but provide higher mechanical advantage and grip."
+          },
+          examples: ["Jar Lid", "Light Bulb Base", "Spiral Staircase"],
+          svg:
+            '<svg viewBox="0 0 240 130">' +
+            '<rect x="60" y="92" width="120" height="28" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/>' +
+            '<g class="anim-screw-body">' +
+            '<rect x="92" y="16" width="56" height="14" rx="5" fill="#facc15" stroke="#ffffff" stroke-width="2"/>' +
+            '<rect x="108" y="30" width="24" height="58" rx="3" fill="#94a3b8" stroke="#ffffff" stroke-width="2"/>' +
+            '<line x1="104" y1="42" x2="136" y2="36" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="104" y1="56" x2="136" y2="50" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="104" y1="70" x2="136" y2="64" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="104" y1="84" x2="136" y2="78" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>' +
+            '</g></svg>'
+        }
+      ];
+
+      /* ================= 18 REAL-WORLD SPOTTER ITEMS ================= */
+      const SPOTTER_ITEMS = [
+        { emoji: "✂️", name: "Scissors",          ans: "Lever",          clue: "Two handles pivot at a center screw to snip paper!", exp: "Scissors are a double Lever (with Wedge blades)!" },
+        { emoji: "🛝", name: "Playground Slide",  ans: "Inclined Plane", clue: "A smooth slanted slope that carries Pikachu safely down!", exp: "A slide is a classic Inclined Plane!" },
+        { emoji: "🚪", name: "Doorknob",          ans: "Wheel & Axle",   clue: "Turn the round knob to twist the inner latch rod!", exp: "A doorknob is a Wheel & Axle!" },
+        { emoji: "🚩", name: "Flagpole",          ans: "Pulley",         clue: "Pull the rope down to raise the Gym flag up high!", exp: "Flagpoles use a Pulley at the top!" },
+        { emoji: "🫙", name: "Jar Lid",           ans: "Screw",          clue: "Twist the spiral ridges to seal Berry Jam tightly!", exp: "A jar lid's spiral threads make it a Screw!" },
+        { emoji: "🪓", name: "Axe",               ans: "Wedge",          clue: "A sharp V-shaped blade that splits logs apart!", exp: "An axe head is a Wedge!" },
+        { emoji: "⚖️", name: "Seesaw",            ans: "Lever",          clue: "A long board balancing on a middle fulcrum!", exp: "A seesaw is the classic Lever!" },
+        { emoji: "♿", name: "Wheelchair Ramp",   ans: "Inclined Plane", clue: "A gentle slope making it easy to roll up to the Pokémon Center!", exp: "A wheelchair ramp is an Inclined Plane!" },
+        { emoji: "🏗️", name: "Construction Crane",ans: "Pulley",         clue: "Uses cables and wheels to lift giant steel beams!", exp: "Cranes rely on Pulleys to multiply lifting force!" },
+        { emoji: "🚲", name: "Bicycle Wheels",    ans: "Wheel & Axle",   clue: "Spinning wheels on axles carry trainers down Cycling Road!", exp: "Bicycle wheels & pedals are Wheel & Axle machines!" },
+        { emoji: "💡", name: "Light Bulb Base",   ans: "Screw",          clue: "Twist the metal spiral base into the lamp socket!", exp: "The spiral base of a light bulb is a Screw!" },
+        { emoji: "🔪", name: "Kitchen Knife",     ans: "Wedge",          clue: "A thin sloped edge that slices apples in half!", exp: "A knife blade is a Wedge!" },
+        { emoji: "🔧", name: "Crowbar",           ans: "Lever",          clue: "Pries open heavy wooden crates using a pivot point!", exp: "A crowbar is a powerful Lever!" },
+        { emoji: "🪣", name: "Well Bucket",       ans: "Pulley",         clue: "Pull the rope over the top wheel to lift water!", exp: "A wishing well uses a Pulley!" },
+        { emoji: "🌀", name: "Spiral Staircase",  ans: "Screw",          clue: "Steps wrapping around a central pole like giant threads!", exp: "A spiral staircase is shaped just like a Screw!" },
+        { emoji: "🍕", name: "Pizza Cutter",      ans: "Wheel & Axle",   clue: "A rolling circular blade spinning on a center pin!", exp: "A pizza cutter uses a Wheel & Axle!" },
+        { emoji: "🔨", name: "Hammer Claw",       ans: "Lever",          clue: "Rocks back on the hammer head to pull out nails!", exp: "A hammer claw acts as a Lever!" },
+        { emoji: "🚚", name: "Moving Truck Ramp", ans: "Inclined Plane", clue: "Lets Machoke roll heavy boxes up into the truck!", exp: "A moving truck ramp is an Inclined Plane!" }
+      ];
+
+      /* ================= 24 HANDCRAFTED QUIZ QUESTIONS (8 PER AGE TIER) ================= */
+      const QUIZ_BANK = {
+        easy: [
+          { q: "Which simple machine is a playground slide?", opts: ["Inclined Plane", "Pulley", "Screw", "Wheel & Axle"], ans: 0, exp: "A slide is a slanted surface—an Inclined Plane!" },
+          { q: "Which simple machine has a wheel and a rope to lift a flag?", opts: ["Pulley", "Wedge", "Lever", "Screw"], ans: 0, exp: "A flagpole uses a Pulley!" },
+          { q: "A seesaw tips up and down on a center point. What machine is it?", opts: ["Lever", "Screw", "Wedge", "Pulley"], ans: 0, exp: "A seesaw is a classic Lever!" },
+          { q: "Which simple machine has a sharp point that splits wood apart?", opts: ["Wedge", "Pulley", "Inclined Plane", "Wheel & Axle"], ans: 0, exp: "An axe or knife is a Wedge!" },
+          { q: "What simple machine helps a doorknob turn easily?", opts: ["Wheel & Axle", "Pulley", "Wedge", "Inclined Plane"], ans: 0, exp: "A doorknob is a Wheel & Axle!" },
+          { q: "Which simple machine has twisty ridges like a jar lid?", opts: ["Screw", "Lever", "Pulley", "Wedge"], ans: 0, exp: "Jar lids have spiral threads—they are Screws!" },
+          { q: "Why do people use simple machines?", opts: ["To make work easier", "To make boxes heavier", "To slow everything down", "To use more batteries"], ans: 0, exp: "Simple machines make pushing, pulling, and lifting easier!" },
+          { q: "Which ramp is EASIER to push a heavy cart up?", opts: ["A long, gentle ramp", "A super steep, short ramp", "A vertical wall", "No ramp at all"], ans: 0, exp: "A long, gentle ramp requires much less push force!" }
+        ],
+        med: [
+          { q: "What is the pivot point that a lever balances on called?", opts: ["Fulcrum", "Axle", "Thread", "Groove"], ans: 0, exp: "The pivot point of a lever is called the Fulcrum!" },
+          { q: "To lift Snorlax with LESS push force on a lever, where should you put the fulcrum?", opts: ["Closer to Snorlax (the load)", "Far away from Snorlax", "Off the board", "Right under Tinkaton"], ans: 0, exp: "Moving the fulcrum closer to the load gives you more leverage!" },
+          { q: "If a 100 kg crate is lifted with 2 Pulleys, how much force is needed?", opts: ["50 N (half the weight)", "200 N (double)", "100 N (same)", "10 N"], ans: 0, exp: "2 pulleys divide the effort in half: 100 ÷ 2 = 50 N!" },
+          { q: "A Screw is really which other simple machine wrapped in a spiral?", opts: ["An Inclined Plane", "A Pulley", "A Lever", "A Magnet"], ans: 0, exp: "A screw is an inclined plane wrapped around a cylinder!" },
+          { q: "If Gear 1 spins CLOCKWISE, which way does interlocking Gear 2 spin?", opts: ["Counter-Clockwise (opposite)", "Clockwise (same)", "It stops moving", "Up and down"], ans: 0, exp: "Meshed gears always reverse direction!" },
+          { q: "What is the trade-off when you use a long, gentle ramp?", opts: ["Less force, but longer distance", "More force and shorter distance", "Less force and shorter distance", "No trade-off"], ans: 0, exp: "Simple machines trade distance for force!" },
+          { q: "A Wedge is made of two of which simple machine placed back-to-back?", opts: ["Inclined Planes", "Pulleys", "Wheels", "Screws"], ans: 0, exp: "Two inclined planes back-to-back form a Wedge!" },
+          { q: "Which of these is an example of a Wheel & Axle?", opts: ["A steering wheel", "A flagpole rope", "A seesaw", "A doorstop"], ans: 0, exp: "A steering wheel turns the steering column axle!" }
+        ],
+        hard: [
+          { q: "Machoke uses 4 Pulleys to lift a 120 kg crate 2 meters high. What force is needed and how much rope must he pull?", opts: ["30 N force & 8 meters of rope", "60 N force & 4 meters of rope", "120 N force & 2 meters of rope", "30 N force & 2 meters of rope"], ans: 0, exp: "Force = 120 ÷ 4 = 30 N, and Rope Length = 2 m × 4 = 8 meters!" },
+          { q: "In a 3-gear train, if Gear 1 spins CLOCKWISE, which way does Gear 3 spin?", opts: ["Clockwise (same as Gear 1)", "Counter-Clockwise", "It locks up", "Sideways"], ans: 0, exp: "Gear 1 (CW) → Gear 2 (CCW) → Gear 3 (CW)!" },
+          { q: "A Large 16-tooth Driver Gear drives a Small 8-tooth Output Gear. How fast does the Output Gear spin?", opts: ["2× FASTER than the driver", "Half as fast as the driver", "The exact same speed", "4× slower"], ans: 0, exp: "Gear ratio = 16 ÷ 8 = 2× faster!" },
+          { q: "What is Mechanical Advantage (MA)?", opts: ["How many times a machine multiplies your input force", "How heavy a machine is", "How fast a machine rusts", "The number of bolts in a tool"], ans: 0, exp: "Mechanical Advantage = Output Force ÷ Input Force!" },
+          { q: "A ramp is 6 meters long and rises 2 meters high. What is its Mechanical Advantage?", opts: ["3 (6 ÷ 2)", "12 (6 × 2)", "4 (6 − 2)", "8 (6 + 2)"], ans: 0, exp: "For an inclined plane, MA = Length ÷ Height = 6 ÷ 2 = 3!" },
+          { q: "Which pair of simple machines work together inside a pair of scissors?", opts: ["Lever & Wedge", "Pulley & Screw", "Wheel & Inclined Plane", "Pulley & Wedge"], ans: 0, exp: "Scissors are a compound machine made of two Levers with Wedge blades!" },
+          { q: "Why does a screw with closer, tighter threads hold wood together more strongly?", opts: ["It has a longer spiral inclined plane (higher mechanical advantage)", "It is made of plastic", "It spins without friction", "It has no ramp"], ans: 0, exp: "Closer threads mean a gentler, longer spiral ramp and higher mechanical advantage!" },
+          { q: "When you move a lever's fulcrum closer to the load, what happens to the effort distance you must push?", opts: ["You push a longer distance with less force", "You push a shorter distance with less force", "Both force and distance increase", "Nothing changes"], ans: 0, exp: "You trade a longer push distance for a smaller required push force!" }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE BADGES ================= */
+      const BADGES = [
+        { id: "lever_lifter",    icon: "⚖️", name: "Lever Lifter",     desc: "Complete 2 Lever Missions" },
+        { id: "pulley_pro",      icon: "🪝", name: "Pulley Pro",       desc: "Complete 2 Pulley Missions" },
+        { id: "ramp_gear_whiz",  icon: "⚙️", name: "Ramp & Gear Whiz", desc: "Complete both Ramp & Gear challenges" },
+        { id: "machine_spotter", icon: "🔍", name: "Machine Spotter",  desc: "Get a 5-streak in Real-World Sorter" },
+        { id: "quiz_engineer",   icon: "🎓", name: "Quiz Engineer",    desc: "Score 6/8+ on any Quiz tier" },
+        { id: "workshop_legend", icon: "🏆", name: "Workshop Legend",  desc: "Earn 150+ total stars" }
+      ];
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        leverWins: 0,
+        pulleyWins: 0,
+        rampGearWins: 0,
+        rampWins: 0,
+        gearWins: 0,
+        sorterBestStreak: 0,
+        sorterCorrect: 0,
+        quizBest: 0,
+        partnerId: 959,
+        ageTier: "easy"
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let sfxOn = true;
+      let voiceOn = true;
+      let activeTab = "explorer";
+      let currentSpeakText = "";
+
+      // Tab 2: Lever & Pulley
+      let leverSub = "seesaw";
+      let leverMissionMode = false;
+      const CRATES = [
+        { id: 143, name: "Snorlax",   weight: 120 },
+        { id: 248, name: "Tyranitar", weight: 100 },
+        { id: 306, name: "Aggron",    weight: 160 }
+      ];
+      let crateIdx = 0;
+      let fulcrumPos = "mid"; // "close" | "mid" | "far"
+      let pushForce = 80;
+      let leverTilt = 0; // -14 (lifted), 0 (balanced), +10 (too heavy)
+      let leverMaxAllowedForce = 60;
+
+      let pulleyMissionMode = false;
+      let pulleyCount = 1;
+      let pulleyWeight = 120;
+      let pulleyTargetMax = 40;
+      let pulleyLifted = false;
+
+      // Tab 3: Ramp & Gear
+      let rampSub = "ramp";
+      let rampLen = "med"; // "short" | "med" | "long"
+      let rampMissionTarget = "long";
+      let rampCartProgress = 0;
+
+      let gearCount = 2; // 2 or 3
+      let driverTeeth = 12;
+      let outputTeeth = 12;
+      let gearAngle = 0;
+      let gearAnimId = null;
+      let gearChallengeType = "cw"; // "cw" | "faster" | "slower"
+
+      // Tab 4: Spotter
+      let spotterIdx = 0;
+      let spotterStreak = 0;
+      let spotterAnswered = false;
+      let spotterDeck = [];
+
+      // Tab 5: Quiz
+      let quizSub = "quiz";
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playMechSound(type) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "clank") {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(260, now);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.12);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.15);
+          } else if (type === "gear") {
+            [0, 0.06, 0.12, 0.18].forEach(function (dt) {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(640, now + dt);
+              gain.gain.setValueAtTime(0.09, now + dt);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + dt + 0.04);
+              osc.connect(gain); gain.connect(ctx.destination);
+              osc.start(now + dt); osc.stop(now + dt + 0.045);
+            });
+          } else if (type === "slide") {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(760, now + 0.28);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.31);
+          } else if (type === "buzz") {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(135, now + 0.16);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.19);
+          } else {
+            // chime / fanfare
+            const notes = type === "fanfare" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+            notes.forEach(function (f, i) {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "triangle";
+              const t = now + i * 0.08;
+              osc.frequency.setValueAtTime(f, t);
+              gain.gain.setValueAtTime(0.12, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.connect(gain); gain.connect(ctx.destination);
+              osc.start(t); osc.stop(t + 0.23);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function speak(text) {
+        if (!voiceOn || !text) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US";
+          u.rate = 0.95;
+          u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function launchConfetti() {
+        const colors = ["#14b8a6", "#facc15", "#ec4899", "#38bdf8", "#10b981"];
+        for (let i = 0; i < 24; i++) {
+          const el = document.createElement("div");
+          el.className = "confetti-piece";
+          el.style.left = Math.round(10 + Math.random() * 80) + "vw";
+          el.style.top = "12vh";
+          el.style.background = colors[i % colors.length];
+          el.style.animationDelay = (Math.random() * 0.22).toFixed(2) + "s";
+          document.body.appendChild(el);
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1600);
+        }
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_machines_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_machines_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 160) return { name: "Master Workshop Architect", pct: 100, next: "Max Engineer Rank Reached! 🏆" };
+        if (stars >= 100) return { name: "Pulley Pro", pct: Math.round(((stars - 100) / 60) * 100), next: "Earn " + (160 - stars) + " more ⭐ to reach Master Workshop Architect!" };
+        if (stars >= 55)  return { name: "Lever Lifter", pct: Math.round(((stars - 55) / 45) * 100), next: "Earn " + (100 - stars) + " more ⭐ to reach Pulley Pro!" };
+        if (stars >= 25)  return { name: "Gear Sprout", pct: Math.round(((stars - 25) / 30) * 100), next: "Earn " + (55 - stars) + " more ⭐ to reach Lever Lifter!" };
+        return { name: "Apprentice Tinkerer", pct: Math.round((stars / 25) * 100), next: "Earn " + (25 - stars) + " more ⭐ to reach Gear Sprout!" };
+      }
+
+      function unlockBadge(id) {
+        if (stats.badges.indexOf(id) === -1) stats.badges.push(id);
+      }
+
+      function evaluateBadges() {
+        if (stats.leverWins >= 2) unlockBadge("lever_lifter");
+        if (stats.pulleyWins >= 2) unlockBadge("pulley_pro");
+        if ((stats.rampWins >= 1 && stats.gearWins >= 1) || stats.rampGearWins >= 2) unlockBadge("ramp_gear_whiz");
+        if (stats.sorterBestStreak >= 5) unlockBadge("machine_spotter");
+        if (stats.quizBest >= 6) unlockBadge("quiz_engineer");
+        if (stats.stars >= 150) unlockBadge("workshop_legend");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const rInfo = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("hudBadgeCount").textContent = stats.badges.length;
+        document.getElementById("rankPill").textContent = rInfo.name;
+        document.getElementById("hudBestStreak").textContent = stats.sorterBestStreak;
+
+        // Trophy case stats
+        document.getElementById("trophyRankName").textContent = rInfo.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, rInfo.pct) + "%";
+        document.getElementById("rankNextHint").textContent = rInfo.next;
+        document.getElementById("statLeverWins").textContent = stats.leverWins;
+        document.getElementById("statPulleyWins").textContent = stats.pulleyWins;
+        document.getElementById("statRampGearWins").textContent = stats.rampGearWins;
+        document.getElementById("statSpotterCorrect").textContent = stats.sorterCorrect;
+        document.getElementById("quizBestVal").textContent = stats.quizBest;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "badge-card" + (unlocked ? " unlocked" : "");
+          card.innerHTML =
+            '<div class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</div>' +
+            '<div class="badge-name">' + b.name + '</div>' +
+            '<div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      /* ================= PARTNER BAR ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#0f766e;">🔨 Workshop Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            playMechSound("chime");
+            saveStats();
+            renderPartners();
+            document.getElementById("coachBubble").textContent = p.name + " says: \"" + p.quote + "\"";
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const wrap = document.getElementById("partnerFloatWrap");
+        wrap.innerHTML = "";
+        wrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= TAB 1: MACHINE EXPLORER ================= */
+      function renderExplorer() {
+        const grid = document.getElementById("explorerGrid");
+        grid.innerHTML = "";
+        MACHINES.forEach(function (m) {
+          const card = document.createElement("article");
+          card.className = "machine-card";
+          const desc = m.desc[stats.ageTier] || m.desc.easy;
+
+          card.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+              '<h3 style="margin:0; font-size:1.12rem; color:#0f766e;">' + m.icon + ' ' + m.name + '</h3>' +
+              '<button type="button" class="tactile-btn btn-sky read-m-btn" style="padding:5px 10px; min-height:36px; font-size:0.78rem;">🔊 Read</button>' +
+            '</div>' +
+            '<div class="machine-svg-box">' + m.svg + '</div>' +
+            '<p style="margin:0; font-size:0.88rem; font-weight:700; color:#334155; line-height:1.4;">' + desc + '</p>' +
+            '<div class="examples-row">' + m.examples.map(function (ex) { return '<span class="ex-pill">' + ex + '</span>'; }).join("") + '</div>' +
+            '<button type="button" class="tactile-btn btn-amber test-m-btn" style="width:100%;">⚡ Test Action!</button>';
+
+          const svgBox = card.querySelector(".machine-svg-box");
+          card.querySelector(".test-m-btn").addEventListener("click", function () {
+            svgBox.classList.toggle("is-active");
+            playMechSound(m.sound);
+            setTimeout(function () { svgBox.classList.remove("is-active"); }, 1100);
+          });
+          card.querySelector(".read-m-btn").addEventListener("click", function () {
+            speak(m.name + ". " + desc + " Examples: " + m.examples.join(", "));
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      /* ================= TAB 2A: LEVER SEESAW ================= */
+      function getLeverForceNeeded() {
+        const crate = CRATES[crateIdx % CRATES.length];
+        if (fulcrumPos === "close") return Math.round(crate.weight * 0.5);
+        if (fulcrumPos === "far")   return Math.round(crate.weight * 1.5);
+        return crate.weight;
+      }
+
+      function renderSeesaw() {
+        const crate = CRATES[crateIdx % CRATES.length];
+        const needed = getLeverForceNeeded();
+        const fx = fulcrumPos === "close" ? 220 : fulcrumPos === "far" ? 420 : 320;
+
+        document.getElementById("leverLoadVal").textContent = crate.name + " (" + crate.weight + " kg)";
+        document.getElementById("leverNeededVal").textContent = needed + " N";
+        document.getElementById("leverPushVal").textContent = pushForce + " N";
+        document.getElementById("pushSliderLabel").textContent = pushForce;
+
+        document.getElementById("seesawSvg").innerHTML =
+          '<rect x="20" y="198" width="600" height="14" rx="6" fill="#334155"/>' +
+          '<!-- Fulcrum Triangle -->' +
+          '<polygon points="' + fx + ',148 ' + (fx - 26) + ',198 ' + (fx + 26) + ',198" fill="#facc15" stroke="#ffffff" stroke-width="3"/>' +
+          '<text x="' + fx + '" y="188" font-size="11" font-weight="900" fill="#0f172a" text-anchor="middle">FULCRUM</text>' +
+          '<!-- Rotating Beam -->' +
+          '<g transform="rotate(' + leverTilt + ' ' + fx + ' 148)" style="transition: transform 0.5s ease;">' +
+            '<rect x="70" y="138" width="500" height="16" rx="7" fill="#ec4899" stroke="#ffffff" stroke-width="2.5"/>' +
+            '<!-- Heavy Crate on Left -->' +
+            '<rect x="92" y="68" width="84" height="70" rx="10" fill="#0284c7" stroke="#ffffff" stroke-width="3"/>' +
+            '<text x="134" y="100" font-size="12" font-weight="900" fill="#fef08a" text-anchor="middle">' + crate.name + '</text>' +
+            '<text x="134" y="120" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">' + crate.weight + ' kg</text>' +
+            '<!-- Tinkaton Hammer Effort on Right -->' +
+            '<circle cx="515" cy="108" r="24" fill="#f472b6" stroke="#ffffff" stroke-width="3"/>' +
+            '<text x="515" y="114" font-size="22" text-anchor="middle">🔨</text>' +
+            '<text x="515" y="72" font-size="13" font-weight="900" fill="#fef08a" text-anchor="middle">Push: ' + pushForce + ' N ⬇️</text>' +
+          '</g>';
+      }
+
+      function setupLeverMission() {
+        crateIdx = Math.floor(Math.random() * CRATES.length);
+        const crate = CRATES[crateIdx];
+        leverMaxAllowedForce = Math.round(crate.weight * 0.5);
+        fulcrumPos = "mid";
+        pushForce = 60;
+        leverTilt = 0;
+        document.getElementById("pushForceSlider").value = pushForce;
+        document.querySelectorAll(".fulcrum-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-pos") === "mid");
+        });
+        const msg = "🎯 Lever Mission: Lift " + crate.name + " (" + crate.weight + " kg) using " + leverMaxAllowedForce + " N or LESS of push force!";
+        document.getElementById("leverMissionText").textContent = msg;
+        document.getElementById("leverFeedback").classList.add("hidden");
+        currentSpeakText = msg;
+        renderSeesaw();
+      }
+
+      /* ================= TAB 2B: PULLEY HOIST ================= */
+      function renderPulley() {
+        const forceReq = Math.round(pulleyWeight / pulleyCount);
+        const ropeLen = 2 * pulleyCount;
+        const boxY = pulleyLifted ? 96 : 162;
+
+        document.getElementById("pulleyLoadVal").textContent = pulleyWeight + " kg";
+        document.getElementById("pulleyForceVal").textContent = forceReq + " N";
+        document.getElementById("pulleyRopeVal").textContent = ropeLen + " m";
+
+        let pulleysHtml = "";
+        let ropesHtml = "";
+        const startX = 240;
+        const gap = 42;
+        for (let i = 0; i < pulleyCount; i++) {
+          const px = startX + i * gap;
+          pulleysHtml += '<circle cx="' + px + '" cy="46" r="16" fill="#facc15" stroke="#ffffff" stroke-width="3"/>';
+          ropesHtml += '<line x1="' + px + '" y1="46" x2="' + px + '" y2="' + boxY + '" stroke="#e2e8f0" stroke-width="3.5"/>';
+        }
+        const crateW = Math.max(96, pulleyCount * gap + 20);
+        const crateX = startX - 24;
+
+        document.getElementById("pulleySvg").innerHTML =
+          '<rect x="140" y="14" width="360" height="14" rx="6" fill="#64748b"/>' +
+          ropesHtml + pulleysHtml +
+          '<line x1="' + (startX + (pulleyCount - 1) * gap + 16) + '" y1="46" x2="530" y2="175" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4"/>' +
+          '<text x="540" y="196" font-size="14" font-weight="900" fill="#fef08a" text-anchor="middle">💪 Machoke: ' + forceReq + ' N</text>' +
+          '<g style="transition: transform 0.6s ease;">' +
+            '<rect x="' + crateX + '" y="' + boxY + '" width="' + crateW + '" height="62" rx="10" fill="#14b8a6" stroke="#ffffff" stroke-width="3"/>' +
+            '<text x="' + (crateX + crateW / 2) + '" y="' + (boxY + 37) + '" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">📦 ' + pulleyWeight + ' kg</text>' +
+          '</g>';
+      }
+
+      function setupPulleyMission() {
+        const weights = [120, 160, 180];
+        pulleyWeight = weights[Math.floor(Math.random() * weights.length)];
+        const neededPulleys = [2, 3, 4][Math.floor(Math.random() * 3)];
+        pulleyTargetMax = Math.round(pulleyWeight / neededPulleys);
+        pulleyLifted = false;
+        const msg = "🎯 Pulley Mission: Machoke can pull with up to " + pulleyTargetMax + " N. Pick the right number of pulleys to lift the " + pulleyWeight + " kg crate!";
+        document.getElementById("pulleyMissionText").textContent = msg;
+        document.getElementById("pulleyFeedback").classList.add("hidden");
+        currentSpeakText = msg;
+        renderPulley();
+      }
+
+      /* ================= TAB 3A: INCLINED PLANE RAMP ================= */
+      function renderRamp() {
+        const cfg = {
+          short: { x1: 350, slope: "Short & Steep", force: "90 N (Hard!)", dist: "2 meters" },
+          med:   { x1: 230, slope: "Medium Slope",  force: "50 N (Medium)", dist: "4 meters" },
+          long:  { x1: 90,  slope: "Long & Gentle", force: "25 N (Easy!)",  dist: "6 meters" }
+        }[rampLen];
+
+        document.getElementById("rampSlopeVal").textContent = cfg.slope;
+        document.getElementById("rampForceVal").textContent = cfg.force;
+        document.getElementById("rampDistVal").textContent = cfg.dist;
+
+        const xStart = cfg.x1, yStart = 186;
+        const xEnd = 490, yEnd = 74;
+        const cx = xStart + (xEnd - xStart) * rampCartProgress;
+        const cy = yStart + (yEnd - yStart) * rampCartProgress - 16;
+
+        document.getElementById("rampSvg").innerHTML =
+          '<rect x="20" y="186" width="600" height="14" rx="5" fill="#334155"/>' +
+          '<rect x="490" y="74" width="120" height="112" rx="8" fill="#0f766e" stroke="#99f6e4" stroke-width="2.5"/>' +
+          '<text x="550" y="136" font-size="13" font-weight="900" fill="#fef08a" text-anchor="middle">PLATFORM</text>' +
+          '<polygon points="' + xStart + ',186 490,186 490,74" fill="#38bdf8" stroke="#ffffff" stroke-width="3"/>' +
+          '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')">' +
+            '<rect x="-22" y="-16" width="44" height="24" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>' +
+            '<circle cx="-12" cy="10" r="6" fill="#ec4899"/><circle cx="12" cy="10" r="6" fill="#ec4899"/>' +
+          '</g>';
+      }
+
+      /* ================= TAB 3B: KLINKLANG'S GEAR TRAIN ================= */
+      function buildGearPath(cx, cy, outerR, innerR, teeth) {
+        let d = "";
+        const step = (Math.PI * 2) / teeth;
+        for (let i = 0; i < teeth; i++) {
+          const a0 = i * step;
+          const a1 = a0 + step * 0.25;
+          const a2 = a0 + step * 0.5;
+          const a3 = a0 + step * 0.75;
+          const p0x = cx + innerR * Math.cos(a0), p0y = cy + innerR * Math.sin(a0);
+          const p1x = cx + outerR * Math.cos(a1), p1y = cy + outerR * Math.sin(a1);
+          const p2x = cx + outerR * Math.cos(a2), p2y = cy + outerR * Math.sin(a2);
+          const p3x = cx + innerR * Math.cos(a3), p3y = cy + innerR * Math.sin(a3);
+          d += (i === 0 ? "M " : "L ") + p0x.toFixed(1) + " " + p0y.toFixed(1) +
+               " L " + p1x.toFixed(1) + " " + p1y.toFixed(1) +
+               " L " + p2x.toFixed(1) + " " + p2y.toFixed(1) +
+               " L " + p3x.toFixed(1) + " " + p3y.toFixed(1) + " ";
+        }
+        return d + "Z";
+      }
+
+      function renderGears() {
+        const radiusMap = { 8: 34, 12: 48, 16: 62 };
+        const r1 = radiusMap[driverTeeth];
+        const rMid = radiusMap[12];
+        const rOut = radiusMap[outputTeeth];
+
+        const cy = 115;
+        let gears = [];
+        if (gearCount === 2) {
+          const x1 = 230;
+          const x2 = x1 + r1 + rOut - 6;
+          gears = [
+            { x: x1, r: r1, t: driverTeeth, color: "#facc15", dir: 1,  ratio: 1, label: "Driver" },
+            { x: x2, r: rOut, t: outputTeeth, color: "#ec4899", dir: -1, ratio: driverTeeth / outputTeeth, label: "Output" }
+          ];
+        } else {
+          const x1 = 165;
+          const x2 = x1 + r1 + rMid - 6;
+          const x3 = x2 + rMid + rOut - 6;
+          gears = [
+            { x: x1, r: r1, t: driverTeeth, color: "#facc15", dir: 1,  ratio: 1, label: "Driver" },
+            { x: x2, r: rMid, t: 12, color: "#38bdf8", dir: -1, ratio: driverTeeth / 12, label: "Middle" },
+            { x: x3, r: rOut, t: outputTeeth, color: "#ec4899", dir: 1,  ratio: driverTeeth / outputTeeth, label: "Output" }
+          ];
+        }
+
+        const outGear = gears[gears.length - 1];
+        document.getElementById("driverInfoVal").textContent = driverTeeth + " Teeth • CW";
+        document.getElementById("outputInfoVal").textContent = outputTeeth + " Teeth • " + (outGear.dir === 1 ? "CW" : "CCW");
+        document.getElementById("outputSpeedVal").textContent = outGear.ratio.toFixed(2) + "× Driver";
+
+        let svgHtml = "";
+        gears.forEach(function (g) {
+          const rot = gearAngle * g.dir * g.ratio;
+          const path = buildGearPath(g.x, cy, g.r, g.r - 10, g.t);
+          svgHtml +=
+            '<g transform="rotate(' + rot.toFixed(1) + ' ' + g.x + ' ' + cy + ')">' +
+              '<path d="' + path + '" fill="' + g.color + '" stroke="#ffffff" stroke-width="2.5"/>' +
+              '<circle cx="' + g.x + '" cy="' + cy + '" r="10" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"/>' +
+              '<line x1="' + g.x + '" y1="' + cy + '" x2="' + g.x + '" y2="' + (cy - g.r + 14) + '" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>' +
+            '</g>' +
+            '<text x="' + g.x + '" y="210" font-size="13" font-weight="900" fill="#fef08a" text-anchor="middle">' + g.label + ' (' + g.t + 'T)</text>';
+        });
+        document.getElementById("gearSvg").innerHTML = svgHtml;
+      }
+
+      function setupGearChallenge() {
+        const types = [
+          { id: "cw",     text: "🎯 Gear Challenge: Make the FINAL Output Gear spin CLOCKWISE (same direction as Driver)! (+10 ⭐)" },
+          { id: "faster", text: "🎯 Gear Challenge: Make the Output Gear spin FASTER than the Driver Gear! (+10 ⭐)" },
+          { id: "slower", text: "🎯 Gear Challenge: Make the Output Gear spin SLOWER than the Driver Gear! (+10 ⭐)" }
+        ];
+        const pick = types[Math.floor(Math.random() * types.length)];
+        gearChallengeType = pick.id;
+        document.getElementById("gearMissionText").textContent = pick.text;
+        document.getElementById("gearFeedback").classList.add("hidden");
+        currentSpeakText = pick.text;
+      }
+
+      /* ================= TAB 4: MACHINE SPOTTER ================= */
+      function loadSpotterItem() {
+        spotterAnswered = false;
+        if (spotterDeck.length === 0) spotterDeck = shuffle(SPOTTER_ITEMS);
+        const item = spotterDeck[spotterIdx % spotterDeck.length];
+
+        document.getElementById("spotEmoji").textContent = item.emoji;
+        document.getElementById("spotItemName").textContent = item.name;
+        document.getElementById("spotClueText").textContent = item.clue;
+        document.getElementById("spotStreakVal").textContent = spotterStreak;
+        document.getElementById("spotBestVal").textContent = stats.sorterBestStreak;
+        document.getElementById("spotFeedback").classList.add("hidden");
+        document.getElementById("spotNextBtn").classList.add("hidden");
+        currentSpeakText = item.name + ". " + item.clue + " Which simple machine is it?";
+
+        const machineNames = ["Lever", "Pulley", "Inclined Plane", "Wheel & Axle", "Wedge", "Screw"];
+        const icons = { "Lever": "⚖️", "Pulley": "🪝", "Inclined Plane": "📐", "Wheel & Axle": "🛞", "Wedge": "🪓", "Screw": "🔩" };
+        const grid = document.getElementById("spotterGrid");
+        grid.innerHTML = "";
+
+        machineNames.forEach(function (mName) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "spot-btn";
+          btn.dataset.correct = mName === item.ans ? "1" : "0";
+          btn.textContent = icons[mName] + " " + mName;
+          btn.addEventListener("click", function () {
+            if (spotterAnswered) return;
+            spotterAnswered = true;
+            grid.querySelectorAll(".spot-btn").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("spotFeedback");
+            if (mName === item.ans) {
+              stats.stars += 10;
+              stats.sorterCorrect += 1;
+              spotterStreak += 1;
+              if (spotterStreak > stats.sorterBestStreak) stats.sorterBestStreak = spotterStreak;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("spotStreakVal").textContent = spotterStreak;
+              document.getElementById("spotBestVal").textContent = stats.sorterBestStreak;
+              fb.className = "feedback-box good";
+              fb.textContent = "🔍 Spot On! +10 ⭐ — " + item.exp;
+              playMechSound("fanfare");
+              if (spotterStreak === 5) launchConfetti();
+            } else {
+              btn.classList.add("wrong");
+              spotterStreak = 0;
+              document.getElementById("spotStreakVal").textContent = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🔧 Good try! " + item.exp;
+              playMechSound("buzz");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("spotNextBtn").classList.remove("hidden");
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 5: ENGINEER QUIZ ================= */
+      function startQuiz() {
+        quizPos = 0;
+        quizScore = 0;
+        document.getElementById("quizRestartBtn").classList.add("hidden");
+        loadQuizQuestion();
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        const pool = QUIZ_BANK[stats.ageTier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 8) * 100) + "%";
+        document.getElementById("quizQText").textContent = qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 15;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              fb.className = "feedback-box good";
+              fb.textContent = "⚙️ Brilliant Engineer! +15 ⭐ — " + qObj.exp;
+              playMechSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🔧 Good try! " + qObj.exp;
+              playMechSound("buzz");
+            }
+
+            if (quizPos === 7) {
+              if (quizScore > stats.quizBest) stats.quizBest = quizScore;
+              fb.textContent += " 🏆 Quiz Complete! Final Score: " + quizScore + "/8!";
+              if (quizScore >= 6) launchConfetti();
+              document.getElementById("quizRestartBtn").classList.remove("hidden");
+            } else {
+              document.getElementById("quizNextBtn").classList.remove("hidden");
+            }
+
+            fb.classList.remove("hidden");
+            saveStats();
+            renderHudAndTrophies();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & AGE TIER SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        ["explorer", "lever", "ramp", "spotter", "quiz"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "explorer") {
+          document.getElementById("coachKicker").textContent = "🔧 Machine Explorer";
+          document.getElementById("coachBubble").textContent = "Tap \"Test Action!\" on each of the 6 classic simple machines to see how they make work easier!";
+          renderExplorer();
+        } else if (tab === "lever") {
+          document.getElementById("coachKicker").textContent = "⚖️ Lever & Pulley Lab";
+          document.getElementById("coachBubble").textContent = "Experiment with Tinkaton's Lever Seesaw or Machoke's Pulley Hoist to multiply your strength!";
+          renderSeesaw();
+          renderPulley();
+        } else if (tab === "ramp") {
+          document.getElementById("coachKicker").textContent = "📐 Ramp & Gear Lab";
+          document.getElementById("coachBubble").textContent = "Test steep vs. gentle ramps or spin Klinklang's interlocking gear train!";
+          renderRamp();
+          renderGears();
+        } else if (tab === "spotter") {
+          document.getElementById("coachKicker").textContent = "🔍 Machine Spotter";
+          document.getElementById("coachBubble").textContent = "Identify which simple machine powers each everyday object and build a 5-streak!";
+          loadSpotterItem();
+        } else {
+          document.getElementById("coachKicker").textContent = "🎓 Quiz & 🏆 Trophies";
+          document.getElementById("coachBubble").textContent = "Test your engineering skills in the 8-question quiz or inspect your 6 Workshop Badges!";
+          if (quizSub === "quiz") startQuiz();
+          else renderHudAndTrophies();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.ageTier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        if (activeTab === "explorer") renderExplorer();
+        else if (activeTab === "quiz" && quizSub === "quiz") startQuiz();
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        this.textContent = sfxOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !sfxOn);
+      });
+
+      document.getElementById("voiceBtn").addEventListener("click", function () {
+        voiceOn = !voiceOn;
+        this.textContent = voiceOn ? "🗣️ Read Aloud: On" : "🔇 Read Aloud: Off";
+        this.classList.toggle("off", !voiceOn);
+        if (!voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        speak(currentSpeakText || document.getElementById("coachBubble").textContent);
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+
+      ["explorer", "lever", "ramp", "spotter", "quiz"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 2: Lever & Pulley events
+      document.getElementById("sub-seesaw").addEventListener("click", function () {
+        leverSub = "seesaw";
+        this.classList.add("active");
+        document.getElementById("sub-pulley").classList.remove("active");
+        document.getElementById("view-seesaw").classList.remove("hidden");
+        document.getElementById("view-pulley").classList.add("hidden");
+        renderSeesaw();
+      });
+      document.getElementById("sub-pulley").addEventListener("click", function () {
+        leverSub = "pulley";
+        this.classList.add("active");
+        document.getElementById("sub-seesaw").classList.remove("active");
+        document.getElementById("view-pulley").classList.remove("hidden");
+        document.getElementById("view-seesaw").classList.add("hidden");
+        renderPulley();
+      });
+
+      document.getElementById("leverFreeBtn").addEventListener("click", function () {
+        leverMissionMode = false;
+        this.classList.add("active");
+        document.getElementById("leverMissionBtn").classList.remove("active");
+        document.getElementById("leverMissionBox").classList.add("hidden");
+      });
+      document.getElementById("leverMissionBtn").addEventListener("click", function () {
+        leverMissionMode = true;
+        this.classList.add("active");
+        document.getElementById("leverFreeBtn").classList.remove("active");
+        document.getElementById("leverMissionBox").classList.remove("hidden");
+        setupLeverMission();
+      });
+      document.getElementById("newLeverMissionBtn").addEventListener("click", setupLeverMission);
+
+      document.querySelectorAll(".fulcrum-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          fulcrumPos = btn.getAttribute("data-pos");
+          leverTilt = 0;
+          document.querySelectorAll(".fulcrum-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          playMechSound("clank");
+          renderSeesaw();
+        });
+      });
+      document.getElementById("pushForceSlider").addEventListener("input", function () {
+        pushForce = parseInt(this.value, 10);
+        leverTilt = 0;
+        renderSeesaw();
+      });
+      document.getElementById("swapCrateBtn").addEventListener("click", function () {
+        crateIdx = (crateIdx + 1) % CRATES.length;
+        leverTilt = 0;
+        playMechSound("clank");
+        renderSeesaw();
+      });
+      document.getElementById("testLiftBtn").addEventListener("click", function () {
+        const needed = getLeverForceNeeded();
+        const fb = document.getElementById("leverFeedback");
+        if (pushForce >= needed) {
+          leverTilt = 14;
+          renderSeesaw();
+          if (leverMissionMode) {
+            if (pushForce <= leverMaxAllowedForce) {
+              stats.stars += 15;
+              stats.leverWins += 1;
+              saveStats();
+              renderHudAndTrophies();
+              launchConfetti();
+              playMechSound("fanfare");
+              fb.className = "feedback-box good";
+              fb.textContent = "🎉 LEVER MISSION COMPLETE! Moving the fulcrum close to the load let Tinkaton lift it with just " + pushForce + " N! +15 ⭐";
+            } else {
+              playMechSound("buzz");
+              fb.className = "feedback-box hint";
+              fb.textContent = "⚖️ You lifted it, but used " + pushForce + " N! Slide the Fulcrum CLOSE to the load so you can use " + leverMaxAllowedForce + " N or less!";
+            }
+          } else {
+            playMechSound("fanfare");
+            fb.className = "feedback-box good";
+            fb.textContent = "🔨 LIFTED! Push Force (" + pushForce + " N) beat Force Needed (" + needed + " N)!";
+          }
+        } else {
+          leverTilt = -10;
+          renderSeesaw();
+          playMechSound("buzz");
+          fb.className = "feedback-box bad";
+          fb.textContent = "📦 Too heavy! You need at least " + needed + " N. Try moving the fulcrum closer to the load!";
+        }
+        fb.classList.remove("hidden");
+      });
+
+      // Pulley events
+      document.getElementById("pulleyFreeBtn").addEventListener("click", function () {
+        pulleyMissionMode = false;
+        this.classList.add("active");
+        document.getElementById("pulleyMissionBtn").classList.remove("active");
+        document.getElementById("pulleyMissionBox").classList.add("hidden");
+      });
+      document.getElementById("pulleyMissionBtn").addEventListener("click", function () {
+        pulleyMissionMode = true;
+        this.classList.add("active");
+        document.getElementById("pulleyFreeBtn").classList.remove("active");
+        document.getElementById("pulleyMissionBox").classList.remove("hidden");
+        setupPulleyMission();
+      });
+      document.getElementById("newPulleyMissionBtn").addEventListener("click", setupPulleyMission);
+
+      document.querySelectorAll(".pulley-num-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          pulleyCount = parseInt(btn.getAttribute("data-num"), 10);
+          pulleyLifted = false;
+          document.querySelectorAll(".pulley-num-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          playMechSound("gear");
+          renderPulley();
+        });
+      });
+      document.getElementById("hoistCrateBtn").addEventListener("click", function () {
+        const forceReq = Math.round(pulleyWeight / pulleyCount);
+        const fb = document.getElementById("pulleyFeedback");
+        if (pulleyMissionMode && forceReq > pulleyTargetMax) {
+          pulleyLifted = false;
+          renderPulley();
+          playMechSound("buzz");
+          fb.className = "feedback-box bad";
+          fb.textContent = "🪝 " + forceReq + " N is still too heavy for Machoke's " + pulleyTargetMax + " N limit! Add more pulleys!";
+        } else {
+          pulleyLifted = true;
+          renderPulley();
+          if (pulleyMissionMode) {
+            stats.stars += 15;
+            stats.pulleyWins += 1;
+            saveStats();
+            renderHudAndTrophies();
+            launchConfetti();
+            playMechSound("fanfare");
+            fb.className = "feedback-box good";
+            fb.textContent = "🪝 PULLEY MISSION COMPLETE! " + pulleyCount + " pulleys cut the effort down to " + forceReq + " N! +15 ⭐";
+          } else {
+            playMechSound("chime");
+            fb.className = "feedback-box good";
+            fb.textContent = "🪝 Hoisted! " + pulleyCount + " pulley(s) needed " + forceReq + " N of force and " + (2 * pulleyCount) + " m of rope!";
+          }
+        }
+        fb.classList.remove("hidden");
+      });
+
+      // Tab 3: Ramp & Gear events
+      document.getElementById("sub-ramp").addEventListener("click", function () {
+        rampSub = "ramp";
+        this.classList.add("active");
+        document.getElementById("sub-gears").classList.remove("active");
+        document.getElementById("view-ramp").classList.remove("hidden");
+        document.getElementById("view-gears").classList.add("hidden");
+        renderRamp();
+      });
+      document.getElementById("sub-gears").addEventListener("click", function () {
+        rampSub = "gears";
+        this.classList.add("active");
+        document.getElementById("sub-ramp").classList.remove("active");
+        document.getElementById("view-gears").classList.remove("hidden");
+        document.getElementById("view-ramp").classList.add("hidden");
+        renderGears();
+      });
+
+      document.querySelectorAll(".ramp-len-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          rampLen = btn.getAttribute("data-len");
+          rampCartProgress = 0;
+          document.querySelectorAll(".ramp-len-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          playMechSound("clank");
+          renderRamp();
+        });
+      });
+      document.getElementById("newRampMissionBtn").addEventListener("click", function () {
+        rampMissionTarget = rampMissionTarget === "long" ? "short" : "long";
+        rampCartProgress = 0;
+        document.getElementById("rampMissionText").textContent = rampMissionTarget === "long"
+          ? "🎯 Ramp Mission: Choose the ramp that takes the LEAST push force to reach the platform (+10 ⭐)!"
+          : "🎯 Ramp Mission: Choose the ramp with the SHORTEST distance to travel (+10 ⭐)!";
+        document.getElementById("rampFeedback").classList.add("hidden");
+        renderRamp();
+      });
+      document.getElementById("pushCartBtn").addEventListener("click", function () {
+        playMechSound("slide");
+        rampCartProgress = 0;
+        const stepAnim = function () {
+          rampCartProgress += 0.08;
+          if (rampCartProgress >= 1) {
+            rampCartProgress = 1;
+            renderRamp();
+            const fb = document.getElementById("rampFeedback");
+            if (rampLen === rampMissionTarget) {
+              stats.stars += 10;
+              stats.rampWins += 1;
+              stats.rampGearWins += 1;
+              saveStats();
+              renderHudAndTrophies();
+              playMechSound("fanfare");
+              fb.className = "feedback-box good";
+              fb.textContent = "📐 Ramp Mission Solved! +10 ⭐ — Longer ramps take less force; shorter ramps cover less distance!";
+            } else {
+              fb.className = "feedback-box hint";
+              fb.textContent = "🛒 Cart reached the top! Now try the other ramp length to complete the mission above!";
+            }
+            fb.classList.remove("hidden");
+            return;
+          }
+          renderRamp();
+          requestAnimationFrame(stepAnim);
+        };
+        requestAnimationFrame(stepAnim);
+      });
+
+      // Gear events
+      document.getElementById("gearCount2Btn").addEventListener("click", function () {
+        gearCount = 2; this.classList.add("active"); document.getElementById("gearCount3Btn").classList.remove("active"); renderGears();
+      });
+      document.getElementById("gearCount3Btn").addEventListener("click", function () {
+        gearCount = 3; this.classList.add("active"); document.getElementById("gearCount2Btn").classList.remove("active"); renderGears();
+      });
+      document.querySelectorAll(".driver-size-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          driverTeeth = parseInt(btn.getAttribute("data-t"), 10);
+          document.querySelectorAll(".driver-size-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          renderGears();
+        });
+      });
+      document.querySelectorAll(".out-size-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          outputTeeth = parseInt(btn.getAttribute("data-t"), 10);
+          document.querySelectorAll(".out-size-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          renderGears();
+        });
+      });
+      document.getElementById("newGearMissionBtn").addEventListener("click", setupGearChallenge);
+      document.getElementById("spinGearsBtn").addEventListener("click", function () {
+        playMechSound("gear");
+        let frames = 0;
+        if (gearAnimId) cancelAnimationFrame(gearAnimId);
+        const spin = function () {
+          gearAngle += 6;
+          frames += 1;
+          renderGears();
+          if (frames < 45) {
+            gearAnimId = requestAnimationFrame(spin);
+          } else {
+            const outDir = gearCount === 3 ? 1 : -1;
+            const ratio = driverTeeth / outputTeeth;
+            const solved =
+              (gearChallengeType === "cw" && outDir === 1) ||
+              (gearChallengeType === "faster" && ratio > 1) ||
+              (gearChallengeType === "slower" && ratio < 1);
+            const fb = document.getElementById("gearFeedback");
+            if (solved) {
+              stats.stars += 10;
+              stats.gearWins += 1;
+              stats.rampGearWins += 1;
+              saveStats();
+              renderHudAndTrophies();
+              playMechSound("fanfare");
+              fb.className = "feedback-box good";
+              fb.textContent = "⚙️ Gear Challenge Solved! +10 ⭐ — Awesome gear ratio & direction!";
+            } else {
+              fb.className = "feedback-box hint";
+              fb.textContent = "⚙️ Nice spin! Adjust the number of gears (2 vs 3) or gear sizes to match the challenge above!";
+            }
+            fb.classList.remove("hidden");
+          }
+        };
+        gearAnimId = requestAnimationFrame(spin);
+      });
+
+      // Tab 4: Spotter
+      document.getElementById("spotNextBtn").addEventListener("click", function () {
+        spotterIdx += 1;
+        loadSpotterItem();
+      });
+
+      // Tab 5: Quiz & Trophies
+      document.getElementById("sub-quiz").addEventListener("click", function () {
+        quizSub = "quiz";
+        this.classList.add("active");
+        document.getElementById("sub-trophies").classList.remove("active");
+        document.getElementById("view-quiz").classList.remove("hidden");
+        document.getElementById("view-trophies").classList.add("hidden");
+        startQuiz();
+      });
+      document.getElementById("sub-trophies").addEventListener("click", function () {
+        quizSub = "trophies";
+        this.classList.add("active");
+        document.getElementById("sub-quiz").classList.remove("active");
+        document.getElementById("view-trophies").classList.remove("hidden");
+        document.getElementById("view-quiz").classList.add("hidden");
+        renderHudAndTrophies();
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () { speak(currentSpeakText); });
+      document.getElementById("quizNextBtn").addEventListener("click", function () { quizPos += 1; loadQuizQuestion(); });
+      document.getElementById("quizRestartBtn").addEventListener("click", startQuiz);
+
+      // Safe inline two-step Reset Progress
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = {
+          stars: 0, badges: [], leverWins: 0, pulleyWins: 0, rampGearWins: 0,
+          rampWins: 0, gearWins: 0, sorterBestStreak: 0, sorterCorrect: 0,
+          quizBest: 0, partnerId: 959, ageTier: stats.ageTier
+        };
+        spotterStreak = 0;
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderPartners();
+        renderHudAndTrophies();
+        playMechSound("clank");
+      });
+
+      // Boot
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.ageTier);
+      });
+      renderPartners();
+      renderHudAndTrophies();
+      switchTab("explorer");
+    });
+  </script>
+</body>
+</html>
