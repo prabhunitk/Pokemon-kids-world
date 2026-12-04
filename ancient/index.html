@@ -1,1 +1,2504 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Cofagrigus's Ancient Civilizations Quest — Pokémon Kids World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ================= ANCIENT GOLD & LAPIS DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #fef3c7 0%, #fde68a 42%, #dbeafe 100%);
+      --card-bg: #fffdf7;
+      --card-border: #d97706;
+      --surface-soft: #fef9c3;
+      --parchment: #fdf6e3;
+      --lapis: #1e3a8a;
+      --lapis-mid: #1d4ed8;
+      --lapis-light: #3b82f6;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-dark: #92400e;
+      --turquoise: #0d9488;
+      --turquoise-dark: #0f766e;
+      --terracotta: #dc2626;
+      --emerald: #16a34a;
+      --text-main: #1e1b18;
+      --text-muted: #57534e;
+      --shadow: 0 12px 28px rgba(120, 53, 15, 0.18);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 54px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .fredoka {
+      font-family: "Fredoka", "Nunito", sans-serif;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 60%, #312e81 100%);
+      color: #ffffff;
+      border: 3px solid #f59e0b;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fde047, #d97706);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.18rem, 3.1vw, 1.56rem);
+      color: #fef08a;
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: #dbeafe;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      border: 2px solid rgba(254, 240, 138, 0.65);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-pill:active {
+      transform: scale(0.95);
+    }
+
+    .nav-pill.off {
+      opacity: 0.58;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .stat-badge {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #451a03;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ================= CONTROLS & PARTNER BAR ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .section-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--gold-dark);
+    }
+
+    .lvl-btn {
+      border: 2px solid #d97706;
+      background: var(--parchment);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #78350f;
+      box-shadow: 0 3px 0 #78350f;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      background: var(--parchment);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .partner-chip.active {
+      border-color: #1d4ed8;
+      background: #dbeafe;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+      transform: scale(1.04);
+    }
+
+    /* ================= 4 MAIN QUEST TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid #d97706;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 10px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-explorer {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fef08a;
+      border-color: #172554;
+      box-shadow: 0 5px 0 #172554;
+    }
+
+    .mode-tab.active-hiero {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #78350f;
+      box-shadow: 0 5px 0 #78350f;
+    }
+
+    .mode-tab.active-artifact {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      border-color: #115e59;
+      box-shadow: 0 5px 0 #115e59;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      border-color: #3730a3;
+      box-shadow: 0 5px 0 #312e81;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 52%, #b45309 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      border: 2px solid #facc15;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 250px;
+    }
+
+    .partner-avatar-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .partner-avatar-box svg {
+      width: 78px;
+      height: 78px;
+      display: block;
+    }
+
+    .partner-avatar-box.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .coach-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fde047;
+    }
+
+    .coach-prompt {
+      margin: 3px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.26rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-read   { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.65); }
+    .btn-lapis  { background: linear-gradient(135deg, #2563eb, #1e3a8a); box-shadow: 0 4px 0 #172554; }
+    .btn-gold   { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #92400e; }
+    .btn-green  { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 4px 0 #14532d; }
+    .btn-teal   { background: linear-gradient(135deg, #14b8a6, #0f766e); box-shadow: 0 4px 0 #115e59; }
+    .btn-violet { background: linear-gradient(135deg, #8b5cf6, #5b21b6); box-shadow: 0 4px 0 #3b0764; }
+    .btn-slate  { background: linear-gradient(135deg, #64748b, #475569); box-shadow: 0 4px 0 #1e293b; }
+
+    /* ================= TAB 1: TIME-TRAVEL EXPLORER ================= */
+    .civ-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .civ-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .civ-btn {
+      border: 3px solid #d97706;
+      background: var(--parchment);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 11px 10px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .civ-btn.visited {
+      border-color: #16a34a;
+    }
+
+    .civ-btn.active {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fef08a;
+      border-color: #facc15;
+      box-shadow: 0 4px 0 #172554;
+      transform: translateY(-2px);
+    }
+
+    .portal-card {
+      background: linear-gradient(135deg, #fdf6e3 0%, #fef3c7 100%);
+      border: 3px solid #d97706;
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 740px) {
+      .portal-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .landmark-frame {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #1e3a8a;
+      background: #0284c7;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.2);
+    }
+
+    .landmark-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .civ-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0;
+    }
+
+    .civ-tag {
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .tag-era { background: #1e3a8a; }
+    .tag-loc { background: #0d9488; }
+    .tag-inv { background: #b45309; }
+
+    .civ-story {
+      margin: 8px 0 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #292524;
+    }
+
+    .passport-bar {
+      background: var(--parchment);
+      border: 2px solid #d97706;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(217, 119, 6, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #16a34a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ================= TAB 2: HIEROGLYPH DECODER ================= */
+    .hiero-section {
+      background: var(--parchment);
+      border: 2px solid #d97706;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hiero-chart {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+      gap: 7px;
+    }
+
+    .hiero-key-tile {
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 13px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .hiero-key-tile:hover {
+      transform: translateY(-2px);
+      border-color: #1e3a8a;
+    }
+
+    .hiero-key-tile svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .hiero-key-letter {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #1e3a8a;
+    }
+
+    .decoder-box {
+      background: linear-gradient(135deg, #1e3a8a, #312e81);
+      color: #ffffff;
+      border: 3px solid #facc15;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .secret-symbols-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .secret-glyph-card {
+      background: #fef9c3;
+      border: 3px solid #f59e0b;
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 66px;
+    }
+
+    .secret-glyph-card svg {
+      width: 46px;
+      height: 46px;
+      display: block;
+    }
+
+    .secret-slot-letter {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #92400e;
+    }
+
+    .decode-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .stone-input {
+      border: 3px solid #f59e0b;
+      background: #ffffff;
+      color: #1e1b18;
+      border-radius: 15px;
+      padding: 11px 16px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+      min-width: 210px;
+      outline: none;
+    }
+
+    .stone-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Golden Cartouche Name Studio */
+    .cartouche-frame {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 50%, #d97706 100%);
+      border: 5px solid #78350f;
+      border-radius: 999px;
+      padding: 14px 26px;
+      min-height: 92px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.55), 0 8px 18px rgba(120, 53, 15, 0.25);
+    }
+
+    .cartouche-glyph {
+      background: rgba(255, 253, 247, 0.92);
+      border: 2px solid #92400e;
+      border-radius: 14px;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .cartouche-glyph svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+
+    .cartouche-glyph span {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #78350f;
+    }
+
+    /* ================= TAB 3: ARTIFACT & TIMELINE LAB ================= */
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-btn {
+      border: 3px solid #0d9488;
+      background: var(--parchment);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 10px 16px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #115e59;
+    }
+
+    .artifact-stage {
+      background: var(--parchment);
+      border: 3px solid #d97706;
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .artifact-medallion {
+      width: 132px;
+      height: 132px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      border: 4px solid #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.25);
+    }
+
+    .artifact-medallion svg {
+      width: 96px;
+      height: 96px;
+      display: block;
+    }
+
+    /* Timeline Builder */
+    .timeline-slots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 720px) {
+      .timeline-slots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tl-slot {
+      background: #ffffff;
+      border: 3px dashed #1e3a8a;
+      border-radius: 18px;
+      padding: 12px 10px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .tl-slot.filled {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+
+    .tl-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    @media (max-width: 560px) {
+      .tl-choices {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tl-choice-btn {
+      border: 3px solid #d97706;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(180, 83, 9, 0.22);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tl-choice-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ================= SHARED OPTIONS & FEEDBACK ================= */
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      box-shadow: 0 4px 0 rgba(30, 58, 138, 0.16);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    /* ================= TROPHY CASE / BADGES ================= */
+    .trophy-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .trophy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .trophy-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #1e3a8a;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed #cbd5e1;
+      background: var(--parchment);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .badge-svg-wrap {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-svg-wrap svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .badge-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #1e3a8a;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="30,6 54,50 6,50" fill="#facc15" stroke="#78350f" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="30,6 42,50 18,50" fill="#fde047"/>
+            <circle cx="30" cy="34" r="7" fill="#1e3a8a" stroke="#ffffff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Cofagrigus's Ancient Civilizations Quest</h1>
+          <p>Explore ancient wonders, decode Egyptian hieroglyphs, and solve history mysteries!</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="nav-pill" href="../index.html">← All Games</a>
+        <span class="stat-badge">⭐ <span id="starsVal">0</span></span>
+        <span class="stat-badge">🔥 <span id="streakVal">0</span></span>
+        <button id="voiceToggleBtn" class="nav-pill" type="button">🗣️ Voice: On</button>
+        <button id="soundToggleBtn" class="nav-pill" type="button">🔊 SFX: On</button>
+      </div>
+    </header>
+
+    <!-- Age Tier & Time-Travel Partner Bar -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="pill-group">
+          <span class="section-label">🎓 Explorer Age:</span>
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+        <div class="pill-group" id="partnerList">
+          <span class="section-label">⏳ Time Partner:</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Main Quest Tabs -->
+    <nav class="mode-tabs" aria-label="Ancient Quest Modes">
+      <button id="tab-explorer" class="mode-tab active-explorer" type="button">🏛️ Time-Travel Explorer</button>
+      <button id="tab-hiero" class="mode-tab" type="button">𓂀 Hieroglyph Decoder</button>
+      <button id="tab-artifact" class="mode-tab" type="button">🏺 Artifact &amp; Timeline Lab</button>
+      <button id="tab-quiz" class="mode-tab" type="button">📜 Historian Quiz</button>
+    </nav>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-card">
+      <!-- Coach / Time-Travel Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerAvatarBox" class="partner-avatar-box" role="img" aria-label="Time-Travel Partner"></div>
+          <div>
+            <div id="bannerKicker" class="coach-kicker">🏛️ Time-Travel Explorer</div>
+            <p id="bannerPrompt" class="coach-prompt">Choose an ancient civilization below to step through the time portal and stamp your Time Passport!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: TIME-TRAVEL EXPLORER ================= -->
+      <section id="panel-explorer" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="civSelector" class="civ-selector"></div>
+
+        <div class="portal-card">
+          <div id="landmarkFrame" class="landmark-frame"></div>
+          <div>
+            <h2 id="civTitle" style="margin:0; font-size:1.52rem; color:#1e3a8a;">Ancient Egypt</h2>
+            <div class="civ-meta-tags">
+              <span id="civEraTag" class="civ-tag tag-era">⏳ c. 3100 BCE – 30 BCE</span>
+              <span id="civLocTag" class="civ-tag tag-loc">📍 Nile River, Africa</span>
+              <span id="civInvTag" class="civ-tag tag-inv">💡 Papyrus, Pyramids &amp; Calendar</span>
+            </div>
+            <p id="civStory" class="civ-story"></p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button id="stampTimeBtn" class="big-btn btn-green" type="button">✈️ Explore &amp; Stamp Time Passport (+15 ⭐)</button>
+              <button id="civReadBtn" class="big-btn btn-lapis" type="button">🔊 Read Story</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="passport-bar">
+          <div style="display:flex; justify-content:space-between; font-weight:900; font-size:0.92rem;">
+            <span>🛂 Ancient Time Passport Progress</span>
+            <span><span id="civVisitedCount">0</span> / 6 Civilizations Explored</span>
+          </div>
+          <div class="prog-track">
+            <div id="civProgFill" class="prog-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: HIEROGLYPH DECODER ================= -->
+      <section id="panel-hiero" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <!-- Secret Code Breaker Game -->
+        <div class="decoder-box">
+          <div style="font-size:0.84rem; font-weight:900; color:#fde047; letter-spacing:0.6px; text-transform:uppercase;">
+            🔐 Secret Code Breaker (<span id="decodeNum">1</span> / 10) • +10 ⭐
+          </div>
+          <p id="decodeClue" style="margin:0; font-size:1.05rem; font-weight:800;">Clue: Loading secret word...</p>
+          <div id="secretSymbolsRow" class="secret-symbols-row"></div>
+          <div class="decode-input-row">
+            <input id="decodeInput" class="stone-input" type="text" maxlength="12" placeholder="TYPE WORD..." aria-label="Decoded word" />
+            <button id="checkDecodeBtn" class="big-btn btn-green" type="button">🔓 Unlock Code</button>
+            <button id="hintDecodeBtn" class="big-btn btn-gold" type="button">💡 Reveal Letter</button>
+            <button id="nextDecodeBtn" class="big-btn btn-lapis hidden" type="button">Next Code →</button>
+          </div>
+          <div id="decodeFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Write Your Name in Hieroglyphs Studio -->
+        <div class="hiero-section">
+          <h3 style="margin:0; font-size:1.15rem; color:#1e3a8a;">👑 Write Your Name in a Royal Gold Cartouche</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <input id="nameCartoucheInput" class="stone-input" style="flex:1 1 200px; text-align:left; letter-spacing:1px;" type="text" maxlength="12" value="PIKACHU" placeholder="Type your name..." aria-label="Your name in hieroglyphs" />
+            <button id="speakNameBtn" class="big-btn btn-lapis" type="button">🔊 Speak Name</button>
+            <button id="copyNameBtn" class="big-btn btn-gold" type="button">📋 Copy Text</button>
+          </div>
+          <div id="cartoucheFrame" class="cartouche-frame"></div>
+          <div id="copyStatus" style="font-size:0.84rem; font-weight:800; color:#15803d; text-align:center;" class="hidden"></div>
+        </div>
+
+        <!-- Interactive Hieroglyphic Alphabet Key -->
+        <div class="hiero-section">
+          <h3 style="margin:0; font-size:1.1rem; color:#1e3a8a;">🔤 Egyptian Hieroglyphic Alphabet Key (Tap any symbol to hear it!)</h3>
+          <div id="hieroChart" class="hiero-chart"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: ARTIFACT & TIMELINE LAB ================= -->
+      <section id="panel-artifact" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-artMatch" class="sub-btn active" type="button">🏺 Match the Artifact (12)</button>
+          <button id="sub-timeline" class="sub-btn" type="button">⏳ Order the Timeline</button>
+        </div>
+
+        <!-- Sub-mode A: Match the Artifact -->
+        <div id="view-artMatch" class="artifact-stage">
+          <div style="font-weight:900; font-size:0.88rem; color:#92400e;">
+            Artifact <span id="artNum">1</span> / 12 • Matched: <span id="artMatchedCount">0</span>/12
+          </div>
+          <div id="artMedallion" class="artifact-medallion"></div>
+          <h2 id="artName" style="margin:0; font-size:1.42rem; color:#1e3a8a;">Papyrus Scroll</h2>
+          <p id="artClue" style="margin:0; max-width:600px; font-size:1rem; font-weight:800; color:#44403c;"></p>
+          <div id="artOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="artHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="artNextBtn" class="big-btn btn-teal hidden" type="button">🏺 Next Artifact →</button>
+          </div>
+          <div id="artFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-mode B: Order the Timeline -->
+        <div id="view-timeline" class="artifact-stage hidden">
+          <h2 id="tlTitle" style="margin:0; font-size:1.32rem; color:#1e3a8a;">⏳ Order the Timeline: Oldest to Newest!</h2>
+          <p style="margin:0; font-size:0.95rem; font-weight:800; color:#57534e;">
+            Tap the 4 historical events below in order from <strong>1 (Oldest)</strong> to <strong>4 (Newest)</strong>!
+          </p>
+          <div id="tlSlots" class="timeline-slots"></div>
+          <div id="tlChoices" class="tl-choices"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="tlResetBtn" class="big-btn btn-slate" type="button">🔄 Clear Slots</button>
+            <button id="tlNextBtn" class="big-btn btn-green hidden" type="button">⏳ Next Timeline →</button>
+          </div>
+          <div id="tlFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: HISTORIAN QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="artifact-stage">
+          <div style="font-weight:900; font-size:0.88rem; color:#5b21b6;">
+            Question <span id="quizNum">1</span> / 8
+          </div>
+          <h2 id="quizQText" style="margin:0; max-width:660px; font-size:clamp(1.12rem, 2.7vw, 1.36rem); color:#1e3a8a; line-height:1.4;">Loading question...</h2>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="quizReadBtn" class="big-btn btn-lapis" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="big-btn btn-violet hidden" type="button">📜 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Trophy Case / 6 Collectible Time-Travel Badges -->
+    <section class="trophy-card">
+      <div class="trophy-head">
+        <h2>🏆 Royal Trophy Case (<span id="badgeCountVal">0</span> / 6 Badges Unlocked)</h2>
+        <span style="font-size:0.85rem; font-weight:900; color:#92400e;">Saved Automatically!</span>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= CUSTOM INLINE SVG POKEMON PARTNERS ================= */
+      const PARTNER_SVGS = {
+        cofagrigus:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#1e3a8a" stroke="#facc15" stroke-width="4"/>' +
+          '<!-- 4 Shadowy Ghost Arms -->' +
+          '<path d="M26,44 Q8,28 14,16 Q22,22 28,36" fill="none" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round"/>' +
+          '<path d="M74,44 Q92,28 86,16 Q78,22 72,36" fill="none" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round"/>' +
+          '<path d="M26,64 Q8,68 12,82 Q20,78 28,70" fill="none" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round"/>' +
+          '<path d="M74,64 Q92,68 88,82 Q80,78 72,70" fill="none" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round"/>' +
+          '<!-- Golden Sarcophagus Body -->' +
+          '<polygon points="34,16 66,16 74,40 66,86 34,86 26,40" fill="#facc15" stroke="#78350f" stroke-width="3"/>' +
+          '<!-- Lapis Blue Pharaoh Stripes -->' +
+          '<rect x="33" y="23" width="34" height="6" rx="2" fill="#1d4ed8"/>' +
+          '<rect x="31" y="54" width="38" height="6" rx="2" fill="#1d4ed8"/>' +
+          '<rect x="34" y="68" width="32" height="6" rx="2" fill="#1d4ed8"/>' +
+          '<!-- Glowing Red Eyes & Grin -->' +
+          '<rect x="34" y="36" width="32" height="12" rx="4" fill="#0f172a"/>' +
+          '<circle cx="42" cy="42" r="3.5" fill="#ef4444"/><circle cx="58" cy="42" r="3.5" fill="#ef4444"/>' +
+          '<path d="M39,79 L44,76 L50,79 L56,76 L61,79" fill="none" stroke="#78350f" stroke-width="2.5"/>' +
+          '</svg>',
+        bronzong:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef3c7" stroke="#0d9488" stroke-width="4"/>' +
+          '<!-- Top Loop -->' +
+          '<circle cx="50" cy="18" r="9" fill="none" stroke="#0f766e" stroke-width="5"/>' +
+          '<!-- Bronze Bell Body -->' +
+          '<path d="M26,56 Q26,24 50,24 Q74,24 74,56 L82,76 L18,76 Z" fill="#14b8a6" stroke="#134e4a" stroke-width="3" stroke-linejoin="round"/>' +
+          '<!-- Ancient Bell Markings -->' +
+          '<rect x="28" y="38" width="44" height="5" fill="#0f766e"/>' +
+          '<rect x="23" y="62" width="54" height="6" fill="#0f766e"/>' +
+          '<!-- Glowing Red Eyes -->' +
+          '<circle cx="39" cy="51" r="6" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>' +
+          '<circle cx="61" cy="51" r="6" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>' +
+          '<circle cx="50" cy="78" r="6" fill="#facc15" stroke="#78350f" stroke-width="2"/>' +
+          '</svg>',
+        claydol:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ffedd5" stroke="#b45309" stroke-width="4"/>' +
+          '<!-- Floating Clay Arms -->' +
+          '<ellipse cx="17" cy="56" rx="7" ry="13" fill="#44403c" stroke="#1c1917" stroke-width="2"/>' +
+          '<ellipse cx="83" cy="56" rx="7" ry="13" fill="#44403c" stroke="#1c1917" stroke-width="2"/>' +
+          '<!-- Ancient Clay Body & Head -->' +
+          '<ellipse cx="50" cy="64" rx="22" ry="20" fill="#57534e" stroke="#1c1917" stroke-width="3"/>' +
+          '<ellipse cx="50" cy="34" rx="24" ry="16" fill="#57534e" stroke="#1c1917" stroke-width="3"/>' +
+          '<!-- Ring of Pink Eyes -->' +
+          '<circle cx="35" cy="34" r="5" fill="#f472b6" stroke="#831843" stroke-width="2"/>' +
+          '<circle cx="50" cy="34" r="5" fill="#f472b6" stroke="#831843" stroke-width="2"/>' +
+          '<circle cx="65" cy="34" r="5" fill="#f472b6" stroke="#831843" stroke-width="2"/>' +
+          '<!-- White Spiral Swirl -->' +
+          '<circle cx="50" cy="64" r="10" fill="none" stroke="#fef3c7" stroke-width="3"/>' +
+          '</svg>',
+        golurk:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#dbeafe" stroke="#0284c7" stroke-width="4"/>' +
+          '<!-- Golem Shoulders & Chest -->' +
+          '<rect x="20" y="38" width="60" height="42" rx="12" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>' +
+          '<polygon points="36,16 64,16 60,38 40,38" fill="#0284c7" stroke="#0369a1" stroke-width="3"/>' +
+          '<!-- Glowing Gold Seal on Chest -->' +
+          '<polygon points="50,46 62,58 50,70 38,58" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>' +
+          '<circle cx="50" cy="58" r="4" fill="#fef08a"/>' +
+          '<!-- Visor Eyes -->' +
+          '<rect x="42" y="24" width="16" height="6" rx="3" fill="#fef08a"/>' +
+          '</svg>',
+        unown:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ede9fe" stroke="#6d28d9" stroke-width="4"/>' +
+          '<!-- Unown "?" Glyph Body -->' +
+          '<path d="M36,34 A16,16 0 1,1 64,42 Q56,52 50,58 L50,64" fill="none" stroke="#1e1b4b" stroke-width="8" stroke-linecap="round"/>' +
+          '<!-- Big Eye -->' +
+          '<circle cx="50" cy="76" r="11" fill="#ffffff" stroke="#1e1b4b" stroke-width="4"/>' +
+          '<circle cx="50" cy="76" r="4.5" fill="#0f172a"/>' +
+          '</svg>'
+      };
+
+      const PARTNERS = [
+        { id: "cofagrigus", name: "Cofagrigus" },
+        { id: "bronzong",   name: "Bronzong" },
+        { id: "claydol",    name: "Claydol" },
+        { id: "golurk",     name: "Golurk" },
+        { id: "unown",      name: "Unown" }
+      ];
+
+      /* ================= 6 ANCIENT CIVILIZATIONS WITH CUSTOM LANDMARK SVGs ================= */
+      const CIVILIZATIONS = [
+        {
+          id: "egypt", name: "Ancient Egypt", icon: "🔺",
+          era: "c. 3100 BCE – 30 BCE", location: "Nile River, Africa", inventions: "Papyrus, Pyramids & 365-Day Calendar",
+          stories: {
+            easy: "Along the sunny Nile River in Africa, Ancient Egyptians built giant stone Pyramids for their kings (called Pharaohs) and wrote with picture symbols called hieroglyphs!",
+            med:  "Ancient Egypt thrived along the Nile River, whose yearly floods made the soil rich for farming. Egyptians invented papyrus paper, a 365-day calendar, and built the Great Pyramids and Sphinx!",
+            hard: "Unified around 3100 BCE, Ancient Egypt relied on the predictable flooding of the Nile River. Pharaohs oversaw monumental architecture like the Pyramids of Giza, while scribes recorded math, medicine, and history on papyrus."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="egSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs>' +
+            '<rect width="320" height="210" fill="url(#egSky)"/>' +
+            '<circle cx="265" cy="44" r="24" fill="#facc15" stroke="#f59e0b" stroke-width="4"/>' +
+            '<!-- Back Pyramid -->' +
+            '<polygon points="185,152 245,62 305,152" fill="#d97706" stroke="#92400e" stroke-width="2.5"/>' +
+            '<polygon points="245,62 305,152 258,152" fill="#b45309"/>' +
+            '<!-- Great Pyramid -->' +
+            '<polygon points="34,158 122,42 210,158" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>' +
+            '<polygon points="122,42 210,158 142,158" fill="#d97706"/>' +
+            '<!-- Desert Sand & Nile Ribbon -->' +
+            '<path d="M0,152 Q160,142 320,154 L320,210 L0,210 Z" fill="#fcd34d"/>' +
+            '<path d="M0,185 Q120,174 220,192 T320,184 L320,210 L0,210 Z" fill="#2563eb"/>' +
+            '<!-- Great Sphinx Silhouette -->' +
+            '<rect x="196" y="138" width="54" height="18" rx="6" fill="#eab308" stroke="#92400e" stroke-width="2"/>' +
+            '<circle cx="246" cy="130" r="11" fill="#facc15" stroke="#92400e" stroke-width="2"/>' +
+            '</svg>'
+        },
+        {
+          id: "greece", name: "Ancient Greece", icon: "🏛️",
+          era: "c. 800 BCE – 146 BCE", location: "Mediterranean Sea, Europe", inventions: "Democracy, Olympic Games & Theater",
+          stories: {
+            easy: "Ancient Greece had sunny islands and marble temples like the Parthenon! They started the Olympic Games where athletes ran races and cheered together.",
+            med:  "Ancient Greece was made of independent city-states like Athens and Sparta. In Athens, citizens invented democracy—voting on laws together—and started the first Olympic Games!",
+            hard: "Classical Greece shaped philosophy, geometry, theater, and early democracy in Athens. Architects built marble temples like the Parthenon on the Acropolis using mathematical proportions."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#7dd3fc"/>' +
+            '<circle cx="54" cy="42" r="20" fill="#fef08a"/>' +
+            '<!-- Acropolis Hill -->' +
+            '<path d="M18,210 L58,150 L262,150 L302,210 Z" fill="#78716c"/>' +
+            '<path d="M0,190 Q160,178 320,192 L320,210 L0,210 Z" fill="#22c55e"/>' +
+            '<!-- Parthenon Base -->' +
+            '<rect x="68" y="142" width="184" height="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
+            '<!-- Marble Columns -->' +
+            '<g fill="#f8fafc" stroke="#64748b" stroke-width="2">' +
+            '<rect x="78" y="84" width="14" height="58"/><rect x="108" y="84" width="14" height="58"/>' +
+            '<rect x="138" y="84" width="14" height="58"/><rect x="168" y="84" width="14" height="58"/>' +
+            '<rect x="198" y="84" width="14" height="58"/><rect x="228" y="84" width="14" height="58"/>' +
+            '</g>' +
+            '<!-- Pediment Roof -->' +
+            '<polygon points="64,84 160,46 256,84" fill="#f1f5f9" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>' +
+            '</svg>'
+        },
+        {
+          id: "rome", name: "Ancient Rome", icon: "🏟️",
+          era: "c. 753 BCE – 476 CE", location: "Italian Peninsula, Europe", inventions: "Aqueducts, Paved Roads & Concrete",
+          stories: {
+            easy: "Ancient Romans were super builders! They built the giant stone Colosseum stadium, smooth stone roads, and tall water bridges called aqueducts.",
+            med:  "Starting as a small town in Italy, Rome grew into a vast empire around the Mediterranean Sea. Roman engineers invented strong concrete, arched aqueducts, and thousands of miles of paved roads!",
+            hard: "The Roman Republic and Empire united three continents with engineered roads, aqueducts carrying fresh water to cities, and monumental architecture like the arched Colosseum in Rome."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#bae6fd"/>' +
+            '<rect y="166" width="320" height="44" fill="#65a30d"/>' +
+            '<!-- Colosseum Exterior -->' +
+            '<path d="M44,168 L44,74 L182,58 L276,94 L276,168 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>' +
+            '<!-- Tiers of Arches -->' +
+            '<g fill="#451a03">' +
+            '<rect x="62" y="84" width="16" height="22" rx="8"/><rect x="92" y="81" width="16" height="22" rx="8"/>' +
+            '<rect x="122" y="78" width="16" height="22" rx="8"/><rect x="152" y="75" width="16" height="22" rx="8"/>' +
+            '<rect x="62" y="122" width="16" height="26" rx="8"/><rect x="92" y="122" width="16" height="26" rx="8"/>' +
+            '<rect x="122" y="122" width="16" height="26" rx="8"/><rect x="152" y="122" width="16" height="26" rx="8"/>' +
+            '<rect x="186" y="122" width="16" height="26" rx="8"/><rect x="218" y="122" width="16" height="26" rx="8"/>' +
+            '<rect x="246" y="122" width="16" height="26" rx="8"/>' +
+            '</g>' +
+            '</svg>'
+        },
+        {
+          id: "maya", name: "Maya Civilization", icon: "🐆",
+          era: "c. 2000 BCE – 1500s CE", location: "Central America & Mexico", inventions: "Zero (0), Star Calendars & Chocolate",
+          stories: {
+            easy: "Deep in the green rainforests of Central America, the Maya built tall stepped pyramids like Chichen Itza and made tasty chocolate drinks from cacao beans!",
+            med:  "The Maya were brilliant stargazers and mathematicians! They invented the number zero (0), tracked eclipses with precise calendars, and built stepped stone temples in the jungle.",
+            hard: "Maya astronomers mapped Venus and solar cycles without telescopes, developed a base-20 number system using zero, and constructed stepped pyramids such as El Castillo at Chichen Itza."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#a7f3d0"/>' +
+            '<!-- Jungle Trees -->' +
+            '<circle cx="34" cy="148" r="34" fill="#15803d"/><circle cx="286" cy="148" r="34" fill="#15803d"/>' +
+            '<rect y="168" width="320" height="42" fill="#166534"/>' +
+            '<!-- Stepped Pyramid (Chichen Itza) -->' +
+            '<rect x="52" y="146" width="216" height="22" fill="#a8a29e" stroke="#44403c" stroke-width="2"/>' +
+            '<rect x="72" y="124" width="176" height="22" fill="#d6d3d1" stroke="#44403c" stroke-width="2"/>' +
+            '<rect x="92" y="102" width="136" height="22" fill="#a8a29e" stroke="#44403c" stroke-width="2"/>' +
+            '<rect x="112" y="80" width="96" height="22" fill="#d6d3d1" stroke="#44403c" stroke-width="2"/>' +
+            '<!-- Top Temple -->' +
+            '<rect x="132" y="54" width="56" height="26" fill="#e7e5e4" stroke="#44403c" stroke-width="2.5"/>' +
+            '<rect x="152" y="62" width="16" height="18" fill="#1c1917"/>' +
+            '<!-- Center Staircase -->' +
+            '<polygon points="144,80 176,80 192,168 128,168" fill="#78716c" stroke="#292524" stroke-width="2"/>' +
+            '</svg>'
+        },
+        {
+          id: "china", name: "Ancient China", icon: "🐉",
+          era: "c. 2100 BCE – 220 CE", location: "Yellow River, East Asia", inventions: "Paper, Compass, Silk & Printing",
+          stories: {
+            easy: "Ancient China built the super long Great Wall winding over misty green mountains, and invented paper, kites, and shiny silk fabric!",
+            med:  "Ancient China gave the world four famous inventions: papermaking, printing, the magnetic compass, and fireworks! They also built the Great Wall across northern mountains.",
+            hard: "Flourishing along the Yellow and Yangtze Rivers, Ancient China pioneered paper, movable type, the magnetic compass, silk trade along the Silk Road, and the Great Wall."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#e0f2fe"/>' +
+            '<!-- Misty Mountains -->' +
+            '<polygon points="0,180 78,76 168,180" fill="#22c55e"/>' +
+            '<polygon points="120,180 226,64 320,180" fill="#16a34a"/>' +
+            '<rect y="172" width="320" height="38" fill="#15803d"/>' +
+            '<!-- Winding Great Wall -->' +
+            '<path d="M24,174 Q94,142 152,126 T276,88" fill="none" stroke="#d6d3d1" stroke-width="18" stroke-linecap="round"/>' +
+            '<path d="M24,174 Q94,142 152,126 T276,88" fill="none" stroke="#57534e" stroke-width="18" stroke-dasharray="4 10"/>' +
+            '<!-- Watchtowers -->' +
+            '<rect x="136" y="102" width="28" height="26" rx="3" fill="#a8a29e" stroke="#44403c" stroke-width="2.5"/>' +
+            '<rect x="260" y="64" width="28" height="26" rx="3" fill="#a8a29e" stroke="#44403c" stroke-width="2.5"/>' +
+            '</svg>'
+        },
+        {
+          id: "mesopotamia", name: "Mesopotamia", icon: "🌾",
+          era: "c. 3500 BCE – 539 BCE", location: "Tigris & Euphrates Rivers", inventions: "First Writing (Cuneiform), Wheel & Sailboat",
+          stories: {
+            easy: "Known as the 'Land Between Two Rivers,' Mesopotamia invented the very first wheels for carts, sailboats, and wedge-shaped writing on clay tablets!",
+            med:  "Mesopotamia sat between the Tigris and Euphrates Rivers and is called the 'Cradle of Civilization.' People there built towering mud-brick Ziggurat temples and invented cuneiform writing!",
+            hard: "Situated in the Fertile Crescent between the Tigris and Euphrates, Mesopotamian Sumerians developed the world's earliest writing system (cuneiform), wheeled vehicles, irrigation canals, and a 60-minute hour."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#fef3c7"/>' +
+            '<circle cx="64" cy="46" r="22" fill="#f59e0b"/>' +
+            '<rect y="168" width="320" height="42" fill="#d97706"/>' +
+            '<!-- Terraced Ziggurat Temple -->' +
+            '<rect x="46" y="136" width="228" height="32" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>' +
+            '<rect x="78" y="104" width="164" height="32" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>' +
+            '<rect x="112" y="74" width="96" height="30" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>' +
+            '<rect x="140" y="50" width="40" height="24" fill="#1e3a8a" stroke="#facc15" stroke-width="2"/>' +
+            '<!-- Grand Ramp Stairs -->' +
+            '<polygon points="146,74 174,74 188,168 132,168" fill="#fde68a" stroke="#78350f" stroke-width="2"/>' +
+            '</svg>'
+        }
+      ];
+
+      /* ================= CUSTOM INLINE SVG HIEROGLYPHS (A-Z) ================= */
+      const GLYPH_NAMES = {
+        A: "Vulture", B: "Foot", C: "Basket", D: "Hand", E: "Reed Leaf", F: "Horned Viper",
+        G: "Jar Stand", H: "Twisted Flax", I: "Feather", J: "Cobra", K: "Cup", L: "Lion",
+        M: "Owl", N: "Water Ripple", O: "Lasso", P: "Stool", Q: "Hill Slope", R: "Mouth",
+        S: "Folded Cloth", T: "Loaf", U: "Quail Chick", V: "Viper", W: "Wave", X: "Crossed Sticks",
+        Y: "Two Reeds", Z: "Door Bolt"
+      };
+
+      function getGlyphSvg(letter, size) {
+        const ch = (letter || "A").toUpperCase();
+        const s = size || 40;
+        const open = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+        const g = "#b45309";
+        const b = "#1e3a8a";
+        const y = "#f59e0b";
+        const shapes = {
+          A: '<path d="M16,36 Q14,20 26,14 Q34,12 32,20 L26,24 L30,36 Z" fill="' + y + '" stroke="' + g + '" stroke-width="2.5"/>',
+          B: '<path d="M18,10 L18,32 L34,32 L34,38 L12,38 L12,10 Z" fill="' + b + '"/>',
+          C: '<path d="M10,20 L38,20 L33,36 L15,36 Z" fill="' + y + '" stroke="' + g + '" stroke-width="2.5"/><path d="M10,20 Q6,26 13,30" fill="none" stroke="' + g + '" stroke-width="2.5"/>',
+          D: '<rect x="12" y="22" width="22" height="12" rx="5" fill="' + y + '" stroke="' + g + '" stroke-width="2"/><line x1="32" y1="24" x2="40" y2="24" stroke="' + g + '" stroke-width="3"/><line x1="32" y1="30" x2="40" y2="30" stroke="' + g + '" stroke-width="3"/>',
+          E: '<path d="M24,8 Q34,18 24,38 Q18,24 24,8 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/><line x1="24" y1="10" x2="24" y2="42" stroke="#14532d" stroke-width="2.5"/>',
+          F: '<path d="M10,32 Q20,24 30,32 T40,28" fill="none" stroke="' + g + '" stroke-width="4" stroke-linecap="round"/><line x1="34" y1="20" x2="36" y2="26" stroke="' + g + '" stroke-width="2"/>',
+          G: '<polygon points="14,38 20,16 28,16 34,38" fill="' + b + '"/><line x1="12" y1="16" x2="36" y2="16" stroke="' + y + '" stroke-width="4"/>',
+          H: '<path d="M24,8 Q32,14 24,20 Q16,26 24,32 Q32,38 24,42" fill="none" stroke="' + b + '" stroke-width="3.5" stroke-linecap="round"/>',
+          I: '<ellipse cx="24" cy="22" rx="7" ry="14" fill="#0ea5e9" stroke="' + b + '" stroke-width="2"/><line x1="24" y1="10" x2="24" y2="42" stroke="' + b + '" stroke-width="2.5"/>',
+          J: '<path d="M14,36 L26,36 Q32,36 30,24 Q28,14 36,16" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>',
+          K: '<path d="M12,18 L36,18 Q34,36 24,36 Q14,36 12,18 Z" fill="' + b + '"/>',
+          L: '<rect x="12" y="24" width="24" height="12" rx="5" fill="' + y + '" stroke="' + g + '" stroke-width="2"/><circle cx="34" cy="20" r="7" fill="' + y + '" stroke="' + g + '" stroke-width="2"/>',
+          M: '<ellipse cx="24" cy="26" rx="11" ry="14" fill="' + y + '" stroke="' + g + '" stroke-width="2.5"/><circle cx="20" cy="20" r="3" fill="#ffffff"/><circle cx="28" cy="20" r="3" fill="#ffffff"/>',
+          N: '<path d="M8,20 L14,14 L20,20 L26,14 L32,20 L38,14" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/><path d="M8,32 L14,26 L20,32 L26,26 L32,32 L38,26" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>',
+          O: '<circle cx="24" cy="22" r="10" fill="none" stroke="' + g + '" stroke-width="4"/><line x1="24" y1="32" x2="24" y2="42" stroke="' + g + '" stroke-width="4"/>',
+          P: '<rect x="12" y="14" width="24" height="24" fill="none" stroke="' + b + '" stroke-width="4"/><line x1="12" y1="26" x2="36" y2="26" stroke="' + b + '" stroke-width="3"/>',
+          Q: '<polygon points="10,36 38,36 38,14" fill="' + y + '" stroke="' + g + '" stroke-width="2.5"/>',
+          R: '<ellipse cx="24" cy="24" rx="16" ry="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>',
+          S: '<path d="M20,10 L20,38 M28,16 L28,38 Q28,10 20,10" fill="none" stroke="' + b + '" stroke-width="3.5" stroke-linecap="round"/>',
+          T: '<path d="M12,32 A12,12 0 0,1 36,32 Z" fill="' + y + '" stroke="' + g + '" stroke-width="2.5"/>',
+          U: '<circle cx="28" cy="18" r="6" fill="#facc15" stroke="' + g + '" stroke-width="2"/><ellipse cx="21" cy="28" rx="9" ry="7" fill="#facc15" stroke="' + g + '" stroke-width="2"/>',
+          V: '<path d="M12,14 L24,36 L36,14" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>',
+          W: '<path d="M8,26 Q16,14 24,26 T40,26" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>',
+          X: '<line x1="12" y1="12" x2="36" y2="36" stroke="#dc2626" stroke-width="4"/><line x1="36" y1="12" x2="12" y2="36" stroke="#dc2626" stroke-width="4"/>',
+          Y: '<ellipse cx="18" cy="22" rx="4" ry="12" fill="#16a34a"/><ellipse cx="30" cy="22" rx="4" ry="12" fill="#16a34a"/>',
+          Z: '<line x1="10" y1="24" x2="38" y2="24" stroke="' + g + '" stroke-width="4"/><circle cx="19" cy="24" r="4" fill="' + b + '"/><circle cx="29" cy="24" r="4" fill="' + b + '"/>'
+        };
+        return open + (shapes[ch] || shapes.A) + '</svg>';
+      }
+
+      const SECRET_CODES = [
+        { word: "NILE",     clue: "The mighty river that gave water and rich soil to Ancient Egypt!" },
+        { word: "GOLD",     clue: "Precious shiny metal used to make Pharaoh masks and royal treasures!" },
+        { word: "UNOWN",    clue: "A mysterious Pokémon shaped like ancient alphabet symbols!" },
+        { word: "TOMB",     clue: "A stone chamber built inside a pyramid to protect a Pharaoh!" },
+        { word: "SPHINX",   clue: "Giant Egyptian statue with a lion's body and a Pharaoh's head!" },
+        { word: "SCROLL",   clue: "Rolled-up papyrus paper used by ancient scribes!" },
+        { word: "BRONZE",   clue: "Strong ancient metal made by mixing copper and tin!" },
+        { word: "TEMPLE",   clue: "A grand columned building like the Greek Parthenon!" },
+        { word: "PHARAOH",  clue: "The ruler and king of Ancient Egypt!" },
+        { word: "PYRAMID",  clue: "A towering four-sided stone triangle wonder in Egypt and Maya lands!" }
+      ];
+
+      /* ================= 12 ANCIENT ARTIFACTS WITH CUSTOM INLINE SVGs ================= */
+      const ARTIFACTS = [
+        {
+          id: "papyrus", name: "Papyrus Scroll", civ: "Ancient Egypt",
+          clueEasy: "Early paper made from river reeds that grew along the Nile!",
+          clueHard: "Writing material crafted from woven strips of Nile reeds around 3000 BCE.",
+          fact: "Ancient Egyptians invented papyrus paper—the English word 'paper' actually comes from 'papyrus'!",
+          svg: '<svg viewBox="0 0 80 80"><rect x="18" y="16" width="44" height="48" fill="#fef3c7" stroke="#92400e" stroke-width="3"/><rect x="12" y="12" width="56" height="8" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2"/><rect x="12" y="60" width="56" height="8" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2"/><line x1="26" y1="28" x2="54" y2="28" stroke="#1e3a8a" stroke-width="3"/><line x1="26" y1="38" x2="54" y2="38" stroke="#1e3a8a" stroke-width="3"/><line x1="26" y1="48" x2="46" y2="48" stroke="#1e3a8a" stroke-width="3"/></svg>'
+        },
+        {
+          id: "scarab", name: "Golden Scarab Amulet", civ: "Ancient Egypt",
+          clueEasy: "A lucky beetle charm worn by Pharaohs for protection!",
+          clueHard: "Sacred beetle talisman symbolizing rebirth and the rising morning sun.",
+          fact: "Ancient Egyptians carved scarab beetles out of gold and turquoise lapis lazuli as good-luck charms!",
+          svg: '<svg viewBox="0 0 80 80"><ellipse cx="40" cy="42" rx="18" ry="22" fill="#facc15" stroke="#78350f" stroke-width="3"/><circle cx="40" cy="18" r="8" fill="#eab308" stroke="#78350f" stroke-width="2.5"/><line x1="40" y1="24" x2="40" y2="64" stroke="#78350f" stroke-width="2.5"/><path d="M22,34 L12,26 M22,44 L10,44 M24,54 L14,62 M58,34 L68,26 M58,44 L70,44 M56,54 L66,62" stroke="#78350f" stroke-width="3" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "torch", name: "Olympic Torch", civ: "Ancient Greece",
+          clueEasy: "Lit in Olympia to celebrate sports, peace, and friendship!",
+          clueHard: "Flame carried by runners to open the Panhellenic athletic games at Olympia.",
+          fact: "The very first Olympic Games were held in Olympia, Greece in 776 BCE!",
+          svg: '<svg viewBox="0 0 80 80"><polygon points="32,36 48,36 44,68 36,68" fill="#eab308" stroke="#78350f" stroke-width="2.5"/><rect x="28" y="30" width="24" height="6" rx="3" fill="#facc15" stroke="#78350f" stroke-width="2"/><path d="M40,8 Q52,18 46,30 Q40,26 34,30 Q28,18 40,8 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/><path d="M40,15 Q45,21 40,28 Q35,21 40,15 Z" fill="#fef08a"/></svg>'
+        },
+        {
+          id: "mask", name: "Greek Theater Mask", civ: "Ancient Greece",
+          clueEasy: "Worn by actors on stage in giant outdoor hillside theaters!",
+          clueHard: "Expressive comedy and tragedy masks used in Athenian amphitheaters.",
+          fact: "Ancient Greek actors wore bold masks with wide mouths that helped project their voices to thousands of fans!",
+          svg: '<svg viewBox="0 0 80 80"><path d="M20,16 L60,16 L56,48 Q40,68 24,48 Z" fill="#fef3c7" stroke="#92400e" stroke-width="3"/><circle cx="32" cy="30" r="4" fill="#1e3a8a"/><circle cx="48" cy="30" r="4" fill="#1e3a8a"/><path d="M30,44 Q40,56 50,44" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "aqueduct", name: "Stone Aqueduct Arch", civ: "Ancient Rome",
+          clueEasy: "A tall stone water bridge that carried fresh river water into cities!",
+          clueHard: "Gravity-fed arched stone channel engineered to supply urban baths and fountains.",
+          fact: "Roman aqueducts used gentle downward slopes and strong arches to carry fresh water for miles!",
+          svg: '<svg viewBox="0 0 80 80"><rect x="10" y="18" width="60" height="10" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><rect x="10" y="28" width="60" height="38" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><path d="M18,66 L18,46 A8,8 0 0,1 34,46 L34,66 Z" fill="#bae6fd"/><path d="M46,66 L46,46 A8,8 0 0,1 62,46 L62,66 Z" fill="#bae6fd"/></svg>'
+        },
+        {
+          id: "denarius", name: "Silver Denarius Coin", civ: "Ancient Rome",
+          clueEasy: "A shiny round coin stamped with a Roman Emperor's portrait!",
+          clueHard: "Standard silver currency used for trade across the entire Mediterranean Empire.",
+          fact: "Roman coins traveled everywhere—from Britain to Egypt—helping merchants trade easily!",
+          svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="26" fill="#e2e8f0" stroke="#475569" stroke-width="4"/><circle cx="40" cy="40" r="20" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/><circle cx="40" cy="35" r="7" fill="#64748b"/><path d="M29,52 Q40,44 51,52" fill="#64748b"/></svg>'
+        },
+        {
+          id: "calendar", name: "Maya Sun Calendar Stone", civ: "Maya Civilization",
+          clueEasy: "A carved stone wheel used by jungle astronomers to track days and seasons!",
+          clueHard: "Carved Mesoamerican timekeeping disc tracking the 365-day solar Haab year.",
+          fact: "The Maya tracked the Sun, Moon, and stars so accurately they could predict solar eclipses!",
+          svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="#f59e0b" stroke="#78350f" stroke-width="3.5"/><circle cx="40" cy="40" r="18" fill="#fde047" stroke="#92400e" stroke-width="2.5"/><circle cx="40" cy="40" r="8" fill="#dc2626"/><g stroke="#78350f" stroke-width="3"><line x1="40" y1="12" x2="40" y2="20"/><line x1="40" y1="60" x2="40" y2="68"/><line x1="12" y1="40" x2="20" y2="40"/><line x1="60" y1="40" x2="68" y2="40"/></g></svg>'
+        },
+        {
+          id: "cacao", name: "Royal Cacao Vessel", civ: "Maya Civilization",
+          clueEasy: "A painted clay cup used to drink frothy chocolate made from cacao beans!",
+          clueHard: "Ceremonial vessel used by Maya nobility to sip spiced cacao beverages.",
+          fact: "The Maya prized cacao beans so much they even used them like money to trade in markets!",
+          svg: '<svg viewBox="0 0 80 80"><path d="M24,22 L56,22 L50,62 L30,62 Z" fill="#b45309" stroke="#451a03" stroke-width="3"/><rect x="25" y="34" width="30" height="8" fill="#facc15"/><ellipse cx="40" cy="22" rx="16" ry="4" fill="#78350f"/></svg>'
+        },
+        {
+          id: "compass", name: "Magnetic Spoon Compass", civ: "Ancient China",
+          clueEasy: "A magnetic lodestone spoon on a bronze plate that always points South/North!",
+          clueHard: "Early Han Dynasty navigation device using magnetized lodestone on a bronze square.",
+          fact: "Ancient Chinese inventors discovered that magnetic lodestone always lines up with Earth's poles!",
+          svg: '<svg viewBox="0 0 80 80"><rect x="14" y="14" width="52" height="52" rx="8" fill="#d97706" stroke="#78350f" stroke-width="3"/><circle cx="40" cy="40" r="18" fill="#fef3c7" stroke="#92400e" stroke-width="2"/><polygon points="40,22 46,42 40,56 34,42" fill="#dc2626"/></svg>'
+        },
+        {
+          id: "silk", name: "Spool of Royal Silk", civ: "Ancient China",
+          clueEasy: "Super soft, shimmering thread spun by silkworms and traded along a famous road!",
+          clueHard: "Fine woven textile exported across Eurasia along the 4,000-mile Silk Road.",
+          fact: "Silk was such a treasured secret in Ancient China that merchants traveled thousands of miles to trade for it!",
+          svg: '<svg viewBox="0 0 80 80"><rect x="20" y="14" width="40" height="8" rx="4" fill="#92400e"/><rect x="20" y="58" width="40" height="8" rx="4" fill="#92400e"/><rect x="24" y="22" width="32" height="36" fill="#ec4899" stroke="#9d174d" stroke-width="2"/><line x1="24" y1="32" x2="56" y2="36" stroke="#fbcfe8" stroke-width="3"/><line x1="24" y1="44" x2="56" y2="48" stroke="#fbcfe8" stroke-width="3"/></svg>'
+        },
+        {
+          id: "wheel", name: "First Wooden Cart Wheel", civ: "Mesopotamia",
+          clueEasy: "One of the greatest inventions ever—helping carts roll heavy loads between two rivers!",
+          clueHard: "Solid timber plank wheel invented in Sumer around 3500 BCE for transport and pottery.",
+          fact: "Mesopotamian potters and builders invented the wheel around 3500 BCE—changing travel forever!",
+          svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="26" fill="#b45309" stroke="#451a03" stroke-width="4"/><circle cx="40" cy="40" r="7" fill="#facc15" stroke="#451a03" stroke-width="2.5"/><line x1="26" y1="18" x2="26" y2="62" stroke="#78350f" stroke-width="2.5"/><line x1="54" y1="18" x2="54" y2="62" stroke="#78350f" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "cuneiform", name: "Cuneiform Clay Tablet", civ: "Mesopotamia",
+          clueEasy: "A soft mud tablet pressed with wedge-shaped marks—the world's first writing!",
+          clueHard: "Baked clay record inscribed with a reed stylus in Sumerian cuneiform script.",
+          fact: "Mesopotamian scribes pressed reed sticks into wet clay to record stories, math, and laws!",
+          svg: '<svg viewBox="0 0 80 80"><rect x="18" y="14" width="44" height="52" rx="10" fill="#d97706" stroke="#78350f" stroke-width="3"/><g fill="#451a03"><polygon points="26,26 36,24 31,30"/><polygon points="42,26 52,24 47,30"/><polygon points="26,40 38,38 32,44"/><polygon points="44,40 54,38 49,44"/><polygon points="30,54 48,52 39,58"/></g></svg>'
+        }
+      ];
+
+      /* ================= 3 TIMELINE CHALLENGES ================= */
+      const TIMELINES = [
+        {
+          title: "⏳ Timeline 1: Great Inventions Through Time",
+          events: [
+            { year: "c. 3500 BCE", label: "First Wheel & Writing (Mesopotamia)" },
+            { year: "c. 2560 BCE", label: "Great Pyramid Built (Ancient Egypt)" },
+            { year: "c. 776 BCE",  label: "First Olympic Games (Ancient Greece)" },
+            { year: "c. 105 CE",   label: "Papermaking Perfected (Ancient China)" }
+          ]
+        },
+        {
+          title: "⏳ Timeline 2: Famous Ancient Wonders",
+          events: [
+            { year: "c. 2500 BCE", label: "Great Sphinx Carved in Egypt" },
+            { year: "c. 432 BCE",  label: "Parthenon Finished in Athens" },
+            { year: "c. 80 CE",    label: "Colosseum Opens in Rome" },
+            { year: "c. 900 CE",   label: "Chichen Itza Pyramid Built by Maya" }
+          ]
+        },
+        {
+          title: "⏳ Timeline 3: World Explorers & Empires",
+          events: [
+            { year: "c. 3100 BCE", label: "First Pharaoh Unites Egypt" },
+            { year: "c. 508 BCE",  label: "Democracy Begins in Athens" },
+            { year: "c. 221 BCE",  label: "Great Wall Connected in China" },
+            { year: "c. 117 CE",   label: "Roman Empire Reaches Peak Size" }
+          ]
+        }
+      ];
+
+      /* ================= 24 AGE-SCALED HISTORIAN QUIZ QUESTIONS ================= */
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "Which ancient civilization built giant stone Pyramids and the Sphinx along the Nile River?", opts: ["Ancient Egypt", "Ancient Greece", "Ancient China", "Ancient Rome"], ans: 0, hint: "Cofagrigus looks just like an Egyptian sarcophagus!", exp: "Ancient Egypt built the Great Pyramids of Giza along the Nile River!" },
+          { q: "Which country started the very first Olympic Games?", opts: ["Ancient Greece", "Ancient Egypt", "Maya Civilization", "Mesopotamia"], ans: 0, hint: "Think of the Olympic Torch!", exp: "The first Olympic Games took place in Olympia, Ancient Greece!" },
+          { q: "What did Ancient Chinese inventors make that helped sailors find North and South?", opts: ["The Magnetic Compass", "The Colosseum", "Papyrus", "The Sphinx"], ans: 0, hint: "Probopass loves this direction-finding tool!", exp: "Ancient China invented the magnetic compass!" },
+          { q: "What was the very first writing system pressed into clay tablets in Mesopotamia called?", opts: ["Cuneiform", "Alphabet Soup", "Morse Code", "Typing"], ans: 0, hint: "Made with wedge-shaped reed marks!", exp: "Mesopotamian scribes invented wedge-shaped cuneiform writing!" },
+          { q: "Which civilization made frothy chocolate drinks from cacao beans in Central America?", opts: ["Maya Civilization", "Ancient Rome", "Ancient Greece", "Ancient Egypt"], ans: 0, hint: "They lived in sunny rainforests and built Chichen Itza!", exp: "The Maya prized cacao beans and made ceremonial chocolate drinks!" },
+          { q: "What did Ancient Egyptians use river reeds to make for writing?", opts: ["Papyrus Paper", "Plastic Sheets", "Metal Plates", "Glass"], ans: 0, hint: "Our modern word 'paper' comes from its name!", exp: "Egyptians wove Nile reeds into smooth papyrus scrolls!" },
+          { q: "Which ancient builders made tall stone water bridges called aqueducts?", opts: ["Ancient Rome", "Maya Civilization", "Ancient China", "Ancient Egypt"], ans: 0, hint: "They also built the Colosseum!", exp: "Roman engineers built arched aqueducts to bring fresh water into cities!" },
+          { q: "What was the ruler of Ancient Egypt called?", opts: ["Pharaoh", "President", "Knight", "Captain"], ans: 0, hint: "Starts with 'Ph'!", exp: "Kings and queens of Ancient Egypt were called Pharaohs!" }
+        ],
+        med: [
+          { q: "Why is Mesopotamia called the 'Land Between Two Rivers'?", opts: ["It sat between the Tigris and Euphrates Rivers", "It had two oceans inside it", "It was on an island", "It was inside a volcano"], ans: 0, hint: "'Meso' means middle, 'potamia' means rivers!", exp: "Mesopotamia lay between the Tigris and Euphrates Rivers in the Fertile Crescent!" },
+          { q: "Which important number did Maya mathematicians invent independently to do big calculations?", opts: ["Zero (0)", "One (1)", "Ten (10)", "Seven (7)"], ans: 0, hint: "It represents 'nothing' as a placeholder!", exp: "The Maya used a shell symbol for zero (0) in their base-20 math system!" },
+          { q: "What new way of making laws—where citizens vote—was invented in Athens, Ancient Greece?", opts: ["Democracy", "Monarchy", "Feudalism", "Piracy"], ans: 0, hint: "'Demos' means people, 'kratos' means rule!", exp: "Athens pioneered democracy, giving citizens a voice in voting on laws!" },
+          { q: "Which massive stone landmark was built across northern mountains to protect Ancient China?", opts: ["The Great Wall", "The Parthenon", "The Colosseum", "The Ziggurat"], ans: 0, hint: "It winds like a giant stone dragon across mountains!", exp: "The Great Wall of China stretches thousands of miles across northern China!" },
+          { q: "What were the terraced mud-brick temple towers in Ancient Mesopotamia called?", opts: ["Ziggurats", "Igloos", "Castles", "Lighthouses"], ans: 0, hint: "Starts with the letter 'Z'!", exp: "Mesopotamians built towering stepped Ziggurats at the center of their cities!" },
+          { q: "Which famous trade route connected Ancient China with Europe and the Middle East?", opts: ["The Silk Road", "The Ice Highway", "The Nile Canal", "The Ocean Loop"], ans: 0, hint: "Named after China's famous shimmering fabric!", exp: "Merchants traded silk, spices, paper, and ideas along the Silk Road!" },
+          { q: "What strong building material did Ancient Romans invent that let them build huge domes and arches?", opts: ["Concrete", "Cardboard", "Bamboo", "Ice"], ans: 0, hint: "Modern sidewalks and bridges still use a version of it!", exp: "Roman concrete was so durable that structures like the Pantheon still stand today!" },
+          { q: "What picture-writing system did Ancient Egyptians carve on temple walls and write on papyrus?", opts: ["Hieroglyphics", "Emojis", "Braille", "Binary"], ans: 0, hint: "You decoded them in Tab 2!", exp: "Hieroglyphics combined picture signs and sound symbols!" }
+        ],
+        hard: [
+          { q: "How did scholars finally unlock how to read Egyptian Hieroglyphics in 1822?", opts: ["By comparing three scripts on the Rosetta Stone", "By finding a modern dictionary", "By asking a time traveler", "By scanning pyramids with lasers"], ans: 0, hint: "A famous dark stone slab inscribed in Greek and Egyptian!", exp: "The Rosetta Stone had the same decree written in Greek and Egyptian hieroglyphs, letting Jean-François Champollion crack the code!" },
+          { q: "What was Hammurabi's Code in Ancient Mesopotamia?", opts: ["One of the earliest written sets of laws carved on a stone stele", "A secret spy alphabet", "A recipe for chocolate", "A map of the stars"], ans: 0, hint: "King Hammurabi of Babylon displayed it publicly so everyone knew the rules!", exp: "Hammurabi's Code (c. 1750 BCE) established written laws and justice across Babylon!" },
+          { q: "Which four inventions are famously celebrated as the 'Four Great Inventions' of Ancient China?", opts: ["Papermaking, Printing, Compass, and Gunpowder", "Wheel, Sailboat, Plow, and Bronze", "Democracy, Theater, Marathon, and Columns", "Pyramids, Papyrus, Sphinx, and Calendar"], ans: 0, hint: "Three of them helped books, navigation, and fireworks!", exp: "Papermaking, printing, the magnetic compass, and gunpowder transformed world history!" },
+          { q: "Why were Roman roads built with a slightly curved (crowned) center and side ditches?", opts: ["So rainwater drained off to the sides instead of flooding the road", "To make chariots bounce", "To hide treasure underneath", "To look like waves"], ans: 0, hint: "Think about what happens during a rainstorm!", exp: "Crowned Roman roads drained rainwater into side ditches, keeping trade and messengers moving all year!" },
+          { q: "What architectural feature allowed Ancient Romans to build massive multi-story stadiums like the Colosseum?", opts: ["The Rounded Arch", "Wooden tent poles", "Glass walls", "Steel cables"], ans: 0, hint: "Look at the curved openings on our Colosseum SVG!", exp: "The Roman arch distributed heavy stone weight evenly downward, enabling huge aqueducts and amphitheaters!" },
+          { q: "How did the Maya create fertile farmland in swampy or hilly rainforest regions?", opts: ["Using raised wetland fields and stepped hillside terraces", "Importing soil from Europe", "Planting crops on snow", "Growing food underwater"], ans: 0, hint: "They reshaped hills into flat steps!", exp: "Terraced hillsides and raised canal fields allowed Maya cities to feed large populations!" },
+          { q: "Why did Ancient Egyptians preserve Pharaohs as mummies inside tombs?", opts: ["They believed preserving the body was needed for the soul in the afterlife", "Because they ran out of wood", "To decorate museums", "To keep them cool in summer"], ans: 0, hint: "It was part of their religious beliefs about life after death!", exp: "Ancient Egyptians believed the spirit needed its preserved body in the afterlife!" },
+          { q: "Which ancient Greek mathematician is famous for geometry proofs and the Elements textbook?", opts: ["Euclid", "Julius Caesar", "Confucius", "Tutankhamun"], ans: 0, hint: "Often called the 'Father of Geometry'!", exp: "Euclid organized geometry rules in Alexandria around 300 BCE!" }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE BADGES ================= */
+      const BADGES = [
+        { id: "time_traveler", icon: "⏳", name: "Time Traveler",     desc: "Explore 1st civilization" },
+        { id: "world_scholar", icon: "🌍", name: "World Scholar",     desc: "Explore all 6 civilizations" },
+        { id: "code_breaker",  icon: "🔐", name: "Code Breaker",      desc: "Decode 3 secret words" },
+        { id: "curator",       icon: "🏺", name: "Museum Curator",    desc: "Match 6 ancient artifacts" },
+        { id: "chrono_master", icon: "📜", name: "Chrono Master",     desc: "Solve a Timeline puzzle" },
+        { id: "grand_hist",    icon: "👑", name: "Grand Historian",   desc: "Earn 150+ total stars" }
+      ];
+
+      function getBadgeSvg(id) {
+        const open = '<svg width="44" height="44" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+        switch (id) {
+          case "time_traveler":
+            return open + '<path d="M14,8 L34,8 L24,24 L34,40 L14,40 L24,24 Z" fill="#facc15" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/></svg>';
+          case "world_scholar":
+            return open + '<circle cx="24" cy="24" r="18" fill="#0284c7" stroke="#1e3a8a" stroke-width="3"/><path d="M14,18 Q22,12 28,20 T34,30" fill="none" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/></svg>';
+          case "code_breaker":
+            return open + '<rect x="12" y="20" width="24" height="20" rx="5" fill="#f59e0b" stroke="#78350f" stroke-width="3"/><path d="M17,20 L17,14 A7,7 0 0,1 31,14 L31,20" fill="none" stroke="#1e3a8a" stroke-width="3.5"/></svg>';
+          case "curator":
+            return open + '<path d="M18,12 L30,12 L34,36 L14,36 Z" fill="#0d9488" stroke="#134e4a" stroke-width="3"/><rect x="16" y="22" width="16" height="5" fill="#facc15"/></svg>';
+          case "chrono_master":
+            return open + '<rect x="12" y="10" width="24" height="28" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="3"/><line x1="17" y1="18" x2="31" y2="18" stroke="#1e3a8a" stroke-width="3"/><line x1="17" y1="26" x2="31" y2="26" stroke="#1e3a8a" stroke-width="3"/></svg>';
+          default:
+            return open + '<polygon points="10,34 12,16 20,24 24,12 28,24 36,16 38,34" fill="#facc15" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+      }
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        partnerId: "cofagrigus",
+        level: "easy",
+        voiceOn: true,
+        soundOn: true,
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        visitedCivs: [],
+        allCivBonus: false,
+        decodedWords: [],
+        matchedArtifacts: [],
+        timelinesSolved: 0,
+        quizCorrect: 0,
+        badges: {}
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "explorer";
+      let activeCivIdx = 0;
+      let currentSpeakText = "";
+
+      let decodeIdx = 0;
+      let decodeRevealed = [];
+      let decodeSolved = false;
+
+      let labSubMode = "artMatch";
+      let artIdx = 0;
+      let artAnswered = false;
+
+      let tlIdx = 0;
+      let tlSelected = [];
+      let tlShuffled = [];
+      let tlSolved = false;
+
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._ancientUtterance = null;
+
+      /* ================= WEB AUDIO & SPEECH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playStoneClick() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(420, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(190, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.13, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.1);
+        } catch (e) {}
+      }
+
+      function playPortalWhoosh() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(240, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(680, ctx.currentTime + 0.24);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        } catch (e) {}
+      }
+
+      function playFanfare(freqs) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const notes = freqs || [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!stats.voiceOn) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._ancientUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.04;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_ancient_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_ancient_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.visitedCivs)) stats.visitedCivs = [];
+              if (!Array.isArray(stats.decodedWords)) stats.decodedWords = [];
+              if (!Array.isArray(stats.matchedArtifacts)) stats.matchedArtifacts = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.visitedCivs.length >= 1) stats.badges.time_traveler = true;
+        if (stats.visitedCivs.length >= 6) stats.badges.world_scholar = true;
+        if (stats.decodedWords.length >= 3) stats.badges.code_breaker = true;
+        if (stats.matchedArtifacts.length >= 6) stats.badges.curator = true;
+        if (stats.timelinesSolved >= 1) stats.badges.chrono_master = true;
+        if (stats.stars >= 150) stats.badges.grand_hist = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let unlockedCount = 0;
+        BADGES.forEach(function (b) {
+          const isUnlocked = !!stats.badges[b.id];
+          if (isUnlocked) unlockedCount += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (isUnlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<div class="badge-svg-wrap">' + (isUnlocked ? getBadgeSvg(b.id) : '<span style="font-size:1.6rem;">🔒</span>') + '</div>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = unlockedCount;
+      }
+
+      /* ================= PARTNERS ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span class="section-label">⏳ Time Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.innerHTML = (PARTNER_SVGS[p.id] || PARTNER_SVGS.cofagrigus) + '<span>' + p.name + '</span>';
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId];
+            playStoneClick();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId] || PARTNER_SVGS.cofagrigus;
+      }
+
+      /* ================= TAB 1: TIME-TRAVEL EXPLORER ================= */
+      function renderCivSelector() {
+        const wrap = document.getElementById("civSelector");
+        wrap.innerHTML = "";
+        CIVILIZATIONS.forEach(function (c, idx) {
+          const visited = stats.visitedCivs.indexOf(c.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "civ-btn" + (idx === activeCivIdx ? " active" : "") + (visited ? " visited" : "");
+          btn.textContent = c.icon + " " + c.name + (visited ? " ✓" : "");
+          btn.addEventListener("click", function () {
+            activeCivIdx = idx;
+            playPortalWhoosh();
+            renderCivSelector();
+            renderCivPortal();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderCivPortal() {
+        const c = CIVILIZATIONS[activeCivIdx];
+        const visited = stats.visitedCivs.indexOf(c.id) !== -1;
+
+        document.getElementById("landmarkFrame").innerHTML = c.svg;
+        document.getElementById("civTitle").textContent = c.icon + " " + c.name;
+        document.getElementById("civEraTag").textContent = "⏳ " + c.era;
+        document.getElementById("civLocTag").textContent = "📍 " + c.location;
+        document.getElementById("civInvTag").textContent = "💡 " + c.inventions;
+        document.getElementById("civStory").textContent = c.stories[stats.level];
+
+        const stampBtn = document.getElementById("stampTimeBtn");
+        if (visited) {
+          stampBtn.textContent = "✅ Time Passport Stamped!";
+          stampBtn.disabled = true;
+        } else {
+          stampBtn.textContent = "✈️ Explore & Stamp Time Passport (+15 ⭐)";
+          stampBtn.disabled = false;
+        }
+
+        const vCount = stats.visitedCivs.length;
+        document.getElementById("civVisitedCount").textContent = vCount;
+        document.getElementById("civProgFill").style.width = Math.round((vCount / 6) * 100) + "%";
+
+        currentSpeakText = c.name + ", " + c.era + ". " + c.stories[stats.level];
+      }
+
+      function stampCurrentCiv() {
+        const c = CIVILIZATIONS[activeCivIdx];
+        if (!c || stats.visitedCivs.indexOf(c.id) !== -1) return;
+
+        stats.visitedCivs.push(c.id);
+        stats.stars += 15;
+
+        let msg = "🛂 Time Passport stamped for " + c.name + "! +15 ⭐";
+        if (stats.visitedCivs.length >= 6 && !stats.allCivBonus) {
+          stats.allCivBonus = true;
+          stats.stars += 30;
+          msg = "🏛️ INCREDIBLE! All 6 Ancient Civilizations Explored! Bonus +30 ⭐ Stars!";
+          playFanfare([523.25, 659.25, 783.99, 1046.5, 1318.5]);
+        } else {
+          playFanfare();
+        }
+
+        document.getElementById("bannerPrompt").textContent = msg;
+        const avatar = document.getElementById("partnerAvatarBox");
+        avatar.classList.add("bounce");
+        setTimeout(function () { avatar.classList.remove("bounce"); }, 1200);
+
+        saveStats();
+        renderStatsAndBadges();
+        renderCivSelector();
+        renderCivPortal();
+      }
+
+      /* ================= TAB 2: HIEROGLYPH DECODER ================= */
+      function renderHieroChart() {
+        const chart = document.getElementById("hieroChart");
+        chart.innerHTML = "";
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function (ch) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hiero-key-tile";
+          btn.title = ch + " — " + GLYPH_NAMES[ch];
+          btn.innerHTML = getGlyphSvg(ch, 34) + '<span class="hiero-key-letter">' + ch + '</span>';
+          btn.addEventListener("click", function () {
+            playStoneClick();
+            speakText(ch + ", " + GLYPH_NAMES[ch]);
+          });
+          chart.appendChild(btn);
+        });
+      }
+
+      function loadDecodeChallenge() {
+        decodeSolved = false;
+        const item = SECRET_CODES[decodeIdx % SECRET_CODES.length];
+        decodeRevealed = new Array(item.word.length).fill(false);
+
+        document.getElementById("decodeNum").textContent = (decodeIdx % SECRET_CODES.length) + 1;
+        document.getElementById("decodeClue").textContent = "Clue: " + item.clue;
+        document.getElementById("decodeInput").value = "";
+        document.getElementById("decodeInput").disabled = false;
+        document.getElementById("checkDecodeBtn").disabled = false;
+        document.getElementById("hintDecodeBtn").disabled = false;
+        document.getElementById("nextDecodeBtn").classList.add("hidden");
+        document.getElementById("decodeFeedback").classList.add("hidden");
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+
+        currentSpeakText = "Secret code clue: " + item.clue + " Use the hieroglyph alphabet key to decode the word.";
+        renderSecretSymbols();
+      }
+
+      function renderSecretSymbols() {
+        const item = SECRET_CODES[decodeIdx % SECRET_CODES.length];
+        const row = document.getElementById("secretSymbolsRow");
+        row.innerHTML = "";
+        item.word.split("").forEach(function (ch, idx) {
+          const card = document.createElement("div");
+          card.className = "secret-glyph-card";
+          const shown = decodeSolved || decodeRevealed[idx] ? ch : "?";
+          card.innerHTML = getGlyphSvg(ch, 46) + '<span class="secret-slot-letter">' + shown + '</span>';
+          row.appendChild(card);
+        });
+      }
+
+      function checkDecodeAnswer() {
+        if (decodeSolved) return;
+        const item = SECRET_CODES[decodeIdx % SECRET_CODES.length];
+        const guess = (document.getElementById("decodeInput").value || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
+        const fb = document.getElementById("decodeFeedback");
+
+        if (!guess) {
+          fb.className = "feedback-box hint";
+          fb.textContent = "✏️ Match each picture symbol with the Alphabet Key below and type the secret word!";
+          fb.classList.remove("hidden");
+          return;
+        }
+
+        if (guess === item.word) {
+          decodeSolved = true;
+          stats.stars += 10;
+          stats.streak += 1;
+          if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+          if (stats.decodedWords.indexOf(item.word) === -1) {
+            stats.decodedWords.push(item.word);
+          }
+          renderSecretSymbols();
+          document.getElementById("decodeInput").disabled = true;
+          document.getElementById("checkDecodeBtn").disabled = true;
+          document.getElementById("hintDecodeBtn").disabled = true;
+          document.getElementById("nextDecodeBtn").classList.remove("hidden");
+          document.getElementById("partnerAvatarBox").classList.add("bounce");
+
+          fb.className = "feedback-box good";
+          fb.textContent = "🎉 Ancient Code Unlocked: " + item.word + "! +10 ⭐ — " + item.clue;
+          fb.classList.remove("hidden");
+          playFanfare();
+          speakText("Code unlocked! " + item.word + "!");
+          saveStats();
+          renderStatsAndBadges();
+        } else {
+          stats.streak = 0;
+          fb.className = "feedback-box bad";
+          fb.textContent = "🔍 Not quite (" + guess + ")! Check the symbols in the Alphabet Key or tap 💡 Reveal Letter!";
+          fb.classList.remove("hidden");
+          playStoneClick();
+          saveStats();
+          renderStatsAndBadges();
+        }
+      }
+
+      function revealDecodeLetter() {
+        if (decodeSolved) return;
+        const idx = decodeRevealed.indexOf(false);
+        if (idx !== -1) {
+          decodeRevealed[idx] = true;
+          playStoneClick();
+          renderSecretSymbols();
+        }
+      }
+
+      function renderCartouche() {
+        const raw = (document.getElementById("nameCartoucheInput").value || "").toUpperCase().replace(/[^A-Z]/g, "");
+        const frame = document.getElementById("cartoucheFrame");
+        frame.innerHTML = "";
+        if (!raw) {
+          frame.innerHTML = '<span style="font-weight:900; color:#451a03;">Type letters above to see your royal cartouche!</span>';
+          return;
+        }
+        raw.split("").forEach(function (ch) {
+          const box = document.createElement("div");
+          box.className = "cartouche-glyph";
+          box.innerHTML = getGlyphSvg(ch, 38) + '<span>' + ch + '</span>';
+          frame.appendChild(box);
+        });
+      }
+
+      /* ================= TAB 3: ARTIFACT & TIMELINE LAB ================= */
+      function loadArtifactRound() {
+        artAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("artFeedback").classList.add("hidden");
+        document.getElementById("artNextBtn").classList.add("hidden");
+
+        const art = ARTIFACTS[artIdx % ARTIFACTS.length];
+        document.getElementById("artNum").textContent = (artIdx % ARTIFACTS.length) + 1;
+        document.getElementById("artMatchedCount").textContent = stats.matchedArtifacts.length;
+        document.getElementById("artMedallion").innerHTML = art.svg;
+        document.getElementById("artName").textContent = art.name;
+        const clue = stats.level === "easy" ? art.clueEasy : art.clueHard;
+        document.getElementById("artClue").textContent = clue;
+        currentSpeakText = art.name + ". " + clue + " Which ancient civilization created it?";
+
+        const allCivNames = CIVILIZATIONS.map(function (c) { return c.name; });
+        const distractors = shuffle(allCivNames.filter(function (n) { return n !== art.civ; })).slice(0, 3);
+        const choices = shuffle([art.civ].concat(distractors));
+        const letters = ["A", "B", "C", "D"];
+
+        const wrap = document.getElementById("artOpts");
+        wrap.innerHTML = "";
+        choices.forEach(function (civName, i) {
+          const civObj = CIVILIZATIONS.find(function (c) { return c.name === civName; });
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = civName === art.civ ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + (civObj ? civObj.icon + " " : "") + civName + '</span>';
+          btn.addEventListener("click", function () {
+            if (artAnswered) return;
+            artAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("artFeedback");
+            if (civName === art.civ) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              if (stats.matchedArtifacts.indexOf(art.id) === -1) {
+                stats.matchedArtifacts.push(art.id);
+              }
+              document.getElementById("artMatchedCount").textContent = stats.matchedArtifacts.length;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🏺 Museum Match! +10 ⭐ — " + art.fact;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🔍 Good try! " + art.name + " belongs to " + art.civ + ". " + art.fact;
+              playStoneClick();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("artNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* Timeline Ordering Sub-Mode */
+      function loadTimelineRound() {
+        tlSolved = false;
+        tlSelected = [];
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("tlFeedback").classList.add("hidden");
+        document.getElementById("tlNextBtn").classList.add("hidden");
+
+        const tl = TIMELINES[tlIdx % TIMELINES.length];
+        document.getElementById("tlTitle").textContent = tl.title;
+        tlShuffled = shuffle(tl.events.map(function (ev, idx) { return { ev: ev, order: idx }; }));
+        currentSpeakText = tl.title + ". Tap the four historical events in order from oldest to newest.";
+
+        renderTimelineUI();
+      }
+
+      function renderTimelineUI() {
+        const tl = TIMELINES[tlIdx % TIMELINES.length];
+        const slotsWrap = document.getElementById("tlSlots");
+        slotsWrap.innerHTML = "";
+
+        for (let i = 0; i < 4; i++) {
+          const picked = tlSelected[i];
+          const div = document.createElement("div");
+          div.className = "tl-slot" + (picked ? " filled" : "");
+          if (picked) {
+            div.innerHTML =
+              '<span style="font-size:0.78rem; font-weight:900; color:#15803d;">#' + (i + 1) + ' • ' + picked.ev.year + '</span>' +
+              '<span style="font-size:0.88rem; font-weight:900;">' + picked.ev.label + '</span>';
+          } else {
+            div.innerHTML =
+              '<span style="font-size:0.8rem; font-weight:900; color:#1e3a8a;">Step #' + (i + 1) + '</span>' +
+              '<span style="font-size:0.82rem; font-weight:700; color:#64748b;">' + (i === 0 ? 'Oldest Event' : i === 3 ? 'Newest Event' : 'Next Event') + '</span>';
+          }
+          slotsWrap.appendChild(div);
+        }
+
+        const choicesWrap = document.getElementById("tlChoices");
+        choicesWrap.innerHTML = "";
+        tlShuffled.forEach(function (item) {
+          const already = tlSelected.some(function (s) { return s.order === item.order; });
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tl-choice-btn";
+          btn.disabled = already || tlSolved;
+          // Show year dates on Ages 5-6 & 7-8; hide dates on Ages 9-10 for extra challenge
+          btn.textContent = stats.level === "hard" ? item.ev.label : ("[" + item.ev.year + "] " + item.ev.label);
+          btn.addEventListener("click", function () {
+            if (tlSolved || already) return;
+            tlSelected.push(item);
+            playStoneClick();
+            renderTimelineUI();
+
+            if (tlSelected.length === 4) {
+              const isChrono = tlSelected.every(function (s, idx) { return s.order === idx; });
+              const fb = document.getElementById("tlFeedback");
+              if (isChrono) {
+                tlSolved = true;
+                stats.stars += 15;
+                stats.streak += 1;
+                if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+                stats.timelinesSolved += 1;
+                document.getElementById("partnerAvatarBox").classList.add("bounce");
+                fb.className = "feedback-box good";
+                fb.textContent = "⏳ Perfect Chronology! You ordered all 4 events from oldest to newest! +15 ⭐";
+                document.getElementById("tlNextBtn").classList.remove("hidden");
+                playFanfare();
+                speakText("Perfect timeline! You ordered all four events from oldest to newest!");
+                saveStats();
+                renderStatsAndBadges();
+              } else {
+                stats.streak = 0;
+                fb.className = "feedback-box bad";
+                fb.textContent = "⏳ Not quite in order! Remember: larger BCE numbers happened earlier in time. Tap Clear Slots to try again!";
+                saveStats();
+                renderStatsAndBadges();
+              }
+              fb.classList.remove("hidden");
+            }
+          });
+          choicesWrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: HISTORIAN QUIZ ================= */
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("quizNum").textContent = idx + 1;
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "📜 Royal Historian! +10 ⭐ — Cofagrigus's Tip: " + currentQuiz.exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🏛️ Good try! Cofagrigus's Tip: " + currentQuiz.exp;
+              playStoneClick();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & LEVEL SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("panel-explorer").classList.toggle("hidden", tab !== "explorer");
+        document.getElementById("panel-hiero").classList.toggle("hidden", tab !== "hiero");
+        document.getElementById("panel-artifact").classList.toggle("hidden", tab !== "artifact");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-explorer").className = "mode-tab" + (tab === "explorer" ? " active-explorer" : "");
+        document.getElementById("tab-hiero").className = "mode-tab" + (tab === "hiero" ? " active-hiero" : "");
+        document.getElementById("tab-artifact").className = "mode-tab" + (tab === "artifact" ? " active-artifact" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "explorer") {
+          document.getElementById("bannerKicker").textContent = "🏛️ Time-Travel Explorer";
+          document.getElementById("bannerPrompt").textContent = "Choose an ancient civilization below to step through the time portal and stamp your Time Passport!";
+          renderCivSelector();
+          renderCivPortal();
+        } else if (tab === "hiero") {
+          document.getElementById("bannerKicker").textContent = "𓂀 Hieroglyph Decoder & Cartouche Studio";
+          document.getElementById("bannerPrompt").textContent = "Crack the secret hieroglyphic code using the symbol chart, or write your own name in gold!";
+          loadDecodeChallenge();
+          renderCartouche();
+        } else if (tab === "artifact") {
+          document.getElementById("bannerKicker").textContent = "🏺 Artifact & Timeline Lab";
+          document.getElementById("bannerPrompt").textContent = "Match ancient inventions to their civilizations or arrange historical milestones in order!";
+          if (labSubMode === "artMatch") loadArtifactRound();
+          else loadTimelineRound();
+        } else {
+          document.getElementById("bannerKicker").textContent = "📜 Historian Quiz";
+          document.getElementById("bannerPrompt").textContent = "Answer ancient world questions to earn +10 ⭐ Stars and unlock Trophy Case badges!";
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "explorer") renderCivPortal();
+        else if (activeTab === "artifact") {
+          if (labSubMode === "artMatch") loadArtifactRound();
+          else renderTimelineUI();
+        } else if (activeTab === "quiz") {
+          loadQuizQuestion();
+        }
+      }
+
+      /* ================= INITIALIZATION ================= */
+      loadStats();
+
+      document.getElementById("voiceToggleBtn").textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+      document.getElementById("voiceToggleBtn").classList.toggle("off", !stats.voiceOn);
+      document.getElementById("soundToggleBtn").textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+      document.getElementById("soundToggleBtn").classList.toggle("off", !stats.soundOn);
+
+      document.getElementById("voiceToggleBtn").addEventListener("click", function () {
+        stats.voiceOn = !stats.voiceOn;
+        this.textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+        this.classList.toggle("off", !stats.voiceOn);
+        if (!stats.voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveStats();
+      });
+
+      document.getElementById("soundToggleBtn").addEventListener("click", function () {
+        stats.soundOn = !stats.soundOn;
+        this.textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !stats.soundOn);
+        saveStats();
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-explorer").addEventListener("click", function () { switchTab("explorer"); });
+      document.getElementById("tab-hiero").addEventListener("click", function () { switchTab("hiero"); });
+      document.getElementById("tab-artifact").addEventListener("click", function () { switchTab("artifact"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Tab 1 listeners
+      document.getElementById("stampTimeBtn").addEventListener("click", stampCurrentCiv);
+      document.getElementById("civReadBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      // Tab 2 listeners
+      document.getElementById("checkDecodeBtn").addEventListener("click", checkDecodeAnswer);
+      document.getElementById("decodeInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); checkDecodeAnswer(); }
+      });
+      document.getElementById("hintDecodeBtn").addEventListener("click", revealDecodeLetter);
+      document.getElementById("nextDecodeBtn").addEventListener("click", function () {
+        decodeIdx += 1;
+        loadDecodeChallenge();
+      });
+
+      document.getElementById("nameCartoucheInput").addEventListener("input", renderCartouche);
+      document.getElementById("speakNameBtn").addEventListener("click", function () {
+        const val = (document.getElementById("nameCartoucheInput").value || "").trim();
+        if (val) speakText("Royal cartouche for " + val);
+      });
+      document.getElementById("copyNameBtn").addEventListener("click", function () {
+        const val = (document.getElementById("nameCartoucheInput").value || "").toUpperCase().replace(/[^A-Z]/g, "");
+        if (!val) return;
+        const formatted = "𓂀 [" + val.split("").join("-") + "] 𓂀";
+        const ta = document.createElement("textarea");
+        ta.value = formatted;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        const st = document.getElementById("copyStatus");
+        st.textContent = "✅ Copied royal cartouche: " + formatted;
+        st.classList.remove("hidden");
+        setTimeout(function () { st.classList.add("hidden"); }, 2500);
+      });
+
+      // Tab 3 listeners
+      document.getElementById("sub-artMatch").addEventListener("click", function () {
+        labSubMode = "artMatch";
+        this.classList.add("active");
+        document.getElementById("sub-timeline").classList.remove("active");
+        document.getElementById("view-artMatch").classList.remove("hidden");
+        document.getElementById("view-timeline").classList.add("hidden");
+        loadArtifactRound();
+      });
+      document.getElementById("sub-timeline").addEventListener("click", function () {
+        labSubMode = "timeline";
+        this.classList.add("active");
+        document.getElementById("sub-artMatch").classList.remove("active");
+        document.getElementById("view-timeline").classList.remove("hidden");
+        document.getElementById("view-artMatch").classList.add("hidden");
+        loadTimelineRound();
+      });
+
+      document.getElementById("artHintBtn").addEventListener("click", function () {
+        if (artAnswered) return;
+        const art = ARTIFACTS[artIdx % ARTIFACTS.length];
+        const fb = document.getElementById("artFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + art.clueEasy;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + art.clueEasy);
+      });
+      document.getElementById("artNextBtn").addEventListener("click", function () {
+        artIdx += 1;
+        loadArtifactRound();
+      });
+
+      document.getElementById("tlResetBtn").addEventListener("click", function () {
+        if (tlSolved) return;
+        tlSelected = [];
+        document.getElementById("tlFeedback").classList.add("hidden");
+        playStoneClick();
+        renderTimelineUI();
+      });
+      document.getElementById("tlNextBtn").addEventListener("click", function () {
+        tlIdx += 1;
+        loadTimelineRound();
+      });
+
+      // Tab 4 listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Boot
+      if (!PARTNER_SVGS[stats.partnerId]) stats.partnerId = "cofagrigus";
+      renderPartners();
+      renderHieroChart();
+      renderStatsAndBadges();
+      setLevel(stats.level);
+      switchTab("explorer");
+    });
+  </script>
+</body>
+</html>
