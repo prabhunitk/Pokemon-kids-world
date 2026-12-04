@@ -1,1 +1,2277 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>🧪 Castform's States of Matter &amp; Chemistry Lab — Pokémon Kids World</title>
+  <style>
+    /* ================= SCIENCE LAB DESIGN TOKENS ================= */
+    :root {
+      --bg-lab: linear-gradient(160deg, #ccfbf1 0%, #e0f2fe 48%, #f3e8ff 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-cyan: #ecfeff;
+      --teal-deep: #115e59;
+      --teal-dark: #0f766e;
+      --teal: #0d9488;
+      --teal-light: #99f6e4;
+      --cyan: #06b6d4;
+      --cyan-dark: #0e7490;
+      --orange: #f97316;
+      --orange-dark: #c2410c;
+      --purple: #9333ea;
+      --purple-dark: #6b21a8;
+      --purple-soft: #f3e8ff;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-soft: #fef9c3;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --rose: #e11d48;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --radius: 20px;
+      --shadow: 0 12px 28px rgba(15, 118, 110, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-lab);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 60px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle lab hexagon / dot pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(13, 148, 136, 0.14) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP HUD HEADER ================= */
+    .top-hud {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 52%, #7e22ce 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--gold-bright);
+      border-bottom: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef08a, #f97316);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1rem, 2.6vw, 1.38rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #ccfbf1;
+      font-weight: 700;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.72);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .age-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.45);
+      border: 2px solid rgba(153, 246, 228, 0.52);
+      border-radius: 15px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #f0fdfa;
+      border-radius: 12px;
+      padding: 6px 9px;
+      min-height: 38px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: var(--gold-bright);
+      color: #1e293b;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .badge-pill {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid var(--gold-bright);
+      border-bottom: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .rank-pill {
+      background: linear-gradient(135deg, #9333ea, #6b21a8);
+      color: #ffffff;
+      border: 2px solid #e9d5ff;
+      border-bottom: 4px solid #4c1d95;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+
+    /* ================= PARTNER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 2.5px solid var(--teal-light);
+      border-bottom: 5px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--cyan);
+      border-bottom-color: var(--cyan-dark);
+      background: var(--surface-cyan);
+      transform: translateY(-1px);
+    }
+
+    /* ================= 5 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid var(--teal-light);
+      border-bottom: 4px solid var(--teal-dark);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.12);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #422006;
+      border-color: #fef08a;
+      border-bottom-color: #c2410c;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--teal-light);
+      border-bottom: 5px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #06b6d4 52%, #9333ea 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      border: 2.5px solid var(--gold-bright);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.36) 0%, rgba(255, 255, 255, 0.12) 100%);
+      border: 2px solid rgba(250, 204, 21, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.65); }
+    .btn-teal    { background: #0d9488; border-bottom-color: #115e59; }
+    .btn-cyan    { background: #06b6d4; border-bottom-color: #0e7490; }
+    .btn-orange  { background: #f97316; border-bottom-color: #c2410c; }
+    .btn-purple  { background: #9333ea; border-bottom-color: #581c87; }
+    .btn-gold    { background: #f59e0b; border-bottom-color: #92400e; color: #422006; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-rose    { background: #e11d48; border-bottom-color: #881337; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--teal);
+      border-bottom: 4px solid var(--teal-dark);
+      background: var(--surface-cyan);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 46px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff;
+      border-bottom-color: #115e59;
+    }
+
+    /* ================= TAB 1: MATTER EXPLORER ================= */
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .explorer-layout { grid-template-columns: 1fr; }
+    }
+
+    .state-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .state-btn-card {
+      border: 2.5px solid #cbd5e1;
+      border-bottom: 5px solid #94a3b8;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .state-btn-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .state-btn-card.active {
+      background: linear-gradient(180deg, #ecfeff 0%, #cffafe 100%);
+      border-color: var(--cyan-dark);
+      border-bottom-color: #155e75;
+    }
+
+    .state-btn-card.plasma-highlight {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.22);
+    }
+
+    .state-emoji { font-size: 2.4rem; line-height: 1; }
+    .state-name { font-size: 1.05rem; font-weight: 900; color: #0f172a; }
+    .state-tag {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .microscope-panel {
+      background: #0f172a;
+      border: 3px solid var(--gold-bright);
+      border-radius: 22px;
+      padding: 14px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .particle-canvas {
+      width: 100%;
+      max-width: 360px;
+      height: 210px;
+      border-radius: 16px;
+      background: radial-gradient(circle, #1e293b 0%, #020617 100%);
+      border: 2px solid #38bdf8;
+      display: block;
+    }
+
+    .prop-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .prop-pill {
+      background: #1e293b;
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .prop-lbl { font-size: 0.7rem; font-weight: 900; color: #7dd3fc; text-transform: uppercase; }
+    .prop-val { font-size: 0.88rem; font-weight: 900; color: #fef08a; margin-top: 2px; }
+
+    /* ================= TAB 2: PHASE CHANGE LAB ================= */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .phase-grid { grid-template-columns: 1fr; }
+    }
+
+    .beaker-stage {
+      background: #0f172a;
+      border: 3px solid var(--cyan);
+      border-radius: 22px;
+      padding: 14px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .beaker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .beaker-svg {
+      width: 210px;
+      height: 210px;
+      display: block;
+    }
+
+    .mini-particle-canvas {
+      width: 128px;
+      height: 128px;
+      border-radius: 14px;
+      background: #020617;
+      border: 2px solid #facc15;
+      display: block;
+    }
+
+    .phase-callout {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1.5px solid #38bdf8;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #fef08a;
+      text-align: center;
+    }
+
+    .controls-box {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .temp-display {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2.5px solid var(--gold-bright);
+      border-radius: 14px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .temp-slider {
+      width: 100%;
+      height: 28px;
+      accent-color: #f97316;
+      cursor: pointer;
+    }
+
+    .mission-box {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: #451a03;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ================= TAB 3: MIXING LAB ================= */
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .ingredients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .ing-btn {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 9px 8px;
+      min-height: 48px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .ing-btn.selected {
+      background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+      border-color: var(--teal);
+      border-bottom-color: var(--teal-deep);
+      color: #115e59;
+      transform: translateY(-1px);
+    }
+
+    .predict-box {
+      background: var(--purple-soft);
+      border: 2px solid var(--purple);
+      border-radius: 15px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ================= TAB 4: MATTER SORTER ================= */
+    .sorter-card {
+      background: linear-gradient(180deg, #ecfeff 0%, #ffffff 100%);
+      border: 2.5px solid #67e8f9;
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .sorter-emoji {
+      font-size: 4.2rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.14));
+    }
+
+    .sorter-btns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    @media (max-width: 480px) {
+      .sorter-btns { grid-template-columns: 1fr; }
+    }
+
+    /* ================= TAB 5: QUIZ & TROPHIES ================= */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) { border-color: var(--cyan); transform: translateY(-2px); }
+    .choice-card.correct { background: #d1fae5; border-color: #10b981; border-bottom-color: #047857; color: #064e3b; }
+    .choice-card.wrong   { background: #ffe4e6; border-color: #f43f5e; border-bottom-color: #be123c; color: #881337; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #ecfeff;
+      color: #0e7490;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #06b6d4, #facc15, #9333ea);
+      transition: width 0.3s ease;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good { background: #d1fae5; border: 2px solid #10b981; color: #064e3b; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #f43f5e; color: #881337; }
+    .feedback-box.hint { background: var(--gold-soft); border: 2px solid var(--gold); color: #78350f; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.58;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      border-bottom: 5px solid #b45309;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+      opacity: 1;
+    }
+
+    .badge-icon { font-size: 2rem; line-height: 1; }
+    .badge-name { font-size: 0.92rem; font-weight: 900; color: #0f172a; }
+    .badge-desc { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .metric-pill {
+      background: #1e293b;
+      border: 2px solid #38bdf8;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .metric-lbl { font-size: 0.7rem; font-weight: 900; color: #7dd3fc; text-transform: uppercase; }
+    .metric-val { font-size: 1.15rem; font-weight: 900; color: #fef08a; margin-top: 2px; }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 120;
+      animation: confettiFall 1.35s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(85vh) rotate(540deg); opacity: 0; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ================= TOP HUD HEADER ================= -->
+    <header class="top-hud">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🧪</div>
+        <div>
+          <h1>🧪 Castform's States of Matter &amp; Chemistry Lab</h1>
+          <p>Zoom into particles, melt &amp; freeze matter, and mix safe chemistry reactions!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">← Back to Hub</a>
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="badge-pill">🏆 <span id="hudBadgeCount">0</span>/6</span>
+        <span class="rank-pill" id="rankPill">Lab Rookie</span>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 SFX: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Read Aloud: On</button>
+      </div>
+    </header>
+
+    <!-- ================= PARTNER SELECTOR BAR ================= -->
+    <section class="partner-bar" aria-label="Select Science Lab Partner">
+      <div class="partner-list" id="partnerList">
+        <span style="font-weight:900; font-size:0.86rem; color:#0f766e;">🔬 Lab Partner:</span>
+      </div>
+      <span style="font-size:0.84rem; font-weight:900; color:#7e22ce;">🧪 Unique Mixes: <span id="hudMixCount">0</span></span>
+    </section>
+
+    <!-- ================= 5 INTERACTIVE TABS ================= -->
+    <nav class="mode-tabs" aria-label="Lab Modes">
+      <button id="tab-explorer" class="tab-btn active" type="button">🧊 Matter Explorer</button>
+      <button id="tab-phase" class="tab-btn" type="button">🌡️ Phase Change Lab</button>
+      <button id="tab-mix" class="tab-btn" type="button">🧪 Mixing Lab</button>
+      <button id="tab-sorter" class="tab-btn" type="button">🔍 Matter Sorter</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Lab Quiz &amp; 🏆 Trophies</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Selected Science Partner"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🧊 Matter Explorer</div>
+            <p id="coachBubble" class="coach-bubble">Tap Solid, Liquid, Gas, or Plasma to zoom in with the Particle Microscope!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: MATTER EXPLORER ================= -->
+      <section id="panel-explorer" class="explorer-layout">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div id="stateCardsGrid" class="state-cards-grid"></div>
+          <div class="controls-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3 id="expStateTitle" style="margin:0; font-size:1.2rem; color:#0f766e;">🧊 Solid</h3>
+              <button id="expReadBtn" class="tactile-btn btn-cyan" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🔊 Read Aloud</button>
+            </div>
+            <p id="expStateDesc" style="margin:0; font-size:0.94rem; font-weight:700; color:#334155; line-height:1.45;"></p>
+            <div style="font-size:0.86rem; font-weight:900; color:#7e22ce;" id="expExamplesVal"></div>
+          </div>
+        </div>
+
+        <div class="microscope-panel">
+          <div style="font-size:0.84rem; font-weight:900; color:#fef08a; letter-spacing:0.6px; text-transform:uppercase;">
+            🔬 Live Particle Microscope
+          </div>
+          <canvas id="particleCanvas" class="particle-canvas" width="360" height="210"></canvas>
+          <div class="prop-pills">
+            <div class="prop-pill">
+              <div class="prop-lbl">Shape</div>
+              <div class="prop-val" id="propShapeVal">Fixed Shape</div>
+            </div>
+            <div class="prop-pill">
+              <div class="prop-lbl">Volume</div>
+              <div class="prop-val" id="propVolVal">Fixed Volume</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: PHASE CHANGE LAB ================= -->
+      <section id="panel-phase" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="sub-tabs">
+          <button id="phaseFreeBtn" class="sub-btn active" type="button">🧭 Free Explore</button>
+          <button id="phaseMissionBtn" class="sub-btn" type="button">🎯 Lab Missions (+15 ⭐)</button>
+        </div>
+
+        <div id="phaseMissionBox" class="mission-box hidden">
+          <span id="phaseMissionText">🎯 Mission: Freeze the water into solid ice!</span>
+          <button id="newPhaseMissionBtn" class="tactile-btn btn-teal" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🎲 New Mission</button>
+        </div>
+
+        <div class="phase-grid">
+          <div class="beaker-stage">
+            <div id="phaseStateHeader" style="font-size:1.05rem; font-weight:900; color:#fef08a;">
+              💧 Water — Liquid State
+            </div>
+            <div class="beaker-row">
+              <svg id="phaseBeakerSvg" class="beaker-svg" viewBox="0 0 210 210" role="img" aria-label="Laboratory Beaker"></svg>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+                <span style="font-size:0.72rem; font-weight:900; color:#7dd3fc;">PARTICLES</span>
+                <canvas id="miniParticleCanvas" class="mini-particle-canvas" width="128" height="128"></canvas>
+              </div>
+            </div>
+            <div id="phaseCallout" class="phase-callout">✨ At 22°C, Water is a flowing Liquid!</div>
+          </div>
+
+          <div class="controls-box">
+            <div style="font-weight:900; font-size:0.86rem; color:#0f766e; text-align:center;">1. Choose Substance:</div>
+            <div class="sub-tabs">
+              <button class="sub-btn sub-substance active" data-sub="water" type="button">💧 Water</button>
+              <button class="sub-btn sub-substance" data-sub="chocolate" type="button">🍫 Chocolate</button>
+              <button class="sub-btn sub-substance" data-sub="wax" type="button">🕯️ Candle Wax</button>
+            </div>
+
+            <div class="temp-display" id="tempDisplayVal">22°C</div>
+            <input id="tempSlider" class="temp-slider" type="range" min="-30" max="140" value="22" aria-label="Temperature Slider" />
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button id="coolDownBtn" class="tactile-btn btn-cyan" type="button">❄️ Cool Down (Glaceon)</button>
+              <button id="heatUpBtn" class="tactile-btn btn-orange" type="button">🔥 Heat Up (Charmander)</button>
+            </div>
+            <div id="phaseFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: MIXING LAB ================= -->
+      <section id="panel-mix" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="phase-grid">
+          <div class="beaker-stage">
+            <div id="mixHeaderVal" style="font-size:1rem; font-weight:900; color:#fef08a;">
+              🧪 Pick 2 Ingredients to Mix!
+            </div>
+            <svg id="mixBeakerSvg" class="beaker-svg" viewBox="0 0 210 210" role="img" aria-label="Chemistry Mixing Beaker"></svg>
+            <div id="mixBadgeTag" class="phase-callout">Selected: None yet</div>
+          </div>
+
+          <div class="controls-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="font-weight:900; font-size:0.88rem; color:#0f766e;">Pick 2 Safe Ingredients:</span>
+              <button id="predictToggleBtn" class="tactile-btn btn-purple" style="padding:6px 12px; min-height:38px; font-size:0.8rem;" type="button">🔮 Predict First: Off</button>
+            </div>
+
+            <div id="ingredientsGrid" class="ingredients-grid"></div>
+
+            <div id="predictBox" class="predict-box hidden">
+              <div style="font-size:0.86rem; font-weight:900; color:#6b21a8;">🔮 Predict before mixing (+15 ⭐):</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+                <button id="predPhysBtn" class="tactile-btn btn-cyan" style="min-height:40px; padding:7px 12px; font-size:0.84rem;" type="button">🧊 Physical Change</button>
+                <button id="predChemBtn" class="tactile-btn btn-orange" style="min-height:40px; padding:7px 12px; font-size:0.84rem;" type="button">💥 Chemical Reaction</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button id="mixNowBtn" class="tactile-btn btn-emerald" type="button" disabled>🧪 Mix in Beaker!</button>
+              <button id="clearMixBtn" class="tactile-btn btn-slate" type="button">🧹 Rinse Beaker</button>
+            </div>
+            <div id="mixFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: MATTER SORTER ================= -->
+      <section id="panel-sorter" class="hidden">
+        <div class="sorter-card">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:900; font-size:0.9rem; color:#0f766e;">
+            <span>🔥 Current Streak: <span id="sortStreakVal">0</span></span>
+            <span>•</span>
+            <span>🏆 Best Streak: <span id="sortBestVal">0</span></span>
+          </div>
+
+          <div id="sortEmoji" class="sorter-emoji">🧊</div>
+          <h2 id="sortItemName" style="margin:0; font-size:1.4rem; color:#0f172a;">Ice Cube</h2>
+          <p style="margin:0; font-size:0.92rem; font-weight:800; color:#475569;">Is this a Solid, Liquid, or Gas?</p>
+
+          <div class="sorter-btns" id="sorterBtns">
+            <button class="tactile-btn btn-cyan sort-choice" data-state="Solid" type="button">🧊 Solid</button>
+            <button class="tactile-btn btn-teal sort-choice" data-state="Liquid" type="button">💧 Liquid</button>
+            <button class="tactile-btn btn-purple sort-choice" data-state="Gas" type="button">💨 Gas</button>
+          </div>
+
+          <button id="sortNextBtn" class="tactile-btn btn-gold hidden" type="button">🔍 Next Item →</button>
+          <div id="sortFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: LAB QUIZ & TROPHY CASE ================= -->
+      <section id="panel-quiz" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-quiz" class="sub-btn active" type="button">🎓 Lab Quiz</button>
+          <button id="sub-trophies" class="sub-btn" type="button">🏆 Trophy Case</button>
+        </div>
+
+        <!-- Sub-mode A: Lab Quiz -->
+        <div id="view-quiz" class="sorter-card">
+          <div style="font-weight:900; font-size:0.9rem; color:#0f766e;">
+            Question <span id="quizNumVal">1</span> / 8 • Score: <span id="quizScoreVal">0</span> / 8 • Best: <span id="quizBestVal">0</span>/8
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:650px; font-size:clamp(1.08rem, 2.5vw, 1.3rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-cyan" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="tactile-btn btn-emerald hidden" type="button">🎓 Next Question →</button>
+            <button id="quizRestartBtn" class="tactile-btn btn-gold hidden" type="button">🔄 Play Quiz Again</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-mode B: Trophy Case -->
+        <div id="view-trophies" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="controls-box" style="align-items:center; text-align:center;">
+            <div style="font-size:1.1rem; font-weight:900; color:#0f766e;">
+              🎖️ Scientist Rank: <span id="trophyRankName">Lab Rookie</span>
+            </div>
+            <div class="progress-track">
+              <div id="rankProgressFill" class="progress-fill" style="width:10%;"></div>
+            </div>
+            <div style="font-size:0.84rem; font-weight:800; color:#475569;" id="rankNextHint">
+              Earn 30 stars to reach Junior Chemist!
+            </div>
+            <div class="metrics-row" style="max-width:680px;">
+              <div class="metric-pill">
+                <div class="metric-lbl">Phase Missions</div>
+                <div class="metric-val" id="statPhaseMissions">0</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Unique Mixes</div>
+                <div class="metric-val" id="statMixCount">0</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Sorter Best Streak</div>
+                <div class="metric-val" id="statSortBest">0</div>
+              </div>
+              <div class="metric-pill">
+                <div class="metric-lbl">Best Quiz</div>
+                <div class="metric-val" id="statQuizBest">0/8</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="badgesGrid" class="badges-grid"></div>
+
+          <div style="display:flex; justify-content:center;">
+            <button id="resetInitBtn" class="tactile-btn btn-rose" type="button">🗑️ Reset Progress</button>
+          </div>
+          <div id="resetConfirmBox" class="reset-confirm-box hidden">
+            <span>Reset all lab stars, mixes, streaks, and badges?</span>
+            <button id="resetYesBtn" class="tactile-btn btn-rose" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+            <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + INLINE SVG FALLBACK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG_URI =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<circle cx="40" cy="40" r="36" fill="#0d9488" stroke="#facc15" stroke-width="4"/>' +
+          '<path d="M32,16 L48,16 L48,30 L60,56 A6,6 0 0,1 54,64 L26,64 A6,6 0 0,1 20,56 L32,30 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>' +
+          '<path d="M25,48 L55,48 L58,56 A5,5 0 0,1 53,61 L27,61 A5,5 0 0,1 22,56 Z" fill="#06b6d4"/>' +
+          '<circle cx="36" cy="54" r="3" fill="#fef08a"/><circle cx="46" cy="52" r="2.5" fill="#fef08a"/>' +
+          '</svg>'
+        );
+
+      function createPokeImg(id, altText) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = FALLBACK_SVG_URI;
+        };
+        return img;
+      }
+
+      /* ================= 5 SCIENCE LAB PARTNERS ================= */
+      const PARTNERS = [
+        { id: 351, name: "Castform",   quote: "My form changes with the temperature—just like water turning from ice to steam!" },
+        { id: 4,   name: "Charmander", quote: "Adding heat gives particles extra energy to melt and evaporate!" },
+        { id: 471, name: "Glaceon",    quote: "Cooling particles down slows them into neat, icy solid crystals!" },
+        { id: 92,  name: "Gastly",     quote: "Gases spread out fast and fill every corner of their container!" },
+        { id: 7,   name: "Squirtle",   quote: "Liquids flow smoothly and take the shape of whatever beaker holds them!" }
+      ];
+
+      /* ================= TAB 1: 4 STATES OF MATTER DATA ================= */
+      const STATES_DATA = [
+        {
+          id: "solid", name: "Solid", emoji: "🧊", tag: "Packed Tight", sound: "clink",
+          shape: "Fixed Shape", volume: "Fixed Volume",
+          examples: "Examples: Ice Cube, Rock, Wooden Block, Pencil",
+          desc: {
+            easy: "Solids keep their own shape! Their tiny particles are packed super tight and only wiggle in place.",
+            med: "Solids have a definite shape and definite volume. Particles stay locked in neat rows and vibrate gently.",
+            hard: "Solids have strong intermolecular forces holding particles in a fixed lattice, vibrating around fixed positions."
+          }
+        },
+        {
+          id: "liquid", name: "Liquid", emoji: "💧", tag: "Flows & Slides", sound: "bloop",
+          shape: "Takes Container Shape", volume: "Fixed Volume",
+          examples: "Examples: Water, Orange Juice, Honey, Milk",
+          desc: {
+            easy: "Liquids can pour and splash! Their particles stay close together but slide past each other.",
+            med: "Liquids have a definite volume, but they take the shape of their container as particles flow around each other.",
+            hard: "Liquid particles have enough kinetic energy to slide past neighbors while remaining close, giving fixed volume but fluid shape."
+          }
+        },
+        {
+          id: "gas", name: "Gas", emoji: "💨", tag: "Zooms Everywhere", sound: "whoosh",
+          shape: "Fills Whole Space", volume: "Fills Container",
+          examples: "Examples: Air, Kettle Steam, Helium, Perfume Mist",
+          desc: {
+            easy: "Gases float and spread out! Their particles zoom around super fast in every direction.",
+            med: "Gases have no fixed shape or volume—fast-moving particles spread out to fill the entire room or balloon!",
+            hard: "Gas particles move rapidly with high kinetic energy and minimal attraction, expanding to fill any available volume."
+          }
+        },
+        {
+          id: "plasma", name: "Plasma", emoji: "⚡", tag: "Ages 9–10 Bonus", sound: "zap",
+          shape: "No Fixed Shape", volume: "No Fixed Volume",
+          examples: "Examples: Lightning, Sun & Stars, Neon Signs",
+          desc: {
+            easy: "Plasma is super-hot glowing gas found in lightning bolts and bright stars in the sky!",
+            med: "Plasma is a super-energized 4th state of matter where glowing particles carry electric charges!",
+            hard: "Plasma is an ionized gas containing free electrons and positive ions—it conducts electricity and glows in stars and lightning!"
+          }
+        }
+      ];
+
+      /* ================= TAB 2: SUBSTANCES & MISSIONS ================= */
+      const SUBSTANCES = {
+        water:     { name: "Water",      icon: "💧", melt: 0,  boil: 100, solidColor: "#bae6fd", liqColor: "#0284c7" },
+        chocolate: { name: "Chocolate",  icon: "🍫", melt: 34, boil: 999, solidColor: "#78350f", liqColor: "#92400e" },
+        wax:       { name: "Candle Wax", icon: "🕯️", melt: 60, boil: 999, solidColor: "#fef08a", liqColor: "#f59e0b" }
+      };
+
+      const PHASE_MISSIONS = [
+        { sub: "water",     startTemp: 25,  targetState: "solid",  text: "❄️ Freeze the liquid Water into solid Ice (0°C or below)!" },
+        { sub: "chocolate", startTemp: 15,  targetState: "liquid", text: "🔥 Melt the solid Chocolate bar into smooth liquid chocolate (34°C+)!" },
+        { sub: "water",     startTemp: 30,  targetState: "gas",    text: "💨 Boil the Water until it evaporates into Steam (100°C+)!" },
+        { sub: "water",     startTemp: 120, targetState: "liquid", text: "💧 Condense the hot Steam back into liquid Water (between 1°C and 99°C)!" },
+        { sub: "wax",       startTemp: 20,  targetState: "liquid", text: "🕯️ Heat the solid Candle Wax until it melts (60°C+)!" }
+      ];
+
+      /* ================= TAB 3: MIXING LAB INGREDIENTS ================= */
+      const INGREDIENTS = [
+        { id: "soda",    label: "🧂 Baking Soda" },
+        { id: "vinegar", label: "🍶 Vinegar" },
+        { id: "lemon",   label: "🍋 Lemon Juice" },
+        { id: "water",   label: "💧 Water" },
+        { id: "salt",    label: "🧂 Salt" },
+        { id: "sugar",   label: "🍬 Sugar" },
+        { id: "oil",     label: "🌻 Cooking Oil" },
+        { id: "sand",    label: "🏖️ Sand" },
+        { id: "ice",     label: "🧊 Ice Cubes" }
+      ];
+
+      /* ================= TAB 4: 18 MATTER SORTER ITEMS ================= */
+      const SORTER_ITEMS = [
+        { emoji: "🧊", name: "Ice Cube",        ans: "Solid",  exp: "Ice is frozen water with a fixed shape—it's a Solid!" },
+        { emoji: "🍊", name: "Orange Juice",    ans: "Liquid", exp: "Juice pours and takes the shape of your cup—it's a Liquid!" },
+        { emoji: "🎈", name: "Helium Balloon",  ans: "Gas",    exp: "Helium inside the balloon spreads out and floats—it's a Gas!" },
+        { emoji: "🍯", name: "Honey",           ans: "Liquid", exp: "Even thick honey flows and pours slowly—it's a Liquid!" },
+        { emoji: "♨️", name: "Kettle Steam",    ans: "Gas",    exp: "Steam is water vapor floating into the air—it's a Gas!" },
+        { emoji: "🧱", name: "Wooden Block",    ans: "Solid",  exp: "A wooden block keeps its firm shape—it's a Solid!" },
+        { emoji: "🌬️", name: "Oxygen Air",      ans: "Gas",    exp: "Air is an invisible Gas we breathe every second!" },
+        { emoji: "🥛", name: "Milk",            ans: "Liquid", exp: "Milk flows smoothly into a glass—it's a Liquid!" },
+        { emoji: "🧱", name: "Brick",           ans: "Solid",  exp: "Bricks are hard and keep their shape—Solid!" },
+        { emoji: "💧", name: "Raindrop",        ans: "Liquid", exp: "Raindrops are flowing Liquid water!" },
+        { emoji: "⛄", name: "Snowman",         ans: "Solid",  exp: "Snow is made of frozen ice crystals—Solid!" },
+        { emoji: "🌫️", name: "Perfume Mist",    ans: "Gas",    exp: "Perfume mist spreads across the whole room—Gas!" },
+        { emoji: "✏️", name: "Pencil",          ans: "Solid",  exp: "A pencil has a fixed shape and volume—Solid!" },
+        { emoji: "🍋", name: "Lemonade",        ans: "Liquid", exp: "Lemonade pours and splashes—Liquid!" },
+        { emoji: "🪨", name: "Rock",            ans: "Solid",  exp: "Rocks have tightly packed particles—Solid!" },
+        { emoji: "☁️", name: "Cloud Vapor",     ans: "Gas",    exp: "Water vapor rising into the sky is a Gas!" },
+        { emoji: "🌋", name: "Molten Lava",     ans: "Liquid", exp: "Melted rock flows down a volcano—it's a hot Liquid!" },
+        { emoji: "💨", name: "Wind",            ans: "Gas",    exp: "Wind is moving air—a Gas!" }
+      ];
+
+      /* ================= TAB 5: 24-QUESTION HANDCRAFTED QUIZ ================= */
+      const QUIZ_BANK = {
+        easy: [
+          { q: "Which state of matter keeps its own shape, like an ice cube or a brick?", opts: ["Solid", "Liquid", "Gas", "Steam"], ans: 0, exp: "Solids keep their own fixed shape!" },
+          { q: "Which state of matter pours and takes the shape of its cup?", opts: ["Liquid", "Solid", "Gas", "Rock"], ans: 0, exp: "Liquids flow and take the shape of their container!" },
+          { q: "What happens when you heat up an ice cube?", opts: ["It melts into liquid water", "It turns into a rock", "It freezes harder", "It disappears forever"], ans: 0, exp: "Adding heat melts solid ice into liquid water!" },
+          { q: "Which of these is a Gas?", opts: ["Air inside a balloon", "Orange juice", "A wooden pencil", "Honey"], ans: 0, exp: "Air is a gas that spreads out to fill the balloon!" },
+          { q: "How do particles move inside a Solid?", opts: ["Packed tight, wiggling in place", "Zooming across the room", "Floating in space", "Swimming far apart"], ans: 0, exp: "Solid particles are packed closely and vibrate in place!" },
+          { q: "What happens when liquid water gets super cold (0°C)?", opts: ["It freezes into solid ice", "It boils into steam", "It turns into oil", "It catches fire"], ans: 0, exp: "At 0°C, liquid water freezes into solid ice!" },
+          { q: "Which of these is a Liquid?", opts: ["Milk", "Brick", "Helium", "Pencil"], ans: 0, exp: "Milk is a flowing liquid!" },
+          { q: "When you mix Baking Soda and Vinegar, what do you see?", opts: ["Fizzy bubbles!", "Solid ice cubes", "Yellow oil floating", "Nothing at all"], ans: 0, exp: "Baking soda + vinegar makes a fizzy chemical reaction!" }
+        ],
+        med: [
+          { q: "At what temperature does Water boil and turn into steam?", opts: ["100°C", "0°C", "34°C", "50°C"], ans: 0, exp: "Water boils at 100°C (212°F)!" },
+          { q: "What is it called when liquid water turns into water vapor (gas)?", opts: ["Evaporation", "Freezing", "Melting", "Condensation"], ans: 0, exp: "Evaporation is when a liquid turns into a gas!" },
+          { q: "What is it called when warm steam cools back down into liquid water drops?", opts: ["Condensation", "Melting", "Evaporation", "Freezing"], ans: 0, exp: "Condensation turns gas back into liquid!" },
+          { q: "Mixing Sand and Water is what kind of change?", opts: ["Physical Change (Mixture)", "Chemical Reaction", "Nuclear Reaction", "Plasma Change"], ans: 0, exp: "No new substance is made—you can still separate the sand and water!" },
+          { q: "Mixing Baking Soda and Vinegar creates carbon dioxide gas bubbles. What kind of change is this?", opts: ["Chemical Reaction", "Physical Mixture", "Freezing", "Melting"], ans: 0, exp: "Making a brand-new gas substance is a Chemical Reaction!" },
+          { q: "Why does Cooking Oil float on top of Water?", opts: ["Oil is less dense than water and doesn't dissolve", "Oil is heavier than rocks", "Water freezes the oil", "Oil turns into gas"], ans: 0, exp: "Oil and water don't mix, and lighter oil floats on top!" },
+          { q: "How do particles behave in a Liquid?", opts: ["Close together, sliding past each other", "Locked in a rigid grid", "Miles apart zooming at light speed", "Completely frozen"], ans: 0, exp: "Liquid particles stay close but slide smoothly past one another!" },
+          { q: "Chocolate melts at about 34°C. Why does it melt in your hand?", opts: ["Your body heat (~37°C) is warmer than 34°C", "Hands are colder than 0°C", "Chocolate is a gas", "Air freezes chocolate"], ans: 0, exp: "Your warm hand transfers heat above chocolate's 34°C melting point!" }
+        ],
+        hard: [
+          { q: "Which 4th state of matter is made of super-energized, electrically charged glowing particles found in lightning and stars?", opts: ["Plasma", "Liquid", "Vapor", "Crystal"], ans: 0, exp: "Plasma is an ionized gas found in stars, lightning, and neon signs!" },
+          { q: "When Salt dissolves in Water, is it a Physical Change or a Chemical Reaction?", opts: ["Physical Change (you can evaporate the water to get salt back)", "Chemical Reaction (salt is destroyed forever)", "Nuclear Change", "Condensation"], ans: 0, exp: "Dissolving salt in water is a reversible Physical Change!" },
+          { q: "What happens to the kinetic energy of particles when you HEAT a substance?", opts: ["Particles gain energy and move faster", "Particles lose energy and stop", "Particles shrink in size", "Particles disappear"], ans: 0, exp: "Thermal energy increases particle motion (kinetic energy)!" },
+          { q: "Which evidence strongly suggests a Chemical Reaction has occurred?", opts: ["A new gas, color change, or new substance forms", "An ice cube melts", "Paper is folded in half", "Sand settles at the bottom of water"], ans: 0, exp: "New gas bubbles (like CO₂) or new substances signal a chemical reaction!" },
+          { q: "Why does a Gas have neither a fixed shape nor a fixed volume?", opts: ["Its particles move rapidly with very weak attraction and spread to fill any container", "Its particles are glued together", "It is heavier than solid iron", "It has zero mass"], ans: 0, exp: "Fast-moving gas particles expand to fill all available space!" },
+          { q: "What gas is produced when Baking Soda (a base) reacts with Vinegar or Lemon Juice (an acid)?", opts: ["Carbon Dioxide (CO₂)", "Solid Iron", "Liquid Gold", "Helium"], ans: 0, exp: "The acid-base reaction releases fizzy Carbon Dioxide (CO₂) gas!" },
+          { q: "Which phase change happens when you cool a substance and particles slow down enough to lock into a fixed pattern?", opts: ["Freezing", "Evaporation", "Melting", "Sublimation"], ans: 0, exp: "Freezing locks liquid particles into a solid crystal lattice!" },
+          { q: "Which of these is a reversible Physical Change?", opts: ["Melting and re-freezing Candle Wax", "Burning wood into ash", "Baking a cake", "Rusting iron"], ans: 0, exp: "Melting and freezing wax only changes its state, not its chemical identity!" }
+        ]
+      };
+
+      /* ================= 6 PERSISTENT BADGES ================= */
+      const BADGES = [
+        { id: "particle_peeker", icon: "🔬", name: "Particle Peeker", desc: "Explore Solid, Liquid & Gas" },
+        { id: "phase_master",    icon: "🌡️", name: "Phase Master",    desc: "Complete 3 Phase Change Missions" },
+        { id: "fizzy_chemist",   icon: "🧪", name: "Fizzy Chemist",   desc: "Create 4 unique lab mixes" },
+        { id: "matter_sorter",   icon: "🔍", name: "Matter Sorter",   desc: "Get a 5-streak in Matter Sorter" },
+        { id: "quiz_whiz",       icon: "🎓", name: "Quiz Whiz",       desc: "Score 6/8+ on a Lab Quiz" },
+        { id: "grand_alchemist", icon: "👑", name: "Grand Alchemist", desc: "Earn 150+ total stars" }
+      ];
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        exploredStates: ["solid"],
+        missionsCompleted: 0,
+        mixesCreated: [],
+        sorterBestStreak: 0,
+        sorterCorrect: 0,
+        quizBest: 0,
+        partnerId: 351,
+        ageTier: "easy"
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let sfxOn = true;
+      let voiceOn = true;
+      let activeTab = "explorer";
+      let currentSpeakText = "";
+
+      // Tab 1: Explorer
+      let activeStateId = "solid";
+      let particles = [];
+      let miniParticles = [];
+
+      // Tab 2: Phase Change
+      let phaseMissionMode = false;
+      let currentSubstance = "water";
+      let currentTemp = 22;
+      let activePhaseMission = null;
+      let phaseMissionSolved = false;
+      let prevPhaseState = "liquid";
+
+      // Tab 3: Mixing Lab
+      let selectedIngredients = [];
+      let predictFirstOn = false;
+      let userPrediction = null; // "physical" | "chemical"
+      let lastMixVisual = "empty"; // "empty" | "fizz" | "dissolve" | "oil" | "sand" | "melt" | "plain"
+
+      // Tab 4: Sorter
+      let sorterDeck = [];
+      let sorterIdx = 0;
+      let sorterStreak = 0;
+      let sorterAnswered = false;
+
+      // Tab 5: Quiz
+      let quizSub = "quiz";
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playLabSound(type) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "clink") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "triangle"; osc.frequency.setValueAtTime(980, now);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.15);
+          } else if (type === "bloop") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine"; osc.frequency.setValueAtTime(280, now);
+            osc.frequency.exponentialRampToValueAtTime(620, now + 0.14);
+            g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.17);
+          } else if (type === "whoosh" || type === "fizz") {
+            const bufferSize = ctx.sampleRate * 0.28;
+            const buf = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+            const src = ctx.createBufferSource(), g = ctx.createGain();
+            src.buffer = buf; g.gain.setValueAtTime(type === "fizz" ? 0.14 : 0.08, now);
+            src.connect(g); g.connect(ctx.destination); src.start(now);
+          } else if (type === "zap") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sawtooth"; osc.frequency.setValueAtTime(880, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.18);
+            g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.2);
+          } else if (type === "buzz") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sawtooth"; osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(135, now + 0.16);
+            g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.19);
+          } else {
+            // fanfare
+            [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "triangle"; const t = now + i * 0.08;
+              osc.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.23);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function speak(text) {
+        if (!voiceOn || !text) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US"; u.rate = 0.95; u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function launchConfetti() {
+        const colors = ["#0d9488", "#06b6d4", "#facc15", "#f97316", "#9333ea"];
+        for (let i = 0; i < 24; i++) {
+          const el = document.createElement("div");
+          el.className = "confetti-piece";
+          el.style.left = Math.round(10 + Math.random() * 80) + "vw";
+          el.style.top = "12vh";
+          el.style.background = colors[i % colors.length];
+          el.style.animationDelay = (Math.random() * 0.22).toFixed(2) + "s";
+          document.body.appendChild(el);
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1600);
+        }
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_matter_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_matter_stats");
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              stats = Object.assign(stats, p);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+              if (!Array.isArray(stats.exploredStates)) stats.exploredStates = ["solid"];
+              if (!Array.isArray(stats.mixesCreated)) stats.mixesCreated = [];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 150) return { name: "Grand Alchemist", pct: 100, next: "Max Scientist Rank Reached! 👑" };
+        if (stars >= 100) return { name: "Reaction Pro", pct: Math.round(((stars - 100) / 50) * 100), next: "Earn " + (150 - stars) + " more ⭐ to reach Grand Alchemist!" };
+        if (stars >= 60)  return { name: "Matter Explorer", pct: Math.round(((stars - 60) / 40) * 100), next: "Earn " + (100 - stars) + " more ⭐ to reach Reaction Pro!" };
+        if (stars >= 30)  return { name: "Junior Chemist", pct: Math.round(((stars - 30) / 30) * 100), next: "Earn " + (60 - stars) + " more ⭐ to reach Matter Explorer!" };
+        return { name: "Lab Rookie", pct: Math.round((stars / 30) * 100), next: "Earn " + (30 - stars) + " more ⭐ to reach Junior Chemist!" };
+      }
+
+      function unlockBadge(id) {
+        if (stats.badges.indexOf(id) === -1) stats.badges.push(id);
+      }
+
+      function evaluateBadges() {
+        const hasMain3 = ["solid", "liquid", "gas"].every(function (s) { return stats.exploredStates.indexOf(s) !== -1; });
+        if (hasMain3) unlockBadge("particle_peeker");
+        if (stats.missionsCompleted >= 3) unlockBadge("phase_master");
+        if (stats.mixesCreated.length >= 4) unlockBadge("fizzy_chemist");
+        if (stats.sorterBestStreak >= 5) unlockBadge("matter_sorter");
+        if (stats.quizBest >= 6) unlockBadge("quiz_whiz");
+        if (stats.stars >= 150) unlockBadge("grand_alchemist");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const r = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("hudBadgeCount").textContent = stats.badges.length;
+        document.getElementById("rankPill").textContent = r.name;
+        document.getElementById("hudMixCount").textContent = stats.mixesCreated.length;
+
+        document.getElementById("trophyRankName").textContent = r.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, r.pct) + "%";
+        document.getElementById("rankNextHint").textContent = r.next;
+        document.getElementById("statPhaseMissions").textContent = stats.missionsCompleted;
+        document.getElementById("statMixCount").textContent = stats.mixesCreated.length;
+        document.getElementById("statSortBest").textContent = stats.sorterBestStreak;
+        document.getElementById("statQuizBest").textContent = stats.quizBest + "/8";
+        document.getElementById("quizBestVal").textContent = stats.quizBest;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "badge-card" + (unlocked ? " unlocked" : "");
+          card.innerHTML =
+            '<div class="badge-icon">' + (unlocked ? b.icon : "🔒") + '</div>' +
+            '<div class="badge-name">' + b.name + '</div>' +
+            '<div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      /* ================= PARTNER BAR ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#0f766e;">🔬 Lab Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            playLabSound("bloop");
+            saveStats();
+            renderPartners();
+            document.getElementById("coachBubble").textContent = p.name + " says: \"" + p.quote + "\"";
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const wrap = document.getElementById("partnerFloatWrap");
+        wrap.innerHTML = "";
+        wrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= TAB 1: MATTER EXPLORER & PARTICLE MICROSCOPE ================= */
+      function initParticles(arr, w, h, count) {
+        arr.length = 0;
+        const cols = 6, rows = Math.ceil(count / cols);
+        for (let i = 0; i < count; i++) {
+          const c = i % cols, r = Math.floor(i / cols);
+          const bx = (w / (cols + 1)) * (c + 1);
+          const by = (h / (rows + 1)) * (r + 1);
+          arr.push({
+            x: bx, y: by, bx: bx, by: by,
+            vx: (Math.random() - 0.5) * 4,
+            vy: (Math.random() - 0.5) * 4,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function drawParticles(canvasId, arr, mode) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        arr.forEach(function (p, i) {
+          if (mode === "solid") {
+            p.phase += 0.25;
+            p.x = p.bx + Math.sin(p.phase + i) * 2.2;
+            p.y = p.by + Math.cos(p.phase * 1.2 + i) * 2.2;
+          } else if (mode === "liquid") {
+            p.x += p.vx * 0.45;
+            p.y += p.vy * 0.45 + 0.15;
+            if (p.x < 14 || p.x > w - 14) p.vx *= -1;
+            if (p.y > h - 14) { p.y = h - 14; p.vy = -Math.abs(p.vy) * 0.9 - 0.3; }
+            if (p.y < h * 0.35) { p.y = h * 0.35; p.vy = Math.abs(p.vy) * 0.9; }
+          } else {
+            const mult = mode === "plasma" ? 1.75 : 1.25;
+            p.x += p.vx * mult;
+            p.y += p.vy * mult;
+            if (p.x < 10 || p.x > w - 10) p.vx *= -1;
+            if (p.y < 10 || p.y > h - 10) p.vy *= -1;
+          }
+
+          ctx.beginPath();
+          const rad = w > 200 ? 9 : 5.5;
+          ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+          if (mode === "solid") ctx.fillStyle = "#38bdf8";
+          else if (mode === "liquid") ctx.fillStyle = "#14b8a6";
+          else if (mode === "gas") ctx.fillStyle = "#facc15";
+          else ctx.fillStyle = i % 2 === 0 ? "#c084fc" : "#f472b6";
+
+          if (mode === "plasma") {
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = "#e879f9";
+          } else {
+            ctx.shadowBlur = 0;
+          }
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+      }
+
+      function renderExplorerCards() {
+        const grid = document.getElementById("stateCardsGrid");
+        grid.innerHTML = "";
+        STATES_DATA.forEach(function (st) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "state-btn-card" + (st.id === activeStateId ? " active" : "") + (st.id === "plasma" && stats.ageTier === "hard" ? " plasma-highlight" : "");
+          btn.innerHTML =
+            '<div class="state-emoji">' + st.emoji + '</div>' +
+            '<div class="state-name">' + st.name + '</div>' +
+            '<div class="state-tag">' + st.tag + '</div>';
+          btn.addEventListener("click", function () {
+            activeStateId = st.id;
+            if (stats.exploredStates.indexOf(st.id) === -1) {
+              stats.exploredStates.push(st.id);
+              saveStats();
+              renderHudAndTrophies();
+            }
+            playLabSound(st.sound);
+            renderExplorerCards();
+            updateExplorerDetail();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function updateExplorerDetail() {
+        const st = STATES_DATA.find(function (x) { return x.id === activeStateId; }) || STATES_DATA[0];
+        const desc = st.desc[stats.ageTier] || st.desc.easy;
+        document.getElementById("expStateTitle").textContent = st.emoji + " " + st.name;
+        document.getElementById("expStateDesc").textContent = desc;
+        document.getElementById("expExamplesVal").textContent = st.examples;
+        document.getElementById("propShapeVal").textContent = st.shape;
+        document.getElementById("propVolVal").textContent = st.volume;
+        currentSpeakText = st.name + ". " + desc + " " + st.examples;
+      }
+
+      /* ================= TAB 2: PHASE CHANGE LAB ================= */
+      function getSubstanceState(subKey, temp) {
+        const sub = SUBSTANCES[subKey];
+        if (temp <= sub.melt) return "solid";
+        if (temp >= sub.boil) return "gas";
+        return "liquid";
+      }
+
+      function renderPhaseLab() {
+        const sub = SUBSTANCES[currentSubstance];
+        const st = getSubstanceState(currentSubstance, currentTemp);
+
+        document.getElementById("tempDisplayVal").textContent = currentTemp + "°C";
+        document.getElementById("tempSlider").value = currentTemp;
+
+        const stateLabel = st === "solid" ? "Solid" : st === "liquid" ? "Liquid" : "Gas (Steam)";
+        document.getElementById("phaseStateHeader").textContent = sub.icon + " " + sub.name + " — " + stateLabel;
+
+        // Transition callout
+        let callout = "✨ At " + currentTemp + "°C, " + sub.name + " is a " + stateLabel + "!";
+        if (prevPhaseState === "solid" && st === "liquid") callout = "🔥 MELTING! Solid turned into Liquid!";
+        else if (prevPhaseState === "liquid" && st === "solid") callout = "❄️ FREEZING! Liquid turned into Solid!";
+        else if (prevPhaseState === "liquid" && st === "gas") callout = "💨 EVAPORATION! Liquid boiled into Gas!";
+        else if (prevPhaseState === "gas" && st === "liquid") callout = "💧 CONDENSATION! Gas cooled back into Liquid!";
+        prevPhaseState = st;
+        document.getElementById("phaseCallout").textContent = callout;
+
+        // Draw SVG Beaker
+        let contentHtml = "";
+        if (st === "solid") {
+          contentHtml =
+            '<rect x="52" y="128" width="44" height="44" rx="7" fill="' + sub.solidColor + '" stroke="#ffffff" stroke-width="2.5"/>' +
+            '<rect x="104" y="128" width="44" height="44" rx="7" fill="' + sub.solidColor + '" stroke="#ffffff" stroke-width="2.5"/>' +
+            '<rect x="78" y="88" width="44" height="42" rx="7" fill="' + sub.solidColor + '" stroke="#ffffff" stroke-width="2.5"/>' +
+            '<text x="105" y="156" font-size="16" text-anchor="middle">❄️</text>';
+        } else if (st === "liquid") {
+          contentHtml =
+            '<path d="M44,105 Q75,96 105,105 T166,105 L166,176 A10,10 0 0,1 156,186 L54,186 A10,10 0 0,1 44,176 Z" fill="' + sub.liqColor + '" opacity="0.9"/>' +
+            '<circle cx="76" cy="148" r="6" fill="rgba(255,255,255,0.55)"/><circle cx="128" cy="132" r="8" fill="rgba(255,255,255,0.5)"/>';
+        } else {
+          contentHtml =
+            '<path d="M44,162 Q75,156 105,162 T166,162 L166,178 A8,8 0 0,1 158,186 L52,186 A8,8 0 0,1 44,178 Z" fill="' + sub.liqColor + '" opacity="0.5"/>' +
+            '<text x="72" y="112" font-size="28">💨</text><text x="115" y="76" font-size="30">☁️</text><text x="84" y="54" font-size="24">💨</text>';
+        }
+
+        document.getElementById("phaseBeakerSvg").innerHTML =
+          contentHtml +
+          '<path d="M40,36 L40,178 A12,12 0 0,0 52,190 L158,190 A12,12 0 0,0 170,178 L170,36" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="34" y1="36" x2="176" y2="36" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="44" y1="90" x2="62" y2="90" stroke="#94a3b8" stroke-width="2.5"/>' +
+          '<line x1="44" y1="135" x2="62" y2="135" stroke="#94a3b8" stroke-width="2.5"/>';
+
+        // Check Mission completion
+        if (phaseMissionMode && activePhaseMission && !phaseMissionSolved) {
+          if (currentSubstance === activePhaseMission.sub && st === activePhaseMission.targetState) {
+            phaseMissionSolved = true;
+            stats.stars += 15;
+            stats.missionsCompleted += 1;
+            saveStats();
+            renderHudAndTrophies();
+            launchConfetti();
+            playLabSound("fanfare");
+            const fb = document.getElementById("phaseFeedback");
+            fb.className = "feedback-box good";
+            fb.textContent = "🎉 LAB MISSION COMPLETE! +15 ⭐ — " + callout;
+            fb.classList.remove("hidden");
+          }
+        }
+      }
+
+      function setupPhaseMission() {
+        activePhaseMission = PHASE_MISSIONS[Math.floor(Math.random() * PHASE_MISSIONS.length)];
+        phaseMissionSolved = false;
+        currentSubstance = activePhaseMission.sub;
+        currentTemp = activePhaseMission.startTemp;
+        prevPhaseState = getSubstanceState(currentSubstance, currentTemp);
+
+        document.querySelectorAll(".sub-substance").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-sub") === currentSubstance);
+        });
+        document.getElementById("phaseMissionText").textContent = activePhaseMission.text;
+        document.getElementById("phaseFeedback").classList.add("hidden");
+        currentSpeakText = activePhaseMission.text;
+        renderPhaseLab();
+      }
+
+      /* ================= TAB 3: MIXING LAB ================= */
+      function renderIngredients() {
+        const grid = document.getElementById("ingredientsGrid");
+        grid.innerHTML = "";
+        INGREDIENTS.forEach(function (ing) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ing-btn" + (selectedIngredients.indexOf(ing.id) !== -1 ? " selected" : "");
+          btn.textContent = ing.label;
+          btn.addEventListener("click", function () {
+            const idx = selectedIngredients.indexOf(ing.id);
+            if (idx !== -1) selectedIngredients.splice(idx, 1);
+            else if (selectedIngredients.length < 2) selectedIngredients.push(ing.id);
+            else { selectedIngredients.shift(); selectedIngredients.push(ing.id); }
+            playLabSound("clink");
+            renderIngredients();
+            updateMixControls();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function updateMixControls() {
+        const names = selectedIngredients.map(function (id) {
+          const found = INGREDIENTS.find(function (x) { return x.id === id; });
+          return found ? found.label : id;
+        });
+        document.getElementById("mixBadgeTag").textContent = names.length ? "Selected: " + names.join(" + ") : "Selected: None yet";
+        const ready = selectedIngredients.length === 2 && (!predictFirstOn || userPrediction !== null);
+        document.getElementById("mixNowBtn").disabled = !ready;
+      }
+
+      function renderMixBeaker() {
+        let inner = "";
+        if (lastMixVisual === "fizz") {
+          inner =
+            '<path d="M44,108 L166,108 L166,178 A10,10 0 0,1 156,188 L54,188 A10,10 0 0,1 44,178 Z" fill="#f97316" opacity="0.85"/>' +
+            '<circle cx="72" cy="96" r="14" fill="#fef08a"/><circle cx="105" cy="84" r="18" fill="#ffffff"/><circle cx="138" cy="96" r="14" fill="#fef08a"/>' +
+            '<circle cx="90" cy="60" r="10" fill="#fde047"/><circle cx="122" cy="54" r="9" fill="#ffffff"/><text x="105" y="152" font-size="22" text-anchor="middle">💥 FIZZ!</text>';
+        } else if (lastMixVisual === "dissolve") {
+          inner =
+            '<path d="M44,110 L166,110 L166,178 A10,10 0 0,1 156,188 L54,188 A10,10 0 0,1 44,178 Z" fill="#38bdf8" opacity="0.82"/>' +
+            '<text x="80" y="145" font-size="18">✨</text><text x="125" y="160" font-size="18">✨</text><text x="105" y="128" font-size="16">✨</text>';
+        } else if (lastMixVisual === "oil") {
+          inner =
+            '<rect x="44" y="138" width="122" height="50" rx="6" fill="#0284c7" opacity="0.88"/>' +
+            '<rect x="44" y="106" width="122" height="32" rx="4" fill="#facc15" opacity="0.95"/>' +
+            '<text x="105" y="127" font-size="12" font-weight="900" fill="#422006" text-anchor="middle">OIL LAYER</text>' +
+            '<text x="105" y="168" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle">WATER</text>';
+        } else if (lastMixVisual === "sand") {
+          inner =
+            '<rect x="44" y="108" width="122" height="80" rx="6" fill="#38bdf8" opacity="0.72"/>' +
+            '<rect x="44" y="158" width="122" height="30" rx="6" fill="#d97706"/>' +
+            '<text x="105" y="178" font-size="12" font-weight="900" fill="#fef08a" text-anchor="middle">SAND LAYER</text>';
+        } else if (lastMixVisual === "melt") {
+          inner =
+            '<rect x="44" y="114" width="122" height="74" rx="6" fill="#0ea5e9" opacity="0.82"/>' +
+            '<rect x="66" y="110" width="28" height="24" rx="5" fill="#e0f2fe" stroke="#ffffff" stroke-width="2"/>' +
+            '<rect x="114" y="114" width="26" height="22" rx="5" fill="#e0f2fe" stroke="#ffffff" stroke-width="2"/>';
+        } else if (lastMixVisual === "plain") {
+          inner = '<rect x="44" y="120" width="122" height="68" rx="6" fill="#a78bfa" opacity="0.8"/>';
+        }
+
+        document.getElementById("mixBeakerSvg").innerHTML =
+          inner +
+          '<path d="M40,36 L40,178 A12,12 0 0,0 52,190 L158,190 A12,12 0 0,0 170,178 L170,36" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="34" y1="36" x2="176" y2="36" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>';
+      }
+
+      function evaluateMix(a, b) {
+        const pair = [a, b].sort().join("+");
+        if (pair === "soda+vinegar" || pair === "lemon+soda") {
+          return {
+            type: "chemical", visual: "fizz", sound: "fizz",
+            title: "💥 CHEMICAL REACTION! Fizzy Carbon Dioxide Foam!",
+            exp: "Baking Soda (a base) reacted with the acid to create brand-new Carbon Dioxide (CO₂) gas bubbles!"
+          };
+        }
+        if (pair === "salt+water" || pair === "sugar+water") {
+          return {
+            type: "physical", visual: "dissolve", sound: "bloop",
+            title: "✨ PHYSICAL CHANGE! Sparkling Solution!",
+            exp: "The crystals dissolved into tiny invisible pieces in water, but no new substance was created!"
+          };
+        }
+        if (pair === "oil+water") {
+          return {
+            type: "physical", visual: "oil", sound: "bloop",
+            title: "🌻 PHYSICAL MIXTURE! Separated Layers!",
+            exp: "Cooking oil is less dense than water and won't dissolve, so it floats in a golden layer on top!"
+          };
+        }
+        if (pair === "sand+water") {
+          return {
+            type: "physical", visual: "sand", sound: "bloop",
+            title: "🏖️ PHYSICAL MIXTURE! Settled Sand!",
+            exp: "Sand does not dissolve in water—gravity pulls the heavy sand grains to the bottom!"
+          };
+        }
+        if (pair === "ice+water") {
+          return {
+            type: "physical", visual: "melt", sound: "bloop",
+            title: "🧊 PHYSICAL CHANGE! Melting Splash!",
+            exp: "Ice cubes melt into liquid water—it's still H₂O, just changing state!"
+          };
+        }
+        return {
+          type: "physical", visual: "plain", sound: "bloop",
+          title: "🧪 PHYSICAL MIXTURE! Combined Ingredients!",
+          exp: "These ingredients mixed together without forming a brand-new chemical substance!"
+        };
+      }
+
+      /* ================= TAB 4: MATTER SORTER ================= */
+      function loadSorterItem() {
+        sorterAnswered = false;
+        if (sorterDeck.length === 0) sorterDeck = shuffle(SORTER_ITEMS);
+        const item = sorterDeck[sorterIdx % sorterDeck.length];
+
+        document.getElementById("sortEmoji").textContent = item.emoji;
+        document.getElementById("sortItemName").textContent = item.name;
+        document.getElementById("sortStreakVal").textContent = sorterStreak;
+        document.getElementById("sortBestVal").textContent = stats.sorterBestStreak;
+        document.getElementById("sortFeedback").classList.add("hidden");
+        document.getElementById("sortNextBtn").classList.add("hidden");
+        document.querySelectorAll(".sort-choice").forEach(function (b) { b.disabled = false; });
+        currentSpeakText = item.name + ". Is this a Solid, Liquid, or Gas?";
+      }
+
+      /* ================= TAB 5: LAB QUIZ ================= */
+      function startQuiz() {
+        quizPos = 0; quizScore = 0;
+        document.getElementById("quizRestartBtn").classList.add("hidden");
+        loadQuizQuestion();
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        const pool = QUIZ_BANK[stats.ageTier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 8) * 100) + "%";
+        document.getElementById("quizQText").textContent = qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 10;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              fb.className = "feedback-box good";
+              fb.textContent = "🧪 Brilliant Chemist! +10 ⭐ — " + qObj.exp;
+              playLabSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🔬 Good try! " + qObj.exp;
+              playLabSound("buzz");
+            }
+
+            if (quizPos === 7) {
+              if (quizScore > stats.quizBest) stats.quizBest = quizScore;
+              fb.textContent += " 🏆 Quiz Complete! Final Score: " + quizScore + "/8!";
+              if (quizScore >= 6) launchConfetti();
+              document.getElementById("quizRestartBtn").classList.remove("hidden");
+            } else {
+              document.getElementById("quizNextBtn").classList.remove("hidden");
+            }
+
+            fb.classList.remove("hidden");
+            saveStats();
+            renderHudAndTrophies();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & AGE TIER SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        ["explorer", "phase", "mix", "sorter", "quiz"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "explorer") {
+          document.getElementById("coachKicker").textContent = "🧊 Matter Explorer";
+          document.getElementById("coachBubble").textContent = "Tap Solid, Liquid, Gas, or Plasma to zoom in with the Particle Microscope!";
+          renderExplorerCards();
+          updateExplorerDetail();
+        } else if (tab === "phase") {
+          document.getElementById("coachKicker").textContent = "🌡️ Phase Change Lab";
+          document.getElementById("coachBubble").textContent = "Heat up with Charmander or cool down with Glaceon to watch matter change state!";
+          renderPhaseLab();
+        } else if (tab === "mix") {
+          document.getElementById("coachKicker").textContent = "🧪 Mixing Lab";
+          document.getElementById("coachBubble").textContent = "Pick 2 safe ingredients to discover Physical Mixtures vs. fizzy Chemical Reactions!";
+          renderIngredients();
+          renderMixBeaker();
+        } else if (tab === "sorter") {
+          document.getElementById("coachKicker").textContent = "🔍 Matter Sorter";
+          document.getElementById("coachBubble").textContent = "Sort everyday objects into Solid, Liquid, or Gas and build a 5-streak!";
+          loadSorterItem();
+        } else {
+          document.getElementById("coachKicker").textContent = "🎓 Lab Quiz & 🏆 Trophies";
+          document.getElementById("coachBubble").textContent = "Test your chemistry knowledge or inspect your 6 Scientist Badges!";
+          if (quizSub === "quiz") startQuiz();
+          else renderHudAndTrophies();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.ageTier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        if (activeTab === "explorer") { renderExplorerCards(); updateExplorerDetail(); }
+        else if (activeTab === "quiz" && quizSub === "quiz") startQuiz();
+      }
+
+      /* ================= ANIMATION LOOP FOR PARTICLE CANVASES ================= */
+      function animateLoop() {
+        if (activeTab === "explorer") {
+          drawParticles("particleCanvas", particles, activeStateId);
+        } else if (activeTab === "phase") {
+          const st = getSubstanceState(currentSubstance, currentTemp);
+          drawParticles("miniParticleCanvas", miniParticles, st);
+        }
+        requestAnimationFrame(animateLoop);
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+      initParticles(particles, 360, 210, 24);
+      initParticles(miniParticles, 128, 128, 18);
+
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        this.textContent = sfxOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !sfxOn);
+      });
+
+      document.getElementById("voiceBtn").addEventListener("click", function () {
+        voiceOn = !voiceOn;
+        this.textContent = voiceOn ? "🗣️ Read Aloud: On" : "🔇 Read Aloud: Off";
+        this.classList.toggle("off", !voiceOn);
+        if (!voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        speak(currentSpeakText || document.getElementById("coachBubble").textContent);
+      });
+
+      document.getElementById("expReadBtn").addEventListener("click", function () {
+        speak(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+
+      ["explorer", "phase", "mix", "sorter", "quiz"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 2: Phase Change events
+      document.getElementById("phaseFreeBtn").addEventListener("click", function () {
+        phaseMissionMode = false;
+        this.classList.add("active");
+        document.getElementById("phaseMissionBtn").classList.remove("active");
+        document.getElementById("phaseMissionBox").classList.add("hidden");
+        document.getElementById("phaseFeedback").classList.add("hidden");
+      });
+      document.getElementById("phaseMissionBtn").addEventListener("click", function () {
+        phaseMissionMode = true;
+        this.classList.add("active");
+        document.getElementById("phaseFreeBtn").classList.remove("active");
+        document.getElementById("phaseMissionBox").classList.remove("hidden");
+        setupPhaseMission();
+      });
+      document.getElementById("newPhaseMissionBtn").addEventListener("click", setupPhaseMission);
+
+      document.querySelectorAll(".sub-substance").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentSubstance = btn.getAttribute("data-sub");
+          document.querySelectorAll(".sub-substance").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          prevPhaseState = getSubstanceState(currentSubstance, currentTemp);
+          playLabSound("bloop");
+          renderPhaseLab();
+        });
+      });
+
+      document.getElementById("tempSlider").addEventListener("input", function () {
+        currentTemp = parseInt(this.value, 10);
+        renderPhaseLab();
+      });
+      document.getElementById("heatUpBtn").addEventListener("click", function () {
+        currentTemp = Math.min(140, currentTemp + 15);
+        playLabSound("whoosh");
+        renderPhaseLab();
+      });
+      document.getElementById("coolDownBtn").addEventListener("click", function () {
+        currentTemp = Math.max(-30, currentTemp - 15);
+        playLabSound("clink");
+        renderPhaseLab();
+      });
+
+      // Tab 3: Mixing Lab events
+      document.getElementById("predictToggleBtn").addEventListener("click", function () {
+        predictFirstOn = !predictFirstOn;
+        userPrediction = null;
+        this.textContent = predictFirstOn ? "🔮 Predict First: On" : "🔮 Predict First: Off";
+        document.getElementById("predictBox").classList.toggle("hidden", !predictFirstOn);
+        updateMixControls();
+      });
+      document.getElementById("predPhysBtn").addEventListener("click", function () {
+        userPrediction = "physical";
+        this.style.outline = "3px solid #facc15";
+        document.getElementById("predChemBtn").style.outline = "none";
+        updateMixControls();
+      });
+      document.getElementById("predChemBtn").addEventListener("click", function () {
+        userPrediction = "chemical";
+        this.style.outline = "3px solid #facc15";
+        document.getElementById("predPhysBtn").style.outline = "none";
+        updateMixControls();
+      });
+
+      document.getElementById("mixNowBtn").addEventListener("click", function () {
+        if (selectedIngredients.length !== 2) return;
+        const pairKey = selectedIngredients.slice().sort().join("+");
+        const res = evaluateMix(selectedIngredients[0], selectedIngredients[1]);
+        lastMixVisual = res.visual;
+        renderMixBeaker();
+        playLabSound(res.sound);
+
+        document.getElementById("mixHeaderVal").textContent = res.title;
+        if (stats.mixesCreated.indexOf(pairKey) === -1) {
+          stats.mixesCreated.push(pairKey);
+          stats.stars += 10;
+        }
+
+        const fb = document.getElementById("mixFeedback");
+        let bonusMsg = "";
+        if (predictFirstOn && userPrediction) {
+          if (userPrediction === res.type) {
+            stats.stars += 15;
+            bonusMsg = " 🔮 Prediction Spot On! +15 ⭐ Bonus! ";
+            launchConfetti();
+          } else {
+            bonusMsg = " 🔮 Good guess! It was actually a " + (res.type === "chemical" ? "Chemical Reaction" : "Physical Change") + ". ";
+          }
+          userPrediction = null;
+          document.getElementById("predPhysBtn").style.outline = "none";
+          document.getElementById("predChemBtn").style.outline = "none";
+        }
+
+        fb.className = "feedback-box good";
+        fb.textContent = res.title + bonusMsg + " " + res.exp;
+        fb.classList.remove("hidden");
+        saveStats();
+        renderHudAndTrophies();
+        updateMixControls();
+      });
+
+      document.getElementById("clearMixBtn").addEventListener("click", function () {
+        selectedIngredients = [];
+        lastMixVisual = "empty";
+        userPrediction = null;
+        document.getElementById("mixHeaderVal").textContent = "🧪 Pick 2 Ingredients to Mix!";
+        document.getElementById("mixFeedback").classList.add("hidden");
+        renderIngredients();
+        renderMixBeaker();
+        updateMixControls();
+      });
+
+      // Tab 4: Sorter events
+      document.querySelectorAll(".sort-choice").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (sorterAnswered) return;
+          sorterAnswered = true;
+          document.querySelectorAll(".sort-choice").forEach(function (b) { b.disabled = true; });
+
+          const pick = btn.getAttribute("data-state");
+          const item = sorterDeck[sorterIdx % sorterDeck.length];
+          const fb = document.getElementById("sortFeedback");
+          if (pick === item.ans) {
+            stats.stars += 10;
+            stats.sorterCorrect += 1;
+            sorterStreak += 1;
+            if (sorterStreak > stats.sorterBestStreak) stats.sorterBestStreak = sorterStreak;
+            saveStats();
+            renderHudAndTrophies();
+            document.getElementById("sortStreakVal").textContent = sorterStreak;
+            document.getElementById("sortBestVal").textContent = stats.sorterBestStreak;
+            fb.className = "feedback-box good";
+            fb.textContent = "🔍 Correct! +10 ⭐ — " + item.exp;
+            playLabSound("fanfare");
+            if (sorterStreak === 5) launchConfetti();
+          } else {
+            sorterStreak = 0;
+            document.getElementById("sortStreakVal").textContent = 0;
+            fb.className = "feedback-box bad";
+            fb.textContent = "🧪 Good try! " + item.exp;
+            playLabSound("buzz");
+          }
+          fb.classList.remove("hidden");
+          document.getElementById("sortNextBtn").classList.remove("hidden");
+        });
+      });
+      document.getElementById("sortNextBtn").addEventListener("click", function () {
+        sorterIdx += 1;
+        loadSorterItem();
+      });
+
+      // Tab 5: Quiz & Trophies events
+      document.getElementById("sub-quiz").addEventListener("click", function () {
+        quizSub = "quiz";
+        this.classList.add("active");
+        document.getElementById("sub-trophies").classList.remove("active");
+        document.getElementById("view-quiz").classList.remove("hidden");
+        document.getElementById("view-trophies").classList.add("hidden");
+        startQuiz();
+      });
+      document.getElementById("sub-trophies").addEventListener("click", function () {
+        quizSub = "trophies";
+        this.classList.add("active");
+        document.getElementById("sub-quiz").classList.remove("active");
+        document.getElementById("view-trophies").classList.remove("hidden");
+        document.getElementById("view-quiz").classList.add("hidden");
+        renderHudAndTrophies();
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () { speak(currentSpeakText); });
+      document.getElementById("quizNextBtn").addEventListener("click", function () { quizPos += 1; loadQuizQuestion(); });
+      document.getElementById("quizRestartBtn").addEventListener("click", startQuiz);
+
+      // Safe inline two-step Reset Progress
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = {
+          stars: 0, badges: [], exploredStates: ["solid"], missionsCompleted: 0,
+          mixesCreated: [], sorterBestStreak: 0, sorterCorrect: 0, quizBest: 0,
+          partnerId: 351, ageTier: stats.ageTier
+        };
+        sorterStreak = 0;
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderPartners();
+        renderHudAndTrophies();
+        playLabSound("bloop");
+      });
+
+      // Initial Boot
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.ageTier);
+      });
+      renderPartners();
+      renderHudAndTrophies();
+      switchTab("explorer");
+      requestAnimationFrame(animateLoop);
+    });
+  </script>
+</body>
+</html>
