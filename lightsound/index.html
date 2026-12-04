@@ -1,1 +1,2511 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f59e0b" />
+  <title>🌈 Ampharos's Light, Sound &amp; Rainbow Lab — Pokémon Kids World</title>
+  <style>
+    /* ================= SPECTRUM PRISM & LIGHTHOUSE DESIGN TOKENS ================= */
+    :root {
+      --bg-page: linear-gradient(160deg, #fffbeb 0%, #e0f2fe 45%, #fce7f3 78%, #ede9fe 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-sky: #f0f9ff;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-dark: #b45309;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --violet: #7c3aed;
+      --violet-dark: #5b21b6;
+      --pink: #ec4899;
+      --pink-dark: #be185d;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --rose: #e11d48;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --radius: 20px;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 64px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(250, 204, 21, 0.16) 2px, transparent 2px),
+        radial-gradient(rgba(124, 58, 237, 0.10) 2px, transparent 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP BAR ================= */
+    .top-bar {
+      position: sticky;
+      top: 6px;
+      z-index: 60;
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 48%, #7c3aed 100%);
+      color: #ffffff;
+      border: 2.5px solid #fef08a;
+      border-bottom: 5px solid #92400e;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef9c3, #facc15);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(0.98rem, 2.5vw, 1.36rem);
+      font-weight: 900;
+      color: #fef9c3;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #ffffff;
+      font-weight: 700;
+      opacity: 0.96;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.8);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .badge-pill {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid #facc15;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .voice-style-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.38);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      border-radius: 14px;
+      padding: 2px;
+      gap: 2px;
+      min-height: 44px;
+    }
+
+    .voice-style-btn {
+      border: none;
+      background: transparent;
+      color: #fef9c3;
+      border-radius: 11px;
+      padding: 6px 9px;
+      min-height: 36px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .voice-style-btn.active {
+      background: #fef08a;
+      color: #422006;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ================= HERO BANNER, PARTNERS & AGE TIER ================= */
+    .hero-card {
+      background: var(--card-bg);
+      border: 2.5px solid #fde047;
+      border-bottom: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .hero-top {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 2.5px solid #fef08a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border: 2.5px solid rgba(250, 204, 21, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .hero-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--gold);
+      border-bottom-color: var(--gold-dark);
+      background: #fef9c3;
+      transform: translateY(-1px);
+    }
+
+    .age-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      border: 2px solid #94a3b8;
+      border-radius: 15px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-height: 40px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
+    }
+
+    /* ================= 6 INTERACTIVE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 500px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid #c4b5fd;
+      border-bottom: 4px solid var(--violet);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.1);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #422006;
+      border-color: #fef08a;
+      border-bottom-color: #92400e;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid #c4b5fd;
+      border-bottom: 5px solid var(--violet);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.72); }
+    .btn-violet  { background: #7c3aed; border-bottom-color: #4c1d95; }
+    .btn-sky     { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-gold    { background: #facc15; border-bottom-color: #a16207; color: #422006; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-pink    { background: #ec4899; border-bottom-color: #9d174d; }
+    .btn-rose    { background: #e11d48; border-bottom-color: #881337; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--violet);
+      border-bottom: 4px solid var(--violet-dark);
+      background: #f5f3ff;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 44px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #ffffff;
+      border-color: #e9d5ff;
+      border-bottom-color: #4c1d95;
+    }
+
+    .mission-box {
+      background: linear-gradient(135deg, #fef9c3, #fde68a);
+      border: 2.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: #451a03;
+      font-weight: 900;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ================= TAB 1: PRISM & MATERIALS LAB ================= */
+    .dark-lab-box {
+      background: #0f172a;
+      border: 3px solid var(--gold-bright);
+      border-radius: 22px;
+      padding: 14px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dark-lab-box svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+    }
+
+    .prism-band {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+
+    .prism-band:hover {
+      filter: brightness(1.25);
+    }
+
+    .roygbiv-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .color-pill-btn {
+      border: 2.5px solid #ffffff;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.4);
+      border-radius: 999px;
+      padding: 7px 13px;
+      min-height: 42px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .color-pill-btn:active { transform: translateY(2px); }
+    .color-pill-btn.active { box-shadow: 0 0 0 3px #facc15; transform: scale(1.06); }
+
+    .info-card {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 580px) {
+      .materials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .mat-btn {
+      border: 2.5px solid #cbd5e1;
+      border-bottom: 5px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 8px;
+      min-height: 58px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .mat-btn.active {
+      border-color: var(--sky);
+      border-bottom-color: var(--sky-dark);
+      background: var(--surface-sky);
+    }
+
+    /* ================= TAB 2: MIRROR & SHADOW STUDIO ================= */
+    .slider-panel {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .slider-row {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-row label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: #0f172a;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: #7c3aed;
+      cursor: pointer;
+    }
+
+    /* ================= TAB 3: SOUND WAVE & XYLOPHONE ================= */
+    .wave-canvas {
+      width: 100%;
+      max-width: 660px;
+      height: 170px;
+      border-radius: 16px;
+      background: radial-gradient(circle, #1e1b4b 0%, #020617 100%);
+      border: 2.5px solid #38bdf8;
+      display: block;
+    }
+
+    .xylo-rack {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 7px;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      align-items: end;
+      padding: 10px 6px;
+    }
+
+    @media (max-width: 600px) {
+      .xylo-rack { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .xylo-bar {
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 6px solid rgba(15, 23, 42, 0.4);
+      border-radius: 14px;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px 4px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .xylo-bar:active,
+    .xylo-bar.hit {
+      transform: scale(0.94) translateY(3px);
+      box-shadow: 0 0 18px #facc15;
+    }
+
+    .xylo-bar.next-note {
+      box-shadow: 0 0 0 4px #facc15, 0 0 18px #facc15;
+      transform: translateY(-5px);
+    }
+
+    /* ================= TAB 4, 5, 6: SORTER, QUIZ & TROPHIES ================= */
+    .center-card {
+      background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+      border: 2.5px solid #c4b5fd;
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .sort-buckets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    @media (max-width: 480px) {
+      .sort-buckets { grid-template-columns: 1fr; }
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) { border-color: var(--violet); transform: translateY(-2px); }
+    .choice-card.correct { background: #dcfce7; border-color: #16a34a; border-bottom-color: #14532d; color: #14532d; }
+    .choice-card.wrong   { background: #ffe4e6; border-color: #e11d48; border-bottom-color: #881337; color: #881337; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #f5f3ff;
+      color: #6d28d9;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #7c3aed);
+      transition: width 0.3s ease;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #e11d48; color: #881337; }
+    .feedback-box.hint { background: #fef9c3; border: 2px solid #f59e0b; color: #78350f; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      border-bottom: 5px solid var(--gold-dark);
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+      opacity: 1;
+    }
+
+    .badge-name { font-size: 0.92rem; font-weight: 900; color: #0f172a; }
+    .badge-desc { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .metric-pill {
+      background: #1e1b4b;
+      border: 2px solid #a78bfa;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .metric-lbl { font-size: 0.7rem; font-weight: 900; color: #c4b5fd; text-transform: uppercase; }
+    .metric-val { font-size: 1.15rem; font-weight: 900; color: #fef08a; margin-top: 2px; }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <!-- ================= STICKY TOP BAR ================= -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌈</div>
+        <div>
+          <h1>🌈 Ampharos's Light, Sound &amp; Rainbow Lab</h1>
+          <p>Split rainbows, bounce mirrors, shape shadows &amp; play sound waves!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">← Back to Hub</a>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="badge-pill">🏆 <span id="hudBadgeCount">0</span>/6</span>
+        <div class="voice-style-pill" role="group" aria-label="Voice Style">
+          <button class="voice-style-btn active" data-style="sweet" type="button">Sweet</button>
+          <button class="voice-style-btn" data-style="playful" type="button">Playful</button>
+          <button class="voice-style-btn" data-style="calm" type="button">Calm</button>
+        </div>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 Sound: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Voice: On</button>
+      </div>
+    </header>
+
+    <!-- ================= HERO BANNER, PARTNERS & AGE TIER ================= -->
+    <section class="hero-card" aria-label="Partner and Age Selector">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Selected Light & Sound Partner"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🌈 Prism &amp; Materials Lab</div>
+            <p id="coachBubble" class="coach-bubble">Tap any band of the rainbow prism to hear its musical note and unlock its science secret!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <div class="hero-controls-row">
+        <div class="partner-list" id="partnerList">
+          <span style="font-weight:900; font-size:0.86rem; color:#b45309;">💡 Lab Partner:</span>
+        </div>
+
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 INTERACTIVE TABS ================= -->
+    <nav class="mode-tabs" aria-label="Lab Modes">
+      <button id="tab-prism" class="tab-btn active" type="button">🌈 Prism &amp; Materials</button>
+      <button id="tab-mirror" class="tab-btn" type="button">🪞 Mirror &amp; Shadow</button>
+      <button id="tab-sound" class="tab-btn" type="button">🎵 Sound &amp; Xylo</button>
+      <button id="tab-sorter" class="tab-btn" type="button">⚡ Light vs. Sound</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Lab Quiz</button>
+      <button id="tab-trophy" class="tab-btn" type="button">🏆 Trophy Case</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- ================= TAB 1: PRISM & MATERIALS LAB ================= -->
+      <section id="panel-prism" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sub-tabs">
+          <button id="sub-prism" class="sub-btn active" type="button">🌈 Rainbow Prism</button>
+          <button id="sub-materials" class="sub-btn" type="button">🧱 Light Blocker Test</button>
+        </div>
+
+        <!-- Sub-view A: Interactive Rainbow Prism -->
+        <div id="view-prism" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dark-lab-box">
+            <div style="font-size:0.84rem; font-weight:900; color:#fef08a;">
+              ✨ Tap any ROYGBIV band to hear its note &amp; discover its wavelength! (+5 ⭐ per new color)
+            </div>
+            <svg id="prismSvg" viewBox="0 0 660 220" role="img" aria-label="Interactive Rainbow Prism"></svg>
+            <div id="roygbivPills" class="roygbiv-pills"></div>
+          </div>
+
+          <div class="info-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <h2 id="prismColorTitle" style="margin:0; font-size:1.25rem; color:#dc2626;">🔴 Red Light</h2>
+              <button id="prismReadBtn" class="tactile-btn btn-sky" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🔊 Read Aloud</button>
+            </div>
+            <p id="prismColorFact" style="margin:0; font-size:0.95rem; font-weight:700; color:#334155; line-height:1.45;"></p>
+            <div id="prismWaveNote" style="font-size:0.85rem; font-weight:900; color:#6d28d9;"></div>
+          </div>
+        </div>
+
+        <!-- Sub-view B: Light Blocker Test & Material Match -->
+        <div id="view-materials" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="dark-lab-box">
+            <div id="matStatusTitle" style="font-size:1rem; font-weight:900; color:#fef08a;">
+              🪟 Clear Glass Window — TRANSPARENT (All light passes through!)
+            </div>
+            <svg id="materialSvg" viewBox="0 0 640 190" role="img" aria-label="Light Blocker Beam Test"></svg>
+            <button id="matReadBtn" class="tactile-btn btn-speak" style="min-height:40px; padding:6px 14px; font-size:0.84rem;" type="button">🔊 Read Explanation</button>
+          </div>
+
+          <div id="materialsGrid" class="materials-grid"></div>
+
+          <!-- 6-Question Material Match Mini-Challenge -->
+          <div class="center-card">
+            <div style="font-weight:900; font-size:0.88rem; color:#6d28d9;">
+              🧪 Material Match Mini-Challenge (+10 ⭐ each)
+            </div>
+            <h3 id="matQuizQ" style="margin:0; font-size:1.12rem; color:#0f172a;">
+              Which word describes a Brick Wall that blocks ALL light?
+            </h3>
+            <div class="sort-buckets" id="matQuizBtns">
+              <button class="tactile-btn btn-sky mat-q-btn" data-ans="Transparent" type="button">🪟 Transparent</button>
+              <button class="tactile-btn btn-violet mat-q-btn" data-ans="Translucent" type="button">🧊 Translucent</button>
+              <button class="tactile-btn btn-slate mat-q-btn" data-ans="Opaque" type="button">🧱 Opaque</button>
+            </div>
+            <button id="matQuizNextBtn" class="tactile-btn btn-emerald hidden" type="button">🧪 Next Material Question →</button>
+            <div id="matQuizFb" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: MIRROR & SHADOW STUDIO ================= -->
+      <section id="panel-mirror" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="sub-mirror" class="sub-btn active" type="button">🪞 Mirror Bounce Challenge</button>
+          <button id="sub-shadow" class="sub-btn" type="button">👤 Shadow Puppet Theater</button>
+        </div>
+
+        <!-- Sub-view A: Mirror Bounce -->
+        <div id="view-mirror" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="sub-tabs">
+            <button id="mirrorFreeBtn" class="sub-btn active" style="min-height:38px; padding:6px 12px; font-size:0.82rem;" type="button">🧭 Free Explore</button>
+            <button id="mirrorMissionBtn" class="sub-btn" style="min-height:38px; padding:6px 12px; font-size:0.82rem;" type="button">🎯 6 Mirror Missions (+15 ⭐)</button>
+          </div>
+
+          <div id="mirrorMissionBox" class="mission-box hidden">
+            <span id="mirrorMissionText">🎯 Mirror Mission #1: Aim the reflected beam to hit the glowing crystal!</span>
+            <button id="nextMirrorMissionBtn" class="tactile-btn btn-violet" style="padding:6px 12px; min-height:38px; font-size:0.8rem;" type="button">🎲 Next Mission</button>
+          </div>
+
+          <div class="dark-lab-box">
+            <svg id="mirrorSvg" viewBox="0 0 640 240" role="img" aria-label="Interactive Mirror Reflection Lab"></svg>
+            <div style="font-size:0.86rem; font-weight:900; color:#7dd3fc;">
+              ✨ Law of Reflection: Angle In = Angle Out! • Mirror Tilt: <span id="mirrorAngleTxt">45°</span>
+            </div>
+          </div>
+
+          <div class="slider-panel">
+            <div class="slider-row">
+              <label for="mirrorSlider"><span>🪞 Rotate Mirror Angle (0° – 90°)</span><span id="mirrorSliderVal">45°</span></label>
+              <input id="mirrorSlider" type="range" min="0" max="90" value="45" />
+            </div>
+            <div id="mirrorFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Sub-view B: Shadow Puppet Theater -->
+        <div id="view-shadow" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="sub-tabs">
+            <button id="shadowFreeBtn" class="sub-btn active" style="min-height:38px; padding:6px 12px; font-size:0.82rem;" type="button">🧭 Free Explore</button>
+            <button id="shadowMissionBtn" class="sub-btn" style="min-height:38px; padding:6px 12px; font-size:0.82rem;" type="button">🎯 5 Shadow Missions (+15 ⭐)</button>
+          </div>
+
+          <div id="shadowMissionBox" class="mission-box hidden">
+            <span id="shadowMissionText">🎯 Shadow Mission: Make the shadow super LONG to the RIGHT!</span>
+            <button id="nextShadowMissionBtn" class="tactile-btn btn-violet" style="padding:6px 12px; min-height:38px; font-size:0.8rem;" type="button">🎲 Next Mission</button>
+          </div>
+
+          <div class="dark-lab-box">
+            <svg id="shadowSvg" viewBox="0 0 640 230" role="img" aria-label="Shadow Puppet Theater"></svg>
+            <div id="shadowInfoTxt" style="font-size:0.86rem; font-weight:900; color:#fef08a;">
+              👤 Shadow Direction: Center • Length: Medium
+            </div>
+          </div>
+
+          <div class="slider-panel">
+            <div class="slider-row">
+              <label for="shadowPosSlider"><span>☀️ Light Position (Left ← Overhead → Right)</span><span id="shadowPosLabel">Overhead</span></label>
+              <input id="shadowPosSlider" type="range" min="0" max="100" value="50" />
+            </div>
+            <div class="slider-row">
+              <label for="shadowDistSlider"><span>🔦 Light Distance (Close = Big Shadow ↔ Far = Small)</span><span id="shadowDistLabel">Medium</span></label>
+              <input id="shadowDistSlider" type="range" min="1" max="10" value="5" />
+            </div>
+            <div id="shadowFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: SOUND WAVE & XYLOPHONE LAB ================= -->
+      <section id="panel-sound" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <!-- Oscilloscope Lab -->
+        <div class="dark-lab-box">
+          <div style="font-size:0.9rem; font-weight:900; color:#fef08a;">
+            〰️ Live Sound Wave Oscilloscope
+          </div>
+          <canvas id="waveCanvas" class="wave-canvas" width="660" height="170"></canvas>
+          <div id="waveCallout" style="font-size:0.86rem; font-weight:900; color:#7dd3fc; text-align:center;">
+            Tighter waves = Higher Pitch • Taller waves = Louder Sound!
+          </div>
+        </div>
+
+        <div class="slider-panel">
+          <div class="slider-row">
+            <label for="pitchSlider"><span>🎵 Pitch (Frequency): Low ↔ High</span><span id="pitchValTxt">440 Hz</span></label>
+            <input id="pitchSlider" type="range" min="180" max="880" value="440" />
+          </div>
+          <div class="slider-row">
+            <label for="volSlider"><span>🔊 Volume (Amplitude): Soft ↔ Loud</span><span id="volValTxt">60%</span></label>
+            <input id="volSlider" type="range" min="15" max="100" value="60" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center;">
+            <button class="sub-btn wave-style-btn active" data-wave="sine" style="min-height:40px; padding:6px 12px; font-size:0.82rem;" type="button">🪈 Flute (Sine)</button>
+            <button class="sub-btn wave-style-btn" data-wave="triangle" style="min-height:40px; padding:6px 12px; font-size:0.82rem;" type="button">🔔 Chime (Triangle)</button>
+            <button class="sub-btn wave-style-btn" data-wave="square" style="min-height:40px; padding:6px 12px; font-size:0.82rem;" type="button">🎹 Synth (Square)</button>
+            <button id="playToneBtn" class="tactile-btn btn-emerald" type="button">🔊 Play Sound (2.5s)</button>
+          </div>
+        </div>
+
+        <!-- 8-Bar Rainbow Poké-Xylophone -->
+        <div class="info-card" style="align-items:center; text-align:center;">
+          <h3 style="margin:0; font-size:1.15rem; color:#6d28d9;">🎹 8-Bar Rainbow Poké-Xylophone</h3>
+          <div class="sub-tabs">
+            <button id="songFreeBtn" class="sub-btn active" style="min-height:38px; padding:6px 11px; font-size:0.8rem;" type="button">🎶 Free Play</button>
+            <button class="sub-btn song-pick-btn" data-song="twinkle" style="min-height:38px; padding:6px 11px; font-size:0.8rem;" type="button">⭐ Twinkle Twinkle</button>
+            <button class="sub-btn song-pick-btn" data-song="mary" style="min-height:38px; padding:6px 11px; font-size:0.8rem;" type="button">🐑 Mary's Lamb</button>
+            <button class="sub-btn song-pick-btn" data-song="scale" style="min-height:38px; padding:6px 11px; font-size:0.8rem;" type="button">🌈 Happy Scale</button>
+          </div>
+          <div id="songGuideBanner" class="feedback-box hint hidden" style="padding:8px 12px; font-size:0.88rem;"></div>
+          <div id="xyloRack" class="xylo-rack"></div>
+          <div id="xyloFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: LIGHT VS. SOUND SORTER ================= -->
+      <section id="panel-sorter" class="hidden">
+        <div class="center-card">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:900; font-size:0.9rem; color:#6d28d9;">
+            <span>🔥 Current Streak: <span id="sortStreakVal">0</span></span>
+            <span>•</span>
+            <span>🏆 Best Streak: <span id="sortBestVal">0</span></span>
+          </div>
+
+          <div id="sortEmoji" style="font-size:4.2rem; line-height:1;">🌈</div>
+          <h2 id="sortTitle" style="margin:0; font-size:1.38rem; color:#0f172a;">Rainbow</h2>
+          <p id="sortDesc" style="margin:0; max-width:540px; font-size:0.96rem; font-weight:800; color:#475569;">
+            Colorful bands of sunlight shining through raindrops!
+          </p>
+
+          <div class="sort-buckets" id="sortBuckets">
+            <button class="tactile-btn btn-gold sort-pick-btn" data-cat="Light" style="min-height:56px; font-size:1.02rem;" type="button">💡 Light</button>
+            <button class="tactile-btn btn-sky sort-pick-btn" data-cat="Sound" style="min-height:56px; font-size:1.02rem;" type="button">🔊 Sound</button>
+            <button class="tactile-btn btn-pink sort-pick-btn" data-cat="Both" style="min-height:56px; font-size:1.02rem;" type="button">✨ Both</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="sortReadBtn" class="tactile-btn btn-violet" style="min-height:42px; font-size:0.84rem;" type="button">🔊 Read Item</button>
+            <button id="sortNextBtn" class="tactile-btn btn-emerald hidden" type="button">⚡ Next Item →</button>
+          </div>
+          <div id="sortFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: LAB QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div id="quizActiveView" class="center-card">
+          <div style="font-weight:900; font-size:0.9rem; color:#6d28d9;">
+            Question <span id="quizNumVal">1</span> / 8 • Score: <span id="quizScoreVal">0</span> / 8 • Best: <span id="quizBestVal">0</span>/8
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+          <div id="quizVisualWrap" class="hidden"></div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:650px; font-size:clamp(1.08rem, 2.5vw, 1.3rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Aloud</button>
+            <button id="quizNextBtn" class="tactile-btn btn-emerald hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <div id="quizSummaryView" class="center-card hidden">
+          <div style="font-size:3.5rem;">🎉🌈</div>
+          <h2 id="quizSummaryTitle" style="margin:0; color:#0f172a;">Quiz Complete!</h2>
+          <p id="quizSummaryText" style="margin:0; font-size:1.05rem; font-weight:800; color:#334155;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReplayBtn" class="tactile-btn btn-emerald" type="button">🔄 Play Again</button>
+            <button id="quizNextTierBtn" class="tactile-btn btn-gold" type="button">⬆️ Try Next Age Tier</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 6: TROPHY CASE ================= -->
+      <section id="panel-trophy" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="info-card" style="align-items:center; text-align:center;">
+          <div style="font-size:1.18rem; font-weight:900; color:#6d28d9;">
+            🎖️ Lab Rank: <span id="trophyRankName">Spark Rookie</span>
+          </div>
+          <div class="progress-track">
+            <div id="rankProgressFill" class="progress-fill" style="width:10%;"></div>
+          </div>
+          <div id="rankNextHint" style="font-size:0.84rem; font-weight:800; color:#475569;">
+            Earn 50 stars to reach Prism Explorer!
+          </div>
+
+          <div class="metrics-row" style="max-width:740px;">
+            <div class="metric-pill"><div class="metric-lbl">Colors Explored</div><div class="metric-val" id="statColors">1/7</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Mirror Missions</div><div class="metric-val" id="statMirrors">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Shadow Missions</div><div class="metric-val" id="statShadows">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Songs Played</div><div class="metric-val" id="statSongs">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Best Quiz</div><div class="metric-val" id="statQuizBest">0/8</div></div>
+          </div>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid"></div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="resetInitBtn" class="tactile-btn btn-rose" type="button">🗑️ Reset Progress</button>
+        </div>
+        <div id="resetConfirmBox" class="reset-confirm-box hidden">
+          <span>Are you sure you want to reset all stars and badges?</span>
+          <button id="resetYesBtn" class="tactile-btn btn-rose" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+          <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + INLINE SVG RAINBOW-BEACON POKEBALL FALLBACK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG_URI =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<circle cx="40" cy="40" r="36" fill="#1e1b4b" stroke="#facc15" stroke-width="4"/>' +
+          '<path d="M12,40 A28,28 0 0,1 68,40" fill="none" stroke="#ef4444" stroke-width="5"/>' +
+          '<path d="M18,40 A22,22 0 0,1 62,40" fill="none" stroke="#facc15" stroke-width="5"/>' +
+          '<path d="M24,40 A16,16 0 0,1 56,40" fill="none" stroke="#38bdf8" stroke-width="5"/>' +
+          '<line x1="10" y1="40" x2="70" y2="40" stroke="#ffffff" stroke-width="4"/>' +
+          '<circle cx="40" cy="40" r="9" fill="#fef08a" stroke="#0f172a" stroke-width="3"/>' +
+          '</svg>'
+        );
+
+      function createPokeImg(id, altText) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = FALLBACK_SVG_URI;
+        };
+        return img;
+      }
+
+      /* ================= KID-FRIENDLY VOICE ENGINE ================= */
+      const VOICE_PRESETS = {
+        sweet:   { pitch: 1.18, rate: 0.96 },
+        playful: { pitch: 1.30, rate: 1.04 },
+        calm:    { pitch: 1.05, rate: 0.90 }
+      };
+
+      let preferredVoice = null;
+      let voiceStyle = "sweet";
+      let sfxOn = true;
+      let voiceOn = true;
+
+      function pickKidFriendlyVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+
+        const priorityNames = [
+          "Microsoft Ana",
+          "Microsoft Aria",
+          "Microsoft Jenny",
+          "Google US English",
+          "Samantha",
+          "Flo",
+          "Sandy",
+          "Karen",
+          "Google UK English Female"
+        ];
+
+        for (let i = 0; i < priorityNames.length; i++) {
+          const target = priorityNames[i];
+          const match = voices.find(function (v) { return v.name && v.name.indexOf(target) !== -1; });
+          if (match) return match;
+        }
+
+        return (
+          voices.find(function (v) { return /en/i.test(v.lang) && /natural|female|samantha|zira|jenny|aria/i.test(v.name); }) ||
+          voices.find(function (v) { return /en/i.test(v.lang); }) ||
+          voices[0]
+        );
+      }
+
+      if ("speechSynthesis" in window) {
+        preferredVoice = pickKidFriendlyVoice();
+        window.speechSynthesis.onvoiceschanged = function () {
+          preferredVoice = pickKidFriendlyVoice();
+        };
+      }
+
+      function speakKidFriendly(text) {
+        if (!voiceOn || !text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          if (!preferredVoice) preferredVoice = pickKidFriendlyVoice();
+          if (preferredVoice) utter.voice = preferredVoice;
+          const preset = VOICE_PRESETS[voiceStyle] || VOICE_PRESETS.sweet;
+          utter.lang = "en-US";
+          utter.pitch = preset.pitch;
+          utter.rate = preset.rate;
+          utter.volume = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function applyVoiceStyle(styleKey, playSample) {
+        const key = VOICE_PRESETS[styleKey] ? styleKey : "sweet";
+        voiceStyle = key;
+        try { localStorage.setItem("pkw_voice_style", key); } catch (e) {}
+        document.querySelectorAll(".voice-style-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-style") === key);
+        });
+        if (playSample) speakKidFriendly("Yay! Let's explore light and sound!");
+      }
+
+      /* ================= 5 SELECTABLE LIGHT & SOUND PARTNERS ================= */
+      const PARTNERS = [
+        { id: 181, name: "Ampharos",   quote: "My lighthouse tail shines bright! Let's split white light into a rainbow!" },
+        { id: 39,  name: "Jigglypuff", quote: "La-la-la! Higher pitch means faster, tighter sound waves!" },
+        { id: 441, name: "Chatot",     quote: "Squawk! Every sound starts with a tiny vibration!" },
+        { id: 170, name: "Chinchou",   quote: "My glowing lanterns shine straight through clear ocean water!" },
+        { id: 25,  name: "Pikachu",    quote: "Pika-pi! You see lightning BEFORE you hear thunder because light is super fast!" }
+      ];
+
+      /* ================= TAB 1: ROYGBIV PRISM & MATERIALS DATA ================= */
+      const PRISM_COLORS = [
+        { id: "red",    name: "Red",    emoji: "🔴", hex: "#ef4444", freq: 261.63, wave: "Longest visible wavelength (~700 nm) • Gentle bends",
+          fact: { easy: "Red is at the very top of a rainbow!", med: "Red light bends the LEAST as it passes through a glass prism.", hard: "Red has the longest wavelength and lowest frequency of visible light." } },
+        { id: "orange", name: "Orange", emoji: "🟠", hex: "#f97316", freq: 293.66, wave: "Long wavelength (~610 nm) • Warm glow",
+          fact: { easy: "Orange sits right between Red and Yellow in every rainbow!", med: "Sunsets look orange because Earth's air scatters blue light away.", hard: "Orange wavelengths sit around 590–620 nanometers on the electromagnetic spectrum." } },
+        { id: "yellow", name: "Yellow", emoji: "🟡", hex: "#facc15", freq: 329.63, wave: "Medium-long wavelength (~580 nm) • Super bright",
+          fact: { easy: "Yellow is super bright—just like Ampharos's glowing lighthouse!", med: "Human eyes are extra sensitive to yellow-green light, making it easy to spot.", hard: "Yellow light has a higher frequency than red and bends slightly more in glass." } },
+        { id: "green",  name: "Green",  emoji: "🟢", hex: "#22c55e", freq: 349.23, wave: "Middle wavelength (~530 nm) • Plant favorite",
+          fact: { easy: "Green is right in the middle of the rainbow!", med: "Leaves look green because plants bounce green light back to our eyes!", hard: "Chlorophyll absorbs red and blue wavelengths for photosynthesis and reflects green." } },
+        { id: "blue",   name: "Blue",   emoji: "🔵", hex: "#3b82f6", freq: 392.00, wave: "Short wavelength (~470 nm) • Sky scatterer",
+          fact: { easy: "Blue makes the daytime sky look so bright and cheerful!", med: "Short blue light waves scatter across the sky when sunlight hits air molecules.", hard: "Rayleigh scattering bounces shorter blue wavelengths in all directions through the atmosphere." } },
+        { id: "indigo", name: "Indigo", emoji: "🟣", hex: "#4f46e5", freq: 440.00, wave: "Shorter wavelength (~440 nm) • Deep twilight blue",
+          fact: { easy: "Indigo is a deep, royal blue-purple near the bottom of the rainbow!", med: "Isaac Newton named Indigo as the 6th color when studying glass prisms.", hard: "Indigo carries more photon energy than red, orange, yellow, or green light." } },
+        { id: "violet", name: "Violet", emoji: "💜", hex: "#9333ea", freq: 493.88, wave: "Shortest visible wavelength (~400 nm) • Highest energy!",
+          fact: { easy: "Violet is at the bottom of the rainbow and bends the sharpest!", med: "Violet light bends the MOST inside a prism because its waves are super tight!", hard: "Violet has the shortest wavelength, highest frequency, and highest energy in visible light." } }
+      ];
+
+      const MATERIALS = [
+        { id: "glass",     emoji: "🪟", name: "Clear Glass Window", type: "Transparent", color: "#bae6fd", exp: "Clear glass is TRANSPARENT—light rays pass straight through so you can see clearly!" },
+        { id: "ice",       emoji: "🧊", name: "Frosted Ice Block",  type: "Translucent", color: "#e0f2fe", exp: "Frosted ice is TRANSLUCENT—some light gets through, but it scatters so things look blurry!" },
+        { id: "brick",     emoji: "🧱", name: "Brick Wall",         type: "Opaque",      color: "#b91c1c", exp: "A brick wall is OPAQUE—it blocks 100% of light and casts a dark shadow behind it!" },
+        { id: "sunglass",  emoji: "🕶️", name: "Sunglasses",         type: "Translucent", color: "#475569", exp: "Tinted sunglasses are TRANSLUCENT—they let some light through while softening bright glare!" },
+        { id: "paper",     emoji: "📄", name: "Tracing Paper",      type: "Translucent", color: "#fef3c7", exp: "Tracing paper is TRANSLUCENT—light glows softly through it in scattered directions!" },
+        { id: "cardboard", emoji: "📦", name: "Cardboard Box",      type: "Opaque",      color: "#b45309", exp: "A cardboard box is OPAQUE—no light rays can pass through it!" }
+      ];
+
+      /* ================= TAB 2: MIRROR & SHADOW MISSIONS ================= */
+      const MIRROR_MISSIONS = [
+        { targetAngle: 20, text: "🎯 Mirror Mission 1: Aim the reflected beam to hit the crystal at 20°!" },
+        { targetAngle: 35, text: "🎯 Mirror Mission 2: Tilt the mirror so the yellow beam hits the crystal!" },
+        { targetAngle: 50, text: "🎯 Mirror Mission 3: Bounce Ampharos's beam right into the target crystal!" },
+        { targetAngle: 65, text: "🎯 Mirror Mission 4: Adjust the angle carefully to light up the high crystal!" },
+        { targetAngle: 78, text: "🎯 Mirror Mission 5: Bounce the beam sharply upward to hit the crystal!" },
+        { targetAngle: 30, text: "🎯 Mirror Mission 6: Final Lighthouse Test—hit the 30° target crystal!" }
+      ];
+
+      const SHADOW_MISSIONS = [
+        { text: "🎯 Shadow Mission 1: Make the shadow super LONG to the RIGHT!", check: function (p, d) { return p <= 22 && d <= 4; } },
+        { text: "🎯 Shadow Mission 2: Make the shadow super LONG to the LEFT!", check: function (p, d) { return p >= 78 && d <= 4; } },
+        { text: "🎯 Shadow Mission 3: Shine the light OVERHEAD so the shadow is super SHORT right underneath!", check: function (p, d) { return p >= 42 && p <= 58; } },
+        { text: "🎯 Shadow Mission 4: Make a SHORT shadow pointing to the RIGHT (Light on Left, Far away)!", check: function (p, d) { return p <= 30 && d >= 7; } },
+        { text: "🎯 Shadow Mission 5: Make a GIANT shadow pointing to the LEFT (Light on Right, Very Close)!", check: function (p, d) { return p >= 75 && d <= 3; } }
+      ];
+
+      /* ================= TAB 3: XYLOPHONE NOTES & SONGS ================= */
+      const XYLO_NOTES = [
+        { note: "C4", freq: 261.63, color: "#ef4444", h: 120 },
+        { note: "D4", freq: 293.66, color: "#f97316", h: 112 },
+        { note: "E4", freq: 329.63, color: "#eab308", h: 104 },
+        { note: "F4", freq: 349.23, color: "#22c55e", h: 96 },
+        { note: "G4", freq: 392.00, color: "#0ea5e9", h: 88 },
+        { note: "A4", freq: 440.00, color: "#4f46e5", h: 80 },
+        { note: "B4", freq: 493.88, color: "#9333ea", h: 72 },
+        { note: "C5", freq: 523.25, color: "#ec4899", h: 64 }
+      ];
+
+      const SONGS = {
+        twinkle: { name: "⭐ Twinkle Twinkle", seq: [0, 0, 4, 4, 5, 5, 4] },
+        mary:    { name: "🐑 Mary Had a Little Lamb", seq: [2, 1, 0, 1, 2, 2, 2] },
+        scale:   { name: "🌈 Happy Rainbow Scale", seq: [0, 1, 2, 3, 4, 5, 6, 7] }
+      };
+
+      /* ================= TAB 4: 18 LIGHT VS SOUND SORTER ITEMS ================= */
+      const SORTER_ITEMS = [
+        { emoji: "🌈", name: "Rainbow",           cat: "Light", desc: "Colorful bands of sunlight shining through raindrops!", exp: "Rainbows are made purely of Light!" },
+        { emoji: "🗣️", name: "Cave Echo",         cat: "Sound", desc: "Your voice bouncing back off a canyon wall!", exp: "An echo is a reflected Sound wave!" },
+        { emoji: "🪲", name: "Firefly Glow",      cat: "Light", desc: "A tiny beetle flashing golden light at night!", exp: "Fireflies make bioluminescent Light!" },
+        { emoji: "🥁", name: "Drum Beat",         cat: "Sound", desc: "A vibrating drumhead making a big boom!", exp: "Drums vibrate air to create Sound!" },
+        { emoji: "🪞", name: "Mirror Reflection", cat: "Light", desc: "Seeing your smile bounce off shiny glass!", exp: "Mirrors reflect Light rays!" },
+        { emoji: "⛈️", name: "Thunder Rumble",    cat: "Sound", desc: "A loud booming rumble rolling through the clouds!", exp: "Thunder is a booming Sound wave!" },
+        { emoji: "⚡", name: "Lightning Flash",   cat: "Light", desc: "A bright zigzag flash across a stormy sky!", exp: "Lightning is a super-bright flash of Light!" },
+        { emoji: "🎸", name: "Guitar String",     cat: "Sound", desc: "A plucked string vibrating back and forth!", exp: "Vibrating strings create musical Sound!" },
+        { emoji: "👤", name: "Shadow",            cat: "Light", desc: "A dark shape formed when an object blocks a beam!", exp: "Shadows happen when Light is blocked!" },
+        { emoji: "🔺", name: "Glass Prism",       cat: "Light", desc: "A clear triangle that splits white sunlight into ROYGBIV!", exp: "Prisms refract and split Light!" },
+        { emoji: "🤫", name: "Quiet Whisper",     cat: "Sound", desc: "Soft air vibrations carrying a secret message!", exp: "A whisper is a low-volume Sound!" },
+        { emoji: "🔭", name: "Telescope",         cat: "Light", desc: "Lenses gathering distant starlight from space!", exp: "Telescopes collect Light from faraway stars!" },
+        { emoji: "🎆", name: "Fireworks",         cat: "Both",  desc: "Sparkling colorful bursts in the sky with loud BOOMS!", exp: "Fireworks make bright Light AND loud Sound—Both!" },
+        { emoji: "🎬", name: "Movie Screen",      cat: "Both",  desc: "Glowing pictures on screen with music and voices!", exp: "Movies combine projected Light and speaker Sound—Both!" },
+        { emoji: "🔦", name: "Flashlight",        cat: "Light", desc: "A handheld beam lighting up a dark cave!", exp: "Flashlights shine a beam of Light!" },
+        { emoji: "🚨", name: "Fire Truck Siren",  cat: "Both",  desc: "Flashing red beacons and a loud wailing horn!", exp: "Emergency sirens use flashing Light AND loud Sound—Both!" },
+        { emoji: "🕶️", name: "Sunglasses",        cat: "Light", desc: "Tinted lenses protecting your eyes from bright sun!", exp: "Sunglasses filter bright Light!" },
+        { emoji: "🔔", name: "School Bell",       cat: "Sound", desc: "Ringing metal vibrations telling you recess is here!", exp: "Bells vibrate to produce Sound!" }
+      ];
+
+      /* ================= TAB 5: 24-QUESTION HANDCRAFTED QUIZ ================= */
+      const QUIZ_BANK = {
+        easy: [
+          { q: "How many classic colors are in a rainbow (ROYGBIV)?", opts: ["7 colors", "3 colors", "2 colors", "12 colors"], ans: 0, exp: "Red, Orange, Yellow, Green, Blue, Indigo, Violet—7 colors!" },
+          { q: "What happens when a Brick Wall stands in front of Ampharos's flashlight?", opts: ["It blocks the light and makes a shadow", "All the light goes straight through", "It plays music", "It turns into water"], ans: 0, exp: "Brick walls are opaque—they block light and cast a shadow!" },
+          { q: "How are ALL sounds made?", opts: ["By vibrations", "By shadows", "By mirrors", "By rainbows"], ans: 0, exp: "Every sound starts with something vibrating back and forth!" },
+          { q: "Which of these lets ALL light pass straight through so you can see clearly?", opts: ["Clear Glass Window", "Brick Wall", "Cardboard Box", "Wooden Door"], ans: 0, exp: "Clear glass is transparent!" },
+          { q: "Fireworks shine bright colors AND make a loud boom. They make:", opts: ["Both Light and Sound", "Only Light", "Only Sound", "Neither"], ans: 0, exp: "Fireworks produce both dazzling light and booming sound!" },
+          { q: "A tiny bird chirping makes a HIGH pitch. A big tuba makes a:", opts: ["LOW pitch", "Silent rainbow", "Mirror bounce", "Shadow"], ans: 0, exp: "Big instruments vibrate slowly to make a low pitch!" },
+          { q: "What does a Mirror do when light hits it?", opts: ["Bounces (reflects) the light", "Eats the light forever", "Turns light into mud", "Stops sound"], ans: 0, exp: "Shiny mirrors reflect light rays!" },
+          { q: "When the sun is right OVERHEAD at noon, your shadow is:", opts: ["Very short", "Ten miles long", "Invisible forever", "Glowing purple"], ans: 0, exp: "Overhead light casts a short shadow right beneath you!" }
+        ],
+        med: [
+          { q: "What word describes Frosted Ice or Tracing Paper that lets SOME blurry light through?", opts: ["Translucent", "Opaque", "Transparent", "Echo"], ans: 0, exp: "Translucent materials scatter some light through!" },
+          { q: "What does a Glass Prism do to a beam of white sunlight?", opts: ["Splits it into all 7 rainbow colors", "Turns it completely black", "Makes it louder", "Freezes it"], ans: 0, exp: "White light is a mix of all rainbow colors, which a prism separates!" },
+          { q: "On our Sound Wave Oscilloscope, what happens when you make a sound LOUDER?", opts: ["The waves grow TALLER (bigger amplitude)", "The waves vanish", "The waves turn flat", "The pitch disappears"], ans: 0, exp: "Taller waves mean greater amplitude = louder volume!" },
+          { q: "What happens to a sound wave when the PITCH gets HIGHER?", opts: ["The waves pack TIGHTER together (faster vibrations)", "The waves stretch super wide", "The waves stop moving", "The volume drops to zero"], ans: 0, exp: "Higher pitch = faster vibrations = tighter waves!" },
+          { q: "What is an ECHO?", opts: ["Sound bouncing off a hard surface back to your ears", "A rainbow in a puddle", "A shadow at night", "A glowing firefly"], ans: 0, exp: "Just like mirrors reflect light, canyon walls reflect sound as an echo!" },
+          { q: "How can you make a shadow puppet look BIGGER on a wall?", opts: ["Move the puppet CLOSER to the flashlight", "Turn off the flashlight", "Move the puppet miles away", "Use clear glass"], ans: 0, exp: "Closer to the light blocks a wider angle of rays, making a bigger shadow!" },
+          { q: "Why do you see a Lightning flash BEFORE you hear the Thunder?", opts: ["Light travels much faster than sound!", "Sound travels faster than light", "Thunder happens tomorrow", "Eyes are bigger than ears"], ans: 0, exp: "Light travels almost instantly, while sound travels much slower through air!" },
+          { q: "When light hits a mirror at a 35° angle, at what angle does it bounce off?", svg: '<svg viewBox="0 0 120 70" width="110" height="64"><line x1="10" y1="58" x2="110" y2="58" stroke="#38bdf8" stroke-width="5"/><line x1="25" y1="15" x2="60" y2="58" stroke="#facc15" stroke-width="3"/><line x1="60" y1="58" x2="95" y2="15" stroke="#facc15" stroke-width="3"/></svg>', opts: ["35° (Angle In = Angle Out)", "90°", "0°", "70°"], ans: 0, exp: "The Law of Reflection says Angle In always equals Angle Out!" }
+        ],
+        hard: [
+          { q: "What is the scientific name for light bending as it enters a glass prism or water?", opts: ["Refraction", "Reflection", "Amplitude", "Vibration"], ans: 0, exp: "Refraction is the bending of light when it changes speed in a new medium!" },
+          { q: "Which color of visible light has the SHORTEST wavelength and bends the MOST in a prism?", opts: ["Violet", "Red", "Orange", "Yellow"], ans: 0, exp: "Violet has the shortest visible wavelength (~400 nm) and highest frequency!" },
+          { q: "Why can astronauts see each other in outer space, but NOT hear each other without radios?", opts: ["Light can travel through empty space, but sound needs matter (air) to vibrate!", "Space is too bright for sound", "Light needs air to travel", "Sound travels faster than light"], ans: 0, exp: "Sound is a mechanical wave requiring a medium; light is an electromagnetic wave!" },
+          { q: "What unit is used to measure the FREQUENCY (pitch) of a sound wave?", opts: ["Hertz (Hz)", "Meters", "Kilograms", "Liters"], ans: 0, exp: "Hertz (Hz) measures how many wave vibrations happen per second!" },
+          { q: "Which property of a sound wave controls its VOLUME (loudness)?", opts: ["Amplitude (wave height)", "Wavelength", "Refraction", "Transparency"], ans: 0, exp: "Greater amplitude means more energy and a louder sound!" },
+          { q: "Why does a green leaf look GREEN in white sunlight?", opts: ["It absorbs other colors and reflects green light to your eyes", "It glows with its own green electricity", "It blocks all green light", "Sunlight is only green"], ans: 0, exp: "Objects appear the color of the light wavelengths they reflect!" },
+          { q: "On a xylophone, why do the SHORTER bars play HIGHER-pitched notes than the longer bars?", opts: ["Shorter bars vibrate faster (higher frequency)", "Shorter bars are heavier", "Longer bars vibrate faster", "Color changes the pitch"], ans: 0, exp: "Shorter bars vibrate more times per second, producing higher frequencies!" },
+          { q: "Approximately how fast does light travel through space?", opts: ["About 300,000 kilometers per second!", "About 10 miles per hour", "Slower than a bicycle", "About 343 meters per second"], ans: 0, exp: "Light travels at ~300,000 km/s—nearly a million times faster than sound in air!" }
+        ]
+      };
+
+      /* ================= TAB 6: 6 CUSTOM INLINE SVG BADGES ================= */
+      const BADGES = [
+        {
+          id: "rainbow_collector", name: "Rainbow Collector", desc: "Explore all 7 prism colors",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M6,34 A18,18 0 0,1 42,34" fill="none" stroke="#ef4444" stroke-width="4"/><path d="M11,34 A13,13 0 0,1 37,34" fill="none" stroke="#facc15" stroke-width="4"/><path d="M16,34 A8,8 0 0,1 32,34" fill="none" stroke="#3b82f6" stroke-width="4"/></svg>'
+        },
+        {
+          id: "mirror_master", name: "Mirror Master", desc: "Complete 3 Mirror Missions",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><line x1="8" y1="38" x2="40" y2="38" stroke="#38bdf8" stroke-width="5"/><line x1="12" y1="12" x2="24" y2="36" stroke="#facc15" stroke-width="3.5"/><line x1="24" y1="36" x2="36" y2="12" stroke="#facc15" stroke-width="3.5"/></svg>'
+        },
+        {
+          id: "shadow_director", name: "Shadow Director", desc: "Complete 3 Shadow Missions",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="14" cy="14" r="7" fill="#facc15"/><circle cx="26" cy="24" r="8" fill="#7c3aed"/><ellipse cx="32" cy="38" rx="12" ry="4" fill="#334155"/></svg>'
+        },
+        {
+          id: "melody_maker", name: "Melody Maker", desc: "Finish a guided xylophone song",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><rect x="8" y="14" width="7" height="24" rx="3" fill="#ef4444"/><rect x="17" y="18" width="7" height="20" rx="3" fill="#facc15"/><rect x="26" y="21" width="7" height="17" rx="3" fill="#22c55e"/><rect x="35" y="24" width="7" height="14" rx="3" fill="#3b82f6"/></svg>'
+        },
+        {
+          id: "sorter_star", name: "Sorter Star", desc: "Reach a 5-streak in Light vs. Sound",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,5 30,17 43,19 33,28 36,41 24,35 12,41 15,28 5,19 18,17" fill="#facc15" stroke="#b45309" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "lab_scholar", name: "Lab Scholar", desc: "Score 6/8+ on the Lab Quiz",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,8 44,18 24,28 4,18" fill="#7c3aed" stroke="#0f172a" stroke-width="2.5"/><rect x="14" y="26" width="20" height="10" rx="3" fill="#a78bfa" stroke="#0f172a" stroke-width="2"/></svg>'
+        }
+      ];
+
+      /* ================= PERSISTENT STATE (KEY: pkw_lightsound_stats) ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        exploredColors: ["red"],
+        materialsTested: ["glass"],
+        prismMissions: 0,
+        mirrorMissions: 0,
+        shadowMissions: 0,
+        songsPlayed: 0,
+        sortCorrect: 0,
+        bestSortStreak: 0,
+        quizBest: 0,
+        partnerId: 181,
+        ageTier: "easy"
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "prism";
+      let currentSpeakText = "";
+
+      // Tab 1
+      let prismSub = "prism";
+      let activeColorId = "red";
+      let activeMatId = "glass";
+      let matQuizIdx = 0;
+      let matQuizAnswered = false;
+
+      // Tab 2
+      let mirrorSub = "mirror";
+      let mirrorMissionMode = false;
+      let mirrorMissionIdx = 0;
+      let mirrorAngle = 45;
+      let mirrorMissionSolved = false;
+
+      let shadowMissionMode = false;
+      let shadowMissionIdx = 0;
+      let shadowPos = 50;
+      let shadowDist = 5;
+      let shadowMissionSolved = false;
+
+      // Tab 3
+      let wavePitch = 440;
+      let waveVol = 60;
+      let waveType = "sine";
+      let wavePhase = 0;
+      let toneOsc = null;
+      let toneTimer = null;
+      let activeSongKey = null;
+      let songStep = 0;
+
+      // Tab 4
+      let sortDeck = [];
+      let sortIdx = 0;
+      let sortStreak = 0;
+      let sortAnswered = false;
+
+      // Tab 5
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playNote(freq, type, dur) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = type || "triangle";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          g.gain.setValueAtTime(0.14, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.35));
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + (dur || 0.35) + 0.02);
+        } catch (e) {}
+      }
+
+      function playSound(type) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "boop") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.16);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.18);
+          } else {
+            const seq = type === "fanfare" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+            seq.forEach(function (f, i) {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "triangle";
+              const t = now + i * 0.08;
+              osc.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.23);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function stopLiveTone() {
+        if (toneTimer) { clearTimeout(toneTimer); toneTimer = null; }
+        if (toneOsc) {
+          try { toneOsc.stop(); } catch (e) {}
+          toneOsc = null;
+        }
+        const btn = document.getElementById("playToneBtn");
+        if (btn) btn.textContent = "🔊 Play Sound (2.5s)";
+      }
+
+      function toggleLiveTone() {
+        if (toneOsc) { stopLiveTone(); return; }
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = waveType;
+          osc.frequency.setValueAtTime(wavePitch, ctx.currentTime);
+          g.gain.setValueAtTime((waveVol / 100) * 0.16, ctx.currentTime);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start();
+          toneOsc = osc;
+          document.getElementById("playToneBtn").textContent = "⏹️ Stop Sound";
+          toneTimer = setTimeout(stopLiveTone, 2500);
+        } catch (e) {}
+      }
+
+      /* ================= CONFETTI CANVAS ================= */
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#ef4444", "#f97316", "#facc15", "#22c55e", "#3b82f6", "#9333ea"];
+        const pieces = [];
+        for (let i = 0; i < 65; i++) {
+          pieces.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.18,
+            vx: (Math.random() - 0.5) * 10,
+            vy: -Math.random() * 8 - 2,
+            size: 6 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * 360
+          });
+        }
+        let frame = 0;
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += 8;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          });
+          frame += 1;
+          if (frame < 75) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_lightsound_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_lightsound_stats");
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              stats = Object.assign(stats, p);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+              if (!Array.isArray(stats.exploredColors)) stats.exploredColors = ["red"];
+              if (!Array.isArray(stats.materialsTested)) stats.materialsTested = ["glass"];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 240) return { name: "Master of Light & Sound", pct: 100, next: "Max Rank Reached! 🌈👑" };
+        if (stars >= 160) return { name: "Spectrum Hero", pct: Math.round(((stars - 160) / 80) * 100), next: "Earn " + (240 - stars) + " more ⭐ to reach Master of Light & Sound!" };
+        if (stars >= 100) return { name: "Wave Wizard", pct: Math.round(((stars - 100) / 60) * 100), next: "Earn " + (160 - stars) + " more ⭐ to reach Spectrum Hero!" };
+        if (stars >= 50)  return { name: "Prism Explorer", pct: Math.round(((stars - 50) / 50) * 100), next: "Earn " + (100 - stars) + " more ⭐ to reach Wave Wizard!" };
+        return { name: "Spark Rookie", pct: Math.round((stars / 50) * 100), next: "Earn " + (50 - stars) + " more ⭐ to reach Prism Explorer!" };
+      }
+
+      function unlockBadge(id) {
+        if (stats.badges.indexOf(id) === -1) {
+          stats.badges.push(id);
+          launchConfetti();
+          playSound("fanfare");
+        }
+      }
+
+      function evaluateBadges() {
+        if (stats.exploredColors.length >= 7) unlockBadge("rainbow_collector");
+        if (stats.mirrorMissions >= 3) unlockBadge("mirror_master");
+        if (stats.shadowMissions >= 3) unlockBadge("shadow_director");
+        if (stats.songsPlayed >= 1) unlockBadge("melody_maker");
+        if (stats.bestSortStreak >= 5) unlockBadge("sorter_star");
+        if (stats.quizBest >= 6) unlockBadge("lab_scholar");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const r = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("hudBadgeCount").textContent = stats.badges.length;
+
+        document.getElementById("trophyRankName").textContent = r.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, r.pct) + "%";
+        document.getElementById("rankNextHint").textContent = r.next;
+        document.getElementById("statColors").textContent = stats.exploredColors.length + "/7";
+        document.getElementById("statMirrors").textContent = stats.mirrorMissions;
+        document.getElementById("statShadows").textContent = stats.shadowMissions;
+        document.getElementById("statSongs").textContent = stats.songsPlayed;
+        document.getElementById("statQuizBest").textContent = stats.quizBest + "/8";
+        document.getElementById("quizBestVal").textContent = stats.quizBest;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "badge-card" + (unlocked ? " unlocked" : "");
+          card.innerHTML =
+            '<div>' + (unlocked ? b.svg : '<span style="font-size:1.8rem;">🔒</span>') + '</div>' +
+            '<div class="badge-name">' + b.name + '</div>' +
+            '<div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      function setPartnerSpeech(msg) {
+        document.getElementById("coachBubble").textContent = msg;
+      }
+
+      /* ================= PARTNER BAR ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#b45309;">💡 Lab Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            playSound("chime");
+            saveStats();
+            renderPartners();
+            setPartnerSpeech(p.name + " says: \"" + p.quote + "\"");
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const wrap = document.getElementById("partnerFloatWrap");
+        wrap.innerHTML = "";
+        wrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= TAB 1A: RAINBOW PRISM ================= */
+      function selectPrismColor(cObj) {
+        activeColorId = cObj.id;
+        playNote(cObj.freq, "triangle", 0.36);
+        if (stats.exploredColors.indexOf(cObj.id) === -1) {
+          stats.exploredColors.push(cObj.id);
+          stats.stars += 5;
+          saveStats();
+          renderHudAndTrophies();
+          setPartnerSpeech("Awesome! You discovered " + cObj.name + " light! +5 ⭐");
+        }
+        renderPrismLab();
+      }
+
+      function renderPrismLab() {
+        let bandsHtml = "";
+        PRISM_COLORS.forEach(function (c, i) {
+          const yOut = 28 + i * 26;
+          const isAct = c.id === activeColorId;
+          bandsHtml +=
+            '<polygon class="prism-band" data-cid="' + c.id + '" points="330,104 640,' + (yOut - 10) + ' 640,' + (yOut + 12) + ' 330,116" ' +
+            'fill="' + c.hex + '" opacity="' + (isAct ? "1" : "0.78") + '" stroke="' + (isAct ? "#ffffff" : "none") + '" stroke-width="2.5"/>';
+        });
+
+        const svg = document.getElementById("prismSvg");
+        svg.innerHTML =
+          '<!-- White Light Beam In -->' +
+          '<polygon points="20,126 245,98 245,114 20,142" fill="#ffffff" opacity="0.95"/>' +
+          '<text x="32" y="108" font-size="13" font-weight="900" fill="#fef08a">WHITE LIGHT</text>' +
+          bandsHtml +
+          '<!-- Glass Prism Triangle -->' +
+          '<polygon points="290,26 198,194 382,194" fill="rgba(186,230,253,0.28)" stroke="#e0f2fe" stroke-width="4"/>' +
+          '<text x="290" y="176" font-size="13" font-weight="900" fill="#e0f2fe" text-anchor="middle">PRISM</text>';
+
+        svg.querySelectorAll(".prism-band").forEach(function (el) {
+          el.addEventListener("click", function () {
+            const c = PRISM_COLORS.find(function (x) { return x.id === el.getAttribute("data-cid"); });
+            if (c) selectPrismColor(c);
+          });
+        });
+
+        const pills = document.getElementById("roygbivPills");
+        pills.innerHTML = "";
+        PRISM_COLORS.forEach(function (c) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "color-pill-btn" + (c.id === activeColorId ? " active" : "");
+          btn.style.background = c.hex;
+          if (c.id === "yellow") btn.style.color = "#422006";
+          btn.textContent = c.name;
+          btn.addEventListener("click", function () { selectPrismColor(c); });
+          pills.appendChild(btn);
+        });
+
+        const cur = PRISM_COLORS.find(function (x) { return x.id === activeColorId; }) || PRISM_COLORS[0];
+        const fact = cur.fact[stats.ageTier] || cur.fact.easy;
+        document.getElementById("prismColorTitle").textContent = cur.emoji + " " + cur.name + " Light";
+        document.getElementById("prismColorTitle").style.color = cur.hex === "#facc15" ? "#b45309" : cur.hex;
+        document.getElementById("prismColorFact").textContent = fact;
+        document.getElementById("prismWaveNote").textContent = "🔬 " + cur.wave;
+        currentSpeakText = cur.name + " light! " + fact;
+      }
+
+      /* ================= TAB 1B: LIGHT BLOCKER TEST & MATERIAL MATCH ================= */
+      function renderMaterialsLab() {
+        const grid = document.getElementById("materialsGrid");
+        grid.innerHTML = "";
+        MATERIALS.forEach(function (m) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mat-btn" + (m.id === activeMatId ? " active" : "");
+          btn.innerHTML = '<span style="font-size:1.5rem;">' + m.emoji + '</span><span>' + m.name + '</span>';
+          btn.addEventListener("click", function () {
+            activeMatId = m.id;
+            if (stats.materialsTested.indexOf(m.id) === -1) {
+              stats.materialsTested.push(m.id);
+              saveStats();
+            }
+            playSound("chime");
+            renderMaterialsLab();
+          });
+          grid.appendChild(btn);
+        });
+
+        const cur = MATERIALS.find(function (x) { return x.id === activeMatId; }) || MATERIALS[0];
+        document.getElementById("matStatusTitle").textContent = cur.emoji + " " + cur.name + " — " + cur.type.toUpperCase();
+        currentSpeakText = cur.name + ". " + cur.exp;
+
+        let rightRays = "";
+        if (cur.type === "Transparent") {
+          rightRays =
+            '<line x1="340" y1="75" x2="610" y2="75" stroke="#fef08a" stroke-width="6"/>' +
+            '<line x1="340" y1="95" x2="610" y2="95" stroke="#fef08a" stroke-width="6"/>' +
+            '<line x1="340" y1="115" x2="610" y2="115" stroke="#fef08a" stroke-width="6"/>' +
+            '<text x="480" y="155" font-size="14" font-weight="900" fill="#4ade80" text-anchor="middle">ALL RAYS PASS STRAIGHT THROUGH!</text>';
+        } else if (cur.type === "Translucent") {
+          rightRays =
+            '<line x1="340" y1="85" x2="590" y2="48" stroke="#fef08a" stroke-width="4" stroke-dasharray="7 5" opacity="0.7"/>' +
+            '<line x1="340" y1="95" x2="590" y2="95" stroke="#fef08a" stroke-width="4" stroke-dasharray="7 5" opacity="0.7"/>' +
+            '<line x1="340" y1="105" x2="590" y2="142" stroke="#fef08a" stroke-width="4" stroke-dasharray="7 5" opacity="0.7"/>' +
+            '<text x="480" y="168" font-size="14" font-weight="900" fill="#7dd3fc" text-anchor="middle">SOME LIGHT SCATTERS SOFTLY!</text>';
+        } else {
+          rightRays =
+            '<rect x="342" y="45" width="268" height="100" rx="10" fill="#020617" opacity="0.88"/>' +
+            '<text x="476" y="102" font-size="16" font-weight="900" fill="#94a3b8" text-anchor="middle">🌑 DARK SHADOW (BLOCKED!)</text>';
+        }
+
+        document.getElementById("materialSvg").innerHTML =
+          '<rect x="24" y="72" width="76" height="46" rx="10" fill="#f59e0b" stroke="#fef08a" stroke-width="3"/>' +
+          '<text x="62" y="101" font-size="22" text-anchor="middle">🔦</text>' +
+          '<line x1="100" y1="75" x2="295" y2="75" stroke="#fef08a" stroke-width="6"/>' +
+          '<line x1="100" y1="95" x2="295" y2="95" stroke="#fef08a" stroke-width="6"/>' +
+          '<line x1="100" y1="115" x2="295" y2="115" stroke="#fef08a" stroke-width="6"/>' +
+          '<rect x="295" y="34" width="46" height="122" rx="8" fill="' + cur.color + '" stroke="#ffffff" stroke-width="3" opacity="' + (cur.type === "Transparent" ? "0.4" : cur.type === "Translucent" ? "0.7" : "1") + '"/>' +
+          '<text x="318" y="102" font-size="24" text-anchor="middle">' + cur.emoji + '</text>' +
+          rightRays;
+      }
+
+      function loadMatQuiz() {
+        matQuizAnswered = false;
+        const m = MATERIALS[matQuizIdx % MATERIALS.length];
+        document.getElementById("matQuizQ").textContent = "Is " + m.emoji + " " + m.name + " Transparent, Translucent, or Opaque?";
+        document.getElementById("matQuizFb").classList.add("hidden");
+        document.getElementById("matQuizNextBtn").classList.add("hidden");
+        document.querySelectorAll(".mat-q-btn").forEach(function (b) { b.disabled = false; });
+      }
+
+      /* ================= TAB 2A: MIRROR BOUNCE CHALLENGE ================= */
+      function renderMirrorLab() {
+        const cx = 320, cy = 195;
+        const rad = (mirrorAngle * Math.PI) / 180;
+        const dx = Math.cos(rad) * 58, dy = Math.sin(rad) * 58;
+
+        // Incident beam comes horizontally from left (70, 195) -> (320, 195)
+        // Reflected beam bounces up-right at angle = 2 * mirrorAngle
+        const outRad = (mirrorAngle * 2 * Math.PI) / 180;
+        const rx = cx + Math.cos(outRad) * 230;
+        const ry = cy - Math.sin(outRad) * 230;
+
+        document.getElementById("mirrorAngleTxt").textContent = mirrorAngle + "°";
+        document.getElementById("mirrorSliderVal").textContent = mirrorAngle + "°";
+
+        let crystalHtml = "";
+        if (mirrorMissionMode) {
+          const mis = MIRROR_MISSIONS[mirrorMissionIdx % MIRROR_MISSIONS.length];
+          const tRad = (mis.targetAngle * 2 * Math.PI) / 180;
+          const tx = cx + Math.cos(tRad) * 185;
+          const ty = cy - Math.sin(tRad) * 185;
+          const hit = Math.abs(mirrorAngle - mis.targetAngle) <= 4;
+
+          crystalHtml =
+            '<circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="22" fill="' + (hit ? "#4ade80" : "#ec4899") + '" opacity="0.32"/>' +
+            '<text x="' + tx.toFixed(1) + '" y="' + (ty + 9).toFixed(1) + '" font-size="28" text-anchor="middle">' + (hit ? "✨💎✨" : "💎") + '</text>';
+
+          if (hit && !mirrorMissionSolved) {
+            mirrorMissionSolved = true;
+            stats.stars += 15;
+            stats.mirrorMissions += 1;
+            saveStats();
+            renderHudAndTrophies();
+            launchConfetti();
+            playSound("fanfare");
+            const fb = document.getElementById("mirrorFeedback");
+            fb.className = "feedback-box good";
+            fb.textContent = "💎 DIRECT HIT! Mirror Mission Complete! +15 ⭐";
+            fb.classList.remove("hidden");
+            speakKidFriendly("Direct hit! Awesome reflection!");
+          }
+        }
+
+        document.getElementById("mirrorSvg").innerHTML =
+          '<rect x="22" y="175" width="66" height="40" rx="10" fill="#f59e0b" stroke="#fef08a" stroke-width="3"/>' +
+          '<text x="55" y="202" font-size="22" text-anchor="middle">🔦</text>' +
+          '<line x1="88" y1="195" x2="' + cx + '" y2="' + cy + '" stroke="#fef08a" stroke-width="6"/>' +
+          '<line x1="' + cx + '" y1="' + cy + '" x2="' + rx.toFixed(1) + '" y2="' + ry.toFixed(1) + '" stroke="#facc15" stroke-width="6" stroke-dasharray="10 5"/>' +
+          '<line x1="' + (cx - dx).toFixed(1) + '" y1="' + (cy + dy).toFixed(1) + '" x2="' + (cx + dx).toFixed(1) + '" y2="' + (cy - dy).toFixed(1) + '" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#ffffff"/>' +
+          crystalHtml;
+      }
+
+      /* ================= TAB 2B: SHADOW PUPPET THEATER ================= */
+      function renderShadowLab() {
+        const posLabel = shadowPos < 35 ? "Left" : shadowPos > 65 ? "Right" : "Overhead";
+        const distLabel = shadowDist <= 3 ? "Very Close" : shadowDist >= 7 ? "Far Away" : "Medium";
+        document.getElementById("shadowPosLabel").textContent = posLabel;
+        document.getElementById("shadowDistLabel").textContent = distLabel;
+
+        // Sun/flashlight coordinates
+        const lx = 70 + (shadowPos / 100) * 500;
+        const ly = 24 + (shadowDist / 10) * 58;
+
+        // Shadow offset & length (opposite of light position, longer when close)
+        const offset = (50 - shadowPos) * 2.8 * (1.55 - shadowDist * 0.08);
+        const dirWord = offset > 25 ? "Right" : offset < -25 ? "Left" : "Center";
+        const lenWord = Math.abs(offset) > 105 ? "Super Long" : Math.abs(offset) < 35 ? "Short" : "Medium";
+
+        document.getElementById("shadowInfoTxt").textContent = "👤 Shadow Direction: " + dirWord + " • Length: " + lenWord;
+
+        const sx = 320 + offset;
+        const sr = Math.max(24, Math.abs(offset) * 0.65 + (12 - shadowDist) * 3);
+
+        document.getElementById("shadowSvg").innerHTML =
+          '<rect x="0" y="175" width="640" height="55" fill="#1e293b"/>' +
+          '<!-- Light rays -->' +
+          '<line x1="' + lx.toFixed(1) + '" y1="' + ly.toFixed(1) + '" x2="320" y2="145" stroke="#fef08a" stroke-width="3" stroke-dasharray="6 5" opacity="0.65"/>' +
+          '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="20" fill="#facc15" stroke="#ffffff" stroke-width="3"/>' +
+          '<text x="' + lx.toFixed(1) + '" y="' + (ly + 7).toFixed(1) + '" font-size="20" text-anchor="middle">☀️</text>' +
+          '<!-- Dynamic Shadow on Ground -->' +
+          '<ellipse cx="' + sx.toFixed(1) + '" cy="192" rx="' + sr.toFixed(1) + '" ry="14" fill="#020617" opacity="0.88"/>' +
+          '<!-- Pikachu / Ampharos Silhouette -->' +
+          '<circle cx="320" cy="148" r="24" fill="#facc15" stroke="#ffffff" stroke-width="2.5"/>' +
+          '<polygon points="304,132 296,102 314,124" fill="#facc15" stroke="#ffffff" stroke-width="2"/>' +
+          '<polygon points="336,132 344,102 326,124" fill="#facc15" stroke="#ffffff" stroke-width="2"/>' +
+          '<circle cx="312" cy="146" r="3" fill="#0f172a"/><circle cx="328" cy="146" r="3" fill="#0f172a"/>';
+
+        if (shadowMissionMode && !shadowMissionSolved) {
+          const mis = SHADOW_MISSIONS[shadowMissionIdx % SHADOW_MISSIONS.length];
+          if (mis.check(shadowPos, shadowDist)) {
+            shadowMissionSolved = true;
+            stats.stars += 15;
+            stats.shadowMissions += 1;
+            saveStats();
+            renderHudAndTrophies();
+            launchConfetti();
+            playSound("fanfare");
+            const fb = document.getElementById("shadowFeedback");
+            fb.className = "feedback-box good";
+            fb.textContent = "👤 SHADOW MISSION COMPLETE! +15 ⭐";
+            fb.classList.remove("hidden");
+            speakKidFriendly("Awesome shadow directing!");
+          }
+        }
+      }
+
+      /* ================= TAB 3: SOUND WAVE OSCILLOSCOPE & XYLOPHONE ================= */
+      function drawWaveLoop() {
+        if (activeTab === "sound") {
+          const canvas = document.getElementById("waveCanvas");
+          const ctx = canvas.getContext("2d");
+          const w = canvas.width, h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          // Center axis
+          ctx.strokeStyle = "rgba(148,163,184,0.35)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+
+          // Live sound wave
+          const amp = (waveVol / 100) * (h * 0.38);
+          const cycles = 2 + ((wavePitch - 180) / 700) * 14;
+          wavePhase += 0.08 + (wavePitch / 5000);
+
+          ctx.strokeStyle = waveType === "sine" ? "#38bdf8" : waveType === "triangle" ? "#facc15" : "#f472b6";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 3) {
+            const t = (x / w) * cycles * Math.PI * 2 + wavePhase;
+            let yVal = 0;
+            if (waveType === "sine") yVal = Math.sin(t);
+            else if (waveType === "triangle") yVal = (2 / Math.PI) * Math.asin(Math.sin(t));
+            else yVal = Math.sin(t) >= 0 ? 0.85 : -0.85;
+            const py = h / 2 + yVal * amp;
+            if (x === 0) ctx.moveTo(x, py);
+            else ctx.lineTo(x, py);
+          }
+          ctx.stroke();
+        }
+        requestAnimationFrame(drawWaveLoop);
+      }
+
+      function renderXylophone() {
+        const rack = document.getElementById("xyloRack");
+        rack.innerHTML = "";
+        const expectedIdx = activeSongKey ? SONGS[activeSongKey].seq[songStep] : -1;
+
+        XYLO_NOTES.forEach(function (n, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "xylo-bar" + (idx === expectedIdx ? " next-note" : "");
+          btn.style.background = n.color;
+          btn.style.minHeight = n.h + "px";
+          if (n.note === "E4") btn.style.color = "#422006";
+          btn.innerHTML = '<span>' + n.note + '</span><span style="font-size:0.7rem; opacity:0.88;">' + Math.round(n.freq) + 'Hz</span>';
+
+          btn.addEventListener("click", function () {
+            btn.classList.add("hit");
+            setTimeout(function () { btn.classList.remove("hit"); }, 160);
+            wavePitch = Math.round(n.freq);
+            document.getElementById("pitchSlider").value = wavePitch;
+            document.getElementById("pitchValTxt").textContent = wavePitch + " Hz";
+            playNote(n.freq, "triangle", 0.38);
+
+            if (activeSongKey) {
+              const song = SONGS[activeSongKey];
+              if (idx === song.seq[songStep]) {
+                songStep += 1;
+                if (songStep >= song.seq.length) {
+                  stats.stars += 15;
+                  stats.songsPlayed += 1;
+                  saveStats();
+                  renderHudAndTrophies();
+                  launchConfetti();
+                  playSound("fanfare");
+                  const fb = document.getElementById("xyloFeedback");
+                  fb.className = "feedback-box good";
+                  fb.textContent = "🎶 BRAVO! You played " + song.name + "! +15 ⭐";
+                  fb.classList.remove("hidden");
+                  speakKidFriendly("Bravo! What a wonderful melody!");
+                  songStep = 0;
+                }
+                renderXylophone();
+              }
+            }
+          });
+          rack.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: LIGHT VS SOUND SORTER ================= */
+      function loadSorterItem() {
+        sortAnswered = false;
+        if (sortDeck.length === 0) sortDeck = shuffle(SORTER_ITEMS);
+        const item = sortDeck[sortIdx % sortDeck.length];
+
+        document.getElementById("sortStreakVal").textContent = sortStreak;
+        document.getElementById("sortBestVal").textContent = stats.bestSortStreak;
+        document.getElementById("sortEmoji").textContent = item.emoji;
+        document.getElementById("sortTitle").textContent = item.name;
+        document.getElementById("sortDesc").textContent = item.desc;
+        document.getElementById("sortFeedback").classList.add("hidden");
+        document.getElementById("sortNextBtn").classList.add("hidden");
+        document.querySelectorAll(".sort-pick-btn").forEach(function (b) { b.disabled = false; });
+        currentSpeakText = item.name + ". " + item.desc + " Is it Light, Sound, or Both?";
+      }
+
+      /* ================= TAB 5: LAB QUIZ ================= */
+      function startQuiz() {
+        quizPos = 0; quizScore = 0;
+        document.getElementById("quizActiveView").classList.remove("hidden");
+        document.getElementById("quizSummaryView").classList.add("hidden");
+        loadQuizQuestion();
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        const pool = QUIZ_BANK[stats.ageTier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 8) * 100) + "%";
+        document.getElementById("quizQText").textContent = qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const vis = document.getElementById("quizVisualWrap");
+        if (qObj.svg) { vis.innerHTML = qObj.svg; vis.classList.remove("hidden"); }
+        else { vis.innerHTML = ""; vis.classList.add("hidden"); }
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 15;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              fb.className = "feedback-box good";
+              fb.textContent = "🌈 Brilliant Scientist! +15 ⭐ — " + qObj.exp;
+              playSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + qObj.exp;
+              playSound("boop");
+            }
+
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").textContent = quizPos === 7 ? "🏆 See Quiz Summary →" : "🎓 Next Question →";
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderHudAndTrophies();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function showQuizSummary() {
+        if (quizScore > stats.quizBest) stats.quizBest = quizScore;
+        saveStats();
+        renderHudAndTrophies();
+        document.getElementById("quizActiveView").classList.add("hidden");
+        document.getElementById("quizSummaryView").classList.remove("hidden");
+        document.getElementById("quizSummaryTitle").textContent = "🎓 Quiz Complete: " + quizScore + " / 8!";
+        document.getElementById("quizSummaryText").textContent =
+          quizScore >= 6
+            ? "Spectacular! You unlocked the Lab Scholar badge!"
+            : "Great effort! Explore the Prism, Mirror & Sound labs and try again!";
+        if (quizScore >= 6) { launchConfetti(); playSound("fanfare"); }
+      }
+
+      /* ================= TAB & AGE TIER SWITCHING ================= */
+      function switchTab(tab) {
+        stopLiveTone();
+        activeTab = tab;
+        ["prism", "mirror", "sound", "sorter", "quiz", "trophy"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "prism") {
+          document.getElementById("coachKicker").textContent = "🌈 Prism & Materials Lab";
+          setPartnerSpeech("Tap any rainbow band to hear its note, or test Transparent, Translucent & Opaque objects!");
+          if (prismSub === "prism") renderPrismLab();
+          else { renderMaterialsLab(); loadMatQuiz(); }
+        } else if (tab === "mirror") {
+          document.getElementById("coachKicker").textContent = "🪞 Mirror & Shadow Studio";
+          setPartnerSpeech("Tilt the mirror to bounce light beams or slide the sun to shape shadows!");
+          renderMirrorLab();
+          renderShadowLab();
+        } else if (tab === "sound") {
+          document.getElementById("coachKicker").textContent = "🎵 Sound Wave & Xylophone Lab";
+          setPartnerSpeech("Slide Pitch and Volume to watch live sound waves, then play a song on the Poké-Xylophone!");
+          renderXylophone();
+        } else if (tab === "sorter") {
+          document.getElementById("coachKicker").textContent = "⚡ Light vs. Sound Sorter";
+          setPartnerSpeech("Decide whether each everyday item makes Light, Sound, or Both!");
+          loadSorterItem();
+        } else if (tab === "quiz") {
+          document.getElementById("coachKicker").textContent = "🎓 Lab Quiz";
+          setPartnerSpeech("Answer 8 age-scaled Light & Sound questions to earn +15 ⭐ each!");
+          startQuiz();
+        } else {
+          document.getElementById("coachKicker").textContent = "🏆 Trophy Case";
+          setPartnerSpeech("Collect all 6 Light & Sound Badges and become a Master of Light & Sound!");
+          renderHudAndTrophies();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.ageTier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        if (activeTab === "prism" && prismSub === "prism") renderPrismLab();
+        else if (activeTab === "quiz") startQuiz();
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      let savedVoiceStyle = "sweet";
+      try {
+        const s = localStorage.getItem("pkw_voice_style");
+        if (s && VOICE_PRESETS[s.toLowerCase()]) savedVoiceStyle = s.toLowerCase();
+      } catch (e) {}
+      applyVoiceStyle(savedVoiceStyle, false);
+
+      document.querySelectorAll(".voice-style-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyVoiceStyle(btn.getAttribute("data-style"), true); });
+      });
+
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        if (!sfxOn) stopLiveTone();
+        this.textContent = sfxOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        this.classList.toggle("off", !sfxOn);
+      });
+
+      document.getElementById("voiceBtn").addEventListener("click", function () {
+        voiceOn = !voiceOn;
+        this.textContent = voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+        this.classList.toggle("off", !voiceOn);
+        if (!voiceOn && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        speakKidFriendly(currentSpeakText || document.getElementById("coachBubble").textContent);
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+
+      ["prism", "mirror", "sound", "sorter", "quiz", "trophy"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 1 events
+      document.getElementById("sub-prism").addEventListener("click", function () {
+        prismSub = "prism";
+        this.classList.add("active");
+        document.getElementById("sub-materials").classList.remove("active");
+        document.getElementById("view-prism").classList.remove("hidden");
+        document.getElementById("view-materials").classList.add("hidden");
+        renderPrismLab();
+      });
+      document.getElementById("sub-materials").addEventListener("click", function () {
+        prismSub = "materials";
+        this.classList.add("active");
+        document.getElementById("sub-prism").classList.remove("active");
+        document.getElementById("view-materials").classList.remove("hidden");
+        document.getElementById("view-prism").classList.add("hidden");
+        renderMaterialsLab();
+        loadMatQuiz();
+      });
+      document.getElementById("prismReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("matReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+
+      document.querySelectorAll(".mat-q-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (matQuizAnswered) return;
+          matQuizAnswered = true;
+          document.querySelectorAll(".mat-q-btn").forEach(function (b) { b.disabled = true; });
+          const pick = btn.getAttribute("data-ans");
+          const m = MATERIALS[matQuizIdx % MATERIALS.length];
+          const fb = document.getElementById("matQuizFb");
+          if (pick === m.type) {
+            stats.stars += 10;
+            saveStats();
+            renderHudAndTrophies();
+            fb.className = "feedback-box good";
+            fb.textContent = "✅ Exact Match! +10 ⭐ — " + m.exp;
+            playSound("fanfare");
+          } else {
+            fb.className = "feedback-box bad";
+            fb.textContent = "💡 Good try! " + m.exp;
+            playSound("boop");
+          }
+          fb.classList.remove("hidden");
+          document.getElementById("matQuizNextBtn").classList.remove("hidden");
+        });
+      });
+      document.getElementById("matQuizNextBtn").addEventListener("click", function () { matQuizIdx += 1; loadMatQuiz(); });
+
+      // Tab 2 events
+      document.getElementById("sub-mirror").addEventListener("click", function () {
+        mirrorSub = "mirror";
+        this.classList.add("active");
+        document.getElementById("sub-shadow").classList.remove("active");
+        document.getElementById("view-mirror").classList.remove("hidden");
+        document.getElementById("view-shadow").classList.add("hidden");
+        renderMirrorLab();
+      });
+      document.getElementById("sub-shadow").addEventListener("click", function () {
+        mirrorSub = "shadow";
+        this.classList.add("active");
+        document.getElementById("sub-mirror").classList.remove("active");
+        document.getElementById("view-shadow").classList.remove("hidden");
+        document.getElementById("view-mirror").classList.add("hidden");
+        renderShadowLab();
+      });
+
+      document.getElementById("mirrorFreeBtn").addEventListener("click", function () {
+        mirrorMissionMode = false;
+        this.classList.add("active");
+        document.getElementById("mirrorMissionBtn").classList.remove("active");
+        document.getElementById("mirrorMissionBox").classList.add("hidden");
+        document.getElementById("mirrorFeedback").classList.add("hidden");
+        renderMirrorLab();
+      });
+      document.getElementById("mirrorMissionBtn").addEventListener("click", function () {
+        mirrorMissionMode = true;
+        mirrorMissionSolved = false;
+        this.classList.add("active");
+        document.getElementById("mirrorFreeBtn").classList.remove("active");
+        document.getElementById("mirrorMissionBox").classList.remove("hidden");
+        document.getElementById("mirrorMissionText").textContent = MIRROR_MISSIONS[mirrorMissionIdx % MIRROR_MISSIONS.length].text;
+        document.getElementById("mirrorFeedback").classList.add("hidden");
+        renderMirrorLab();
+      });
+      document.getElementById("nextMirrorMissionBtn").addEventListener("click", function () {
+        mirrorMissionIdx += 1;
+        mirrorMissionSolved = false;
+        document.getElementById("mirrorMissionText").textContent = MIRROR_MISSIONS[mirrorMissionIdx % MIRROR_MISSIONS.length].text;
+        document.getElementById("mirrorFeedback").classList.add("hidden");
+        renderMirrorLab();
+      });
+      document.getElementById("mirrorSlider").addEventListener("input", function () {
+        mirrorAngle = parseInt(this.value, 10);
+        renderMirrorLab();
+      });
+
+      document.getElementById("shadowFreeBtn").addEventListener("click", function () {
+        shadowMissionMode = false;
+        this.classList.add("active");
+        document.getElementById("shadowMissionBtn").classList.remove("active");
+        document.getElementById("shadowMissionBox").classList.add("hidden");
+        document.getElementById("shadowFeedback").classList.add("hidden");
+        renderShadowLab();
+      });
+      document.getElementById("shadowMissionBtn").addEventListener("click", function () {
+        shadowMissionMode = true;
+        shadowMissionSolved = false;
+        this.classList.add("active");
+        document.getElementById("shadowFreeBtn").classList.remove("active");
+        document.getElementById("shadowMissionBox").classList.remove("hidden");
+        document.getElementById("shadowMissionText").textContent = SHADOW_MISSIONS[shadowMissionIdx % SHADOW_MISSIONS.length].text;
+        document.getElementById("shadowFeedback").classList.add("hidden");
+        renderShadowLab();
+      });
+      document.getElementById("nextShadowMissionBtn").addEventListener("click", function () {
+        shadowMissionIdx += 1;
+        shadowMissionSolved = false;
+        document.getElementById("shadowMissionText").textContent = SHADOW_MISSIONS[shadowMissionIdx % SHADOW_MISSIONS.length].text;
+        document.getElementById("shadowFeedback").classList.add("hidden");
+        renderShadowLab();
+      });
+      document.getElementById("shadowPosSlider").addEventListener("input", function () {
+        shadowPos = parseInt(this.value, 10);
+        renderShadowLab();
+      });
+      document.getElementById("shadowDistSlider").addEventListener("input", function () {
+        shadowDist = parseInt(this.value, 10);
+        renderShadowLab();
+      });
+
+      // Tab 3 Sound & Xylophone events
+      document.getElementById("pitchSlider").addEventListener("input", function () {
+        wavePitch = parseInt(this.value, 10);
+        document.getElementById("pitchValTxt").textContent = wavePitch + " Hz";
+        if (toneOsc && audioCtx) toneOsc.frequency.setValueAtTime(wavePitch, audioCtx.currentTime);
+      });
+      document.getElementById("volSlider").addEventListener("input", function () {
+        waveVol = parseInt(this.value, 10);
+        document.getElementById("volValTxt").textContent = waveVol + "%";
+      });
+      document.querySelectorAll(".wave-style-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          waveType = btn.getAttribute("data-wave");
+          document.querySelectorAll(".wave-style-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          if (toneOsc) toneOsc.type = waveType;
+        });
+      });
+      document.getElementById("playToneBtn").addEventListener("click", toggleLiveTone);
+
+      document.getElementById("songFreeBtn").addEventListener("click", function () {
+        activeSongKey = null;
+        songStep = 0;
+        this.classList.add("active");
+        document.querySelectorAll(".song-pick-btn").forEach(function (b) { b.classList.remove("active"); });
+        document.getElementById("songGuideBanner").classList.add("hidden");
+        document.getElementById("xyloFeedback").classList.add("hidden");
+        renderXylophone();
+      });
+      document.querySelectorAll(".song-pick-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeSongKey = btn.getAttribute("data-song");
+          songStep = 0;
+          document.getElementById("songFreeBtn").classList.remove("active");
+          document.querySelectorAll(".song-pick-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          const banner = document.getElementById("songGuideBanner");
+          banner.textContent = "🎶 Guided Song: " + SONGS[activeSongKey].name + " — Tap the glowing bar!";
+          banner.classList.remove("hidden");
+          document.getElementById("xyloFeedback").classList.add("hidden");
+          renderXylophone();
+        });
+      });
+
+      // Tab 4 Sorter events
+      document.querySelectorAll(".sort-pick-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (sortAnswered) return;
+          sortAnswered = true;
+          document.querySelectorAll(".sort-pick-btn").forEach(function (b) { b.disabled = true; });
+          const pick = btn.getAttribute("data-cat");
+          const item = sortDeck[sortIdx % sortDeck.length];
+          const fb = document.getElementById("sortFeedback");
+          if (pick === item.cat) {
+            stats.stars += 10;
+            stats.sortCorrect += 1;
+            sortStreak += 1;
+            if (sortStreak > stats.bestSortStreak) stats.bestSortStreak = sortStreak;
+            saveStats();
+            renderHudAndTrophies();
+            document.getElementById("sortStreakVal").textContent = sortStreak;
+            document.getElementById("sortBestVal").textContent = stats.bestSortStreak;
+            fb.className = "feedback-box good";
+            fb.textContent = "⚡ Spot On! +10 ⭐ — " + item.exp;
+            playSound("fanfare");
+            if (sortStreak > 0 && sortStreak % 5 === 0) launchConfetti();
+          } else {
+            sortStreak = 0;
+            document.getElementById("sortStreakVal").textContent = 0;
+            fb.className = "feedback-box bad";
+            fb.textContent = "💡 Good try! " + item.exp;
+            playSound("boop");
+          }
+          fb.classList.remove("hidden");
+          document.getElementById("sortNextBtn").classList.remove("hidden");
+        });
+      });
+      document.getElementById("sortReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("sortNextBtn").addEventListener("click", function () { sortIdx += 1; loadSorterItem(); });
+
+      // Tab 5 Quiz events
+      document.getElementById("quizReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        if (quizPos === 7) showQuizSummary();
+        else { quizPos += 1; loadQuizQuestion(); }
+      });
+      document.getElementById("quizReplayBtn").addEventListener("click", startQuiz);
+      document.getElementById("quizNextTierBtn").addEventListener("click", function () {
+        const next = stats.ageTier === "easy" ? "med" : stats.ageTier === "med" ? "hard" : "easy";
+        setAgeTier(next);
+      });
+
+      // Tab 6 Safe Two-Step Inline Reset
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = {
+          stars: 0, badges: [], exploredColors: ["red"], materialsTested: ["glass"],
+          prismMissions: 0, mirrorMissions: 0, shadowMissions: 0, songsPlayed: 0,
+          sortCorrect: 0, bestSortStreak: 0, quizBest: 0, partnerId: 181, ageTier: stats.ageTier
+        };
+        sortStreak = 0;
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderPartners();
+        renderHudAndTrophies();
+        playSound("chime");
+      });
+
+      // Initial Boot
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.ageTier);
+      });
+      renderPartners();
+      renderHudAndTrophies();
+      switchTab("prism");
+      requestAnimationFrame(drawWaveLoop);
+    });
+  </script>
+</body>
+</html>
