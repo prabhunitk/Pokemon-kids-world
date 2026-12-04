@@ -1,1 +1,2262 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#b91c1c" />
+  <title>Falinks's Multiplication Battle Arena — Pokémon Kids World</title>
+  <style>
+    /* ================= TACTICAL ARENA DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #fef3c7 0%, #fee2e2 48%, #dbeafe 100%);
+      --card-bg: #ffffff;
+      --card-border: #f59e0b;
+      --surface-soft: #fffbeb;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-dark: #92400e;
+      --royal: #1d4ed8;
+      --royal-dark: #1e3a8a;
+      --emerald: #16a34a;
+      --emerald-dark: #14532d;
+      --violet: #7c3aed;
+      --violet-dark: #4c1d95;
+      --text-main: #1e1b18;
+      --text-muted: #57534e;
+      --shadow: 0 12px 28px rgba(153, 27, 27, 0.15);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 12px 12px 54px;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= PERSISTENT TOP HEADER BAR ================= */
+    .top-hud {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 52%, #b45309 100%);
+      color: #ffffff;
+      border: 3px solid #facc15;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: 0 12px 28px rgba(127, 29, 29, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: #fef9c3;
+      border: 2px solid #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.08rem, 2.8vw, 1.44rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.78rem;
+      color: #fee2e2;
+      font-weight: 700;
+    }
+
+    .hud-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .age-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.38);
+      border: 2px solid rgba(254, 240, 138, 0.55);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #fef9c3;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: #facc15;
+      color: #422006;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hud-btn.off {
+      opacity: 0.55;
+    }
+
+    /* ================= PARTNER SWITCHER BAR ================= */
+    .partner-bar {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--crimson);
+      background: #fee2e2;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+      transform: scale(1.04);
+    }
+
+    /* ================= 4 INTERACTIVE MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 12px 10px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-battle {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fef08a;
+      border-color: #7f1d1d;
+      box-shadow: 0 4px 0 #7f1d1d;
+    }
+
+    .mode-tab.active-array {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      color: #ffffff;
+      border-color: #172554;
+      box-shadow: 0 4px 0 #172554;
+    }
+
+    .mode-tab.active-dojo {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #78350f;
+      box-shadow: 0 4px 0 #78350f;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #7c3aed, #4c1d95);
+      color: #ffffff;
+      border-color: #2e1065;
+      box-shadow: 0 4px 0 #2e1065;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #991b1b 0%, #b45309 55%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 13px 16px;
+      border: 2px solid #facc15;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 250px;
+    }
+
+    .partner-avatar-box {
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .partner-avatar-box svg {
+      width: 74px;
+      height: 74px;
+      display: block;
+    }
+
+    .partner-avatar-box.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px) scale(1.06); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-prompt {
+      margin: 2px 0 0;
+      font-size: clamp(1rem, 2.4vw, 1.22rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-read    { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.65); }
+    .btn-crimson { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 4px 0 #7f1d1d; }
+    .btn-gold    { background: linear-gradient(135deg, #f59e0b, #b45309); box-shadow: 0 4px 0 #78350f; }
+    .btn-royal   { background: linear-gradient(135deg, #2563eb, #1e3a8a); box-shadow: 0 4px 0 #172554; }
+    .btn-emerald { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 4px 0 #14532d; }
+    .btn-violet  { background: linear-gradient(135deg, #8b5cf6, #5b21b6); box-shadow: 0 4px 0 #2e1065; }
+    .btn-slate   { background: linear-gradient(135deg, #64748b, #334155); box-shadow: 0 4px 0 #0f172a; }
+
+    /* ================= TAB 1: BOSS BATTLE ARENA ================= */
+    .boss-selector {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .boss-pill {
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .boss-pill.defeated {
+      border-color: var(--emerald);
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .boss-pill.active {
+      border-color: var(--crimson);
+      background: #dc2626;
+      color: #fef08a;
+    }
+
+    .arena-stadium {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #fef3c7 0%, #fde68a 52%, #fca5a5 100%);
+      border: 4px solid #b45309;
+      border-radius: 22px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    @media (max-width: 680px) {
+      .arena-stadium {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fighter-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid #f59e0b;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .fighter-card.boss-side {
+      border-color: #dc2626;
+    }
+
+    .fighter-svg {
+      width: 104px;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .fighter-svg svg {
+      width: 104px;
+      height: 104px;
+      display: block;
+    }
+
+    .fighter-svg.lunge {
+      animation: lungeHit 0.45s ease;
+    }
+
+    @keyframes lungeHit {
+      0%   { transform: translateX(0) scale(1); }
+      45%  { transform: translateX(28px) scale(1.12); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    .fighter-svg.hit-shake {
+      animation: hitShake 0.45s ease;
+    }
+
+    @keyframes hitShake {
+      0%, 100% { transform: translateX(0); filter: none; }
+      25% { transform: translateX(-10px); filter: brightness(1.6) saturate(2); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #94a3b8;
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      border-radius: 999px;
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+
+    .vs-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vs-badge {
+      background: #0f172a;
+      color: #facc15;
+      border: 3px solid #facc15;
+      border-radius: 50%;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .combo-pill {
+      background: linear-gradient(135deg, #f97316, #dc2626);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    /* Animated Energy Blast Overlay */
+    .energy-beam {
+      position: absolute;
+      top: 46%;
+      left: 24%;
+      width: 52%;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #facc15, #ef4444);
+      box-shadow: 0 0 18px #facc15;
+      pointer-events: none;
+      animation: beamShoot 0.45s ease-out forwards;
+      z-index: 10;
+    }
+
+    @keyframes beamShoot {
+      0%   { transform: scaleX(0.1); opacity: 1; transform-origin: left center; }
+      70%  { transform: scaleX(1); opacity: 1; transform-origin: left center; }
+      100% { transform: scaleX(1); opacity: 0; transform-origin: right center; }
+    }
+
+    .attack-console {
+      background: var(--surface-soft);
+      border: 3px solid #f59e0b;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    @media (max-width: 560px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.14);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .array-hint-box {
+      background: #0f172a;
+      border: 3px solid #38bdf8;
+      border-radius: 18px;
+      padding: 12px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .array-hint-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ================= TAB 2: VISUAL ARRAY & SKIP-COUNT LAB ================= */
+    .array-lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .array-lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .array-canvas-box {
+      background: #0f172a;
+      border: 4px solid #2563eb;
+      border-radius: 22px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .array-canvas-box svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+    }
+
+    .array-controls-box {
+      background: #eff6ff;
+      border: 3px solid #93c5fd;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .math-breakdown {
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 900;
+    }
+
+    .target-banner {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 3px solid #d97706;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ================= TAB 3: TIMES TABLE DOJO (1x to 12x) ================= */
+    .table-grid-selector {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .table-grid-selector {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .tbl-btn {
+      border: 3px solid #fcd34d;
+      background: #fffbeb;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 10px 6px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tbl-btn.mastered {
+      border-color: var(--emerald);
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .tbl-btn.active {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #78350f;
+      box-shadow: 0 3px 0 #78350f;
+      transform: translateY(-2px);
+    }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-btn {
+      border: 3px solid #d97706;
+      background: #fffbeb;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #78350f;
+    }
+
+    .fact-cards-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 9px;
+    }
+
+    .fact-card {
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 15px;
+      padding: 11px 8px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #1e1b18;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(245, 158, 11, 0.22);
+      transition: transform 0.12s ease;
+    }
+
+    .fact-card:hover {
+      transform: translateY(-2px);
+      background: #fef9c3;
+    }
+
+    .skip-bubbles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .skip-bubble {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #f59e0b;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(217, 119, 6, 0.28);
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .skip-bubble:disabled {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      opacity: 0.55;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* ================= FEEDBACK & TROPHY CASE ================= */
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    .trophy-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .trophy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .trophy-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #991b1b;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .badge-svg-wrap {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-svg-wrap svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .badge-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Persistent Top Header Bar -->
+    <header class="top-hud">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⚔️</div>
+        <div>
+          <h1>Falinks's Multiplication Battle Arena</h1>
+          <p>Team up with tactical fighters, build Poké Ball arrays &amp; conquer 1×–12×!</p>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <a class="hud-btn" href="../index.html">← All Games</a>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="lvl-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="lvl-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="lvl-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+        <button id="voiceToggleBtn" class="hud-btn" type="button">🗣️ Read Aloud: On</button>
+        <button id="soundToggleBtn" class="hud-btn" type="button">🔊 SFX: On</button>
+        <button id="trophyJumpBtn" class="hud-btn" type="button">🏆 Badges <span id="hudBadgeCount">0</span>/6</button>
+      </div>
+    </header>
+
+    <!-- Partner Switcher Pill Bar -->
+    <section class="partner-bar">
+      <div class="partner-list" id="partnerList">
+        <span style="font-weight:900; font-size:0.86rem; color:#991b1b;">⚔️ Squad Partner:</span>
+      </div>
+      <span style="font-size:0.84rem; font-weight:900; color:#b45309;">🔥 Best Streak: <span id="bestStreakVal">0</span>×</span>
+    </section>
+
+    <!-- 4 Interactive Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Multiplication Arena Modes">
+      <button id="tab-battle" class="mode-tab active-battle" type="button">⚔️ Boss Battle Arena</button>
+      <button id="tab-array" class="mode-tab" type="button">🔢 Visual Array &amp; Skip-Count</button>
+      <button id="tab-dojo" class="mode-tab" type="button">📊 Times Table Dojo (1×–12×)</button>
+      <button id="tab-quiz" class="mode-tab" type="button">🎓 Math Champion Quiz</button>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Tactical Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerAvatarBox" class="partner-avatar-box" role="img" aria-label="Squad Partner"></div>
+          <div>
+            <div id="bannerKicker" class="coach-kicker">⚔️ Boss Battle Arena</div>
+            <p id="bannerPrompt" class="coach-prompt">Solve each multiplication attack to launch an energy blast and defeat all 6 Arena Bosses!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: BOSS BATTLE ARENA ================= -->
+      <section id="panel-battle" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="bossSelector" class="boss-selector"></div>
+
+        <!-- Arena Stadium -->
+        <div id="arenaStadium" class="arena-stadium">
+          <!-- Player Fighter -->
+          <div class="fighter-card">
+            <span style="font-size:0.78rem; font-weight:900; color:#1d4ed8; text-transform:uppercase;">Your Squad</span>
+            <div id="playerFighterSvg" class="fighter-svg"></div>
+            <strong id="playerFighterName" style="font-size:1.05rem;">Falinks</strong>
+            <div class="hp-track"><div id="playerHpBar" class="hp-fill"></div></div>
+            <span style="font-size:0.78rem; font-weight:900; color:#15803d;">HP: <span id="playerHpText">100</span> / 100</span>
+          </div>
+
+          <!-- Center VS & Combo -->
+          <div class="vs-column">
+            <div class="vs-badge">VS</div>
+            <span id="comboPill" class="combo-pill">🔥 Combo: 1×</span>
+            <span id="bossStageTag" style="font-size:0.76rem; font-weight:900; color:#7f1d1d;">Boss 1 of 6</span>
+          </div>
+
+          <!-- Boss Rival -->
+          <div class="fighter-card boss-side">
+            <span style="font-size:0.78rem; font-weight:900; color:#dc2626; text-transform:uppercase;">Arena Boss</span>
+            <div id="bossFighterSvg" class="fighter-svg"></div>
+            <strong id="bossFighterName" style="font-size:1.05rem;">Onix</strong>
+            <div class="hp-track"><div id="bossHpBar" class="hp-fill" style="background:linear-gradient(90deg,#ef4444,#dc2626);"></div></div>
+            <span style="font-size:0.78rem; font-weight:900; color:#991b1b;">HP: <span id="bossHpText">100</span> / 100</span>
+          </div>
+        </div>
+
+        <!-- Attack Console -->
+        <div class="attack-console">
+          <h2 id="battleQuestionText" style="margin:0; font-size:clamp(1.25rem, 3vw, 1.62rem); color:#0f172a;">
+            3 × 4 = ?
+          </h2>
+
+          <div id="battleArrayHint" class="array-hint-box hidden"></div>
+
+          <div id="battleOpts" class="opts-grid"></div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:9px;">
+            <button id="toggleArrayHintBtn" class="big-btn btn-royal" type="button">👀 Show Poké Ball Array Hint</button>
+            <button id="nextBattleTurnBtn" class="big-btn btn-emerald hidden" type="button">⚔️ Next Attack →</button>
+            <button id="healRematchBtn" class="big-btn btn-gold hidden" type="button">❤️ Full Heal &amp; Rematch</button>
+          </div>
+
+          <div id="battleFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: VISUAL ARRAY & SKIP-COUNT LAB ================= -->
+      <section id="panel-array" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <!-- Build the Array Challenge Banner -->
+        <div class="target-banner">
+          <div>
+            <div style="font-size:0.78rem; font-weight:900; color:#92400e; text-transform:uppercase;">🎯 Build the Array Challenge (+10 ⭐)</div>
+            <strong id="arrayTargetLabel" style="font-size:1.12rem; color:#451a03;">Build an array for 3 × 4 = 12!</strong>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="checkArrayTargetBtn" class="big-btn btn-emerald" style="padding:8px 14px; min-height:40px;" type="button">✅ Check Array</button>
+            <button id="newArrayTargetBtn" class="big-btn btn-gold" style="padding:8px 14px; min-height:40px;" type="button">🎲 New Target</button>
+          </div>
+        </div>
+
+        <div id="arrayFeedback" class="feedback-box hidden"></div>
+
+        <div class="array-lab-grid">
+          <!-- Left: Dynamic SVG Poké Ball Array -->
+          <div class="array-canvas-box">
+            <svg id="arrayLabSvg" viewBox="0 0 380 340" role="img" aria-label="Visual Poké Ball Multiplication Array"></svg>
+            <button id="flipArrayBtn" class="big-btn btn-gold" type="button">🔄 Flip to 4 × 3 = 12 (Commutative!)</button>
+          </div>
+
+          <!-- Right: Row/Column Steppers & Live Math Breakdown -->
+          <div class="array-controls-box">
+            <div class="stepper-row">
+              <span style="font-weight:900; color:#1e3a8a;">Rows (Groups): <strong id="rowsVal" style="font-size:1.15rem;">3</strong></span>
+              <div style="display:flex; gap:6px;">
+                <button id="rowsMinusBtn" class="step-btn" type="button">−</button>
+                <button id="rowsPlusBtn" class="step-btn" type="button">+</button>
+              </div>
+            </div>
+
+            <div class="stepper-row">
+              <span style="font-weight:900; color:#1e3a8a;">Columns (Each): <strong id="colsVal" style="font-size:1.15rem;">4</strong></span>
+              <div style="display:flex; gap:6px;">
+                <button id="colsMinusBtn" class="step-btn" type="button">−</button>
+                <button id="colsPlusBtn" class="step-btn" type="button">+</button>
+              </div>
+            </div>
+
+            <div class="math-breakdown">
+              <div style="font-size:1.28rem; color:#dc2626;" id="eqDisplay">3 × 4 = 12</div>
+              <div style="font-size:0.92rem; color:#1e3a8a;" id="repAddDisplay">Repeated Addition: 4 + 4 + 4 = 12</div>
+              <div style="font-size:0.92rem; color:#15803d;" id="skipCountDisplay">Skip Counting: 4, 8, 12</div>
+            </div>
+
+            <button id="readArrayBtn" class="big-btn btn-royal" type="button">🔊 Read Array Math Aloud</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: TIMES TABLE DOJO (1x to 12x) ================= -->
+      <section id="panel-dojo" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="tableSelector" class="table-grid-selector"></div>
+
+        <div class="sub-tabs">
+          <button id="dojo-cards" class="sub-btn active" type="button">📋 Fact Cards</button>
+          <button id="dojo-skip" class="sub-btn" type="button">🔢 Skip-Count Trainer</button>
+          <button id="dojo-drill" class="sub-btn" type="button">⚡ Speed Fact Drill (+15 ⭐)</button>
+        </div>
+
+        <!-- Sub-view A: Fact Cards -->
+        <div id="view-dojoCards" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="text-align:center; font-weight:900; font-size:0.92rem; color:#92400e;">
+            Tap any card below to hear the multiplication fact spoken aloud!
+          </div>
+          <div id="factCardsDeck" class="fact-cards-deck"></div>
+        </div>
+
+        <!-- Sub-view B: Skip-Count Trainer -->
+        <div id="view-dojoSkip" class="attack-console hidden">
+          <h3 id="skipPrompt" style="margin:0; font-size:1.22rem; color:#92400e;">
+            Tap the multiples of 3 in order from smallest to largest!
+          </h3>
+          <div style="font-weight:900; font-size:0.92rem; color:#15803d;" id="skipProgressText">
+            Sequence: Start tapping!
+          </div>
+          <div id="skipBubbles" class="skip-bubbles"></div>
+          <button id="resetSkipBtn" class="big-btn btn-slate" type="button">🔄 Restart Sequence</button>
+          <div id="skipFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-view C: Speed Fact Drill -->
+        <div id="view-dojoDrill" class="attack-console hidden">
+          <div style="font-weight:900; font-size:0.88rem; color:#b45309;">
+            Table Mastery Progress: <span id="drillProgressVal">0</span> / 6 Correct
+          </div>
+          <h2 id="drillQuestionText" style="margin:0; font-size:1.55rem; color:#0f172a;">3 × 1 = ?</h2>
+          <div id="drillOpts" class="opts-grid"></div>
+          <div id="drillFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: MATH CHAMPION QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="attack-console" style="border-color:#7c3aed;">
+          <div style="font-weight:900; font-size:0.88rem; color:#5b21b6;">
+            Question <span id="quizNum">1</span> / 8 • Total Quiz Score: <span id="quizScoreVal">0</span>
+          </div>
+          <h2 id="quizQText" style="margin:0; max-width:660px; font-size:clamp(1.12rem, 2.7vw, 1.36rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="quizReadBtn" class="big-btn btn-royal" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="big-btn btn-violet hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Trophy Case: 6 Collectible Arena Badges -->
+    <section id="trophySection" class="trophy-card">
+      <div class="trophy-head">
+        <h2>🏆 Multiplication Arena Trophy Case (<span id="badgeCountVal">0</span> / 6 Badges Unlocked)</h2>
+        <span style="font-size:0.85rem; font-weight:900; color:#b91c1c;">Saved Automatically!</span>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= 5 CUSTOM INLINE SVG FIGHTING/TACTICAL POKEMON PARTNERS ================= */
+      const PARTNER_SVGS = {
+        falinks:
+          '<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef3c7" stroke="#dc2626" stroke-width="4"/>' +
+          '<!-- Back Troopers -->' +
+          '<circle cx="24" cy="64" r="14" fill="#facc15" stroke="#78350f" stroke-width="2.5"/>' +
+          '<path d="M10,64 A14,14 0 0,1 38,64 Z" fill="#dc2626"/>' +
+          '<circle cx="76" cy="64" r="14" fill="#facc15" stroke="#78350f" stroke-width="2.5"/>' +
+          '<path d="M62,64 A14,14 0 0,1 90,64 Z" fill="#dc2626"/>' +
+          '<!-- Brass Squad Leader -->' +
+          '<circle cx="50" cy="54" r="22" fill="#facc15" stroke="#78350f" stroke-width="3"/>' +
+          '<path d="M28,54 A22,22 0 0,1 72,54 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>' +
+          '<!-- Crest Horn -->' +
+          '<polygon points="45,32 55,32 50,14" fill="#facc15" stroke="#78350f" stroke-width="2"/>' +
+          '<!-- Visor & Glowing Blue Eyes -->' +
+          '<rect x="34" y="48" width="32" height="12" rx="5" fill="#0f172a"/>' +
+          '<circle cx="43" cy="54" r="3.5" fill="#38bdf8"/><circle cx="57" cy="54" r="3.5" fill="#38bdf8"/>' +
+          '</svg>',
+        lucario:
+          '<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/>' +
+          '<!-- Aura Ears -->' +
+          '<polygon points="34,36 26,10 46,28" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>' +
+          '<polygon points="66,36 74,10 54,28" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>' +
+          '<!-- Blue & Black Mask Head -->' +
+          '<ellipse cx="50" cy="54" rx="22" ry="24" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/>' +
+          '<path d="M30,46 Q50,38 70,46 L64,58 L36,58 Z" fill="#0f172a"/>' +
+          '<circle cx="41" cy="50" r="3.5" fill="#ef4444"/><circle cx="59" cy="50" r="3.5" fill="#ef4444"/>' +
+          '<!-- Cream Chest & Steel Spike -->' +
+          '<path d="M36,74 L64,74 L58,88 L42,88 Z" fill="#fef3c7"/>' +
+          '<polygon points="46,74 54,74 50,64" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>' +
+          '</svg>',
+        machamp:
+          '<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#f1f5f9" stroke="#475569" stroke-width="4"/>' +
+          '<!-- Three Head Crests -->' +
+          '<polygon points="38,28 34,12 44,24" fill="#facc15" stroke="#92400e" stroke-width="1.5"/>' +
+          '<polygon points="46,26 50,8 54,26" fill="#facc15" stroke="#92400e" stroke-width="1.5"/>' +
+          '<polygon points="62,28 66,12 56,24" fill="#facc15" stroke="#92400e" stroke-width="1.5"/>' +
+          '<!-- Flexing Arms -->' +
+          '<path d="M26,48 Q8,36 16,22" fill="none" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>' +
+          '<path d="M74,48 Q92,36 84,22" fill="none" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>' +
+          '<!-- Head & Belt -->' +
+          '<ellipse cx="50" cy="48" rx="22" ry="22" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>' +
+          '<circle cx="41" cy="44" r="3.5" fill="#ef4444"/><circle cx="59" cy="44" r="3.5" fill="#ef4444"/>' +
+          '<rect x="30" y="72" width="40" height="10" rx="4" fill="#facc15" stroke="#78350f" stroke-width="2"/>' +
+          '</svg>',
+        gallade:
+          '<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>' +
+          '<!-- Teal Knight Helmet & Red Crest -->' +
+          '<polygon points="44,26 50,8 56,26" fill="#0d9488"/>' +
+          '<path d="M28,50 A22,22 0 0,1 72,50 Z" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>' +
+          '<ellipse cx="50" cy="54" rx="20" ry="22" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>' +
+          '<circle cx="41" cy="50" r="3.5" fill="#ef4444"/><circle cx="59" cy="50" r="3.5" fill="#ef4444"/>' +
+          '<polygon points="45,70 55,70 50,58" fill="#ef4444"/>' +
+          '</svg>',
+        heracross:
+          '<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#dbeafe" stroke="#1e3a8a" stroke-width="4"/>' +
+          '<!-- Giant Beetle Horn -->' +
+          '<path d="M46,34 L46,16 L38,10 M54,34 L54,16 L62,10" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>' +
+          '<ellipse cx="50" cy="58" rx="24" ry="24" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5"/>' +
+          '<circle cx="39" cy="50" r="4.5" fill="#facc15"/><circle cx="39" cy="50" r="2" fill="#0f172a"/>' +
+          '<circle cx="61" cy="50" r="4.5" fill="#facc15"/><circle cx="61" cy="50" r="2" fill="#0f172a"/>' +
+          '<path d="M43,64 Q50,70 57,64" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</svg>'
+      };
+
+      const PARTNERS = [
+        { id: "falinks",   name: "Falinks",   role: "Brass Squad Leader" },
+        { id: "lucario",   name: "Lucario",   role: "Aura Striker" },
+        { id: "machamp",   name: "Machamp",   role: "Four-Arm Champ" },
+        { id: "gallade",   name: "Gallade",   role: "Blade Master" },
+        { id: "heracross", name: "Heracross", role: "Horn Champion" }
+      ];
+
+      /* ================= 6 PROGRESSIVE ARENA BOSSES (CUSTOM INLINE SVGs) ================= */
+      const BOSSES = [
+        {
+          id: "onix", name: "Onix", maxHp: 60,
+          svg: '<svg width="104" height="104" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#e2e8f0" stroke="#475569" stroke-width="4"/><circle cx="28" cy="70" r="14" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/><circle cx="42" cy="56" r="16" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/><polygon points="48,22 56,22 52,8" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><ellipse cx="56" cy="36" rx="18" ry="15" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/><circle cx="50" cy="34" r="3" fill="#0f172a"/><circle cx="64" cy="34" r="3" fill="#0f172a"/></svg>'
+        },
+        {
+          id: "scizor", name: "Scizor", maxHp: 80,
+          svg: '<svg width="104" height="104" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/><polygon points="34,30 26,12 44,24" fill="#dc2626"/><polygon points="50,26 50,10 56,26" fill="#dc2626"/><polygon points="66,30 74,12 56,24" fill="#dc2626"/><ellipse cx="50" cy="52" rx="22" ry="24" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/><circle cx="41" cy="48" r="4" fill="#facc15"/><circle cx="59" cy="48" r="4" fill="#facc15"/><circle cx="22" cy="64" r="12" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><circle cx="78" cy="64" r="12" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/></svg>'
+        },
+        {
+          id: "tyranitar", name: "Tyranitar", maxHp: 100,
+          svg: '<svg width="104" height="104" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#dcfce7" stroke="#15803d" stroke-width="4"/><polygon points="36,28 28,10 44,24" fill="#4ade80" stroke="#14532d" stroke-width="2"/><polygon points="64,28 72,10 56,24" fill="#4ade80" stroke="#14532d" stroke-width="2"/><ellipse cx="50" cy="54" rx="24" ry="26" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/><polygon points="38,62 62,62 50,82" fill="#38bdf8"/><circle cx="40" cy="46" r="3.5" fill="#ef4444"/><circle cx="60" cy="46" r="3.5" fill="#ef4444"/></svg>'
+        },
+        {
+          id: "aggron", name: "Aggron", maxHp: 120,
+          svg: '<svg width="104" height="104" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#f1f5f9" stroke="#334155" stroke-width="4"/><polygon points="30,36 16,18 38,28" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><polygon points="70,36 84,18 62,28" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><ellipse cx="50" cy="54" rx="24" ry="24" fill="#e2e8f0" stroke="#334155" stroke-width="3"/><circle cx="40" cy="48" r="4" fill="#38bdf8"/><circle cx="60" cy="48" r="4" fill="#38bdf8"/><rect x="34" y="62" width="32" height="12" rx="4" fill="#475569"/></svg>'
+        },
+        {
+          id: "metagross", name: "Metagross", maxHp: 140,
+          svg: '<svg width="104" height="104" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><ellipse cx="50" cy="54" rx="28" ry="22" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/><path d="M32,40 L68,68 M68,40 L32,68" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/><polygon points="34,52 44,54 36,58" fill="#ef4444"/><polygon points="66,52 56,54 64,58" fill="#ef4444"/></svg>'
+        },
+        {
+          id: "kommoo", name: "Kommo-o", maxHp: 160,
+          svg: '<svg width="104" height="104" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#fef3c7" stroke="#d97706" stroke-width="4"/><circle cx="30" cy="30" r="10" fill="#facc15" stroke="#92400e" stroke-width="2"/><circle cx="70" cy="30" r="10" fill="#facc15" stroke="#92400e" stroke-width="2"/><circle cx="50" cy="22" r="11" fill="#facc15" stroke="#92400e" stroke-width="2"/><ellipse cx="50" cy="56" rx="22" ry="24" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/><circle cx="41" cy="50" r="3.5" fill="#ef4444"/><circle cx="59" cy="50" r="3.5" fill="#ef4444"/><polygon points="42,66 58,66 50,76" fill="#facc15"/></svg>'
+        }
+      ];
+
+      /* ================= 24 HANDCRAFTED AGE-SCALED QUIZ QUESTIONS ================= */
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "There are 3 Poké Ball boxes, and each box holds 2 Poké Balls. How many Poké Balls in total?", opts: ["6 Poké Balls", "5 Poké Balls", "8 Poké Balls", "4 Poké Balls"], ans: 0, hint: "Count by 2s three times: 2, 4, ___!", exp: "3 groups of 2 = 2 + 2 + 2 = 6 Poké Balls!" },
+          { q: "What is 2 × 5?", opts: ["10", "7", "12", "8"], ans: 0, hint: "Count your fingers on 2 hands!", exp: "2 × 5 = 10!" },
+          { q: "Which multiplication equation matches 3 + 3 + 3 + 3?", opts: ["4 × 3 = 12", "3 × 3 = 9", "2 × 4 = 8", "5 × 3 = 15"], ans: 0, hint: "Count how many 3s are being added together!", exp: "Four groups of 3 is written as 4 × 3 = 12!" },
+          { q: "What is 1 × 9?", opts: ["9", "1", "10", "0"], ans: 0, hint: "Any number multiplied by 1 stays the same!", exp: "1 group of 9 is always 9!" },
+          { q: "Skip-count by 2s: 2, 4, 6, 8, ___?", opts: ["10", "9", "12", "7"], ans: 0, hint: "Add 2 more after 8!", exp: "2 × 5 = 10!" },
+          { q: "If 3 Falinks troopers each carry 3 golden shields, how many shields do they have?", opts: ["9 shields", "6 shields", "12 shields", "3 shields"], ans: 0, hint: "3 + 3 + 3 = ?", exp: "3 × 3 = 9 shields!" },
+          { q: "What is 0 × 7?", opts: ["0", "7", "1", "70"], ans: 0, hint: "Zero groups of 7 means nothing is there!", exp: "Anything multiplied by 0 equals 0!" },
+          { q: "If 2 × 4 = 8, what is 4 × 2?", opts: ["8", "6", "10", "12"], ans: 0, hint: "Flipping the array keeps the exact same total!", exp: "Because of the Commutative Property, 2 × 4 and 4 × 2 both equal 8!" }
+        ],
+        med: [
+          { q: "A Poké Ball array has 4 rows with 6 Poké Balls in each row. How many Poké Balls are there?", opts: ["24", "10", "20", "18"], ans: 0, hint: "Double 6 is 12—now double 12!", exp: "4 × 6 = 24 Poké Balls!" },
+          { q: "What is the missing factor?  ? × 5 = 30", opts: ["6", "5", "7", "25"], ans: 0, hint: "Count by 5s until you reach 30: 5, 10, 15, 20, 25, 30!", exp: "6 × 5 = 30!" },
+          { q: "Which trick helps you multiply ANY number by 4 quickly?", opts: ["Double the number, then double it again!", "Add 4 to the number", "Multiply by 10", "Subtract 4"], ans: 0, hint: "4 is 2 × 2!", exp: "Doubling twice gives ×4! For example, 4 × 7 → double 7 is 14 → double 14 is 28!" },
+          { q: "What is 6 × 6?", opts: ["36", "12", "30", "42"], ans: 0, hint: "It's a square number: 6 rows of 6!", exp: "6 × 6 = 36!" },
+          { q: "Skip-count by 4s: 4, 8, 12, 16, ___?", opts: ["20", "18", "24", "22"], ans: 0, hint: "4 × 5 = ?", exp: "16 + 4 = 20 (4 × 5 = 20)!" },
+          { q: "Every multiple of 5 ALWAYS ends in which two digits?", opts: ["0 or 5", "2 or 4", "1 or 9", "3 or 6"], ans: 0, hint: "Look at 5, 10, 15, 20, 25, 30...", exp: "Multiples of 5 always end in 0 or 5!" },
+          { q: "A garden patch is 5 meters long and 3 meters wide. What is its area?", opts: ["15 square meters", "8 square meters", "16 square meters", "12 square meters"], ans: 0, hint: "Multiply 5 × 3!", exp: "Area = 5 × 3 = 15 square meters!" },
+          { q: "Which property tells us that 3 × 6 gives the exact same answer as 6 × 3?", opts: ["Commutative Property", "Zero Property", "Subtraction Rule", "Division Rule"], ans: 0, hint: "Remember flipping the array in our Visual Array Lab!", exp: "The Commutative Property of Multiplication says order doesn't change the product!" }
+        ],
+        hard: [
+          { q: "What is the missing factor?  ? × 8 = 56", opts: ["7", "6", "8", "9"], ans: 0, hint: "Remember the rhyme: 5, 6, 7, 8 → 56 = 7 × 8!", exp: "7 × 8 = 56!" },
+          { q: "How can you use the Distributive Property to solve 7 × 12 easily?", opts: ["(7 × 10) + (7 × 2) = 70 + 14 = 84", "(7 + 10) × 2 = 34", "7 × 10 = 70", "12 + 7 = 19"], ans: 0, hint: "Break 12 into 10 + 2!", exp: "Splitting 12 into 10 + 2 makes 7 × 12 = 70 + 14 = 84!" },
+          { q: "What is 9 × 8?", opts: ["72", "63", "81", "64"], ans: 0, hint: "Think (10 × 8) − 8 = 80 − 8!", exp: "9 × 8 = 72!" },
+          { q: "Falinks has 6 troopers. Each trooper wins 4 battles and earns 3 stars per battle. How many stars total?", opts: ["72 stars", "24 stars", "13 stars", "48 stars"], ans: 0, hint: "First find 6 × 4 = 24 battles, then multiply 24 × 3!", exp: "6 × 4 × 3 = 24 × 3 = 72 stars!" },
+          { q: "What is 12 × 12?", opts: ["144", "124", "132", "120"], ans: 0, hint: "12 × 10 = 120, plus 12 × 2 = 24!", exp: "12 × 12 = 144 (also known as one gross)!" },
+          { q: "If 7 × 9 = 63, what is 63 ÷ 9?", opts: ["7", "9", "54", "6"], ans: 0, hint: "Multiplication and division are inverse fact-family partners!", exp: "Since 7 × 9 = 63, 63 ÷ 9 = 7!" },
+          { q: "What is 11 × 9?", opts: ["99", "90", "109", "89"], ans: 0, hint: "Single digits times 11 repeat the digit twice!", exp: "11 × 9 = 99!" },
+          { q: "Which equation equals 48?", opts: ["6 × 8", "7 × 7", "9 × 5", "4 × 11"], ans: 0, hint: "Check each product: 7×7=49, 9×5=45, 4×11=44...", exp: "6 × 8 = 48 (and 4 × 12 = 48 too)!" }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE ARENA BADGES ================= */
+      const BADGES = [
+        { id: "squad_recruit", icon: "⚔️", name: "Squad Recruit",      desc: "Win 5 battle attacks" },
+        { id: "array_arch",    icon: "🔢", name: "Array Architect",    desc: "Complete 5 Visual Array builds" },
+        { id: "table_master",  icon: "📊", name: "Table Master",       desc: "Master 3 times tables in Dojo" },
+        { id: "combo_cmd",     icon: "🔥", name: "Combo Commander",    desc: "Reach a 5× attack streak" },
+        { id: "arena_champ",   icon: "🏆", name: "Arena Champion",     desc: "Defeat all 6 Arena Bosses" },
+        { id: "grand_tact",    icon: "🎓", name: "Grand Tactician",    desc: "Answer 15+ Quiz Qs correctly" }
+      ];
+
+      function getBadgeSvg(id) {
+        const open = '<svg width="44" height="44" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+        switch (id) {
+          case "squad_recruit":
+            return open + '<path d="M12,36 L36,12 M36,36 L12,12" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="7" fill="#facc15" stroke="#78350f" stroke-width="2"/></svg>';
+          case "array_arch":
+            return open + '<g fill="#2563eb"><circle cx="15" cy="15" r="5"/><circle cx="24" cy="15" r="5"/><circle cx="33" cy="15" r="5"/><circle cx="15" cy="24" r="5"/><circle cx="24" cy="24" r="5"/><circle cx="33" cy="24" r="5"/><circle cx="15" cy="33" r="5"/><circle cx="24" cy="33" r="5"/><circle cx="33" cy="33" r="5"/></g></svg>';
+          case "table_master":
+            return open + '<rect x="10" y="10" width="28" height="28" rx="6" fill="#f59e0b" stroke="#78350f" stroke-width="3"/><text x="24" y="30" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">12×</text></svg>';
+          case "combo_cmd":
+            return open + '<polygon points="24,6 29,18 42,18 32,26 35,39 24,31 13,39 16,26 6,18 19,18" fill="#facc15" stroke="#dc2626" stroke-width="2.5"/></svg>';
+          case "arena_champ":
+            return open + '<path d="M14,12 L34,12 L30,28 L18,28 Z" fill="#facc15" stroke="#92400e" stroke-width="2.5"/><rect x="21" y="28" width="6" height="8" fill="#92400e"/><rect x="15" y="36" width="18" height="4" rx="2" fill="#78350f"/></svg>';
+          default:
+            return open + '<polygon points="10,34 12,16 20,24 24,12 28,24 36,16 38,34" fill="#facc15" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+      }
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        partnerId: "falinks",
+        level: "easy",
+        voiceOn: true,
+        soundOn: true,
+        stars: 0,
+        battlesWon: 0,
+        defeatedBosses: [],
+        arraysBuilt: 0,
+        masteredTables: [],
+        quizScore: 0,
+        bestStreak: 0,
+        badges: {}
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "battle";
+      let currentSpeakText = "";
+
+      // Boss Battle State
+      let activeBossIdx = 0;
+      let playerHp = 100;
+      let bossHp = 60;
+      let battleCombo = 0;
+      let currentBattleQ = null;
+      let battleTurnAnswered = false;
+      let showBattleArrayHint = false;
+
+      // Array Lab State
+      let arrayRows = 3;
+      let arrayCols = 4;
+      let targetArrayR = 3;
+      let targetArrayC = 4;
+
+      // Dojo State
+      let dojoTable = 2;
+      let dojoSubMode = "cards";
+      let skipNextStep = 1;
+      let drillCorrectCount = 0;
+      let currentDrillQ = null;
+      let drillAnswered = false;
+
+      // Quiz State
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._multUtterance = null;
+
+      /* ================= WEB AUDIO & SPEECH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSwordClang() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(340, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.17);
+        } catch (e) {}
+      }
+
+      function playGentleThud() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(190, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(95, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.13, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.19);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.2);
+        } catch (e) {}
+      }
+
+      function playFanfare(freqs) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const notes = freqs || [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!stats.voiceOn) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._multUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.04;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_multiplication_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_multiplication_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.defeatedBosses)) stats.defeatedBosses = [];
+              if (!Array.isArray(stats.masteredTables)) stats.masteredTables = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.battlesWon >= 5) stats.badges.squad_recruit = true;
+        if (stats.arraysBuilt >= 5) stats.badges.array_arch = true;
+        if (stats.masteredTables.length >= 3) stats.badges.table_master = true;
+        if (stats.bestStreak >= 5) stats.badges.combo_cmd = true;
+        if (stats.defeatedBosses.length >= 6) stats.badges.arena_champ = true;
+        if (stats.quizScore >= 15) stats.badges.grand_tact = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("bestStreakVal").textContent = stats.bestStreak;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let unlockedCount = 0;
+        BADGES.forEach(function (b) {
+          const isUnlocked = !!stats.badges[b.id];
+          if (isUnlocked) unlockedCount += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (isUnlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<div class="badge-svg-wrap">' + (isUnlocked ? getBadgeSvg(b.id) : '<span style="font-size:1.6rem;">🔒</span>') + '</div>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = unlockedCount;
+        document.getElementById("hudBadgeCount").textContent = unlockedCount;
+      }
+
+      /* ================= PARTNERS ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#991b1b;">⚔️ Squad Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.innerHTML = (PARTNER_SVGS[p.id] || PARTNER_SVGS.falinks) + '<span>' + p.name + '</span>';
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId];
+            document.getElementById("playerFighterSvg").innerHTML = PARTNER_SVGS[stats.partnerId];
+            document.getElementById("playerFighterName").textContent = p.name;
+            playSwordClang();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[activeP.id];
+        document.getElementById("playerFighterSvg").innerHTML = PARTNER_SVGS[activeP.id];
+        document.getElementById("playerFighterName").textContent = activeP.name;
+      }
+
+      /* ================= POKE BALL ARRAY SVG BUILDER ================= */
+      function buildPokeBallArraySvg(rows, cols, maxW, maxH) {
+        const w = maxW || 380;
+        const h = maxH || 320;
+        const padX = 24;
+        const padY = 24;
+        const cellW = (w - padX * 2) / cols;
+        const cellH = (h - padY * 2) / rows;
+        const r = Math.max(7, Math.min(20, Math.min(cellW, cellH) * 0.38));
+
+        let balls = "";
+        for (let row = 0; row < rows; row++) {
+          for (let col = 0; col < cols; col++) {
+            const cx = padX + col * cellW + cellW / 2;
+            const cy = padY + row * cellH + cellH / 2;
+            balls +=
+              '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')">' +
+              '<circle r="' + r.toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>' +
+              '<path d="M-' + r.toFixed(1) + ',0 A' + r.toFixed(1) + ',' + r.toFixed(1) + ' 0 0,1 ' + r.toFixed(1) + ',0 Z" fill="#ef4444" stroke="#0f172a" stroke-width="1.8"/>' +
+              '<line x1="-' + r.toFixed(1) + '" y1="0" x2="' + r.toFixed(1) + '" y2="0" stroke="#0f172a" stroke-width="2"/>' +
+              '<circle r="' + (r * 0.3).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>' +
+              '</g>';
+          }
+        }
+        return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' + balls + '</svg>';
+      }
+
+      /* ================= TAB 1: BOSS BATTLE ARENA ================= */
+      function getMaxFactorForLevel() {
+        if (stats.level === "easy") return 3;
+        if (stats.level === "med") return 6;
+        return 12;
+      }
+
+      function renderBossSelector() {
+        const wrap = document.getElementById("bossSelector");
+        wrap.innerHTML = "";
+        BOSSES.forEach(function (b, idx) {
+          const defeated = stats.defeatedBosses.indexOf(b.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "boss-pill" + (idx === activeBossIdx ? " active" : "") + (defeated ? " defeated" : "");
+          btn.textContent = "Boss " + (idx + 1) + ": " + b.name + (defeated ? " 🏆" : "");
+          btn.addEventListener("click", function () {
+            activeBossIdx = idx;
+            startBossEncounter();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function updateArenaHpBars() {
+        const boss = BOSSES[activeBossIdx];
+        document.getElementById("playerHpText").textContent = Math.max(0, playerHp);
+        document.getElementById("playerHpBar").style.width = Math.max(0, playerHp) + "%";
+        document.getElementById("bossHpText").textContent = Math.max(0, bossHp);
+        document.getElementById("bossHpBar").style.width = Math.max(0, Math.round((bossHp / boss.maxHp) * 100)) + "%";
+        document.getElementById("comboPill").textContent = "🔥 Combo: " + Math.min(5, Math.max(1, battleCombo)) + "×";
+      }
+
+      function startBossEncounter() {
+        const boss = BOSSES[activeBossIdx];
+        playerHp = 100;
+        bossHp = boss.maxHp;
+        battleCombo = 0;
+        document.getElementById("bossFighterSvg").innerHTML = boss.svg;
+        document.getElementById("bossFighterName").textContent = boss.name;
+        document.getElementById("bossStageTag").textContent = "Boss " + (activeBossIdx + 1) + " of 6";
+        document.getElementById("healRematchBtn").classList.add("hidden");
+        renderBossSelector();
+        updateArenaHpBars();
+        generateBattleTurn();
+      }
+
+      function generateBattleTurn() {
+        battleTurnAnswered = false;
+        showBattleArrayHint = false;
+        document.getElementById("battleArrayHint").classList.add("hidden");
+        document.getElementById("toggleArrayHintBtn").textContent = "👀 Show Poké Ball Array Hint";
+        document.getElementById("battleFeedback").classList.add("hidden");
+        document.getElementById("nextBattleTurnBtn").classList.add("hidden");
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+
+        const maxF = getMaxFactorForLevel();
+        const a = 1 + Math.floor(Math.random() * maxF);
+        const b = 1 + Math.floor(Math.random() * maxF);
+        const product = a * b;
+
+        const isMissingFactor = stats.level === "hard" && Math.random() < 0.4;
+        const ans = isMissingFactor ? a : product;
+        const qText = isMissingFactor
+          ? ("Missing Factor Attack!   ? × " + b + " = " + product)
+          : (a + " × " + b + " = ?");
+
+        currentBattleQ = { a: a, b: b, product: product, ans: ans, isMissingFactor: isMissingFactor };
+        document.getElementById("battleQuestionText").textContent = qText;
+        document.getElementById("battleArrayHint").innerHTML = buildPokeBallArraySvg(Math.min(10, a), Math.min(10, b), 360, 210);
+        currentSpeakText = isMissingFactor
+          ? ("What number times " + b + " equals " + product + "?")
+          : ("What is " + a + " times " + b + "?");
+
+        // Build 4 plausible choices
+        const raw = [ans, ans + b, Math.max(1, ans - b), a + b];
+        const unique = [];
+        raw.forEach(function (v) { if (unique.indexOf(v) === -1) unique.push(v); });
+        while (unique.length < 4) unique.push(ans + unique.length * 2 + 1);
+
+        const choices = shuffle(unique);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("battleOpts");
+        wrap.innerHTML = "";
+
+        choices.forEach(function (val, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = val === ans ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + val + '</span>';
+          btn.addEventListener("click", function () { handleBattleAnswer(val, btn); });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function handleBattleAnswer(pickedVal, btnEl) {
+        if (battleTurnAnswered) return;
+        battleTurnAnswered = true;
+
+        document.querySelectorAll("#battleOpts .opt-card").forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "1") b.classList.add("correct");
+        });
+
+        const boss = BOSSES[activeBossIdx];
+        const fb = document.getElementById("battleFeedback");
+        const skipSeq = [];
+        for (let k = 1; k <= currentBattleQ.a; k++) skipSeq.push(k * currentBattleQ.b);
+        const breakdown = currentBattleQ.a + " × " + currentBattleQ.b + " = " + currentBattleQ.product + " (Skip-count: " + skipSeq.join(", ") + ")";
+
+        if (pickedVal === currentBattleQ.ans) {
+          battleCombo += 1;
+          if (battleCombo > stats.bestStreak) stats.bestStreak = battleCombo;
+          stats.battlesWon += 1;
+          stats.stars += 10;
+
+          const mult = Math.min(5, battleCombo);
+          const dmg = 20 + (mult - 1) * 5;
+          bossHp = Math.max(0, bossHp - dmg);
+
+          // Fire animated energy beam
+          const stadium = document.getElementById("arenaStadium");
+          const beam = document.createElement("div");
+          beam.className = "energy-beam";
+          stadium.appendChild(beam);
+          setTimeout(function () { if (beam.parentNode) beam.parentNode.removeChild(beam); }, 500);
+
+          const pSvg = document.getElementById("playerFighterSvg");
+          const bSvg = document.getElementById("bossFighterSvg");
+          pSvg.classList.remove("lunge");
+          bSvg.classList.remove("hit-shake");
+          void pSvg.offsetWidth;
+          pSvg.classList.add("lunge");
+          setTimeout(function () { bSvg.classList.add("hit-shake"); }, 160);
+
+          playSwordClang();
+          updateArenaHpBars();
+
+          if (bossHp === 0) {
+            stats.stars += 25;
+            if (stats.defeatedBosses.indexOf(boss.id) === -1) {
+              stats.defeatedBosses.push(boss.id);
+            }
+            document.getElementById("partnerAvatarBox").classList.add("bounce");
+            fb.className = "feedback-box good";
+            fb.textContent = "🏆 VICTORY! You defeated " + boss.name + "! +10 ⭐ Attack +25 ⭐ Boss Defeated Bonus!";
+            document.getElementById("healRematchBtn").classList.remove("hidden");
+            setTimeout(function () { playFanfare([523.25, 659.25, 783.99, 1046.5, 1318.5]); }, 180);
+            speakText("Victory! You defeated " + boss.name + "!");
+          } else {
+            fb.className = "feedback-box good";
+            fb.textContent = "⚔️ Direct Hit for " + dmg + " DMG! (" + mult + "× Combo) +10 ⭐ — " + breakdown;
+            document.getElementById("nextBattleTurnBtn").classList.remove("hidden");
+          }
+        } else {
+          btnEl.classList.add("wrong");
+          battleCombo = 0;
+          playerHp = Math.max(10, playerHp - 15);
+          updateArenaHpBars();
+          playGentleThud();
+
+          fb.className = "feedback-box bad";
+          fb.textContent = "🛡️ Guard up! Let's check the groups: " + breakdown;
+          document.getElementById("nextBattleTurnBtn").classList.remove("hidden");
+        }
+
+        fb.classList.remove("hidden");
+        saveStats();
+        renderBossSelector();
+        renderStatsAndBadges();
+      }
+
+      /* ================= TAB 2: VISUAL ARRAY & SKIP-COUNT LAB ================= */
+      function generateArrayTarget() {
+        const maxF = getMaxFactorForLevel();
+        targetArrayR = 1 + Math.floor(Math.random() * maxF);
+        targetArrayC = 1 + Math.floor(Math.random() * maxF);
+        document.getElementById("arrayTargetLabel").textContent =
+          "Build an array for " + targetArrayR + " × " + targetArrayC + " = " + (targetArrayR * targetArrayC) + "!";
+        document.getElementById("arrayFeedback").classList.add("hidden");
+      }
+
+      function renderArrayLab() {
+        const maxDim = getMaxFactorForLevel();
+        arrayRows = Math.max(1, Math.min(maxDim, arrayRows));
+        arrayCols = Math.max(1, Math.min(maxDim, arrayCols));
+
+        document.getElementById("rowsVal").textContent = arrayRows;
+        document.getElementById("colsVal").textContent = arrayCols;
+
+        const total = arrayRows * arrayCols;
+        document.getElementById("eqDisplay").textContent = arrayRows + " × " + arrayCols + " = " + total;
+
+        const addTerms = [];
+        const skipTerms = [];
+        for (let r = 1; r <= arrayRows; r++) {
+          addTerms.push(String(arrayCols));
+          skipTerms.push(String(r * arrayCols));
+        }
+        document.getElementById("repAddDisplay").textContent = "Repeated Addition: " + addTerms.join(" + ") + " = " + total;
+        document.getElementById("skipCountDisplay").textContent = "Skip Counting: " + skipTerms.join(", ");
+        document.getElementById("flipArrayBtn").textContent = "🔄 Flip to " + arrayCols + " × " + arrayRows + " = " + total + " (Commutative!)";
+
+        document.getElementById("arrayLabSvg").innerHTML = buildPokeBallArraySvg(arrayRows, arrayCols, 380, 320);
+        currentSpeakText = arrayRows + " rows of " + arrayCols + " equals " + total + ". Skip counting: " + skipTerms.join(", ");
+      }
+
+      function checkArrayTarget() {
+        const fb = document.getElementById("arrayFeedback");
+        if (arrayRows === targetArrayR && arrayCols === targetArrayC) {
+          stats.arraysBuilt += 1;
+          stats.stars += 10;
+          saveStats();
+          renderStatsAndBadges();
+          fb.className = "feedback-box good";
+          fb.textContent = "🎉 Exact Array Built! " + arrayRows + " rows × " + arrayCols + " columns = " + (arrayRows * arrayCols) + "! +10 ⭐";
+          document.getElementById("partnerAvatarBox").classList.add("bounce");
+          setTimeout(function () { document.getElementById("partnerAvatarBox").classList.remove("bounce"); }, 1100);
+          playFanfare();
+          speakText("Awesome array! " + arrayRows + " times " + arrayCols + " equals " + (arrayRows * arrayCols));
+        } else {
+          fb.className = "feedback-box hint";
+          fb.textContent = "🔢 You currently have " + arrayRows + " rows × " + arrayCols + " columns. Adjust Rows to " + targetArrayR + " and Columns to " + targetArrayC + "!";
+          playGentleThud();
+        }
+        fb.classList.remove("hidden");
+      }
+
+      /* ================= TAB 3: TIMES TABLE DOJO (1x to 12x) ================= */
+      function renderTableSelector() {
+        const wrap = document.getElementById("tableSelector");
+        wrap.innerHTML = "";
+        for (let n = 1; n <= 12; n++) {
+          const isMastered = stats.masteredTables.indexOf(n) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tbl-btn" + (n === dojoTable ? " active" : "") + (isMastered ? " mastered" : "");
+          btn.textContent = n + "×" + (isMastered ? " ⭐" : "");
+          btn.addEventListener("click", function () {
+            dojoTable = n;
+            playSwordClang();
+            renderTableSelector();
+            renderDojoActiveView();
+          });
+          wrap.appendChild(btn);
+        }
+      }
+
+      function renderDojoActiveView() {
+        document.getElementById("view-dojoCards").classList.toggle("hidden", dojoSubMode !== "cards");
+        document.getElementById("view-dojoSkip").classList.toggle("hidden", dojoSubMode !== "skip");
+        document.getElementById("view-dojoDrill").classList.toggle("hidden", dojoSubMode !== "drill");
+
+        if (dojoSubMode === "cards") {
+          const deck = document.getElementById("factCardsDeck");
+          deck.innerHTML = "";
+          for (let m = 1; m <= 12; m++) {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "fact-card";
+            card.textContent = dojoTable + " × " + m + " = " + (dojoTable * m);
+            card.addEventListener("click", function () {
+              playSwordClang();
+              speakText(dojoTable + " times " + m + " equals " + (dojoTable * m));
+            });
+            deck.appendChild(card);
+          }
+          currentSpeakText = "Viewing the " + dojoTable + " times table. Tap any card to hear it aloud!";
+        } else if (dojoSubMode === "skip") {
+          loadSkipCountTrainer();
+        } else {
+          drillCorrectCount = 0;
+          loadSpeedDrillQuestion();
+        }
+      }
+
+      function loadSkipCountTrainer() {
+        skipNextStep = 1;
+        document.getElementById("skipFeedback").classList.add("hidden");
+        document.getElementById("skipPrompt").textContent = "Tap the first 8 multiples of " + dojoTable + " in order!";
+        document.getElementById("skipProgressText").textContent = "Sequence: Start tapping!";
+        currentSpeakText = "Tap the first eight multiples of " + dojoTable + " in order!";
+
+        const multiples = [];
+        for (let i = 1; i <= 8; i++) multiples.push(i * dojoTable);
+        const shuffled = shuffle(multiples);
+
+        const wrap = document.getElementById("skipBubbles");
+        wrap.innerHTML = "";
+        const foundList = [];
+
+        shuffled.forEach(function (val) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "skip-bubble";
+          b.textContent = String(val);
+          b.addEventListener("click", function () {
+            const expected = skipNextStep * dojoTable;
+            const fb = document.getElementById("skipFeedback");
+            if (val === expected) {
+              b.disabled = true;
+              foundList.push(val);
+              document.getElementById("skipProgressText").textContent = "Sequence: " + foundList.join(" → ");
+              playSwordClang();
+              skipNextStep += 1;
+
+              if (skipNextStep > 8) {
+                stats.stars += 10;
+                saveStats();
+                renderStatsAndBadges();
+                fb.className = "feedback-box good";
+                fb.textContent = "🎉 Skip-Count Mastered! " + foundList.join(", ") + "! +10 ⭐";
+                fb.classList.remove("hidden");
+                playFanfare();
+                speakText("Awesome skip counting!");
+              } else {
+                fb.classList.add("hidden");
+              }
+            } else {
+              fb.className = "feedback-box hint";
+              fb.textContent = "💡 Next multiple is " + skipNextStep + " × " + dojoTable + " = " + expected + "!";
+              fb.classList.remove("hidden");
+              playGentleThud();
+            }
+          });
+          wrap.appendChild(b);
+        });
+      }
+
+      function loadSpeedDrillQuestion() {
+        drillAnswered = false;
+        document.getElementById("drillProgressVal").textContent = drillCorrectCount;
+        document.getElementById("drillFeedback").classList.add("hidden");
+
+        const mult = 1 + Math.floor(Math.random() * 12);
+        const ans = dojoTable * mult;
+        currentDrillQ = { mult: mult, ans: ans };
+        document.getElementById("drillQuestionText").textContent = dojoTable + " × " + mult + " = ?";
+        currentSpeakText = "What is " + dojoTable + " times " + mult + "?";
+
+        const raw = [ans, ans + dojoTable, Math.max(1, ans - dojoTable), dojoTable + mult];
+        const unique = [];
+        raw.forEach(function (v) { if (unique.indexOf(v) === -1) unique.push(v); });
+        while (unique.length < 4) unique.push(ans + unique.length * 3 + 1);
+
+        const choices = shuffle(unique);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("drillOpts");
+        wrap.innerHTML = "";
+
+        choices.forEach(function (val, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = val === ans ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + val + '</span>';
+          btn.addEventListener("click", function () {
+            if (drillAnswered) return;
+            drillAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("drillFeedback");
+            if (val === ans) {
+              drillCorrectCount += 1;
+              document.getElementById("drillProgressVal").textContent = drillCorrectCount;
+              playSwordClang();
+
+              if (drillCorrectCount >= 6) {
+                stats.stars += 15;
+                if (stats.masteredTables.indexOf(dojoTable) === -1) {
+                  stats.masteredTables.push(dojoTable);
+                }
+                saveStats();
+                renderTableSelector();
+                renderStatsAndBadges();
+
+                fb.className = "feedback-box good";
+                fb.textContent = "⭐ TABLE MASTERED! You conquered the " + dojoTable + "× Table! +15 ⭐";
+                fb.classList.remove("hidden");
+                playFanfare();
+                speakText("Table mastered! You conquered the " + dojoTable + " times table!");
+                drillCorrectCount = 0;
+                setTimeout(loadSpeedDrillQuestion, 1900);
+              } else {
+                fb.className = "feedback-box good";
+                fb.textContent = "✅ Nice! " + dojoTable + " × " + mult + " = " + ans + " (" + drillCorrectCount + "/6)";
+                fb.classList.remove("hidden");
+                setTimeout(loadSpeedDrillQuestion, 950);
+              }
+            } else {
+              btn.classList.add("wrong");
+              playGentleThud();
+              fb.className = "feedback-box bad";
+              fb.textContent = "📊 " + dojoTable + " × " + mult + " = " + ans + ". Let's try the next one!";
+              fb.classList.remove("hidden");
+              setTimeout(loadSpeedDrillQuestion, 1400);
+            }
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: MATH CHAMPION QUIZ ================= */
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("quizNum").textContent = idx + 1;
+        document.getElementById("quizScoreVal").textContent = stats.quizScore;
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.quizScore += 1;
+              document.getElementById("quizScoreVal").textContent = stats.quizScore;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "⚔️ Tactical Triumph! +10 ⭐ — Falinks's Math Tip: " + currentQuiz.exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🛡️ Good try! Falinks's Math Tip: " + currentQuiz.exp;
+              playGentleThud();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & AGE LEVEL SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("panel-battle").classList.toggle("hidden", tab !== "battle");
+        document.getElementById("panel-array").classList.toggle("hidden", tab !== "array");
+        document.getElementById("panel-dojo").classList.toggle("hidden", tab !== "dojo");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-battle").className = "mode-tab" + (tab === "battle" ? " active-battle" : "");
+        document.getElementById("tab-array").className = "mode-tab" + (tab === "array" ? " active-array" : "");
+        document.getElementById("tab-dojo").className = "mode-tab" + (tab === "dojo" ? " active-dojo" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "battle") {
+          document.getElementById("bannerKicker").textContent = "⚔️ Boss Battle Arena";
+          document.getElementById("bannerPrompt").textContent = "Solve each multiplication attack to launch an energy blast and defeat all 6 Arena Bosses!";
+          startBossEncounter();
+        } else if (tab === "array") {
+          document.getElementById("bannerKicker").textContent = "🔢 Visual Array & Skip-Count Lab";
+          document.getElementById("bannerPrompt").textContent = "Adjust Rows and Columns to build Poké Ball arrays, see repeated addition, and flip equations!";
+          generateArrayTarget();
+          renderArrayLab();
+        } else if (tab === "dojo") {
+          document.getElementById("bannerKicker").textContent = "📊 Times Table Dojo (1×–12×)";
+          document.getElementById("bannerPrompt").textContent = "Pick any times table from 1× to 12× to practice Fact Cards, Skip-Counting, or Speed Drills!";
+          renderTableSelector();
+          renderDojoActiveView();
+        } else {
+          document.getElementById("bannerKicker").textContent = "🎓 Math Champion Quiz";
+          document.getElementById("bannerPrompt").textContent = "Answer multiplication strategy questions to earn +10 ⭐ Stars and unlock Arena Badges!";
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "battle") generateBattleTurn();
+        else if (activeTab === "array") { generateArrayTarget(); renderArrayLab(); }
+        else if (activeTab === "quiz") loadQuizQuestion();
+      }
+
+      /* ================= INITIALIZATION ================= */
+      loadStats();
+
+      document.getElementById("voiceToggleBtn").textContent = stats.voiceOn ? "🗣️ Read Aloud: On" : "🔇 Read Aloud: Off";
+      document.getElementById("voiceToggleBtn").classList.toggle("off", !stats.voiceOn);
+      document.getElementById("soundToggleBtn").textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+      document.getElementById("soundToggleBtn").classList.toggle("off", !stats.soundOn);
+
+      document.getElementById("voiceToggleBtn").addEventListener("click", function () {
+        stats.voiceOn = !stats.voiceOn;
+        this.textContent = stats.voiceOn ? "🗣️ Read Aloud: On" : "🔇 Read Aloud: Off";
+        this.classList.toggle("off", !stats.voiceOn);
+        if (!stats.voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveStats();
+      });
+
+      document.getElementById("soundToggleBtn").addEventListener("click", function () {
+        stats.soundOn = !stats.soundOn;
+        this.textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !stats.soundOn);
+        saveStats();
+      });
+
+      document.getElementById("trophyJumpBtn").addEventListener("click", function () {
+        document.getElementById("trophySection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-battle").addEventListener("click", function () { switchTab("battle"); });
+      document.getElementById("tab-array").addEventListener("click", function () { switchTab("array"); });
+      document.getElementById("tab-dojo").addEventListener("click", function () { switchTab("dojo"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Tab 1 Battle listeners
+      document.getElementById("toggleArrayHintBtn").addEventListener("click", function () {
+        showBattleArrayHint = !showBattleArrayHint;
+        document.getElementById("battleArrayHint").classList.toggle("hidden", !showBattleArrayHint);
+        this.textContent = showBattleArrayHint ? "🙈 Hide Poké Ball Array" : "👀 Show Poké Ball Array Hint";
+        playSwordClang();
+      });
+      document.getElementById("nextBattleTurnBtn").addEventListener("click", generateBattleTurn);
+      document.getElementById("healRematchBtn").addEventListener("click", function () {
+        if (activeBossIdx < BOSSES.length - 1 && bossHp === 0) {
+          activeBossIdx += 1;
+        }
+        startBossEncounter();
+      });
+
+      // Tab 2 Array Lab listeners
+      document.getElementById("rowsMinusBtn").addEventListener("click", function () { arrayRows = Math.max(1, arrayRows - 1); playSwordClang(); renderArrayLab(); });
+      document.getElementById("rowsPlusBtn").addEventListener("click", function () { arrayRows = Math.min(getMaxFactorForLevel(), arrayRows + 1); playSwordClang(); renderArrayLab(); });
+      document.getElementById("colsMinusBtn").addEventListener("click", function () { arrayCols = Math.max(1, arrayCols - 1); playSwordClang(); renderArrayLab(); });
+      document.getElementById("colsPlusBtn").addEventListener("click", function () { arrayCols = Math.min(getMaxFactorForLevel(), arrayCols + 1); playSwordClang(); renderArrayLab(); });
+      document.getElementById("flipArrayBtn").addEventListener("click", function () {
+        const tmp = arrayRows;
+        arrayRows = arrayCols;
+        arrayCols = tmp;
+        playSwordClang();
+        renderArrayLab();
+      });
+      document.getElementById("readArrayBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+      document.getElementById("checkArrayTargetBtn").addEventListener("click", checkArrayTarget);
+      document.getElementById("newArrayTargetBtn").addEventListener("click", generateArrayTarget);
+
+      // Tab 3 Dojo listeners
+      ["cards", "skip", "drill"].forEach(function (sub) {
+        document.getElementById("dojo-" + sub).addEventListener("click", function () {
+          dojoSubMode = sub;
+          ["cards", "skip", "drill"].forEach(function (k) {
+            document.getElementById("dojo-" + k).classList.toggle("active", k === sub);
+          });
+          renderDojoActiveView();
+        });
+      });
+      document.getElementById("resetSkipBtn").addEventListener("click", loadSkipCountTrainer);
+
+      // Tab 4 Quiz listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Boot
+      if (!PARTNER_SVGS[stats.partnerId]) stats.partnerId = "falinks";
+      renderPartners();
+      renderStatsAndBadges();
+      setLevel(stats.level);
+      switchTab("battle");
+    });
+  </script>
+</body>
+</html>
