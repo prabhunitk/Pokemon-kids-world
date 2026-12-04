@@ -1,1 +1,2489 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#dc2626" />
+  <title>⚔️ Victini's Pokémon Battle Arena — Pokémon Kids World</title>
+  <style>
+    /* ================= DESIGN TOKENS (DAY & NIGHT) ================= */
+    :root {
+      --bg-page: linear-gradient(160deg, #eff6ff 0%, #fef9c3 48%, #ffedd5 100%);
+      --bg-dots: radial-gradient(rgba(234, 88, 12, 0.12) 1.5px, transparent 1.5px);
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-warm: #fffbeb;
+      --border-light: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --header-bg: linear-gradient(135deg, #0b1437 0%, #1e3a8a 46%, #ea580c 100%);
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-dark: #b45309;
+      --red: #ef4444;
+      --red-dark: #b91c1c;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --purple: #7c3aed;
+      --radius: 20px;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.13);
+    }
+
+    html[data-theme="night"] {
+      --bg-page: linear-gradient(160deg, #070b1e 0%, #0f172a 50%, #1e1b4b 100%);
+      --bg-dots: radial-gradient(rgba(250, 204, 21, 0.18) 1.5px, transparent 1.5px);
+      --card-bg: #151e3d;
+      --surface-soft: #1d2852;
+      --surface-warm: #272247;
+      --border-light: #3b4b82;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 72px;
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.3s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-dots);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a { font-family: inherit; touch-action: manipulation; }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 250;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP HEADER BAR ================= */
+    .top-bar {
+      position: sticky;
+      top: 6px;
+      z-index: 70;
+      background: var(--header-bg);
+      color: #ffffff;
+      border: 2.5px solid var(--gold-bright);
+      border-bottom: 5px solid var(--gold-dark);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(0.98rem, 2.5vw, 1.38rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.75rem;
+      color: #ffedd5;
+      font-weight: 700;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.8);
+      border-bottom: 4px solid rgba(11, 20, 55, 0.55);
+      background: rgba(11, 20, 55, 0.34);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.79rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .voice-style-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(11, 20, 55, 0.45);
+      border: 2px solid rgba(254, 240, 138, 0.72);
+      border-bottom: 4px solid rgba(11, 20, 55, 0.5);
+      border-radius: 14px;
+      padding: 2px;
+      gap: 2px;
+      min-height: 44px;
+    }
+
+    .voice-style-btn {
+      border: none;
+      background: transparent;
+      color: #fef9c3;
+      border-radius: 11px;
+      padding: 6px 8px;
+      min-height: 36px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .voice-style-btn.active {
+      background: #fef08a;
+      color: #0b1437;
+    }
+
+    /* ================= 5 MAIN NAVIGATION TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid var(--border-light);
+      border-bottom: 4px solid #1e3a8a;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #ea580c);
+      color: #ffffff;
+      border-color: #fef08a;
+      border-bottom-color: #9a3412;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ================= MAIN STAGE CARD & BUTTONS ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--border-light);
+      border-bottom: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.38);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-red     { background: #ef4444; border-bottom-color: #991b1b; }
+    .btn-orange  { background: #ea580c; border-bottom-color: #9a3412; }
+    .btn-gold    { background: #facc15; border-bottom-color: #a16207; color: #422006; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-sky     { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-purple  { background: #7c3aed; border-bottom-color: #4c1d95; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    /* Type Badge Colors */
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .t-Fire     { background: #ef4444; }
+    .t-Water    { background: #0284c7; }
+    .t-Grass    { background: #16a34a; }
+    .t-Electric { background: #eab308; color: #422006; }
+    .t-Ice      { background: #06b6d4; }
+    .t-Fighting { background: #b45309; }
+    .t-Psychic  { background: #9333ea; }
+    .t-Dragon   { background: #4f46e5; }
+    .t-Fairy    { background: #ec4899; }
+    .t-Normal   { background: #64748b; }
+
+    /* ================= PRE-BATTLE SETUP PANEL ================= */
+    .setup-options-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .setup-options-row { grid-template-columns: 1fr; }
+    }
+
+    .setup-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-light);
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setup-lbl {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .seg-btn {
+      flex: 1 1 auto;
+      border: 2px solid var(--border-light);
+      border-bottom: 4px solid var(--border-light);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 7px 9px;
+      min-height: 40px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      color: #ffffff;
+      border-color: #38bdf8;
+      border-bottom-color: #0b1437;
+    }
+
+    .roster-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 9px;
+    }
+
+    .roster-card {
+      border: 2.5px solid var(--border-light);
+      border-bottom: 5px solid var(--border-light);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+
+    .roster-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .roster-card.selected {
+      border-color: var(--gold);
+      border-bottom-color: var(--gold-dark);
+      background: var(--surface-warm);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+    }
+
+    .roster-card img { width: 64px; height: 64px; object-fit: contain; display: block; }
+    .roster-slot-num {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: #ea580c;
+      color: #ffffff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= LIVE TURN-BASED BATTLE STADIUM ================= */
+    .battle-arena-wrap {
+      position: relative;
+      border-radius: 22px;
+      border: 3px solid var(--gold-bright);
+      overflow: hidden;
+      min-height: 310px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.25);
+    }
+
+    .stadium-meadow  { background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 42%, #22c55e 43%, #15803d 100%); }
+    .stadium-volcano { background: linear-gradient(180deg, #450a0a 0%, #991b1b 42%, #78350f 43%, #451a03 100%); }
+    .stadium-ocean   { background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 42%, #0369a1 43%, #0c4a6e 100%); }
+    .stadium-cosmos  { background: linear-gradient(180deg, #0b102e 0%, #312e81 44%, #1e1b4b 45%, #0f172a 100%); }
+
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .combatant-row {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .combatant-row.enemy-row { flex-direction: row; }
+    .combatant-row.player-row { flex-direction: row-reverse; }
+
+    .status-hud {
+      background: rgba(15, 23, 42, 0.82);
+      border: 2px solid rgba(254, 240, 138, 0.75);
+      border-radius: 16px;
+      padding: 9px 12px;
+      min-width: 210px;
+      max-width: 280px;
+      flex: 1 1 200px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hud-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 13px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 4px;
+      border: 1.5px solid #0f172a;
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      background: #22c55e;
+      transition: width 0.4s ease, background 0.3s ease;
+    }
+
+    .hp-fill.mid { background: #facc15; }
+    .hp-fill.low { background: #ef4444; }
+
+    .hp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .team-balls {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .mini-ball {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: #ef4444;
+      display: inline-block;
+    }
+    .mini-ball.fainted { background: #475569; opacity: 0.45; }
+
+    .sprite-platform {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 148px;
+      height: 130px;
+      flex-shrink: 0;
+    }
+
+    .platform-disc {
+      position: absolute;
+      bottom: 6px;
+      width: 126px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(254, 240, 138, 0.55) 0%, rgba(255, 255, 255, 0.15) 70%);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .battle-sprite {
+      position: relative;
+      z-index: 2;
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.42));
+      animation: idleBob 2.4s ease-in-out infinite;
+      transition: transform 0.2s ease, opacity 0.4s ease;
+    }
+
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    .anim-lunge-right { animation: lungeR 0.35s ease !important; }
+    .anim-lunge-left  { animation: lungeL 0.35s ease !important; }
+    .anim-hit         { animation: hitShake 0.4s ease !important; }
+    .anim-faint       { opacity: 0.15 !important; transform: translateY(24px) scale(0.82) !important; }
+
+    @keyframes lungeR {
+      0% { transform: translate(0, 0); }
+      45% { transform: translate(38px, -16px) scale(1.08); }
+      100% { transform: translate(0, 0); }
+    }
+
+    @keyframes lungeL {
+      0% { transform: translate(0, 0); }
+      45% { transform: translate(-38px, 14px) scale(1.08); }
+      100% { transform: translate(0, 0); }
+    }
+
+    @keyframes hitShake {
+      0%, 100% { transform: translateX(0); filter: brightness(1); }
+      25% { transform: translateX(-10px); filter: brightness(1.8); }
+      50% { transform: translateX(10px); filter: brightness(0.7); }
+      75% { transform: translateX(-6px); filter: brightness(1.5); }
+    }
+
+    .float-popup {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid #facc15;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      white-space: nowrap;
+      pointer-events: none;
+      animation: popFloat 1.15s ease-out forwards;
+    }
+
+    .float-popup.heal { background: #064e3b; color: #a7f3d0; border-color: #34d399; }
+    .float-popup.super { background: #991b1b; color: #fef08a; border-color: #facc15; font-size: 0.92rem; }
+
+    @keyframes popFloat {
+      0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+      20%  { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+    }
+
+    /* ================= BATTLE CONTROLS, MOVES & ULTIMATE ================= */
+    .battle-log-bar {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid var(--gold-bright);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .ult-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 2px solid var(--border-light);
+      border-radius: 16px;
+      padding: 9px 12px;
+    }
+
+    .ult-track {
+      flex: 1 1 180px;
+      height: 16px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ult-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #facc15, #ec4899);
+      transition: width 0.35s ease;
+    }
+
+    .ult-btn-ready {
+      animation: ultGlow 1.1s ease-in-out infinite;
+    }
+
+    @keyframes ultGlow {
+      0%, 100% { box-shadow: 0 0 8px #facc15; transform: scale(1); }
+      50%      { box-shadow: 0 0 22px #f59e0b; transform: scale(1.04); }
+    }
+
+    .moves-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .moves-grid { grid-template-columns: 1fr; }
+    }
+
+    .move-btn {
+      border: 2.5px solid var(--border-light);
+      border-bottom: 5px solid var(--border-light);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 11px 13px;
+      min-height: 62px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .move-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); }
+    .move-btn:active:not(:disabled) { transform: translateY(2px); }
+    .move-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .move-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.96rem;
+    }
+
+    .move-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .hint-super { color: #16a34a; font-weight: 900; }
+    .hint-weak  { color: #ea580c; font-weight: 900; }
+
+    .bag-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* ================= MODAL OVERLAY ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 20, 55, 0.72);
+      z-index: 180;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 3px solid var(--gold-bright);
+      border-radius: 24px;
+      padding: 22px 20px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ================= TAB 2: GYM CUP BRACKET ================= */
+    .cup-bracket {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 700px) {
+      .cup-bracket { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .cup-round-card {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--border-light);
+      border-radius: 16px;
+      padding: 11px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .cup-round-card.active { border-color: var(--gold); background: var(--surface-warm); }
+    .cup-round-card.won    { border-color: var(--emerald); background: #dcfce7; color: #14532d; }
+
+    /* ================= TAB 3: TYPE DOJO ================= */
+    .type-chart-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .type-select-btn {
+      border: 2.5px solid #ffffff;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .type-select-btn.active { box-shadow: 0 0 0 3px var(--gold-bright); transform: scale(1.06); }
+
+    .center-card {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--border-light);
+      border-radius: 22px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      text-align: center;
+    }
+
+    /* ================= TAB 4: POKEDEX & DREAM TEAM ================= */
+    .pokedex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .dex-card {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--border-light);
+      border-bottom: 5px solid var(--border-light);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dex-card.in-dream {
+      border-color: var(--gold);
+      border-bottom-color: var(--gold-dark);
+      background: var(--surface-warm);
+    }
+
+    .dex-head { display: flex; align-items: center; gap: 10px; }
+    .dex-head img { width: 64px; height: 64px; object-fit: contain; display: block; }
+
+    .stat-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .stat-track { flex: 1; height: 8px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+    .stat-fill  { height: 100%; border-radius: 999px; }
+
+    /* ================= TAB 5: TROPHY CASE ================= */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed var(--border-light);
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      border-bottom: 5px solid var(--gold-dark);
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      color: #0f172a;
+      opacity: 1;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .feedback-box.good { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #e11d48; color: #881337; }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <!-- ================= TOP HEADER BAR ================= -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚔️</div>
+        <div>
+          <h1>⚔️ Victini's Pokémon Battle Arena</h1>
+          <p>Turn-based Pokémon battles, Type Matchups, Gym Cup &amp; Dream Team Builder!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">← Back to Hub</a>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <div class="voice-style-pill" role="group" aria-label="Voice Style">
+          <button class="voice-style-btn active" data-style="sweet" type="button">Sweet</button>
+          <button class="voice-style-btn" data-style="playful" type="button">Playful</button>
+          <button class="voice-style-btn" data-style="calm" type="button">Calm</button>
+        </div>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 SFX: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Announcer: On</button>
+        <button id="themeBtn" class="hud-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- ================= 5 MAIN TABS ================= -->
+    <nav class="mode-tabs" aria-label="Battle Arena Modes">
+      <button id="tab-arena" class="tab-btn active" type="button">⚔️ Battle Arena</button>
+      <button id="tab-cup" class="tab-btn" type="button">🏆 Gym Cup</button>
+      <button id="tab-dojo" class="tab-btn" type="button">🔥 Type Dojo</button>
+      <button id="tab-dex" class="tab-btn" type="button">📖 Pokédex &amp; Team</button>
+      <button id="tab-trophy" class="tab-btn" type="button">🏆 Trophy Case</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- ================= TAB 1: BATTLE ARENA ================= -->
+      <section id="panel-arena" style="display:flex; flex-direction:column; gap:14px;">
+        <!-- Pre-Battle Setup Panel -->
+        <div id="setupView" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="setup-options-row">
+            <div class="setup-box">
+              <span class="setup-lbl">1. Battle Mode</span>
+              <div class="seg-row">
+                <button class="seg-btn mode-pick active" data-mode="1v1" type="button">1v1 Quick Match</button>
+                <button class="seg-btn mode-pick" data-mode="3v3" type="button">3v3 Team Battle</button>
+              </div>
+            </div>
+
+            <div class="setup-box">
+              <span class="setup-lbl">2. Difficulty</span>
+              <div class="seg-row">
+                <button class="seg-btn diff-pick active" data-diff="friendly" type="button">🌱 Friendly</button>
+                <button class="seg-btn diff-pick" data-diff="trainer" type="button">⚡ Trainer</button>
+                <button class="seg-btn diff-pick" data-diff="champion" type="button">👑 Champion</button>
+              </div>
+            </div>
+
+            <div class="setup-box">
+              <span class="setup-lbl">3. Stadium Theme</span>
+              <div class="seg-row">
+                <button class="seg-btn stad-pick active" data-stad="meadow" type="button">🌿 Meadow</button>
+                <button class="seg-btn stad-pick" data-stad="volcano" type="button">🌋 Volcano</button>
+                <button class="seg-btn stad-pick" data-stad="ocean" type="button">🌊 Ocean</button>
+                <button class="seg-btn stad-pick" data-stad="cosmos" type="button">🌌 Cosmos</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <strong id="pickCountLabel" style="font-size:0.96rem;">Pick 1 Pokémon for Battle (1 / 1 Selected):</strong>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="loadDreamBtn" class="tactile-btn btn-gold" style="min-height:40px; padding:6px 12px; font-size:0.82rem;" type="button">⭐ Load Dream Team</button>
+              <button id="randomTeamBtn" class="tactile-btn btn-sky" style="min-height:40px; padding:6px 12px; font-size:0.82rem;" type="button">🎲 Random Team</button>
+              <button id="startBattleBtn" class="tactile-btn btn-orange" style="min-height:44px; padding:8px 18px; font-size:0.95rem;" type="button">⚔️ Start Battle!</button>
+            </div>
+          </div>
+
+          <div id="rosterPickGrid" class="roster-pick-grid"></div>
+        </div>
+
+        <!-- Live Turn-Based Battle Stage -->
+        <div id="battleView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div id="gymCupLiveBanner" class="feedback-box good hidden" style="padding:7px 12px; font-size:0.86rem;"></div>
+
+          <div id="arenaBackdrop" class="battle-arena-wrap stadium-meadow">
+            <canvas id="fxCanvas"></canvas>
+
+            <!-- Opponent Row (Top-Right) -->
+            <div class="combatant-row enemy-row">
+              <div class="status-hud">
+                <div class="hud-top-line">
+                  <span id="enemyNameTxt">Charizard</span>
+                  <span id="enemyTypePill" class="type-pill t-Fire">Fire</span>
+                </div>
+                <div class="hp-track"><div id="enemyHpFill" class="hp-fill"></div></div>
+                <div class="hp-meta">
+                  <span id="enemyHpTxt">120 / 120 HP</span>
+                  <span id="enemyBalls" class="team-balls"></span>
+                </div>
+              </div>
+              <div class="sprite-platform" id="enemyPlatform">
+                <div class="platform-disc"></div>
+                <div id="enemySpriteWrap"></div>
+              </div>
+            </div>
+
+            <!-- Player Row (Bottom-Left) -->
+            <div class="combatant-row player-row">
+              <div class="status-hud">
+                <div class="hud-top-line">
+                  <span id="playerNameTxt">Victini</span>
+                  <span id="playerTypePill" class="type-pill t-Fire">Fire</span>
+                </div>
+                <div class="hp-track"><div id="playerHpFill" class="hp-fill"></div></div>
+                <div class="hp-meta">
+                  <span id="playerHpTxt">125 / 125 HP</span>
+                  <span id="playerBalls" class="team-balls"></span>
+                </div>
+              </div>
+              <div class="sprite-platform" id="playerPlatform">
+                <div class="platform-disc"></div>
+                <div id="playerSpriteWrap"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Battle Log Banner -->
+          <div class="battle-log-bar">
+            <span id="battleLogTxt">⚔️ Battle Start! Choose your move!</span>
+            <button id="readLogBtn" class="hud-btn" style="min-height:36px; padding:5px 10px; font-size:0.78rem;" type="button">🔊 Read</button>
+          </div>
+
+          <!-- Ultimate Star Meter -->
+          <div class="ult-bar-wrap">
+            <strong style="font-size:0.86rem; white-space:nowrap;">🌟 Ultimate Meter: <span id="ultPctTxt">0%</span></strong>
+            <div class="ult-track"><div id="ultFill" class="ult-fill"></div></div>
+            <button id="ultBtn" class="tactile-btn btn-gold" style="min-height:42px; padding:7px 14px;" type="button" disabled>🌟 UNLEASH ULTIMATE!</button>
+          </div>
+
+          <!-- 4 Move Buttons -->
+          <div id="movesGrid" class="moves-grid"></div>
+
+          <!-- Bag Items & Switch Bar -->
+          <div class="bag-bar">
+            <button id="itemPotionBtn" class="tactile-btn btn-emerald" style="min-height:42px; padding:7px 12px; font-size:0.82rem;" type="button">🧪 Potion +45 HP (2)</button>
+            <button id="itemShieldBtn" class="tactile-btn btn-sky" style="min-height:42px; padding:7px 12px; font-size:0.82rem;" type="button">🛡️ Shield Guard (1)</button>
+            <button id="itemBerryBtn" class="tactile-btn btn-purple" style="min-height:42px; padding:7px 12px; font-size:0.82rem;" type="button">🍓 Power Berry (1)</button>
+            <button id="switchPokeBtn" class="tactile-btn btn-gold hidden" style="min-height:42px; padding:7px 12px; font-size:0.82rem;" type="button">🔄 Switch Pokémon</button>
+            <button id="retreatBtn" class="tactile-btn btn-slate" style="min-height:42px; padding:7px 12px; font-size:0.82rem;" type="button">🏳️ Change Team</button>
+          </div>
+
+          <!-- Inline Switch Picker -->
+          <div id="switchPanel" class="center-card hidden" style="padding:12px;">
+            <strong style="font-size:0.9rem;">🔄 Choose a Pokémon to send out:</strong>
+            <div id="switchList" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: GYM CUP (4-ROUND CHAMPIONSHIP) ================= -->
+      <section id="panel-cup" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="center-card">
+          <h2 style="margin:0; color:var(--gold-dark);">🏆 4-Round Pokémon Gym Cup</h2>
+          <p style="margin:0; max-width:600px; font-weight:700; color:var(--text-muted);">
+            Take your 3-Pokémon Dream Team through 4 Stadium Leaders! Your team heals automatically between rounds. Win all 4 for <strong>+100 ⭐</strong> &amp; the Gym Cup Trophy!
+          </p>
+        </div>
+
+        <div id="cupBracket" class="cup-bracket"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+          <button id="startGymCupBtn" class="tactile-btn btn-orange" style="font-size:1rem; padding:12px 22px;" type="button">🏆 Start / Continue Gym Cup!</button>
+          <button id="resetGymCupBtn" class="tactile-btn btn-slate" type="button">🔄 Restart Cup at Round 1</button>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: TYPE DOJO ================= -->
+      <section id="panel-dojo" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="center-card">
+          <h2 style="margin:0;">🔥 Interactive Type Matchup Chart</h2>
+          <p style="margin:0; font-size:0.9rem; font-weight:700; color:var(--text-muted);">Tap any Elemental Type to see what it beats (2×) and what resists it (0.5×)!</p>
+          <div id="dojoTypePills" class="type-chart-pills"></div>
+          <div id="dojoMatchupBox" class="feedback-box good" style="max-width:600px;"></div>
+          <button id="dojoReadChartBtn" class="tactile-btn btn-sky" style="min-height:40px; padding:6px 14px; font-size:0.84rem;" type="button">🔊 Read Type Tip</button>
+        </div>
+
+        <!-- Type Matchup Challenge Mini-Game -->
+        <div class="center-card">
+          <div style="font-weight:900; font-size:0.9rem; color:var(--blue);">
+            ⚡ Type Matchup Challenge (+10 ⭐) • 🔥 Streak: <span id="dojoStreakVal">0</span>
+          </div>
+          <div id="dojoEnemyImgWrap"></div>
+          <h3 id="dojoChallengeQ" style="margin:0; font-size:1.15rem;">Which elemental attack is SUPER EFFECTIVE against Bulbasaur (Grass)?</h3>
+          <div id="dojoOpts" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;"></div>
+          <button id="dojoNextBtn" class="tactile-btn btn-emerald hidden" type="button">🔥 Next Opponent →</button>
+          <div id="dojoFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: POKEDEX & DREAM TEAM ================= -->
+      <section id="panel-dex" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <strong style="font-size:1.05rem;">📖 16-Pokémon Battle Roster</strong>
+          <span class="star-pill" style="min-height:38px; padding:4px 12px; font-size:0.82rem;">⭐ Dream Team: <span id="dreamCountVal">3</span> / 3</span>
+        </div>
+        <div id="pokedexGrid" class="pokedex-grid"></div>
+      </section>
+
+      <!-- ================= TAB 5: TROPHY CASE ================= -->
+      <section id="panel-trophy" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="center-card">
+          <div style="font-size:1.2rem; font-weight:900; color:var(--gold-dark);">
+            🎖️ Trainer Rank: <span id="trophyRankName">Rookie Battler</span>
+          </div>
+          <div class="ult-track" style="width:100%; max-width:520px; flex:none;">
+            <div id="rankProgressFill" class="ult-fill" style="width:10%;"></div>
+          </div>
+          <div id="rankNextHint" style="font-size:0.84rem; font-weight:800; color:var(--text-muted);">
+            Earn 50 stars to reach Stadium Challenger!
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+            <span class="star-pill">⚔️ Wins: <span id="statWins">0</span></span>
+            <span class="star-pill">🏆 Gym Cups: <span id="statCups">0</span></span>
+            <span class="star-pill">⚡ Super Hits: <span id="statSuper">0</span></span>
+            <span class="star-pill">🔥 Dojo Right: <span id="statDojo">0</span></span>
+          </div>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid"></div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="resetInitBtn" class="tactile-btn btn-red" type="button">🗑️ Reset Progress</button>
+        </div>
+        <div id="resetConfirmBox" class="reset-confirm-box hidden">
+          <span>Reset all Battle Arena stars, wins, and badges?</span>
+          <button id="resetYesBtn" class="tactile-btn btn-red" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+          <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= VICTORY / DEFEAT MODAL ================= -->
+  <div id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="modalEmoji" style="font-size:3.6rem; line-height:1;">🏆</div>
+      <h2 id="modalTitle" style="margin:0; font-size:1.5rem;">Victory!</h2>
+      <p id="modalDesc" style="margin:0; font-weight:800; color:var(--text-muted); line-height:1.45;"></p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+        <button id="modalPlayAgainBtn" class="tactile-btn btn-emerald" type="button">⚔️ Play Again</button>
+        <button id="modalChangeTeamBtn" class="tactile-btn btn-sky" type="button">🔄 Change Team</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + TYPE-COLORED INLINE SVG FALLBACK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+      const TYPE_HEX = {
+        Fire: "#ef4444", Water: "#0284c7", Grass: "#16a34a", Electric: "#eab308",
+        Ice: "#06b6d4", Fighting: "#b45309", Psychic: "#9333ea", Dragon: "#4f46e5",
+        Fairy: "#ec4899", Normal: "#64748b"
+      };
+
+      function getFallbackSvg(type) {
+        const col = TYPE_HEX[type] || "#ef4444";
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<circle cx="40" cy="40" r="35" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>' +
+          '<path d="M5,40 A35,35 0 0,1 75,40 Z" fill="' + col + '" stroke="#0f172a" stroke-width="4"/>' +
+          '<line x1="5" y1="40" x2="75" y2="40" stroke="#0f172a" stroke-width="4.5"/>' +
+          '<circle cx="40" cy="40" r="10" fill="#fef08a" stroke="#0f172a" stroke-width="3.5"/>' +
+          '</svg>'
+        );
+      }
+
+      function createPokeImg(id, name, type, cls) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = name;
+        if (cls) img.className = cls;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = getFallbackSvg(type);
+        };
+        return img;
+      }
+
+      /* ================= KID-FRIENDLY VOICE ENGINE ================= */
+      const VOICE_PRESETS = {
+        sweet:   { pitch: 1.20, rate: 0.96 },
+        playful: { pitch: 1.32, rate: 1.04 },
+        calm:    { pitch: 1.05, rate: 0.88 }
+      };
+
+      let preferredVoice = null;
+      let voiceStyle = "sweet";
+      let sfxOn = true;
+      let voiceOn = true;
+
+      function pickKidFriendlyVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+        const priorityNames = [
+          "Microsoft Ana", "Microsoft Aria", "Microsoft Jenny",
+          "Google US English", "Samantha", "Flo", "Sandy", "Karen", "Google UK English Female"
+        ];
+        for (let i = 0; i < priorityNames.length; i++) {
+          const t = priorityNames[i];
+          const m = voices.find(function (v) { return v.name && v.name.indexOf(t) !== -1; });
+          if (m) return m;
+        }
+        return voices.find(function (v) { return /en/i.test(v.lang) && /natural|female|samantha|zira|jenny|aria/i.test(v.name); }) ||
+               voices.find(function (v) { return /en/i.test(v.lang); }) || voices[0];
+      }
+
+      if ("speechSynthesis" in window) {
+        preferredVoice = pickKidFriendlyVoice();
+        window.speechSynthesis.onvoiceschanged = function () { preferredVoice = pickKidFriendlyVoice(); };
+      }
+
+      function speakKidFriendly(text) {
+        if (!voiceOn || !text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          if (!preferredVoice) preferredVoice = pickKidFriendlyVoice();
+          if (preferredVoice) u.voice = preferredVoice;
+          const p = VOICE_PRESETS[voiceStyle] || VOICE_PRESETS.sweet;
+          u.lang = "en-US"; u.pitch = p.pitch; u.rate = p.rate; u.volume = 1.0;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function applyVoiceStyle(key, sample) {
+        const k = VOICE_PRESETS[key] ? key : "sweet";
+        voiceStyle = k;
+        try { localStorage.setItem("pkw_voice_style", k); } catch (e) {}
+        document.querySelectorAll(".voice-style-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-style") === k);
+        });
+        if (sample) speakKidFriendly("Welcome to Victini's Pokémon Battle Arena!");
+      }
+
+      /* ================= TYPE EFFECTIVENESS SYSTEM ================= */
+      const TYPE_CHART = {
+        Fire:     { strong: ["Grass", "Ice"],      weak: ["Water"] },
+        Water:    { strong: ["Fire"],              weak: ["Grass", "Electric"] },
+        Grass:    { strong: ["Water"],             weak: ["Fire", "Ice"] },
+        Electric: { strong: ["Water"],             weak: ["Grass", "Dragon"] },
+        Ice:      { strong: ["Grass", "Dragon"],   weak: ["Fire", "Fighting"] },
+        Fighting: { strong: ["Normal", "Ice"],     weak: ["Psychic", "Fairy"] },
+        Psychic:  { strong: ["Fighting"],          weak: ["Psychic"] },
+        Dragon:   { strong: ["Dragon"],            weak: ["Ice", "Fairy"] },
+        Fairy:    { strong: ["Dragon", "Fighting"],weak: ["Fire"] },
+        Normal:   { strong: [],                    weak: [] }
+      };
+
+      function getTypeMultiplier(moveType, defType) {
+        const entry = TYPE_CHART[moveType];
+        if (!entry) return 1;
+        if (entry.strong.indexOf(defType) !== -1) return 2;
+        if (entry.weak.indexOf(defType) !== -1) return 0.5;
+        return 1;
+      }
+
+      /* ================= 16 ICONIC PLAYABLE POKEMON ROSTER ================= */
+      const ROSTER = [
+        { id: 494, name: "Victini",    type: "Fire",     hp: 125, atk: 24, def: 14, spd: 22, ult: { name: "V-Create Nova", type: "Fire", power: 58 },
+          moves: [
+            { name: "Quick Tackle", type: "Normal", power: 18 },
+            { name: "Searing Shot", type: "Fire", power: 26 },
+            { name: "Flame Burst", type: "Fire", power: 34 },
+            { name: "Victory Heal", type: "Fairy", power: 0, support: "heal", amt: 35 }
+          ]
+        },
+        { id: 25,  name: "Pikachu",    type: "Electric", hp: 112, atk: 25, def: 12, spd: 26, ult: { name: "10,000,000 Volt Spark", type: "Electric", power: 58 },
+          moves: [
+            { name: "Quick Attack", type: "Normal", power: 18 },
+            { name: "Thunderbolt", type: "Electric", power: 27 },
+            { name: "Volt Tackle", type: "Electric", power: 35 },
+            { name: "Spark Shield", type: "Electric", power: 0, support: "shield" }
+          ]
+        },
+        { id: 6,   name: "Charizard",  type: "Fire",     hp: 130, atk: 26, def: 14, spd: 21, ult: { name: "Inferno Blast Burn", type: "Fire", power: 60 },
+          moves: [
+            { name: "Wing Slash", type: "Normal", power: 19 },
+            { name: "Flamethrower", type: "Fire", power: 28 },
+            { name: "Dragon Claw", type: "Dragon", power: 33 },
+            { name: "Solar Roost", type: "Fire", power: 0, support: "heal", amt: 32 }
+          ]
+        },
+        { id: 9,   name: "Blastoise",  type: "Water",    hp: 136, atk: 22, def: 18, spd: 17, ult: { name: "Hydro Cannon Surge", type: "Water", power: 58 },
+          moves: [
+            { name: "Shell Bash", type: "Normal", power: 18 },
+            { name: "Water Pulse", type: "Water", power: 26 },
+            { name: "Hydro Pump", type: "Water", power: 35 },
+            { name: "Iron Shell", type: "Water", power: 0, support: "shield" }
+          ]
+        },
+        { id: 3,   name: "Venusaur",   type: "Grass",    hp: 135, atk: 23, def: 17, spd: 17, ult: { name: "Frenzy Solar Beam", type: "Grass", power: 58 },
+          moves: [
+            { name: "Vine Whip", type: "Grass", power: 19 },
+            { name: "Razor Leaf", type: "Grass", power: 26 },
+            { name: "Petal Storm", type: "Grass", power: 34 },
+            { name: "Synthesis", type: "Grass", power: 0, support: "heal", amt: 38 }
+          ]
+        },
+        { id: 448, name: "Lucario",    type: "Fighting", hp: 120, atk: 27, def: 14, spd: 23, ult: { name: "Mega Aura Storm", type: "Fighting", power: 60 },
+          moves: [
+            { name: "Metal Claw", type: "Normal", power: 18 },
+            { name: "Aura Sphere", type: "Fighting", power: 28 },
+            { name: "Close Combat", type: "Fighting", power: 36 },
+            { name: "Aura Guard", type: "Fighting", power: 0, support: "shield" }
+          ]
+        },
+        { id: 658, name: "Greninja",   type: "Water",    hp: 118, atk: 26, def: 13, spd: 27, ult: { name: "Giant Water Shuriken", type: "Water", power: 58 },
+          moves: [
+            { name: "Ninja Strike", type: "Normal", power: 18 },
+            { name: "Water Shuriken", type: "Water", power: 27 },
+            { name: "Surf Wave", type: "Water", power: 34 },
+            { name: "Mist Cloak", type: "Water", power: 0, support: "shield" }
+          ]
+        },
+        { id: 149, name: "Dragonite",  type: "Dragon",   hp: 140, atk: 26, def: 16, spd: 19, ult: { name: "Draco Meteor Shower", type: "Dragon", power: 60 },
+          moves: [
+            { name: "Sky Slam", type: "Normal", power: 19 },
+            { name: "Dragon Pulse", type: "Dragon", power: 28 },
+            { name: "Outrage", type: "Dragon", power: 35 },
+            { name: "Dragon Rest", type: "Dragon", power: 0, support: "heal", amt: 34 }
+          ]
+        },
+        { id: 282, name: "Gardevoir",  type: "Psychic",  hp: 120, atk: 26, def: 15, spd: 20, ult: { name: "Starlight Moonblast", type: "Psychic", power: 58 },
+          moves: [
+            { name: "Swift Stars", type: "Normal", power: 18 },
+            { name: "Psybeam", type: "Psychic", power: 27 },
+            { name: "Dazzling Gleam", type: "Fairy", power: 33 },
+            { name: "Wish Light", type: "Psychic", power: 0, support: "heal", amt: 38 }
+          ]
+        },
+        { id: 471, name: "Glaceon",    type: "Ice",      hp: 122, atk: 25, def: 16, spd: 19, ult: { name: "Diamond Blizzard", type: "Ice", power: 58 },
+          moves: [
+            { name: "Ice Shard", type: "Ice", power: 19 },
+            { name: "Frost Breath", type: "Ice", power: 27 },
+            { name: "Blizzard", type: "Ice", power: 35 },
+            { name: "Crystal Barrier", type: "Ice", power: 0, support: "shield" }
+          ]
+        },
+        { id: 94,  name: "Gengar",     type: "Psychic",  hp: 116, atk: 27, def: 12, spd: 25, ult: { name: "Phantom Shadow Nova", type: "Psychic", power: 60 },
+          moves: [
+            { name: "Shadow Sneak", type: "Normal", power: 18 },
+            { name: "Shadow Ball", type: "Psychic", power: 28 },
+            { name: "Dream Eater", type: "Psychic", power: 34 },
+            { name: "Spooky Vanish", type: "Psychic", power: 0, support: "shield" }
+          ]
+        },
+        { id: 133, name: "Eevee",      type: "Normal",   hp: 116, atk: 22, def: 14, spd: 22, ult: { name: "Extreme Evo-Boost", type: "Normal", power: 54 },
+          moves: [
+            { name: "Quick Attack", type: "Normal", power: 19 },
+            { name: "Swift Star", type: "Normal", power: 26 },
+            { name: "Take Down", type: "Normal", power: 33 },
+            { name: "Happy Refresh", type: "Normal", power: 0, support: "heal", amt: 36 }
+          ]
+        },
+        { id: 143, name: "Snorlax",    type: "Normal",   hp: 155, atk: 24, def: 18, spd: 12, ult: { name: "Pulverizing Pancake", type: "Normal", power: 58 },
+          moves: [
+            { name: "Tackle", type: "Normal", power: 18 },
+            { name: "Body Slam", type: "Normal", power: 27 },
+            { name: "Heavy Impact", type: "Normal", power: 35 },
+            { name: "Cozy Nap", type: "Normal", power: 0, support: "heal", amt: 42 }
+          ]
+        },
+        { id: 1,   name: "Bulbasaur",  type: "Grass",    hp: 118, atk: 22, def: 15, spd: 18, ult: { name: "Super Leaf Storm", type: "Grass", power: 55 },
+          moves: [
+            { name: "Tackle", type: "Normal", power: 17 },
+            { name: "Vine Whip", type: "Grass", power: 25 },
+            { name: "Seed Bomb", type: "Grass", power: 33 },
+            { name: "Sunny Heal", type: "Grass", power: 0, support: "heal", amt: 36 }
+          ]
+        },
+        { id: 4,   name: "Charmander", type: "Fire",     hp: 114, atk: 24, def: 13, spd: 21, ult: { name: "Blazing Fire Spin", type: "Fire", power: 56 },
+          moves: [
+            { name: "Scratch", type: "Normal", power: 17 },
+            { name: "Ember", type: "Fire", power: 26 },
+            { name: "Flame Burst", type: "Fire", power: 34 },
+            { name: "Warm Shield", type: "Fire", power: 0, support: "shield" }
+          ]
+        },
+        { id: 39,  name: "Jigglypuff", type: "Fairy",    hp: 132, atk: 21, def: 14, spd: 17, ult: { name: "Starlight Lullaby", type: "Fairy", power: 56 },
+          moves: [
+            { name: "Pound", type: "Normal", power: 17 },
+            { name: "Disarming Voice", type: "Fairy", power: 26 },
+            { name: "Moonblast", type: "Fairy", power: 34 },
+            { name: "Sweet Heal", type: "Fairy", power: 0, support: "heal", amt: 40 }
+          ]
+        }
+      ];
+
+      /* ================= GYM CUP 4 STADIUM LEADERS ================= */
+      const GYM_LEADERS = [
+        { round: 1, name: "Misty's Splash Squad",    stadium: "ocean",   team: [9, 658],     badge: "💧 Splash Round" },
+        { round: 2, name: "Blaine's Blaze Team",     stadium: "volcano", team: [4, 6],       badge: "🔥 Blaze Round" },
+        { round: 3, name: "Cynthia's Mystic Trio",   stadium: "cosmos",  team: [282, 471, 448], badge: "✨ Mystic Round" },
+        { round: 4, name: "Grand Champion Victini!", stadium: "cosmos",  team: [494, 149, 25],  badge: "👑 Grand Final" }
+      ];
+
+      /* ================= 6 CUSTOM INLINE SVG BADGES ================= */
+      const BADGES = [
+        { id: "first_win", name: "First Victory", desc: "Win your first Pokémon battle",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,5 30,17 43,19 33,28 36,41 24,35 12,41 15,28 5,19 18,17" fill="#facc15" stroke="#b45309" stroke-width="2.5"/></svg>' },
+        { id: "super_pro", name: "Super Effective Pro", desc: "Land 5 Super Effective hits",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="19" fill="#ef4444" stroke="#facc15" stroke-width="3"/><polygon points="26,8 14,26 24,26 22,40 34,22 24,22" fill="#fef08a"/></svg>' },
+        { id: "team_cap", name: "Team Captain", desc: "Win a 3v3 Team Battle",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="14" cy="28" r="8" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><circle cx="34" cy="28" r="8" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/><circle cx="24" cy="18" r="9" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/></svg>' },
+        { id: "ult_star", name: "Ultimate Unleashed", desc: "Unleash a 100% Ultimate Move",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="18" fill="#7c3aed" stroke="#facc15" stroke-width="3"/><text x="24" y="31" font-size="20" text-anchor="middle">🌟</text></svg>' },
+        { id: "dojo_master", name: "Type Dojo Master", desc: "Get 5 correct in Type Dojo",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M24,6 C34,16 38,26 32,36 C28,42 20,42 16,36 C10,26 14,16 24,6 Z" fill="#f97316" stroke="#9a3412" stroke-width="2.5"/></svg>' },
+        { id: "gym_champ", name: "Gym Cup Champion", desc: "Win all 4 rounds of the Gym Cup",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M12,10 H36 V22 C36,30 30,34 24,34 C18,34 12,30 12,22 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/><rect x="19" y="34" width="10" height="6" fill="#f59e0b"/><rect x="14" y="40" width="20" height="4" rx="2" fill="#92400e"/></svg>' }
+      ];
+
+      /* ================= PERSISTENT STATE (pkw_battle_stats) ================= */
+      let stats = {
+        stars: 0,
+        battlesWon: 0,
+        team3v3Wins: 0,
+        gymCupsWon: 0,
+        superEffectiveHits: 0,
+        ultimatesUsed: 0,
+        dojoCorrect: 0,
+        badges: [],
+        dreamTeam: [494, 25, 448]
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "arena";
+      let battleMode = "1v1";
+      let difficulty = "friendly";
+      let stadium = "meadow";
+      let selectedTeamIds = [494];
+
+      // Live Battle State
+      let inBattle = false;
+      let isGymCupBattle = false;
+      let gymCupRound = 0; // 0..3
+      let playerTeam = [];
+      let enemyTeam = [];
+      let pIdx = 0;
+      let eIdx = 0;
+      let ultCharge = 0;
+      let bag = { potion: 2, shield: 1, berry: 1 };
+      let pShield = false;
+      let pBerry = false;
+      let eShield = false;
+      let turnBusy = false;
+
+      // Dojo State
+      let activeDojoType = "Fire";
+      let dojoStreak = 0;
+      let dojoTargetPoke = null;
+      let dojoAnswered = false;
+
+      let audioCtx = null;
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "click") {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "sine"; o.frequency.setValueAtTime(680, now);
+            g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.07);
+          } else if (type === "Fire" || type === "Dragon") {
+            const buf = ctx.createBuffer(1, ctx.sampleRate * 0.22, ctx.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+            const s = ctx.createBufferSource(), g = ctx.createGain();
+            s.buffer = buf; g.gain.setValueAtTime(0.14, now);
+            s.connect(g); g.connect(ctx.destination); s.start(now);
+          } else if (type === "Electric") {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "sawtooth"; o.frequency.setValueAtTime(980, now);
+            o.frequency.exponentialRampToValueAtTime(220, now + 0.16);
+            g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.19);
+          } else if (type === "Water" || type === "Ice") {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "sine"; o.frequency.setValueAtTime(320, now);
+            o.frequency.exponentialRampToValueAtTime(760, now + 0.16);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.19);
+          } else if (type === "heal") {
+            [523.25, 659.25, 783.99].forEach(function (f, i) {
+              const o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = "sine"; const t = now + i * 0.07;
+              o.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+              o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.21);
+            });
+          } else if (type === "super") {
+            [659.25, 880, 1174.66].forEach(function (f, i) {
+              const o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = "triangle"; const t = now + i * 0.06;
+              o.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+              o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.21);
+            });
+          } else if (type === "faint") {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "triangle"; o.frequency.setValueAtTime(320, now);
+            o.frequency.exponentialRampToValueAtTime(110, now + 0.35);
+            g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+            o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.38);
+          } else if (type === "fanfare") {
+            [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+              const o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = "triangle"; const t = now + i * 0.09;
+              o.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+              o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.28);
+            });
+          } else {
+            // Punch / Psychic / Grass / Fairy / Normal hit
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "square"; o.frequency.setValueAtTime(240, now);
+            o.frequency.exponentialRampToValueAtTime(110, now + 0.12);
+            g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.14);
+          }
+        } catch (e) {}
+      }
+
+      /* ================= FULL-SCREEN CONFETTI & IN-ARENA ATTACK FX ================= */
+      function launchConfetti() {
+        const c = document.getElementById("confettiCanvas");
+        const ctx = c.getContext("2d");
+        c.width = window.innerWidth; c.height = window.innerHeight;
+        const cols = ["#ef4444", "#facc15", "#10b981", "#0284c7", "#ec4899"];
+        const pts = [];
+        for (let i = 0; i < 65; i++) {
+          pts.push({ x: c.width * (0.2 + Math.random() * 0.6), y: c.height * 0.2, vx: (Math.random() - 0.5) * 10, vy: -Math.random() * 8 - 2, s: 6 + Math.random() * 6, col: cols[i % cols.length], r: Math.random() * 360 });
+        }
+        let f = 0;
+        function step() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          pts.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.r += 8;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * Math.PI / 180);
+            ctx.fillStyle = p.col; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s);
+            ctx.restore();
+          });
+          f += 1;
+          if (f < 75) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, c.width, c.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function playArenaAttackFx(moveType, fromPlayer, isUlt) {
+        const c = document.getElementById("fxCanvas");
+        const rect = c.parentElement.getBoundingClientRect();
+        c.width = rect.width; c.height = rect.height;
+        const ctx = c.getContext("2d");
+        const sx = fromPlayer ? c.width * 0.24 : c.width * 0.76;
+        const sy = fromPlayer ? c.height * 0.72 : c.height * 0.28;
+        const ex = fromPlayer ? c.width * 0.76 : c.width * 0.24;
+        const ey = fromPlayer ? c.height * 0.28 : c.height * 0.72;
+        const col = TYPE_HEX[moveType] || "#facc15";
+        let frame = 0;
+        const total = isUlt ? 26 : 18;
+
+        function step() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          const t = frame / total;
+          const x = sx + (ex - sx) * t;
+          const y = sy + (ey - sy) * t;
+
+          ctx.save();
+          ctx.fillStyle = col;
+          ctx.shadowBlur = 18;
+          ctx.shadowColor = col;
+
+          if (moveType === "Electric") {
+            ctx.strokeStyle = "#fef08a"; ctx.lineWidth = isUlt ? 7 : 4;
+            ctx.beginPath(); ctx.moveTo(sx, sy);
+            ctx.lineTo((sx + x) / 2 + (Math.random() - 0.5) * 30, (sy + y) / 2 + (Math.random() - 0.5) * 30);
+            ctx.lineTo(x, y); ctx.stroke();
+          } else {
+            const rad = isUlt ? 26 : 16;
+            ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath(); ctx.arc(x, y, rad * 0.45, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+
+          frame += 1;
+          if (frame <= total) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, c.width, c.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function spawnPopup(platformId, text, cls) {
+        const host = document.getElementById(platformId);
+        const el = document.createElement("div");
+        el.className = "float-popup" + (cls ? " " + cls : "");
+        el.textContent = text;
+        host.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1180);
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_battle_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_battle_stats");
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              stats = Object.assign(stats, p);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+              if (!Array.isArray(stats.dreamTeam) || !stats.dreamTeam.length) stats.dreamTeam = [494, 25, 448];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 400) return { name: "Grand Arena Champion", pct: 100, next: "Max Trainer Rank Reached! 🏆" };
+        if (stars >= 250) return { name: "Elite Strategist", pct: Math.round(((stars - 250) / 150) * 100), next: "Earn " + (400 - stars) + " ⭐ to reach Grand Arena Champion!" };
+        if (stars >= 130) return { name: "Ace Trainer", pct: Math.round(((stars - 130) / 120) * 100), next: "Earn " + (250 - stars) + " ⭐ to reach Elite Strategist!" };
+        if (stars >= 50)  return { name: "Stadium Challenger", pct: Math.round(((stars - 50) / 80) * 100), next: "Earn " + (130 - stars) + " ⭐ to reach Ace Trainer!" };
+        return { name: "Rookie Battler", pct: Math.round((stars / 50) * 100), next: "Earn " + (50 - stars) + " ⭐ to reach Stadium Challenger!" };
+      }
+
+      function unlockBadge(id) {
+        if (stats.badges.indexOf(id) === -1) {
+          stats.badges.push(id);
+          launchConfetti();
+        }
+      }
+
+      function evaluateBadges() {
+        if (stats.battlesWon >= 1) unlockBadge("first_win");
+        if (stats.superEffectiveHits >= 5) unlockBadge("super_pro");
+        if (stats.team3v3Wins >= 1) unlockBadge("team_cap");
+        if (stats.ultimatesUsed >= 1) unlockBadge("ult_star");
+        if (stats.dojoCorrect >= 5) unlockBadge("dojo_master");
+        if (stats.gymCupsWon >= 1) unlockBadge("gym_champ");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const r = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("trophyRankName").textContent = r.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, r.pct) + "%";
+        document.getElementById("rankNextHint").textContent = r.next;
+        document.getElementById("statWins").textContent = stats.battlesWon;
+        document.getElementById("statCups").textContent = stats.gymCupsWon;
+        document.getElementById("statSuper").textContent = stats.superEffectiveHits;
+        document.getElementById("statDojo").textContent = stats.dojoCorrect;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const c = document.createElement("div");
+          c.className = "badge-card" + (unlocked ? " unlocked" : "");
+          c.innerHTML = '<div>' + (unlocked ? b.svg : '<span style="font-size:1.8rem;">🔒</span>') + '</div><div class="badge-name">' + b.name + '</div><div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(c);
+        });
+      }
+
+      function getPokeById(id) {
+        return ROSTER.find(function (p) { return p.id === id; }) || ROSTER[0];
+      }
+
+      function cloneFighter(id, hpScale) {
+        const base = getPokeById(id);
+        const maxHp = Math.round(base.hp * (hpScale || 1));
+        return Object.assign({}, base, { maxHp: maxHp, curHp: maxHp });
+      }
+
+      /* ================= TAB 1: PRE-BATTLE SETUP & LIVE BATTLE ================= */
+      function renderSetupRoster() {
+        const maxPick = battleMode === "1v1" ? 1 : 3;
+        if (selectedTeamIds.length > maxPick) selectedTeamIds = selectedTeamIds.slice(0, maxPick);
+        document.getElementById("pickCountLabel").textContent =
+          "Pick " + maxPick + " Pokémon for Battle (" + selectedTeamIds.length + " / " + maxPick + " Selected):";
+        document.getElementById("startBattleBtn").disabled = selectedTeamIds.length !== maxPick;
+
+        const grid = document.getElementById("rosterPickGrid");
+        grid.innerHTML = "";
+        ROSTER.forEach(function (p) {
+          const idx = selectedTeamIds.indexOf(p.id);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "roster-card" + (idx !== -1 ? " selected" : "");
+          if (idx !== -1) {
+            const badge = document.createElement("span");
+            badge.className = "roster-slot-num";
+            badge.textContent = idx + 1;
+            card.appendChild(badge);
+          }
+          card.appendChild(createPokeImg(p.id, p.name, p.type));
+          const nm = document.createElement("strong");
+          nm.style.fontSize = "0.86rem";
+          nm.textContent = p.name;
+          card.appendChild(nm);
+          const tp = document.createElement("span");
+          tp.className = "type-pill t-" + p.type;
+          tp.textContent = p.type;
+          card.appendChild(tp);
+
+          card.addEventListener("click", function () {
+            playSound("click");
+            const cur = selectedTeamIds.indexOf(p.id);
+            if (cur !== -1) selectedTeamIds.splice(cur, 1);
+            else if (selectedTeamIds.length < maxPick) selectedTeamIds.push(p.id);
+            else { selectedTeamIds.shift(); selectedTeamIds.push(p.id); }
+            renderSetupRoster();
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function startBattle(customEnemyIds, customStadium, gymMode) {
+        isGymCupBattle = !!gymMode;
+        inBattle = true;
+        turnBusy = false;
+        ultCharge = 0;
+        bag = { potion: 2, shield: 1, berry: 1 };
+        pShield = false; pBerry = false; eShield = false;
+
+        const pIds = isGymCupBattle ? stats.dreamTeam.slice(0, 3) : selectedTeamIds.slice();
+        playerTeam = pIds.map(function (id) { return cloneFighter(id, 1); });
+
+        const enemyScale = difficulty === "friendly" ? 0.88 : difficulty === "champion" ? 1.12 : 1.0;
+        let eIds = customEnemyIds;
+        if (!eIds) {
+          const count = battleMode === "1v1" ? 1 : 3;
+          const pool = ROSTER.filter(function (p) { return pIds.indexOf(p.id) === -1; });
+          eIds = [];
+          while (eIds.length < count) {
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            if (eIds.indexOf(pick.id) === -1) eIds.push(pick.id);
+          }
+        }
+        enemyTeam = eIds.map(function (id) { return cloneFighter(id, enemyScale); });
+        pIdx = 0; eIdx = 0;
+
+        const st = customStadium || stadium;
+        document.getElementById("arenaBackdrop").className = "battle-arena-wrap stadium-" + st;
+        document.getElementById("setupView").classList.add("hidden");
+        document.getElementById("battleView").classList.remove("hidden");
+        document.getElementById("switchPanel").classList.add("hidden");
+
+        const gymBan = document.getElementById("gymCupLiveBanner");
+        if (isGymCupBattle) {
+          const ldr = GYM_LEADERS[gymCupRound];
+          gymBan.textContent = "🏆 Gym Cup Round " + ldr.round + " / 4 — " + ldr.name;
+          gymBan.classList.remove("hidden");
+        } else {
+          gymBan.classList.add("hidden");
+        }
+
+        const msg = "⚔️ Go, " + playerTeam[0].name + "! Battle against " + enemyTeam[0].name + "!";
+        setBattleLog(msg, true);
+        renderBattleState();
+      }
+
+      function setBattleLog(msg, shouldSpeak) {
+        document.getElementById("battleLogTxt").textContent = msg;
+        if (shouldSpeak) speakKidFriendly(msg);
+      }
+
+      function renderBattleState() {
+        const p = playerTeam[pIdx];
+        const e = enemyTeam[eIdx];
+
+        // Enemy HUD
+        document.getElementById("enemyNameTxt").textContent = e.name;
+        const ePill = document.getElementById("enemyTypePill");
+        ePill.className = "type-pill t-" + e.type; ePill.textContent = e.type;
+        const ePct = Math.max(0, Math.round((e.curHp / e.maxHp) * 100));
+        const eFill = document.getElementById("enemyHpFill");
+        eFill.style.width = ePct + "%";
+        eFill.className = "hp-fill" + (ePct < 20 ? " low" : ePct <= 50 ? " mid" : "");
+        document.getElementById("enemyHpTxt").textContent = e.curHp + " / " + e.maxHp + " HP";
+        document.getElementById("enemyBalls").innerHTML = enemyTeam.map(function (m) {
+          return '<span class="mini-ball' + (m.curHp <= 0 ? ' fainted' : '') + '"></span>';
+        }).join("");
+
+        // Player HUD
+        document.getElementById("playerNameTxt").textContent = p.name;
+        const pPill = document.getElementById("playerTypePill");
+        pPill.className = "type-pill t-" + p.type; pPill.textContent = p.type;
+        const pPct = Math.max(0, Math.round((p.curHp / p.maxHp) * 100));
+        const pFill = document.getElementById("playerHpFill");
+        pFill.style.width = pPct + "%";
+        pFill.className = "hp-fill" + (pPct < 20 ? " low" : pPct <= 50 ? " mid" : "");
+        document.getElementById("playerHpTxt").textContent = p.curHp + " / " + p.maxHp + " HP";
+        document.getElementById("playerBalls").innerHTML = playerTeam.map(function (m) {
+          return '<span class="mini-ball' + (m.curHp <= 0 ? ' fainted' : '') + '"></span>';
+        }).join("");
+
+        // Sprites
+        const eWrap = document.getElementById("enemySpriteWrap");
+        eWrap.innerHTML = "";
+        eWrap.appendChild(createPokeImg(e.id, e.name, e.type, "battle-sprite" + (e.curHp <= 0 ? " anim-faint" : "")));
+
+        const pWrap = document.getElementById("playerSpriteWrap");
+        pWrap.innerHTML = "";
+        pWrap.appendChild(createPokeImg(p.id, p.name, p.type, "battle-sprite" + (p.curHp <= 0 ? " anim-faint" : "")));
+
+        // Ultimate Meter
+        document.getElementById("ultPctTxt").textContent = ultCharge + "%";
+        document.getElementById("ultFill").style.width = ultCharge + "%";
+        const uBtn = document.getElementById("ultBtn");
+        uBtn.disabled = turnBusy || ultCharge < 100;
+        uBtn.classList.toggle("ult-btn-ready", ultCharge >= 100 && !turnBusy);
+        uBtn.textContent = "🌟 " + p.ult.name + "!";
+
+        // Bag & Switch
+        document.getElementById("itemPotionBtn").textContent = "🧪 Potion +45 HP (" + bag.potion + ")";
+        document.getElementById("itemPotionBtn").disabled = turnBusy || bag.potion <= 0 || p.curHp >= p.maxHp;
+        document.getElementById("itemShieldBtn").textContent = "🛡️ Shield Guard (" + bag.shield + ")";
+        document.getElementById("itemShieldBtn").disabled = turnBusy || bag.shield <= 0 || pShield;
+        document.getElementById("itemBerryBtn").textContent = "🍓 Power Berry (" + bag.berry + ")";
+        document.getElementById("itemBerryBtn").disabled = turnBusy || bag.berry <= 0 || pBerry;
+
+        const swBtn = document.getElementById("switchPokeBtn");
+        const aliveOthers = playerTeam.filter(function (m, i) { return i !== pIdx && m.curHp > 0; }).length;
+        swBtn.classList.toggle("hidden", playerTeam.length <= 1);
+        swBtn.disabled = turnBusy || aliveOthers === 0;
+
+        // 4 Move Buttons
+        const mGrid = document.getElementById("movesGrid");
+        mGrid.innerHTML = "";
+        const showHints = difficulty !== "champion";
+
+        p.moves.forEach(function (mv) {
+          const mult = mv.support ? 1 : getTypeMultiplier(mv.type, e.type);
+          const hintHtml = !showHints || mv.support ? "" :
+            mult === 2 ? '<span class="hint-super">⚡ Super Effective!</span>' :
+            mult === 0.5 ? '<span class="hint-weak">🛡️ Not Very Effective</span>' : "";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "move-btn";
+          btn.disabled = turnBusy;
+          btn.innerHTML =
+            '<div class="move-top"><span>' + mv.name + '</span><span class="type-pill t-' + mv.type + '">' + mv.type + '</span></div>' +
+            '<div class="move-bottom"><span>' + (mv.support ? (mv.support === "heal" ? "💚 Heal +" + mv.amt + " HP" : "🛡️ Blocks 50% Next Hit") : "💥 Power " + mv.power) + '</span>' + hintHtml + '</div>';
+          btn.addEventListener("click", function () { executePlayerMove(mv, false); });
+          mGrid.appendChild(btn);
+        });
+      }
+
+      function calcDamage(attacker, defender, move, isBoosted, defShielded) {
+        const mult = getTypeMultiplier(move.type, defender.type);
+        let dmg = Math.round((move.power + attacker.atk * 0.45 - defender.def * 0.3) * mult);
+        if (isBoosted) dmg = Math.round(dmg * 1.4);
+        if (defShielded) dmg = Math.round(dmg * 0.5);
+        return { dmg: Math.max(8, dmg), mult: mult };
+      }
+
+      function executePlayerMove(move, isUlt) {
+        if (turnBusy) return;
+        turnBusy = true;
+        document.getElementById("switchPanel").classList.add("hidden");
+        const p = playerTeam[pIdx];
+        const e = enemyTeam[eIdx];
+
+        if (isUlt) {
+          ultCharge = 0;
+          stats.ultimatesUsed += 1;
+          saveStats();
+        }
+
+        if (move.support === "heal") {
+          const heal = Math.min(move.amt, p.maxHp - p.curHp);
+          p.curHp += heal;
+          playSound("heal");
+          spawnPopup("playerPlatform", "+" + heal + " HP!", "heal");
+          setBattleLog("💚 " + p.name + " used " + move.name + " and restored " + heal + " HP!", true);
+          renderBattleState();
+          setTimeout(enemyTurn, 1100);
+          return;
+        }
+
+        if (move.support === "shield") {
+          pShield = true;
+          playSound("heal");
+          spawnPopup("playerPlatform", "🛡️ SHIELD UP!", "heal");
+          setBattleLog("🛡️ " + p.name + " used " + move.name + "! Next enemy hit is cut in half!", true);
+          renderBattleState();
+          setTimeout(enemyTurn, 1100);
+          return;
+        }
+
+        // Attack move
+        const pSprite = document.querySelector("#playerSpriteWrap img");
+        if (pSprite) pSprite.classList.add("anim-lunge-right");
+        playArenaAttackFx(move.type, true, isUlt);
+        playSound(move.type);
+
+        const res = calcDamage(p, e, move, pBerry, eShield);
+        pBerry = false; eShield = false;
+
+        setTimeout(function () {
+          e.curHp = Math.max(0, e.curHp - res.dmg);
+          if (!isUlt) ultCharge = Math.min(100, ultCharge + 30);
+
+          const eSprite = document.querySelector("#enemySpriteWrap img");
+          if (eSprite) eSprite.classList.add("anim-hit");
+
+          let note = "";
+          if (res.mult === 2) {
+            note = " SUPER EFFECTIVE!";
+            stats.superEffectiveHits += 1;
+            saveStats();
+            playSound("super");
+            spawnPopup("enemyPlatform", "-" + res.dmg + "! SUPER EFFECTIVE!", "super");
+          } else if (res.mult === 0.5) {
+            note = " Not very effective...";
+            spawnPopup("enemyPlatform", "-" + res.dmg + " (Resisted)", "");
+          } else {
+            spawnPopup("enemyPlatform", "-" + res.dmg + " HP!", "");
+          }
+
+          setBattleLog("⚔️ " + p.name + " used " + move.name + " for " + res.dmg + " damage!" + note, true);
+          renderBattleState();
+
+          if (e.curHp <= 0) {
+            playSound("faint");
+            setTimeout(handleEnemyFaint, 950);
+          } else {
+            setTimeout(enemyTurn, 1100);
+          }
+        }, 380);
+      }
+
+      function handleEnemyFaint() {
+        const nextIdx = enemyTeam.findIndex(function (m) { return m.curHp > 0; });
+        if (nextIdx !== -1) {
+          eIdx = nextIdx;
+          eShield = false;
+          setBattleLog("🔄 Opponent sends out " + enemyTeam[eIdx].name + "!", true);
+          turnBusy = false;
+          renderBattleState();
+        } else {
+          // Player Wins!
+          if (isGymCupBattle) {
+            if (gymCupRound < 3) {
+              gymCupRound += 1;
+              stats.stars += 25;
+              saveStats();
+              renderHudAndTrophies();
+              launchConfetti();
+              playSound("fanfare");
+              showResultModal("🏅", "Round " + gymCupRound + " Cleared!", "You earned +25 ⭐! Your team's HP is restored for the next Gym Leader!", true);
+            } else {
+              stats.stars += 100;
+              stats.battlesWon += 1;
+              stats.gymCupsWon += 1;
+              gymCupRound = 0;
+              saveStats();
+              renderHudAndTrophies();
+              launchConfetti();
+              playSound("fanfare");
+              showResultModal("🏆", "GYM CUP CHAMPION!", "You defeated all 4 Stadium Leaders and earned +100 ⭐ & the Gym Cup Trophy!", false);
+            }
+          } else {
+            const reward = battleMode === "3v3" ? 50 : 25;
+            stats.stars += reward;
+            stats.battlesWon += 1;
+            if (battleMode === "3v3") stats.team3v3Wins += 1;
+            saveStats();
+            renderHudAndTrophies();
+            launchConfetti();
+            playSound("fanfare");
+            showResultModal("🏆", "Victory!", "Awesome strategy! You won the battle and earned +" + reward + " ⭐!", false);
+          }
+        }
+      }
+
+      function enemyTurn() {
+        const p = playerTeam[pIdx];
+        const e = enemyTeam[eIdx];
+        if (!e || e.curHp <= 0) { turnBusy = false; renderBattleState(); return; }
+
+        // Choose enemy move based on difficulty
+        let mv;
+        if (difficulty === "champion") {
+          const best = e.moves.filter(function (m) { return !m.support; }).sort(function (a, b) {
+            return (b.power * getTypeMultiplier(b.type, p.type)) - (a.power * getTypeMultiplier(a.type, p.type));
+          })[0];
+          mv = (e.curHp < e.maxHp * 0.35 && Math.random() < 0.4) ? e.moves[3] : best;
+        } else {
+          const attacks = e.moves.filter(function (m) { return !m.support; });
+          mv = attacks[Math.floor(Math.random() * attacks.length)];
+        }
+
+        if (mv.support === "heal") {
+          const heal = Math.min(mv.amt, e.maxHp - e.curHp);
+          e.curHp += heal;
+          playSound("heal");
+          spawnPopup("enemyPlatform", "+" + heal + " HP!", "heal");
+          setBattleLog("💚 Opponent's " + e.name + " used " + mv.name + "!", false);
+          turnBusy = false;
+          renderBattleState();
+          return;
+        }
+        if (mv.support === "shield") {
+          eShield = true;
+          playSound("heal");
+          spawnPopup("enemyPlatform", "🛡️ SHIELD!", "heal");
+          setBattleLog("🛡️ Opponent's " + e.name + " raised a shield!", false);
+          turnBusy = false;
+          renderBattleState();
+          return;
+        }
+
+        const eSprite = document.querySelector("#enemySpriteWrap img");
+        if (eSprite) eSprite.classList.add("anim-lunge-left");
+        playArenaAttackFx(mv.type, false, false);
+        playSound(mv.type);
+
+        const res = calcDamage(e, p, mv, false, pShield);
+        if (difficulty === "friendly") res.dmg = Math.max(6, Math.round(res.dmg * 0.78));
+        pShield = false;
+
+        setTimeout(function () {
+          p.curHp = Math.max(0, p.curHp - res.dmg);
+          ultCharge = Math.min(100, ultCharge + 22);
+          const pSprite = document.querySelector("#playerSpriteWrap img");
+          if (pSprite) pSprite.classList.add("anim-hit");
+          spawnPopup("playerPlatform", "-" + res.dmg + " HP!", res.mult === 2 ? "super" : "");
+          setBattleLog("💥 Opponent's " + e.name + " used " + mv.name + " for " + res.dmg + " damage!", false);
+          renderBattleState();
+
+          if (p.curHp <= 0) {
+            playSound("faint");
+            setTimeout(handlePlayerFaint, 950);
+          } else {
+            turnBusy = false;
+            renderBattleState();
+          }
+        }, 380);
+      }
+
+      function handlePlayerFaint() {
+        const nextIdx = playerTeam.findIndex(function (m) { return m.curHp > 0; });
+        if (nextIdx !== -1) {
+          pIdx = nextIdx;
+          pShield = false;
+          setBattleLog("🔄 Go, " + playerTeam[pIdx].name + "! You've got this!", true);
+          turnBusy = false;
+          renderBattleState();
+        } else {
+          stats.stars += 10;
+          saveStats();
+          renderHudAndTrophies();
+          showResultModal("💪", "Great Effort!", "Your team battled bravely! You earned +10 ⭐ for trying—heal up and try a Super Effective counter!", false);
+        }
+      }
+
+      function showResultModal(emoji, title, desc, isNextGymRound) {
+        document.getElementById("modalEmoji").textContent = emoji;
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalDesc").textContent = desc;
+        const againBtn = document.getElementById("modalPlayAgainBtn");
+        againBtn.textContent = isNextGymRound ? "🏆 Next Gym Leader →" : "⚔️ Play Again";
+        againBtn.dataset.nextGym = isNextGymRound ? "1" : "0";
+        document.getElementById("resultModal").classList.remove("hidden");
+        speakKidFriendly(title + " " + desc);
+      }
+
+      /* ================= TAB 2: GYM CUP ================= */
+      function renderGymCup() {
+        const wrap = document.getElementById("cupBracket");
+        wrap.innerHTML = "";
+        GYM_LEADERS.forEach(function (ldr, idx) {
+          const c = document.createElement("div");
+          c.className = "cup-round-card" + (idx < gymCupRound ? " won" : idx === gymCupRound ? " active" : "");
+          c.innerHTML =
+            '<div style="font-size:1.4rem;">' + (idx < gymCupRound ? "🏅" : "⚔️") + '</div>' +
+            '<div>Round ' + ldr.round + '</div>' +
+            '<div>' + ldr.name + '</div>' +
+            '<div style="font-size:0.72rem; opacity:0.8;">' + ldr.badge + '</div>';
+          wrap.appendChild(c);
+        });
+      }
+
+      /* ================= TAB 3: TYPE DOJO ================= */
+      function renderDojoChart() {
+        const pills = document.getElementById("dojoTypePills");
+        pills.innerHTML = "";
+        Object.keys(TYPE_CHART).forEach(function (t) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "type-select-btn t-" + t + (t === activeDojoType ? " active" : "");
+          btn.textContent = t;
+          btn.addEventListener("click", function () {
+            activeDojoType = t;
+            playSound("click");
+            renderDojoChart();
+          });
+          pills.appendChild(btn);
+        });
+
+        const info = TYPE_CHART[activeDojoType];
+        const strongTxt = info.strong.length ? info.strong.join(", ") : "None (Always 1× Neutral!)";
+        const weakTxt = info.weak.length ? info.weak.join(", ") : "None (No resistances!)";
+        document.getElementById("dojoMatchupBox").textContent =
+          "⚡ " + activeDojoType + " is SUPER EFFECTIVE (2×) against: " + strongTxt + "  •  🛡️ Resisted (0.5×) by: " + weakTxt;
+      }
+
+      function loadDojoChallenge() {
+        dojoAnswered = false;
+        const pool = ROSTER.filter(function (p) { return p.type !== "Normal" && p.type !== "Psychic"; });
+        dojoTargetPoke = pool[Math.floor(Math.random() * pool.length)];
+
+        const wrap = document.getElementById("dojoEnemyImgWrap");
+        wrap.innerHTML = "";
+        const img = createPokeImg(dojoTargetPoke.id, dojoTargetPoke.name, dojoTargetPoke.type);
+        img.style.width = "88px"; img.style.height = "88px";
+        wrap.appendChild(img);
+
+        document.getElementById("dojoChallengeQ").textContent =
+          "Which attack type is SUPER EFFECTIVE (2×) against " + dojoTargetPoke.name + " (" + dojoTargetPoke.type + ")?";
+        document.getElementById("dojoStreakVal").textContent = dojoStreak;
+        document.getElementById("dojoFeedback").classList.add("hidden");
+        document.getElementById("dojoNextBtn").classList.add("hidden");
+
+        // Find 1 winning type + 3 distractors
+        const winners = Object.keys(TYPE_CHART).filter(function (t) { return getTypeMultiplier(t, dojoTargetPoke.type) === 2; });
+        const correctType = winners[0] || "Fire";
+        const others = Object.keys(TYPE_CHART).filter(function (t) { return getTypeMultiplier(t, dojoTargetPoke.type) !== 2; });
+        const opts = [correctType].concat(others.sort(function () { return Math.random() - 0.5; }).slice(0, 3)).sort(function () { return Math.random() - 0.5; });
+
+        const optsWrap = document.getElementById("dojoOpts");
+        optsWrap.innerHTML = "";
+        opts.forEach(function (t) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "type-select-btn t-" + t;
+          btn.textContent = t;
+          btn.addEventListener("click", function () {
+            if (dojoAnswered) return;
+            dojoAnswered = true;
+            optsWrap.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+            const fb = document.getElementById("dojoFeedback");
+            if (getTypeMultiplier(t, dojoTargetPoke.type) === 2) {
+              stats.stars += 10;
+              stats.dojoCorrect += 1;
+              dojoStreak += 1;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("dojoStreakVal").textContent = dojoStreak;
+              fb.className = "feedback-box good";
+              fb.textContent = "⚡ SUPER EFFECTIVE! " + t + " beats " + dojoTargetPoke.type + "! +10 ⭐";
+              playSound("super");
+              if (dojoStreak > 0 && dojoStreak % 5 === 0) launchConfetti();
+            } else {
+              dojoStreak = 0;
+              document.getElementById("dojoStreakVal").textContent = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + correctType + " is Super Effective against " + dojoTargetPoke.type + "!";
+              playSound("faint");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("dojoNextBtn").classList.remove("hidden");
+          });
+          optsWrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: POKEDEX & DREAM TEAM ================= */
+      function renderPokedex() {
+        document.getElementById("dreamCountVal").textContent = stats.dreamTeam.length;
+        const grid = document.getElementById("pokedexGrid");
+        grid.innerHTML = "";
+        ROSTER.forEach(function (p) {
+          const inDream = stats.dreamTeam.indexOf(p.id) !== -1;
+          const card = document.createElement("article");
+          card.className = "dex-card" + (inDream ? " in-dream" : "");
+
+          const head = document.createElement("div");
+          head.className = "dex-head";
+          head.appendChild(createPokeImg(p.id, p.name, p.type));
+          const info = document.createElement("div");
+          info.innerHTML = '<strong style="font-size:1.05rem;">' + p.name + '</strong><br><span class="type-pill t-' + p.type + '">' + p.type + '</span>';
+          head.appendChild(info);
+          card.appendChild(head);
+
+          const bars = document.createElement("div");
+          bars.innerHTML =
+            '<div class="stat-bar-row"><span style="width:32px;">HP</span><div class="stat-track"><div class="stat-fill" style="width:' + Math.min(100, Math.round(p.hp / 1.6)) + '%; background:#22c55e;"></div></div><span>' + p.hp + '</span></div>' +
+            '<div class="stat-bar-row"><span style="width:32px;">ATK</span><div class="stat-track"><div class="stat-fill" style="width:' + Math.min(100, p.atk * 3.5) + '%; background:#ef4444;"></div></div><span>' + p.atk + '</span></div>' +
+            '<div class="stat-bar-row"><span style="width:32px;">SPD</span><div class="stat-track"><div class="stat-fill" style="width:' + Math.min(100, p.spd * 3.5) + '%; background:#0284c7;"></div></div><span>' + p.spd + '</span></div>';
+          card.appendChild(bars);
+
+          const mvTxt = document.createElement("div");
+          mvTxt.style.fontSize = "0.75rem";
+          mvTxt.style.fontWeight = "700";
+          mvTxt.style.color = "var(--text-muted)";
+          mvTxt.textContent = "Moves: " + p.moves.map(function (m) { return m.name; }).join(", ");
+          card.appendChild(mvTxt);
+
+          const actions = document.createElement("div");
+          actions.style.display = "flex";
+          actions.style.gap = "6px";
+          actions.style.marginTop = "auto";
+
+          const introBtn = document.createElement("button");
+          introBtn.type = "button";
+          introBtn.className = "tactile-btn btn-sky";
+          introBtn.style.padding = "6px 10px";
+          introBtn.style.minHeight = "38px";
+          introBtn.style.fontSize = "0.78rem";
+          introBtn.textContent = "🔊 Intro";
+          introBtn.addEventListener("click", function () {
+            speakKidFriendly(p.name + "! A " + p.type + " type Pokémon with ultimate move " + p.ult.name + "!");
+          });
+
+          const dreamBtn = document.createElement("button");
+          dreamBtn.type = "button";
+          dreamBtn.className = "tactile-btn " + (inDream ? "btn-gold" : "btn-emerald");
+          dreamBtn.style.flex = "1";
+          dreamBtn.style.padding = "6px 8px";
+          dreamBtn.style.minHeight = "38px";
+          dreamBtn.style.fontSize = "0.78rem";
+          dreamBtn.textContent = inDream ? "⭐ In Dream Team" : "+ Dream Team";
+          dreamBtn.addEventListener("click", function () {
+            playSound("click");
+            const idx = stats.dreamTeam.indexOf(p.id);
+            if (idx !== -1 && stats.dreamTeam.length > 1) stats.dreamTeam.splice(idx, 1);
+            else if (idx === -1) {
+              if (stats.dreamTeam.length >= 3) stats.dreamTeam.shift();
+              stats.dreamTeam.push(p.id);
+            }
+            saveStats();
+            renderPokedex();
+          });
+
+          actions.appendChild(introBtn);
+          actions.appendChild(dreamBtn);
+          card.appendChild(actions);
+          grid.appendChild(card);
+        });
+      }
+
+      /* ================= TAB & THEME SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        ["arena", "cup", "dojo", "dex", "trophy"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+        if (tab === "arena" && !inBattle) renderSetupRoster();
+        else if (tab === "cup") renderGymCup();
+        else if (tab === "dojo") { renderDojoChart(); loadDojoChallenge(); }
+        else if (tab === "dex") renderPokedex();
+        else if (tab === "trophy") renderHudAndTrophies();
+      }
+
+      function applyTheme(t) {
+        const isNight = t === "night";
+        document.documentElement.setAttribute("data-theme", isNight ? "night" : "day");
+        document.getElementById("themeBtn").textContent = isNight ? "☀️ Day" : "🌙 Night";
+        try { localStorage.setItem("pkw_theme", isNight ? "night" : "day"); } catch (e) {}
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      let savedTheme = "day";
+      try { if (localStorage.getItem("pkw_theme") === "night") savedTheme = "night"; } catch (e) {}
+      applyTheme(savedTheme);
+
+      let savedVoice = "sweet";
+      try { const v = localStorage.getItem("pkw_voice_style"); if (v && VOICE_PRESETS[v.toLowerCase()]) savedVoice = v.toLowerCase(); } catch (e) {}
+      applyVoiceStyle(savedVoice, false);
+
+      document.querySelectorAll(".voice-style-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyVoiceStyle(btn.getAttribute("data-style"), true); });
+      });
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn; this.textContent = sfxOn ? "🔊 SFX: On" : "🔇 SFX: Off"; this.classList.toggle("off", !sfxOn);
+      });
+      document.getElementById("voiceBtn").addEventListener("click", function () {
+        voiceOn = !voiceOn; this.textContent = voiceOn ? "🗣️ Announcer: On" : "🔇 Announcer: Off"; this.classList.toggle("off", !voiceOn);
+        if (!voiceOn && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      });
+      document.getElementById("themeBtn").addEventListener("click", function () {
+        applyTheme(document.documentElement.getAttribute("data-theme") === "night" ? "day" : "night");
+      });
+
+      ["arena", "cup", "dojo", "dex", "trophy"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { playSound("click"); switchTab(tab); });
+      });
+
+      // Setup events
+      document.querySelectorAll(".mode-pick").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          battleMode = btn.getAttribute("data-mode");
+          document.querySelectorAll(".mode-pick").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          if (battleMode === "3v3" && selectedTeamIds.length < 3) selectedTeamIds = stats.dreamTeam.slice(0, 3);
+          renderSetupRoster();
+        });
+      });
+      document.querySelectorAll(".diff-pick").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          difficulty = btn.getAttribute("data-diff");
+          document.querySelectorAll(".diff-pick").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        });
+      });
+      document.querySelectorAll(".stad-pick").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          stadium = btn.getAttribute("data-stad");
+          document.querySelectorAll(".stad-pick").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        });
+      });
+      document.getElementById("loadDreamBtn").addEventListener("click", function () {
+        selectedTeamIds = battleMode === "1v1" ? [stats.dreamTeam[0] || 494] : stats.dreamTeam.slice(0, 3);
+        playSound("click"); renderSetupRoster();
+      });
+      document.getElementById("randomTeamBtn").addEventListener("click", function () {
+        const n = battleMode === "1v1" ? 1 : 3;
+        selectedTeamIds = ROSTER.slice().sort(function () { return Math.random() - 0.5; }).slice(0, n).map(function (p) { return p.id; });
+        playSound("click"); renderSetupRoster();
+      });
+      document.getElementById("startBattleBtn").addEventListener("click", function () { startBattle(null, null, false); });
+
+      // Live Battle controls
+      document.getElementById("readLogBtn").addEventListener("click", function () {
+        speakKidFriendly(document.getElementById("battleLogTxt").textContent);
+      });
+      document.getElementById("ultBtn").addEventListener("click", function () {
+        if (ultCharge >= 100 && !turnBusy) executePlayerMove(playerTeam[pIdx].ult, true);
+      });
+      document.getElementById("itemPotionBtn").addEventListener("click", function () {
+        if (turnBusy || bag.potion <= 0) return;
+        bag.potion -= 1; turnBusy = true;
+        const p = playerTeam[pIdx];
+        const heal = Math.min(45, p.maxHp - p.curHp);
+        p.curHp += heal;
+        playSound("heal"); spawnPopup("playerPlatform", "+" + heal + " HP!", "heal");
+        setBattleLog("🧪 Used Potion! " + p.name + " restored " + heal + " HP!", true);
+        renderBattleState();
+        setTimeout(enemyTurn, 1000);
+      });
+      document.getElementById("itemShieldBtn").addEventListener("click", function () {
+        if (turnBusy || bag.shield <= 0) return;
+        bag.shield -= 1; pShield = true;
+        playSound("heal"); spawnPopup("playerPlatform", "🛡️ SHIELD!", "heal");
+        setBattleLog("🛡️ Shield Guard active! Next hit takes half damage!", true);
+        renderBattleState();
+      });
+      document.getElementById("itemBerryBtn").addEventListener("click", function () {
+        if (turnBusy || bag.berry <= 0) return;
+        bag.berry -= 1; pBerry = true;
+        playSound("heal"); spawnPopup("playerPlatform", "🍓 POWER UP!", "heal");
+        setBattleLog("🍓 Power Berry eaten! Your next attack deals +40% damage!", true);
+        renderBattleState();
+      });
+      document.getElementById("switchPokeBtn").addEventListener("click", function () {
+        const panel = document.getElementById("switchPanel");
+        panel.classList.toggle("hidden");
+        const list = document.getElementById("switchList");
+        list.innerHTML = "";
+        playerTeam.forEach(function (m, i) {
+          if (i === pIdx || m.curHp <= 0) return;
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "tactile-btn btn-sky";
+          b.textContent = m.name + " (" + m.curHp + "/" + m.maxHp + " HP)";
+          b.addEventListener("click", function () {
+            pIdx = i; pShield = false; panel.classList.add("hidden");
+            setBattleLog("🔄 Come back! Go, " + m.name + "!", true);
+            renderBattleState();
+          });
+          list.appendChild(b);
+        });
+      });
+      document.getElementById("retreatBtn").addEventListener("click", function () {
+        inBattle = false;
+        document.getElementById("battleView").classList.add("hidden");
+        document.getElementById("setupView").classList.remove("hidden");
+        renderSetupRoster();
+      });
+
+      // Modal events
+      document.getElementById("modalPlayAgainBtn").addEventListener("click", function () {
+        document.getElementById("resultModal").classList.add("hidden");
+        if (this.dataset.nextGym === "1") {
+          const ldr = GYM_LEADERS[gymCupRound];
+          startBattle(ldr.team, ldr.stadium, true);
+        } else if (isGymCupBattle) {
+          const ldr = GYM_LEADERS[gymCupRound];
+          startBattle(ldr.team, ldr.stadium, true);
+        } else {
+          startBattle(null, null, false);
+        }
+      });
+      document.getElementById("modalChangeTeamBtn").addEventListener("click", function () {
+        document.getElementById("resultModal").classList.add("hidden");
+        inBattle = false;
+        document.getElementById("battleView").classList.add("hidden");
+        document.getElementById("setupView").classList.remove("hidden");
+        renderSetupRoster();
+      });
+
+      // Gym Cup events
+      document.getElementById("startGymCupBtn").addEventListener("click", function () {
+        const ldr = GYM_LEADERS[gymCupRound];
+        switchTab("arena");
+        startBattle(ldr.team, ldr.stadium, true);
+      });
+      document.getElementById("resetGymCupBtn").addEventListener("click", function () {
+        gymCupRound = 0; playSound("click"); renderGymCup();
+      });
+
+      // Dojo events
+      document.getElementById("dojoReadChartBtn").addEventListener("click", function () {
+        speakKidFriendly(document.getElementById("dojoMatchupBox").textContent);
+      });
+      document.getElementById("dojoNextBtn").addEventListener("click", loadDojoChallenge);
+
+      // Safe Two-Step Inline Reset
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = { stars: 0, battlesWon: 0, team3v3Wins: 0, gymCupsWon: 0, superEffectiveHits: 0, ultimatesUsed: 0, dojoCorrect: 0, badges: [], dreamTeam: [494, 25, 448] };
+        gymCupRound = 0; dojoStreak = 0;
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderHudAndTrophies();
+        playSound("click");
+      });
+
+      // Boot
+      renderHudAndTrophies();
+      renderSetupRoster();
+    });
+  </script>
+</body>
+</html>
