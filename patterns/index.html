@@ -1,1 +1,2415 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#312e81" />
+  <title>🔮 Alakazam's Patterns, Riddles &amp; Secret Codes — Pokémon Kids World</title>
+  <style>
+    /* ================= MYSTICAL PSYCHIC DESIGN TOKENS ================= */
+    :root {
+      --bg-cosmos: linear-gradient(160deg, #0f0c29 0%, #1e1b4b 46%, #3b0764 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #f5f3ff;
+      --surface-light: #f8fafc;
+      --indigo-deep: #1e1b4b;
+      --indigo-mid: #312e81;
+      --indigo-bright: #4f46e5;
+      --purple: #7c3aed;
+      --purple-dark: #4c1d95;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-soft: #fef9c3;
+      --cyan: #06b6d4;
+      --cyan-bright: #38bdf8;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --rose: #e11d48;
+      --rose-dark: #9f1239;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #c4b5fd;
+      --radius: 20px;
+      --shadow: 0 12px 28px rgba(15, 12, 41, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-cosmos);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 68px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle glowing starfield dots */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(250, 204, 21, 0.22) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(56, 189, 248, 0.18) 1.5px, transparent 1.5px);
+      background-size: 42px 42px, 28px 28px;
+      background-position: 0 0, 16px 20px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP NAV BAR ================= */
+    .top-bar {
+      position: sticky;
+      top: 6px;
+      z-index: 60;
+      background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 52%, #6d28d9 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--gold-bright);
+      border-bottom: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(0.98rem, 2.5vw, 1.36rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #e0e7ff;
+      font-weight: 700;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.78);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.5);
+      background: rgba(15, 23, 42, 0.34);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .badge-pill {
+      background: #0f172a;
+      color: #38bdf8;
+      border: 2px solid var(--cyan-bright);
+      border-bottom: 4px solid #0369a1;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .voice-style-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.48);
+      border: 2px solid rgba(196, 181, 253, 0.72);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.5);
+      border-radius: 14px;
+      padding: 2px;
+      gap: 2px;
+      min-height: 44px;
+    }
+
+    .voice-style-btn {
+      border: none;
+      background: transparent;
+      color: #e0e7ff;
+      border-radius: 11px;
+      padding: 6px 9px;
+      min-height: 36px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .voice-style-btn.active {
+      background: #fef08a;
+      color: #1e1b4b;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ================= HERO BANNER, PARTNERS & AGE TIER ================= */
+    .hero-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--border-light);
+      border-bottom: 5px solid var(--purple);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .hero-top {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 52%, #7c3aed 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 2.5px solid var(--gold-bright);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.42) 0%, rgba(56, 189, 248, 0.16) 100%);
+      border: 2.5px solid rgba(250, 204, 21, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fde047;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .hero-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-light);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--purple);
+      border-bottom-color: var(--purple-dark);
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+
+    .age-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      border: 2px solid #94a3b8;
+      border-radius: 15px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-height: 40px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+    }
+
+    /* ================= 6 INTERACTIVE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 500px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid var(--border-light);
+      border-bottom: 4px solid var(--indigo-bright);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 12, 41, 0.22);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #1e1b4b;
+      border-color: #fef08a;
+      border-bottom-color: #92400e;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--border-light);
+      border-bottom: 5px solid var(--purple);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.72); }
+    .btn-indigo  { background: #4338ca; border-bottom-color: #1e1b4b; }
+    .btn-purple  { background: #7c3aed; border-bottom-color: #4c1d95; }
+    .btn-cyan    { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-gold    { background: #facc15; border-bottom-color: #a16207; color: #1e1b4b; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-rose    { background: #e11d48; border-bottom-color: #881337; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--purple);
+      border-bottom: 4px solid var(--purple-dark);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 44px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #c4b5fd;
+      border-bottom-color: #312e81;
+    }
+
+    /* ================= TAB 1: PATTERN LAB ================= */
+    .sequence-stage {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      border: 3px solid var(--gold-bright);
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .seq-tiles-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .seq-tile {
+      min-width: 62px;
+      min-height: 62px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 3px solid #c4b5fd;
+      border-bottom: 5px solid #6366f1;
+      border-radius: 16px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #1e1b4b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .seq-tile.mystery {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      border-color: #ffffff;
+      border-bottom-color: #b45309;
+      color: #422006;
+      animation: mysteryPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes mysteryPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(250, 204, 21, 0.6); }
+      50%      { transform: scale(1.07); box-shadow: 0 0 22px rgba(250, 204, 21, 0.95); }
+    }
+
+    /* ================= TAB 2: MIRROR SYMMETRY STUDIO ================= */
+    .mirror-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 15px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .mirror-layout { grid-template-columns: 1fr; }
+    }
+
+    .mirror-board-wrap {
+      background: #0f172a;
+      border: 3px solid var(--cyan-bright);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mirror-grid {
+      position: relative;
+      display: grid;
+      gap: 4px;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      background: #1e293b;
+      padding: 6px;
+      border-radius: 14px;
+    }
+
+    /* Glowing central vertical Line of Symmetry */
+    .mirror-grid::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      transform: translateX(-50%);
+      background: #facc15;
+      box-shadow: 0 0 12px #facc15, 0 0 6px #ffffff;
+      pointer-events: none;
+      z-index: 4;
+      border-radius: 999px;
+    }
+
+    .m-cell {
+      border: 1.5px solid #334155;
+      border-radius: 7px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .m-cell:active { transform: scale(0.92); }
+    .m-cell.locked { cursor: default; box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.18); }
+
+    .color-palette {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      width: 100%;
+    }
+
+    .swatch-btn {
+      min-height: 44px;
+      border-radius: 13px;
+      border: 3px solid #ffffff;
+      border-bottom: 5px solid rgba(15, 23, 42, 0.3);
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .swatch-btn.active {
+      box-shadow: 0 0 0 3px #1e1b4b;
+      transform: translateY(-2px);
+    }
+
+    /* ================= TAB 3: SECRET CODE BREAKER ================= */
+    .cipher-key-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: #1e1b4b;
+      border: 2.5px solid var(--cyan-bright);
+      border-radius: 16px;
+      padding: 10px;
+      color: #ffffff;
+    }
+
+    .key-pair {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(196, 181, 253, 0.45);
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .code-display-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .code-token {
+      min-width: 54px;
+      min-height: 54px;
+      padding: 6px 10px;
+      background: #fef9c3;
+      border: 2.5px solid var(--gold);
+      border-radius: 14px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #1e1b4b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .answer-slots-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .ans-slot {
+      width: 48px;
+      height: 52px;
+      border-radius: 13px;
+      border: 2.5px dashed #6366f1;
+      background: #f5f3ff;
+      color: #1e1b4b;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ans-slot.filled {
+      border-style: solid;
+      border-color: var(--purple);
+      background: #ffffff;
+    }
+
+    .letter-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .letter-tile {
+      min-width: 46px;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 2px solid #818cf8;
+      border-bottom: 4px solid #3730a3;
+      background: #ffffff;
+      color: #1e1b4b;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .letter-tile:active { transform: translateY(2px); }
+
+    .code-input {
+      width: 100%;
+      max-width: 360px;
+      padding: 12px 16px;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 2.5px solid #818cf8;
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-align: center;
+      color: #1e1b4b;
+      outline: none;
+    }
+
+    /* ================= SHARED CENTER CARDS, CHOICES, QUIZ & TROPHIES ================= */
+    .center-card {
+      background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+      border: 2.5px solid var(--border-light);
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .mission-box {
+      background: linear-gradient(135deg, #fef9c3, #fde68a);
+      border: 2.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: #451a03;
+      font-weight: 900;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 54px;
+      font-size: 1rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) { border-color: var(--purple); transform: translateY(-2px); }
+    .choice-card.correct { background: #dcfce7; border-color: #16a34a; border-bottom-color: #14532d; color: #14532d; }
+    .choice-card.wrong   { background: #ffe4e6; border-color: #e11d48; border-bottom-color: #881337; color: #881337; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #4f46e5, #38bdf8, #facc15);
+      transition: width 0.3s ease;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #e11d48; color: #881337; }
+    .feedback-box.hint { background: #fef9c3; border: 2px solid #f59e0b; color: #78350f; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-light);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      border-bottom: 5px solid #b45309;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+      opacity: 1;
+    }
+
+    .badge-name { font-size: 0.92rem; font-weight: 900; color: #1e1b4b; }
+    .badge-desc { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .metric-pill {
+      background: #1e1b4b;
+      border: 2px solid #38bdf8;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .metric-lbl { font-size: 0.7rem; font-weight: 900; color: #7dd3fc; text-transform: uppercase; }
+    .metric-val { font-size: 1.15rem; font-weight: 900; color: #fef08a; margin-top: 2px; }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <!-- ================= TOP NAV BAR ================= -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔮</div>
+        <div>
+          <h1>🔮 Alakazam's Patterns, Riddles &amp; Secret Codes</h1>
+          <p>Spot sequences, paint mirror symmetry, crack ciphers &amp; solve riddles!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">🏠 Hub</a>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="badge-pill">🏆 <span id="hudBadgeCount">0</span>/6</span>
+        <div class="voice-style-pill" role="group" aria-label="Voice Style">
+          <button class="voice-style-btn active" data-style="sweet" type="button">Sweet</button>
+          <button class="voice-style-btn" data-style="playful" type="button">Playful</button>
+          <button class="voice-style-btn" data-style="calm" type="button">Calm</button>
+        </div>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 Sound: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Voice: On</button>
+      </div>
+    </header>
+
+    <!-- ================= HERO BANNER, PARTNERS & AGE TIER ================= -->
+    <section class="hero-card" aria-label="Partner and Age Selector">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Selected Psychic Partner"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🔮 Pattern Lab</div>
+            <p id="coachBubble" class="coach-bubble">My 5,000 IQ senses a secret pattern! Spot what belongs in the glowing mystery box!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <div class="hero-controls-row">
+        <div class="partner-list" id="partnerList">
+          <span style="font-weight:900; font-size:0.86rem; color:#4c1d95;">✨ Psychic Partner:</span>
+        </div>
+
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 INTERACTIVE TABS ================= -->
+    <nav class="mode-tabs" aria-label="Game Modes">
+      <button id="tab-pattern" class="tab-btn active" type="button">🔮 Pattern Lab</button>
+      <button id="tab-mirror" class="tab-btn" type="button">🪞 Mirror Studio</button>
+      <button id="tab-code" class="tab-btn" type="button">🔐 Secret Codes</button>
+      <button id="tab-riddles" class="tab-btn" type="button">🧩 Logic Riddles</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Psychic Quiz</button>
+      <button id="tab-trophy" class="tab-btn" type="button">🏆 Trophy Case</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- ================= TAB 1: PATTERN LAB ================= -->
+      <section id="panel-pattern" style="display:flex; flex-direction:column; gap:13px;">
+        <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; font-weight:900; font-size:0.92rem; color:#4c1d95;">
+          <span>🔥 Pattern Streak: <span id="patStreakVal">0</span></span>
+          <span>•</span>
+          <span>🔮 Patterns Solved: <span id="patSolvedVal">0</span></span>
+        </div>
+
+        <div class="sequence-stage">
+          <div style="font-size:0.84rem; font-weight:900; color:#fef08a; text-transform:uppercase;">
+            What comes next in the sequence?
+          </div>
+          <div id="seqTilesRow" class="seq-tiles-row"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="patHintBtn" class="tactile-btn btn-gold" style="min-height:40px; padding:6px 13px; font-size:0.84rem;" type="button">💡 Show Rule Hint</button>
+            <button id="patReadBtn" class="tactile-btn btn-speak" style="min-height:40px; padding:6px 13px; font-size:0.84rem;" type="button">🔊 Read Pattern</button>
+          </div>
+        </div>
+
+        <div id="patHintBox" class="feedback-box hint hidden"></div>
+        <div id="patOpts" class="choices-grid"></div>
+        <div style="display:flex; justify-content:center;">
+          <button id="patNextBtn" class="tactile-btn btn-emerald hidden" type="button">🔮 Next Pattern →</button>
+        </div>
+        <div id="patFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- ================= TAB 2: MIRROR SYMMETRY STUDIO ================= -->
+      <section id="panel-mirror" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="mirrorFreeBtn" class="sub-btn active" type="button">🎨 Free Mirror Draw</button>
+          <button id="mirrorMissionBtn" class="sub-btn" type="button">🎯 Mirror Missions (+15 ⭐)</button>
+        </div>
+
+        <div id="mirrorMissionBox" class="mission-box hidden">
+          <span id="mirrorMissionTitle">🎯 Mission #1: Heart — Paint the right half to match the left half!</span>
+          <button id="nextMirrorMissionBtn" class="tactile-btn btn-purple" style="padding:6px 12px; min-height:38px; font-size:0.8rem;" type="button">🎲 Next Shape</button>
+        </div>
+
+        <div class="mirror-layout">
+          <div class="mirror-board-wrap">
+            <div style="font-size:0.82rem; font-weight:900; color:#fef08a;">
+              ✨ Central Line of Symmetry (Gold Line)
+            </div>
+            <div id="mirrorGrid" class="mirror-grid"></div>
+          </div>
+
+          <div class="center-card" style="width:100%;">
+            <div style="font-weight:900; font-size:0.9rem; color:#4c1d95;">🎨 Pick a Color (or Eraser):</div>
+            <div id="mirrorPalette" class="color-palette"></div>
+
+            <div style="width:100%; background:#ffffff; border:2px solid #c4b5fd; border-radius:14px; padding:10px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:900; color:#4338ca; margin-bottom:5px;">
+                <span>🪞 Symmetry Match</span>
+                <span id="mirrorMatchPct">100%</span>
+              </div>
+              <div class="progress-track" style="max-width:100%;">
+                <div id="mirrorMatchFill" class="progress-fill" style="width:100%;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="checkMirrorBtn" class="tactile-btn btn-emerald hidden" type="button">✅ Check My Mirror! (+15 ⭐)</button>
+              <button id="clearMirrorBtn" class="tactile-btn btn-slate" type="button">🧹 Clear</button>
+            </div>
+            <div id="mirrorFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: SECRET CODE BREAKER ================= -->
+      <section id="panel-code" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="sub-crack" class="sub-btn active" type="button">🕵️ Crack the Code (+15 ⭐)</button>
+          <button id="sub-make" class="sub-btn" type="button">✍️ Make Your Own Code</button>
+        </div>
+
+        <!-- Sub-mode A: Crack the Code -->
+        <div id="view-crack" class="center-card">
+          <div style="font-weight:900; font-size:0.88rem; color:#4338ca;" id="cipherRuleBanner">
+            🔑 Emoji Decoder Key — Match each symbol to its letter!
+          </div>
+          <div id="cipherKeyStrip" class="cipher-key-strip"></div>
+
+          <div style="font-size:0.82rem; font-weight:900; color:#4c1d95; text-transform:uppercase;">Secret Message:</div>
+          <div id="codeDisplayRow" class="code-display-row"></div>
+
+          <div style="font-size:0.82rem; font-weight:900; color:#047857; text-transform:uppercase;">Your Decoded Word (Tap a letter to remove):</div>
+          <div id="answerSlotsRow" class="answer-slots-row"></div>
+
+          <div id="letterBank" class="letter-bank"></div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="codeHintBtn" class="tactile-btn btn-gold" type="button">💡 Reveal 1 Letter</button>
+            <button id="codeClearBtn" class="tactile-btn btn-slate" type="button">🧹 Clear</button>
+            <button id="codeCheckBtn" class="tactile-btn btn-emerald" type="button">🔓 Crack Code! (+15 ⭐)</button>
+            <button id="codeNextBtn" class="tactile-btn btn-purple hidden" type="button">🔐 Next Secret Word →</button>
+          </div>
+          <div id="codeFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-mode B: Make Your Own Code -->
+        <div id="view-make" class="hidden">
+          <div class="center-card">
+            <h3 style="margin:0; font-size:1.2rem; color:#1e1b4b;">✍️ Type any short word or name to turn it into a Secret Code!</h3>
+            <input id="makeCodeInput" class="code-input" type="text" maxlength="12" placeholder="Type e.g. PIKACHU" aria-label="Word to encode" />
+            <div style="width:100%; max-width:560px; display:flex; flex-direction:column; gap:10px;">
+              <div style="background:#1e1b4b; color:#fef08a; border:2px solid #facc15; border-radius:14px; padding:12px;">
+                <div style="font-size:0.76rem; font-weight:900; color:#7dd3fc; text-transform:uppercase;">✨ Secret Emoji Code</div>
+                <div id="makeEmojiOut" style="font-size:1.6rem; margin-top:4px; word-break:break-word;">⚡⭐🌟</div>
+              </div>
+              <div style="background:#f5f3ff; color:#1e1b4b; border:2px solid #818cf8; border-radius:14px; padding:12px;">
+                <div style="font-size:0.76rem; font-weight:900; color:#4f46e5; text-transform:uppercase;">🔢 Secret Number Code (A=1..Z=26)</div>
+                <div id="makeNumOut" style="font-size:1.2rem; font-weight:900; margin-top:4px; word-break:break-word;">16 - 9 - 11 - 1 - 3 - 8 - 21</div>
+              </div>
+            </div>
+            <button id="readSecretCluesBtn" class="tactile-btn btn-cyan" type="button">🔊 Read Secret Clues</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: LOGIC RIDDLES ================= -->
+      <section id="panel-riddles" class="hidden">
+        <div class="center-card">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:900; font-size:0.9rem; color:#4c1d95;">
+            <span>🔥 Riddle Streak: <span id="ridStreakVal">0</span></span>
+            <span>•</span>
+            <span>🧩 Riddles Solved: <span id="ridSolvedVal">0</span></span>
+          </div>
+
+          <div id="ridEmoji" style="font-size:3.8rem; line-height:1;">🕰️</div>
+          <h2 id="ridText" style="margin:0; max-width:620px; font-size:clamp(1.08rem, 2.5vw, 1.32rem); color:#0f172a; line-height:1.42;">
+            Loading riddle...
+          </h2>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="ridReadBtn" class="tactile-btn btn-cyan" style="min-height:42px; font-size:0.84rem;" type="button">🔊 Read Riddle</button>
+            <button id="ridHintBtn" class="tactile-btn btn-gold" style="min-height:42px; font-size:0.84rem;" type="button">💡 Hint</button>
+          </div>
+          <div id="ridHintBox" class="feedback-box hint hidden"></div>
+
+          <div id="ridOpts" class="choices-grid"></div>
+          <button id="ridNextBtn" class="tactile-btn btn-emerald hidden" type="button">🧩 Next Riddle →</button>
+          <div id="ridFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: PSYCHIC QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div id="quizActiveView" class="center-card">
+          <div style="font-weight:900; font-size:0.9rem; color:#4338ca;">
+            Question <span id="quizNumVal">1</span> / 8 • Score: <span id="quizScoreVal">0</span> / 8 • Best: <span id="quizBestVal">0</span>/8
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:650px; font-size:clamp(1.08rem, 2.5vw, 1.3rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-cyan" type="button">🔊 Read Aloud</button>
+            <button id="quizNextBtn" class="tactile-btn btn-emerald hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <div id="quizSummaryView" class="center-card hidden">
+          <div style="font-size:3.5rem;">🎉🔮</div>
+          <h2 id="quizSummaryTitle" style="margin:0; color:#1e1b4b;">Quiz Complete!</h2>
+          <p id="quizSummaryText" style="margin:0; font-size:1.05rem; font-weight:800; color:#334155;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReplayBtn" class="tactile-btn btn-emerald" type="button">🔄 Retry Quiz</button>
+            <button id="quizNextTierBtn" class="tactile-btn btn-gold" type="button">⬆️ Try Next Age Tier</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 6: TROPHY CASE ================= -->
+      <section id="panel-trophy" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="center-card" style="width:100%;">
+          <div style="font-size:1.18rem; font-weight:900; color:#4c1d95;">
+            🎖️ Psychic Rank: <span id="trophyRankName">Pattern Seeker</span>
+          </div>
+          <div class="progress-track">
+            <div id="rankProgressFill" class="progress-fill" style="width:10%;"></div>
+          </div>
+          <div id="rankNextHint" style="font-size:0.84rem; font-weight:800; color:#475569;">
+            Earn 50 stars to reach Code Apprentice!
+          </div>
+
+          <div class="metrics-row" style="max-width:740px;">
+            <div class="metric-pill"><div class="metric-lbl">Patterns Solved</div><div class="metric-val" id="statPatterns">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Mirror Missions</div><div class="metric-val" id="statMirrors">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Codes Cracked</div><div class="metric-val" id="statCodes">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Riddles Solved</div><div class="metric-val" id="statRiddles">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Best Quiz</div><div class="metric-val" id="statQuizBest">0/8</div></div>
+          </div>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid"></div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="resetInitBtn" class="tactile-btn btn-rose" type="button">🗑️ Reset Progress</button>
+        </div>
+        <div id="resetConfirmBox" class="reset-confirm-box hidden">
+          <span>Are you sure you want to reset all stars and badges?</span>
+          <button id="resetYesBtn" class="tactile-btn btn-rose" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+          <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + PSYCHIC CRYSTAL POKEBALL FALLBACK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG_URI =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<circle cx="40" cy="40" r="36" fill="#312e81" stroke="#facc15" stroke-width="4"/>' +
+          '<circle cx="40" cy="40" r="24" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5"/>' +
+          '<path d="M16,40 A24,24 0 0,1 64,40 Z" fill="#7c3aed" stroke="#1e1b4b" stroke-width="3.5"/>' +
+          '<line x1="16" y1="40" x2="64" y2="40" stroke="#1e1b4b" stroke-width="4"/>' +
+          '<polygon points="40,28 47,40 40,52 33,40" fill="#38bdf8" stroke="#1e1b4b" stroke-width="2.5"/>' +
+          '</svg>'
+        );
+
+      function createPokeImg(id, altText) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = FALLBACK_SVG_URI;
+        };
+        return img;
+      }
+
+      /* ================= KID-FRIENDLY VOICE ENGINE ================= */
+      const VOICE_PRESETS = {
+        sweet:   { pitch: 1.18, rate: 0.96 },
+        playful: { pitch: 1.28, rate: 1.03 },
+        calm:    { pitch: 1.06, rate: 0.90 }
+      };
+
+      let preferredVoice = null;
+      let voiceStyle = "sweet";
+      let sfxOn = true;
+      let voiceOn = true;
+
+      function pickKidFriendlyVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+
+        const priorityNames = [
+          "Microsoft Ana",
+          "Microsoft Aria",
+          "Microsoft Jenny",
+          "Google US English",
+          "Samantha",
+          "Flo",
+          "Sandy",
+          "Karen",
+          "Google UK English Female"
+        ];
+
+        for (let i = 0; i < priorityNames.length; i++) {
+          const target = priorityNames[i];
+          const match = voices.find(function (v) { return v.name && v.name.indexOf(target) !== -1; });
+          if (match) return match;
+        }
+
+        return (
+          voices.find(function (v) { return /en/i.test(v.lang) && /natural|female|samantha|zira|jenny|aria/i.test(v.name); }) ||
+          voices.find(function (v) { return /en/i.test(v.lang); }) ||
+          voices[0]
+        );
+      }
+
+      if ("speechSynthesis" in window) {
+        preferredVoice = pickKidFriendlyVoice();
+        window.speechSynthesis.onvoiceschanged = function () {
+          preferredVoice = pickKidFriendlyVoice();
+        };
+      }
+
+      function speakKidFriendly(text) {
+        if (!voiceOn || !text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          if (!preferredVoice) preferredVoice = pickKidFriendlyVoice();
+          if (preferredVoice) utter.voice = preferredVoice;
+          const preset = VOICE_PRESETS[voiceStyle] || VOICE_PRESETS.sweet;
+          utter.lang = "en-US";
+          utter.pitch = preset.pitch;
+          utter.rate = preset.rate;
+          utter.volume = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function applyVoiceStyle(styleKey, playSample) {
+        const key = VOICE_PRESETS[styleKey] ? styleKey : "sweet";
+        voiceStyle = key;
+        try { localStorage.setItem("pkw_voice_style", key); } catch (e) {}
+        document.querySelectorAll(".voice-style-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-style") === key);
+        });
+        if (playSample) speakKidFriendly("Yay! Ready to crack secret codes and riddles!");
+      }
+
+      /* ================= 5 SELECTABLE PSYCHIC & CLEVER PARTNERS ================= */
+      const PARTNERS = [
+        { id: 65,  name: "Alakazam",  quote: "My 5,000 IQ loves patterns! Look closely for the hidden rule!" },
+        { id: 196, name: "Espeon",    quote: "My gem glows when both sides of a mirror design match perfectly!" },
+        { id: 201, name: "Unown",     quote: "Ancient symbols hide secret words—use the decoder key to crack them!" },
+        { id: 376, name: "Metagross", quote: "Four brains computing logic riddles at lightning speed!" },
+        { id: 25,  name: "Pikachu",   quote: "Pika-pi! Let's earn stars and unlock all 6 Psychic Badges!" }
+      ];
+
+      /* ================= TAB 1: 30 AGE-SCALED PATTERN PUZZLES (10 PER TIER) ================= */
+      const PATTERN_BANK = {
+        easy: [
+          { seq: ["🔴", "🔵", "🔴", "🔵", "🔴"], ans: "🔵", opts: ["🔵", "🔴", "🟢", "🟡"], hint: "ABAB pattern: Red, Blue, Red, Blue..." },
+          { seq: ["⭐", "⭐", "🌙", "⭐", "⭐"], ans: "🌙", opts: ["🌙", "⭐", "☀️", "⚡"], hint: "AAB pattern: Two stars, then one moon!" },
+          { seq: ["🍎", "🍌", "🍇", "🍎", "🍌"], ans: "🍇", opts: ["🍇", "🍎", "🍌", "🍓"], hint: "ABC pattern: Apple, Banana, Grape repeats!" },
+          { seq: ["1", "2", "3", "4", "5"], ans: "6", opts: ["6", "7", "5", "8"], hint: "Count up by +1 each step!" },
+          { seq: ["2", "4", "6", "8"], ans: "10", opts: ["10", "9", "12", "11"], hint: "Count up by +2 each step!" },
+          { seq: ["🔺", "🔺", "🟦", "🟦", "🔺"], ans: "🔺", opts: ["🔺", "🟦", "🟢", "⭐"], hint: "AABB pattern: Two triangles, two squares!" },
+          { seq: ["🐶", "🐱", "🐶", "🐱", "🐶"], ans: "🐱", opts: ["🐱", "🐶", "🦊", "🐸"], hint: "ABAB pattern: Dog, Cat, Dog, Cat..." },
+          { seq: ["10", "11", "12", "13"], ans: "14", opts: ["14", "15", "12", "16"], hint: "Add +1 to each number!" },
+          { seq: ["🌸", "🌿", "🌸", "🌿", "🌸"], ans: "🌿", opts: ["🌿", "🌸", "🍄", "🌻"], hint: "Flower and leaf take turns!" },
+          { seq: ["1", "3", "5", "7"], ans: "9", opts: ["9", "8", "10", "11"], hint: "Odd numbers: add +2 each time!" }
+        ],
+        med: [
+          { seq: ["3", "6", "9", "12", "15"], ans: "18", opts: ["18", "16", "20", "21"], hint: "Skip count by +3 each step!" },
+          { seq: ["5", "10", "15", "20", "25"], ans: "30", opts: ["30", "28", "35", "26"], hint: "Skip count by +5 each step!" },
+          { seq: ["🔴", "🟡", "🔵", "🟡", "🔴", "🟡"], ans: "🔵", opts: ["🔵", "🔴", "🟡", "🟢"], hint: "ABCB pattern: Red, Yellow, Blue, Yellow repeats!" },
+          { seq: ["50", "45", "40", "35"], ans: "30", opts: ["30", "25", "32", "40"], hint: "Countdown: subtract −5 each step!" },
+          { seq: ["10", "20", "30", "40"], ans: "50", opts: ["50", "45", "60", "55"], hint: "Skip count by +10!" },
+          { seq: ["⚡", "⚡", "💧", "⚡", "⚡", "💧", "⚡"], ans: "⚡", opts: ["⚡", "💧", "🔥", "🌿"], hint: "AAB pattern: Two lightning bolts, one water drop!" },
+          { seq: ["4", "8", "12", "16"], ans: "20", opts: ["20", "18", "24", "22"], hint: "Skip count by +4!" },
+          { seq: ["24", "21", "18", "15"], ans: "12", opts: ["12", "13", "11", "9"], hint: "Countdown by −3 each step!" },
+          { seq: ["🔺", "🟦", "🟣", "🔺", "🟦"], ans: "🟣", opts: ["🟣", "🔺", "🟦", "⭐"], hint: "Triangle, Square, Circle repeats!" },
+          { seq: ["7", "14", "21", "28"], ans: "35", opts: ["35", "32", "36", "42"], hint: "Skip count by +7!" }
+        ],
+        hard: [
+          { seq: ["2", "4", "8", "16", "32"], ans: "64", opts: ["64", "48", "40", "36"], hint: "Doubling rule: multiply by ×2 each step!" },
+          { seq: ["1", "1", "2", "3", "5", "8"], ans: "13", opts: ["13", "11", "12", "15"], hint: "Fibonacci rule: add the previous two numbers (5 + 8)!" },
+          { seq: ["1", "4", "9", "16", "25"], ans: "36", opts: ["36", "30", "32", "49"], hint: "Square numbers: 1×1, 2×2, 3×3, 4×4, 5×5, 6×6!" },
+          { seq: ["5", "7", "6", "8", "7", "9"], ans: "8", opts: ["8", "10", "11", "6"], hint: "Alternating rule: +2, then −1, then +2, then −1!" },
+          { seq: ["3", "6", "12", "24"], ans: "48", opts: ["48", "36", "30", "42"], hint: "Double the previous number (×2)!" },
+          { seq: ["100", "90", "81", "73", "66"], ans: "60", opts: ["60", "59", "58", "61"], hint: "Subtract −10, −9, −8, −7, next is −6!" },
+          { seq: ["2", "3", "5", "8", "12"], ans: "17", opts: ["17", "16", "15", "18"], hint: "Add +1, +2, +3, +4, next add +5!" },
+          { seq: ["81", "27", "9", "3"], ans: "1", opts: ["1", "0", "2", "6"], hint: "Divide by ÷3 each step!" },
+          { seq: ["10", "13", "11", "14", "12", "15"], ans: "13", opts: ["13", "16", "14", "11"], hint: "Alternating rule: +3, then −2!" },
+          { seq: ["4", "9", "16", "25", "36"], ans: "49", opts: ["49", "42", "45", "64"], hint: "Square numbers: next is 7 × 7!" }
+        ]
+      };
+
+      /* ================= TAB 2: MIRROR SYMMETRY COLORS & 8 MISSIONS ================= */
+      const MIRROR_COLORS = [
+        { id: "#ef4444", label: "Red" },
+        { id: "#f59e0b", label: "Gold" },
+        { id: "#10b981", label: "Green" },
+        { id: "#0284c7", label: "Blue" },
+        { id: "#7c3aed", label: "Purple" },
+        { id: "#ec4899", label: "Pink" },
+        { id: "",        label: "Eraser" }
+      ];
+
+      // Left-half patterns (row, col from 0..half-1)
+      const MIRROR_MISSIONS = [
+        { name: "❤️ Heart",      color: "#ef4444", cells6: [[1,1],[1,2],[2,0],[2,1],[2,2],[3,1],[3,2],[4,2]], cells8: [[1,1],[1,2],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2],[3,3],[4,2],[4,3],[5,3]] },
+        { name: "🔴 Pokéball",   color: "#ef4444", cells6: [[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,2],[4,1],[4,2]], cells8: [[1,2],[1,3],[2,1],[2,2],[2,3],[3,1],[3,2],[4,1],[4,3],[5,2],[5,3]] },
+        { name: "🦋 Butterfly",  color: "#7c3aed", cells6: [[1,0],[1,1],[2,0],[2,1],[2,2],[3,1],[3,2],[4,0],[4,1]], cells8: [[1,0],[1,1],[2,0],[2,1],[2,2],[3,1],[3,2],[3,3],[4,1],[4,2],[5,0],[5,1]] },
+        { name: "👑 Crown",      color: "#f59e0b", cells6: [[1,0],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1],[3,2],[4,0],[4,1],[4,2]], cells8: [[1,1],[1,3],[2,1],[2,2],[2,3],[3,1],[3,2],[3,3],[4,1],[4,2],[4,3],[5,1],[5,2],[5,3]] },
+        { name: "⭐ Star",       color: "#f59e0b", cells6: [[0,2],[1,2],[2,0],[2,1],[2,2],[3,1],[3,2],[4,1]], cells8: [[0,3],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2],[3,3],[4,2],[4,3],[5,1],[5,2]] },
+        { name: "🚀 Rocket",     color: "#0284c7", cells6: [[0,2],[1,1],[1,2],[2,1],[2,2],[3,1],[3,2],[4,0],[4,1],[4,2]], cells8: [[0,3],[1,2],[1,3],[2,2],[2,3],[3,2],[3,3],[4,1],[4,2],[4,3],[5,1],[5,3]] },
+        { name: "🛡️ Shield",    color: "#10b981", cells6: [[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,1],[3,2],[4,2]], cells8: [[1,1],[1,2],[1,3],[2,1],[2,2],[2,3],[3,1],[3,2],[3,3],[4,2],[4,3],[5,3]] },
+        { name: "💎 Gem",        color: "#ec4899", cells6: [[0,2],[1,1],[1,2],[2,0],[2,1],[2,2],[3,1],[3,2],[4,2]], cells8: [[0,3],[1,2],[1,3],[2,1],[2,2],[2,3],[3,1],[3,2],[3,3],[4,2],[4,3],[5,3]] }
+      ];
+
+      /* ================= TAB 3: SECRET CODE BREAKER DATA ================= */
+      const EMOJI_MAP = {
+        A:"🍎", B:"🐝", C:"🐱", D:"🐶", E:"🥚", F:"🦊", G:"💎", H:"🏠", I:"🍦",
+        J:"🕹️", K:"🔑", L:"🦁", M:"🌙", N:"🎵", O:"🦉", P:"🍕", Q:"👑", R:"🌈",
+        S:"⭐", T:"🐢", U:"☂️", V:"🌋", W:"🐳", X:"❌", Y:"🧶", Z:"⚡"
+      };
+
+      const CODE_WORDS = {
+        easy: ["STAR", "SUN", "CAT", "MAP", "GEM", "HERO", "FOX", "MOON"],
+        med:  ["MAGIC", "BRAVE", "SPARK", "EEVEE", "TRAIN", "QUEST", "PRISM", "POWER"],
+        hard: ["ALAKAZAM", "VICTINI", "GALAXY", "MYSTERY", "PSYCHIC", "CRYSTAL", "RIDDLE", "CIPHER"]
+      };
+
+      /* ================= TAB 4: 18 LOGIC RIDDLES (6 PER TIER) ================= */
+      const RIDDLE_BANK = {
+        easy: [
+          { e: "🕰️", q: "I have hands and a face, but I can never clap or smile. What am I?", opts: ["A Clock", "A Hat", "A Spoon", "A Shoe"], ans: 0, hint: "You look at me to tell what time it is!", exp: "A clock has a face and hour/minute hands!" },
+          { e: "🍌", q: "I am yellow and curved, and monkeys love to peel me. What am I?", opts: ["A Banana", "A Carrot", "A Cloud", "A Drum"], ans: 0, hint: "I'm a sweet fruit!", exp: "A banana is yellow, curved, and delicious!" },
+          { e: "🌧️", q: "What goes UP when the rain comes DOWN?", opts: ["An Umbrella", "A Rock", "A Fish", "A Shoe"], ans: 0, hint: "You hold me over your head to stay dry!", exp: "You pop an umbrella UP when rain falls DOWN!" },
+          { e: "🔑", q: "I have teeth, but I can never bite. I help open locked doors. What am I?", opts: ["A Key", "A Lion", "A Chair", "A Cup"], ans: 0, hint: "I fit inside a keyhole!", exp: "Keys have little metal ridges called teeth!" },
+          { e: "🧽", q: "I am full of holes, yet I can still hold lots of water. What am I?", opts: ["A Sponge", "A Bucket", "A Brick", "A Book"], ans: 0, hint: "You use me to wash dishes or cars!", exp: "A sponge soaks up water right into its tiny holes!" },
+          { e: "🥚", q: "What has to be broken before you can use it for breakfast?", opts: ["An Egg", "A Plate", "A Fork", "A Chair"], ans: 0, hint: "Chickens lay me!", exp: "You crack an egg before cooking it!" }
+        ],
+        med: [
+          { e: "🗺️", q: "I have cities, rivers, and mountains, but no houses, water, or trees. What am I?", opts: ["A Map", "A Forest", "A Boat", "A Tent"], ans: 0, hint: "Explorers fold me up to find treasure!", exp: "A map shows drawings of cities and rivers without real ones!" },
+          { e: "👤", q: "I follow you everywhere on sunny days, but disappear in the dark. What am I?", opts: ["Your Shadow", "A Puppy", "A Cloud", "A Kite"], ans: 0, hint: "Light shining behind you makes me!", exp: "Your shadow follows you in the light and vanishes in the dark!" },
+          { e: "🎹", q: "I have 88 keys, but I cannot open a single door. What am I?", opts: ["A Piano", "A House", "A Car", "A Treasure Chest"], ans: 0, hint: "You play music on me!", exp: "A piano has 88 black and white musical keys!" },
+          { e: "🪞", q: "If you smile at me, I smile back. If you wave, I wave back. What am I?", opts: ["A Mirror", "A Pillow", "A Pencil", "A Rock"], ans: 0, hint: "I show your reflection!", exp: "A mirror reflects everything you do!" },
+          { e: "🕯️", q: "I am tall when I am young, and I get shorter as I grow older. What am I?", opts: ["A Candle", "A Tree", "A Giraffe", "A Mountain"], ans: 0, hint: "You put me on a birthday cake!", exp: "A burning candle melts shorter and shorter over time!" },
+          { e: "🔤", q: "What gets WETTER the more it DRIES?", opts: ["A Towel", "A Desert", "A Sponge", "A Hat"], ans: 0, hint: "You use me after a bath!", exp: "A towel absorbs water as it dries you off!" }
+        ],
+        hard: [
+          { e: "🌬️", q: "I speak without a mouth and hear without ears. I come alive with wind. What am I?", opts: ["An Echo", "A Radio", "A Drum", "A Bell"], ans: 0, hint: "Shout in a canyon and you'll hear me!", exp: "An echo repeats your voice back across valleys and caves!" },
+          { e: "📅", q: "The more of me there is, the LESS you can see. What am I?", opts: ["Darkness", "Sunlight", "Glass", "Water"], ans: 0, hint: "Turn off the lights at night!", exp: "More darkness makes it harder to see!" },
+          { e: "🧭", q: "A trainer walks 1 mile South, 1 mile East, and 1 mile North, ending right back where they started. Where are they?", opts: ["The North Pole", "The Equator", "A Desert", "The Moon"], ans: 0, hint: "Think of the very top of Earth's globe!", exp: "Starting at the North Pole, going South, East, and North forms a triangle right back to the pole!" },
+          { e: "🔤", q: "What word in the English dictionary is always spelled INCORRECTLY?", opts: ["Incorrectly", "Dictionary", "Always", "Spelled"], ans: 0, hint: "Read the last word of the riddle very literally!", exp: "The word 'incorrectly' is spelled I-N-C-O-R-R-E-C-T-L-Y!" },
+          { e: "⏱️", q: "I have no beginning, no middle, and no end, yet I go around and around forever. What shape am I?", opts: ["A Circle", "A Triangle", "A Square", "A Line"], ans: 0, hint: "Think of a ring or a wheel!", exp: "A circle is a continuous loop with no corners or ends!" },
+          { e: "💡", q: "What can fill an entire room, yet takes up ZERO space?", opts: ["Light", "Water", "Furniture", "Balloons"], ans: 0, hint: "Flip a switch and I appear instantly!", exp: "Light fills a room without taking up any physical volume!" }
+        ]
+      };
+
+      /* ================= TAB 5: 24-QUESTION PSYCHIC QUIZ ================= */
+      const QUIZ_BANK = {
+        easy: [
+          { q: "What comes next?  ⭐, 🌙, ⭐, 🌙, ⭐, ___", opts: ["🌙", "⭐", "☀️", "⚡"], ans: 0, exp: "It's an ABAB pattern: Star, Moon repeats!" },
+          { q: "What number comes next?  2, 4, 6, 8, ___", opts: ["10", "9", "12", "7"], ans: 0, exp: "Add +2 each step: 8 + 2 = 10!" },
+          { q: "If a Heart is folded right down the middle and both sides match, it has:", opts: ["Symmetry!", "A secret code", "No shape", "A riddle"], ans: 0, exp: "Matching mirror halves mean Symmetry!" },
+          { q: "If ⭐ = S, ☂️ = U, 🎵 = N, what word is ⭐ ☂️ 🎵?", opts: ["SUN", "RUN", "FUN", "CAT"], ans: 0, exp: "S + U + N spells SUN!" },
+          { q: "Riddle: What has hands and a face, and tells you the time?", opts: ["A Clock", "A Hat", "A Book", "A Cup"], ans: 0, exp: "A clock has hands and a face!" },
+          { q: "What comes next?  🔴, 🔴, 🔵, 🔴, 🔴, ___", opts: ["🔵", "🔴", "🟢", "🟡"], ans: 0, exp: "AAB pattern: two reds, then one blue!" },
+          { q: "Which letter has a vertical Line of Symmetry right down its middle?", opts: ["A", "F", "J", "R"], ans: 0, exp: "The left and right halves of the letter A match perfectly!" },
+          { q: "What number comes next?  5, 6, 7, 8, ___", opts: ["9", "10", "7", "11"], ans: 0, exp: "Count up by +1: 8 + 1 = 9!" }
+        ],
+        med: [
+          { q: "What number comes next?  5, 10, 15, 20, ___", opts: ["25", "22", "30", "24"], ans: 0, exp: "Skip counting by +5: 20 + 5 = 25!" },
+          { q: "In the A=1, B=2, C=3 number code, what word is  3 - 1 - 20 ?", opts: ["CAT", "BAT", "DOG", "CAR"], ans: 0, exp: "3=C, 1=A, 20=T → CAT!" },
+          { q: "Which shape has BOTH a vertical AND a horizontal line of symmetry?", opts: ["A Square", "The letter F", "The number 7", "A lightning bolt"], ans: 0, exp: "A square can be folded evenly vertically, horizontally, and diagonally!" },
+          { q: "What comes next?  30, 27, 24, 21, ___", opts: ["18", "19", "17", "15"], ans: 0, exp: "Countdown by −3: 21 − 3 = 18!" },
+          { q: "Riddle: I have cities and rivers, but no houses or water. What am I?", opts: ["A Map", "A Boat", "A Bridge", "A Cloud"], ans: 0, exp: "A map shows cities and rivers on paper!" },
+          { q: "In the A=1..Z=26 code, what number is the letter E?", opts: ["5", "4", "6", "3"], ans: 0, exp: "A=1, B=2, C=3, D=4, E=5!" },
+          { q: "If you paint the top-left corner of a Mirror Symmetry grid, where does its reflection appear?", opts: ["Top-right corner", "Bottom-left corner", "Center only", "Nowhere"], ans: 0, exp: "Vertical mirror symmetry flips left to right at the same height!" },
+          { q: "Riddle: What gets wetter the more it dries?", opts: ["A Towel", "A Rock", "A Hat", "A Pencil"], ans: 0, exp: "A towel gets wet as it dries you!" }
+        ],
+        hard: [
+          { q: "What comes next in this doubling sequence?  2, 4, 8, 16, 32, ___", opts: ["64", "48", "40", "50"], ans: 0, exp: "Multiply by ×2 each step: 32 × 2 = 64!" },
+          { q: "What comes next in the Fibonacci sequence?  1, 1, 2, 3, 5, 8, ___", opts: ["13", "11", "12", "14"], ans: 0, exp: "Add the previous two terms: 5 + 8 = 13!" },
+          { q: "In a Caesar Shift +1 code (A→B, B→C), what does the secret word 'DBU' decode to?", opts: ["CAT", "DOG", "BAT", "HAT"], ans: 0, exp: "Shift each letter back by 1: D→C, B→A, U→T → CAT!" },
+          { q: "What comes next?  1, 4, 9, 16, 25, ___", opts: ["36 (6×6)", "30", "32", "49"], ans: 0, exp: "These are square numbers: 6 × 6 = 36!" },
+          { q: "What is the rule for this alternating sequence?  10, 12, 11, 13, 12, 14", opts: ["+2, then −1", "+3, then −2", "×2 each time", "+1 each time"], ans: 0, exp: "10+2=12, 12−1=11, 11+2=13, 13−1=12!" },
+          { q: "In a Caesar Shift +2 code (A→C, B→D), how do you encode the word 'SUN'?", opts: ["UWP", "TVO", "RTM", "VXP"], ans: 0, exp: "S+2=U, U+2=W, N+2=P → UWP!" },
+          { q: "Riddle: What can fill an entire room yet take up zero space?", opts: ["Light", "Water", "Airplanes", "Boxes"], ans: 0, exp: "Light illuminates a whole room without taking up physical space!" },
+          { q: "How many lines of symmetry does a regular square have?", opts: ["4 lines (vertical, horizontal & 2 diagonals)", "1 line", "2 lines", "8 lines"], ans: 0, exp: "A square has 4 lines of symmetry!" }
+        ]
+      };
+
+      /* ================= TAB 6: 6 CUSTOM INLINE SVG BADGES ================= */
+      const BADGES = [
+        {
+          id: "pattern_spotter", name: "Pattern Spotter", desc: "Solve 3 patterns in Pattern Lab",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="14" cy="24" r="7" fill="#facc15"/><rect x="25" y="17" width="14" height="14" rx="3" fill="#38bdf8"/></svg>'
+        },
+        {
+          id: "mirror_artist", name: "Mirror Artist", desc: "Complete 2 Mirror Missions",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><line x1="24" y1="6" x2="24" y2="42" stroke="#facc15" stroke-width="4"/><polygon points="20,12 8,24 20,36" fill="#ec4899"/><polygon points="28,12 40,24 28,36" fill="#ec4899"/></svg>'
+        },
+        {
+          id: "code_breaker", name: "Code Breaker", desc: "Crack 3 secret codes",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><rect x="11" y="20" width="26" height="20" rx="5" fill="#7c3aed" stroke="#facc15" stroke-width="3"/><path d="M16,20 V14 A8,8 0 0,1 32,14 V20" fill="none" stroke="#facc15" stroke-width="3.5"/></svg>'
+        },
+        {
+          id: "riddle_whiz", name: "Riddle Whiz", desc: "Solve 4 logic riddles",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="19" fill="#312e81" stroke="#38bdf8" stroke-width="3"/><text x="24" y="31" font-size="22" font-weight="900" fill="#fef08a" text-anchor="middle">?</text></svg>'
+        },
+        {
+          id: "psychic_streak", name: "Psychic Streak", desc: "Reach a 5-streak in Patterns or Riddles",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,5 30,17 43,19 33,28 36,41 24,35 12,41 15,28 5,19 18,17" fill="#facc15" stroke="#b45309" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "grandmaster_mind", name: "Grandmaster Mind", desc: "Score 6/8+ on the Psychic Quiz",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M8,36 L12,14 L24,23 L36,14 L40,36 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/><circle cx="24" cy="11" r="4.5" fill="#38bdf8"/></svg>'
+        }
+      ];
+
+      /* ================= PERSISTENT STATE (KEY: pkw_patterns_stats) ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        patternsSolved: 0,
+        mirrorMissions: 0,
+        codesCracked: 0,
+        riddlesSolved: 0,
+        bestStreak: 0,
+        quizBest: 0,
+        partnerId: 65,
+        ageTier: "easy"
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "pattern";
+      let currentSpeakText = "";
+
+      // Tab 1: Pattern Lab
+      let patIdx = 0;
+      let patStreak = 0;
+      let patAnswered = false;
+
+      // Tab 2: Mirror Studio
+      let mirrorMissionMode = false;
+      let mirrorMissionIdx = 0;
+      let activeBrush = "#ef4444";
+      let gridSize = 6;
+      let mirrorCells = []; // 2D array of hex strings or ""
+      let mirrorMissionSolved = false;
+
+      // Tab 3: Secret Code Breaker
+      let codeSub = "crack";
+      let codeIdx = 0;
+      let currentWord = "STAR";
+      let currentShift = 1;
+      let decodedLetters = [];
+      let codeSolved = false;
+
+      // Tab 4: Logic Riddles
+      let ridIdx = 0;
+      let ridStreak = 0;
+      let ridAnswered = false;
+
+      // Tab 5: Quiz
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "sparkle") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(740, now);
+            osc.frequency.exponentialRampToValueAtTime(1240, now + 0.08);
+            g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.11);
+          } else if (type === "boop") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(145, now + 0.15);
+            g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.17);
+          } else {
+            const seq = type === "fanfare" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+            seq.forEach(function (f, i) {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "triangle";
+              const t = now + i * 0.08;
+              osc.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.23);
+            });
+          }
+        } catch (e) {}
+      }
+
+      /* ================= CONFETTI CANVAS ================= */
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#facc15", "#38bdf8", "#7c3aed", "#ec4899", "#10b981"];
+        const pieces = [];
+        for (let i = 0; i < 65; i++) {
+          pieces.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.18,
+            vx: (Math.random() - 0.5) * 10,
+            vy: -Math.random() * 8 - 2,
+            size: 6 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * 360
+          });
+        }
+        let frame = 0;
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += 8;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          });
+          frame += 1;
+          if (frame < 75) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_patterns_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_patterns_stats");
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              stats = Object.assign(stats, p);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 240) return { name: "Psychic Grandmaster", pct: 100, next: "Max Psychic Rank Reached! 🔮👑" };
+        if (stars >= 165) return { name: "Symmetry Wizard", pct: Math.round(((stars - 165) / 75) * 100), next: "Earn " + (240 - stars) + " more ⭐ to reach Psychic Grandmaster!" };
+        if (stars >= 100) return { name: "Riddle Solver", pct: Math.round(((stars - 100) / 65) * 100), next: "Earn " + (165 - stars) + " more ⭐ to reach Symmetry Wizard!" };
+        if (stars >= 50)  return { name: "Code Apprentice", pct: Math.round(((stars - 50) / 50) * 100), next: "Earn " + (100 - stars) + " more ⭐ to reach Riddle Solver!" };
+        return { name: "Pattern Seeker", pct: Math.round((stars / 50) * 100), next: "Earn " + (50 - stars) + " more ⭐ to reach Code Apprentice!" };
+      }
+
+      function unlockBadge(id) {
+        if (stats.badges.indexOf(id) === -1) {
+          stats.badges.push(id);
+          launchConfetti();
+          playSound("fanfare");
+        }
+      }
+
+      function evaluateBadges() {
+        if (stats.patternsSolved >= 3) unlockBadge("pattern_spotter");
+        if (stats.mirrorMissions >= 2) unlockBadge("mirror_artist");
+        if (stats.codesCracked >= 3) unlockBadge("code_breaker");
+        if (stats.riddlesSolved >= 4) unlockBadge("riddle_whiz");
+        if (stats.bestStreak >= 5) unlockBadge("psychic_streak");
+        if (stats.quizBest >= 6) unlockBadge("grandmaster_mind");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const r = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("hudBadgeCount").textContent = stats.badges.length;
+
+        document.getElementById("trophyRankName").textContent = r.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, r.pct) + "%";
+        document.getElementById("rankNextHint").textContent = r.next;
+        document.getElementById("statPatterns").textContent = stats.patternsSolved;
+        document.getElementById("statMirrors").textContent = stats.mirrorMissions;
+        document.getElementById("statCodes").textContent = stats.codesCracked;
+        document.getElementById("statRiddles").textContent = stats.riddlesSolved;
+        document.getElementById("statQuizBest").textContent = stats.quizBest + "/8";
+        document.getElementById("quizBestVal").textContent = stats.quizBest;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "badge-card" + (unlocked ? " unlocked" : "");
+          card.innerHTML =
+            '<div>' + (unlocked ? b.svg : '<span style="font-size:1.8rem;">🔒</span>') + '</div>' +
+            '<div class="badge-name">' + b.name + '</div>' +
+            '<div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      function setPartnerSpeech(msg) {
+        document.getElementById("coachBubble").textContent = msg;
+      }
+
+      /* ================= PARTNER BAR ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#4c1d95;">✨ Psychic Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            playSound("sparkle");
+            saveStats();
+            renderPartners();
+            setPartnerSpeech(p.name + " says: \"" + p.quote + "\"");
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const wrap = document.getElementById("partnerFloatWrap");
+        wrap.innerHTML = "";
+        wrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= TAB 1: PATTERN LAB ================= */
+      function loadPattern() {
+        patAnswered = false;
+        const pool = PATTERN_BANK[stats.ageTier];
+        const p = pool[patIdx % pool.length];
+
+        document.getElementById("patStreakVal").textContent = patStreak;
+        document.getElementById("patSolvedVal").textContent = stats.patternsSolved;
+        document.getElementById("patHintBox").classList.add("hidden");
+        document.getElementById("patFeedback").classList.add("hidden");
+        document.getElementById("patNextBtn").classList.add("hidden");
+
+        const row = document.getElementById("seqTilesRow");
+        row.innerHTML = "";
+        p.seq.forEach(function (tok) {
+          const d = document.createElement("div");
+          d.className = "seq-tile";
+          d.textContent = tok;
+          row.appendChild(d);
+        });
+        const myst = document.createElement("div");
+        myst.className = "seq-tile mystery";
+        myst.id = "patMysteryTile";
+        myst.textContent = "?";
+        row.appendChild(myst);
+
+        currentSpeakText = "What comes next in this pattern? " + p.seq.join(", ") + ", mystery box!";
+
+        const shuffled = shuffle(p.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("patOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (opt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = opt === p.ans ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span style="font-size:1.3rem;">' + opt + '</span>';
+          btn.addEventListener("click", function () {
+            if (patAnswered) return;
+            patAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            document.getElementById("patMysteryTile").textContent = p.ans;
+            const fb = document.getElementById("patFeedback");
+            if (opt === p.ans) {
+              stats.stars += 10;
+              stats.patternsSolved += 1;
+              patStreak += 1;
+              if (patStreak > stats.bestStreak) stats.bestStreak = patStreak;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("patStreakVal").textContent = patStreak;
+              document.getElementById("patSolvedVal").textContent = stats.patternsSolved;
+              fb.className = "feedback-box good";
+              fb.textContent = "🔮 Psychic Pattern Solved! +10 ⭐ — " + p.hint;
+              playSound("fanfare");
+              if (patStreak > 0 && patStreak % 5 === 0) launchConfetti();
+            } else {
+              btn.classList.add("wrong");
+              patStreak = 0;
+              document.getElementById("patStreakVal").textContent = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + p.hint;
+              playSound("boop");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("patNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 2: MIRROR SYMMETRY STUDIO ================= */
+      function initMirrorGrid() {
+        gridSize = stats.ageTier === "easy" ? 6 : 8;
+        mirrorCells = [];
+        for (let r = 0; r < gridSize; r++) {
+          mirrorCells.push(new Array(gridSize).fill(""));
+        }
+        mirrorMissionSolved = false;
+        document.getElementById("mirrorFeedback").classList.add("hidden");
+
+        if (mirrorMissionMode) {
+          const mis = MIRROR_MISSIONS[mirrorMissionIdx % MIRROR_MISSIONS.length];
+          const coords = gridSize === 6 ? mis.cells6 : mis.cells8;
+          coords.forEach(function (rc) {
+            if (rc[0] < gridSize && rc[1] < gridSize / 2) {
+              mirrorCells[rc[0]][rc[1]] = mis.color;
+            }
+          });
+          activeBrush = mis.color;
+          document.getElementById("mirrorMissionTitle").textContent = "🎯 Mission: " + mis.name + " — Paint the right half to mirror the left!";
+          renderMirrorPalette();
+        }
+        renderMirrorGrid();
+      }
+
+      function renderMirrorPalette() {
+        const wrap = document.getElementById("mirrorPalette");
+        wrap.innerHTML = "";
+        MIRROR_COLORS.forEach(function (c) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch-btn" + (c.id === activeBrush ? " active" : "");
+          btn.style.background = c.id || "#e2e8f0";
+          if (!c.id || c.id === "#f59e0b") btn.style.color = "#0f172a";
+          btn.textContent = c.label;
+          btn.addEventListener("click", function () {
+            activeBrush = c.id;
+            playSound("sparkle");
+            renderMirrorPalette();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function computeSymmetryPct() {
+        const half = gridSize / 2;
+        let totalPairs = gridSize * half;
+        let matching = 0;
+        for (let r = 0; r < gridSize; r++) {
+          for (let c = 0; c < half; c++) {
+            const left = mirrorCells[r][c];
+            const right = mirrorCells[r][gridSize - 1 - c];
+            if (left === right) matching += 1;
+          }
+        }
+        return Math.round((matching / totalPairs) * 100);
+      }
+
+      function renderMirrorGrid() {
+        const grid = document.getElementById("mirrorGrid");
+        grid.style.gridTemplateColumns = "repeat(" + gridSize + ", 1fr)";
+        grid.innerHTML = "";
+        const half = gridSize / 2;
+
+        for (let r = 0; r < gridSize; r++) {
+          for (let c = 0; c < gridSize; c++) {
+            const cell = document.createElement("button");
+            cell.type = "button";
+            const isLeft = c < half;
+            const locked = mirrorMissionMode && isLeft;
+            cell.className = "m-cell" + (locked ? " locked" : "");
+            cell.style.background = mirrorCells[r][c] || "#f8fafc";
+            cell.setAttribute("aria-label", "Row " + (r + 1) + " Col " + (c + 1));
+
+            if (!locked) {
+              (function (rr, cc) {
+                cell.addEventListener("click", function () {
+                  if (mirrorMissionMode) {
+                    mirrorCells[rr][cc] = mirrorCells[rr][cc] === activeBrush ? "" : activeBrush;
+                  } else {
+                    const nextColor = mirrorCells[rr][cc] === activeBrush ? "" : activeBrush;
+                    mirrorCells[rr][cc] = nextColor;
+                    mirrorCells[rr][gridSize - 1 - cc] = nextColor;
+                  }
+                  playSound("sparkle");
+                  renderMirrorGrid();
+                });
+              })(r, c);
+            }
+            grid.appendChild(cell);
+          }
+        }
+
+        const pct = computeSymmetryPct();
+        document.getElementById("mirrorMatchPct").textContent = pct + "%";
+        document.getElementById("mirrorMatchFill").style.width = pct + "%";
+      }
+
+      /* ================= TAB 3: SECRET CODE BREAKER ================= */
+      function shiftChar(ch, shift) {
+        const idx = ch.charCodeAt(0) - 65;
+        return String.fromCharCode(65 + ((idx + shift + 26) % 26));
+      }
+
+      function loadCodePuzzle() {
+        codeSolved = false;
+        const pool = CODE_WORDS[stats.ageTier];
+        currentWord = pool[codeIdx % pool.length];
+        currentShift = (codeIdx % 2 === 0) ? 1 : 2;
+        decodedLetters = [];
+
+        document.getElementById("codeFeedback").classList.add("hidden");
+        document.getElementById("codeNextBtn").classList.add("hidden");
+
+        // Build Decoder Key Strip & Secret Tokens
+        const keyStrip = document.getElementById("cipherKeyStrip");
+        const codeRow = document.getElementById("codeDisplayRow");
+        keyStrip.innerHTML = "";
+        codeRow.innerHTML = "";
+
+        const uniqueLetters = Array.from(new Set(currentWord.split(""))).sort();
+        if (stats.ageTier === "easy") {
+          document.getElementById("cipherRuleBanner").textContent = "🔑 Emoji Decoder Key — Match each picture to its letter!";
+          uniqueLetters.forEach(function (ch) {
+            keyStrip.innerHTML += '<span class="key-pair">' + EMOJI_MAP[ch] + ' = ' + ch + '</span>';
+          });
+          currentWord.split("").forEach(function (ch) {
+            codeRow.innerHTML += '<div class="code-token">' + EMOJI_MAP[ch] + '</div>';
+          });
+        } else if (stats.ageTier === "med") {
+          document.getElementById("cipherRuleBanner").textContent = "🔢 Number Cipher (A=1, B=2 ... Z=26) — Decode each number!";
+          uniqueLetters.forEach(function (ch) {
+            keyStrip.innerHTML += '<span class="key-pair">' + (ch.charCodeAt(0) - 64) + ' = ' + ch + '</span>';
+          });
+          currentWord.split("").forEach(function (ch) {
+            codeRow.innerHTML += '<div class="code-token">' + (ch.charCodeAt(0) - 64) + '</div>';
+          });
+        } else {
+          document.getElementById("cipherRuleBanner").textContent = "🌀 Caesar Shift +" + currentShift + " Cipher — Shift each code letter BACK by " + currentShift + "!";
+          uniqueLetters.forEach(function (ch) {
+            const enc = shiftChar(ch, currentShift);
+            keyStrip.innerHTML += '<span class="key-pair">' + enc + ' → ' + ch + '</span>';
+          });
+          currentWord.split("").forEach(function (ch) {
+            codeRow.innerHTML += '<div class="code-token">' + shiftChar(ch, currentShift) + '</div>';
+          });
+        }
+
+        // Build Letter Bank (word letters + 3 decoys)
+        const decoys = shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function (c) { return currentWord.indexOf(c) === -1; })).slice(0, 3);
+        const bankChars = shuffle(uniqueLetters.concat(decoys));
+        const bankWrap = document.getElementById("letterBank");
+        bankWrap.innerHTML = "";
+        bankChars.forEach(function (ch) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "letter-tile";
+          btn.textContent = ch;
+          btn.addEventListener("click", function () {
+            if (codeSolved || decodedLetters.length >= currentWord.length) return;
+            decodedLetters.push(ch);
+            playSound("sparkle");
+            renderCodeAnswerSlots();
+          });
+          bankWrap.appendChild(btn);
+        });
+
+        currentSpeakText = "Crack the secret code using the decoder key!";
+        renderCodeAnswerSlots();
+      }
+
+      function renderCodeAnswerSlots() {
+        const row = document.getElementById("answerSlotsRow");
+        row.innerHTML = "";
+        for (let i = 0; i < currentWord.length; i++) {
+          const slot = document.createElement("button");
+          slot.type = "button";
+          const ch = decodedLetters[i] || "";
+          slot.className = "ans-slot" + (ch ? " filled" : "");
+          slot.textContent = ch;
+          (function (idx) {
+            slot.addEventListener("click", function () {
+              if (codeSolved || idx >= decodedLetters.length) return;
+              decodedLetters.splice(idx, 1);
+              playSound("sparkle");
+              renderCodeAnswerSlots();
+            });
+          })(i);
+          row.appendChild(slot);
+        }
+      }
+
+      function updateMakeCodeOutput() {
+        const raw = (document.getElementById("makeCodeInput").value || "PIKACHU").toUpperCase().replace(/[^A-Z]/g, "");
+        const word = raw || "PIKACHU";
+        const emojis = word.split("").map(function (c) { return EMOJI_MAP[c] || "⭐"; }).join(" ");
+        const nums = word.split("").map(function (c) { return c.charCodeAt(0) - 64; }).join(" - ");
+        document.getElementById("makeEmojiOut").textContent = emojis;
+        document.getElementById("makeNumOut").textContent = nums;
+      }
+
+      /* ================= TAB 4: LOGIC RIDDLES ================= */
+      function loadRiddle() {
+        ridAnswered = false;
+        const pool = RIDDLE_BANK[stats.ageTier];
+        const r = pool[ridIdx % pool.length];
+
+        document.getElementById("ridStreakVal").textContent = ridStreak;
+        document.getElementById("ridSolvedVal").textContent = stats.riddlesSolved;
+        document.getElementById("ridEmoji").textContent = r.e;
+        document.getElementById("ridText").textContent = r.q;
+        document.getElementById("ridHintBox").classList.add("hidden");
+        document.getElementById("ridFeedback").classList.add("hidden");
+        document.getElementById("ridNextBtn").classList.add("hidden");
+        currentSpeakText = r.q;
+
+        const correctText = r.opts[r.ans];
+        const shuffled = shuffle(r.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("ridOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (ridAnswered) return;
+            ridAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("ridFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.riddlesSolved += 1;
+              ridStreak += 1;
+              if (ridStreak > stats.bestStreak) stats.bestStreak = ridStreak;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("ridStreakVal").textContent = ridStreak;
+              document.getElementById("ridSolvedVal").textContent = stats.riddlesSolved;
+              fb.className = "feedback-box good";
+              fb.textContent = "🧩 Brilliant Riddle Solver! +10 ⭐ — " + r.exp;
+              playSound("fanfare");
+              if (ridStreak > 0 && ridStreak % 5 === 0) launchConfetti();
+            } else {
+              btn.classList.add("wrong");
+              ridStreak = 0;
+              document.getElementById("ridStreakVal").textContent = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + r.exp;
+              playSound("boop");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("ridNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 5: PSYCHIC QUIZ ================= */
+      function startQuiz() {
+        quizPos = 0; quizScore = 0;
+        document.getElementById("quizActiveView").classList.remove("hidden");
+        document.getElementById("quizSummaryView").classList.add("hidden");
+        loadQuizQuestion();
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        const pool = QUIZ_BANK[stats.ageTier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 8) * 100) + "%";
+        document.getElementById("quizQText").textContent = qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 15;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              fb.className = "feedback-box good";
+              fb.textContent = "🔮 Psychic Genius! +15 ⭐ — " + qObj.exp;
+              playSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + qObj.exp;
+              playSound("boop");
+            }
+
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").textContent = quizPos === 7 ? "🏆 See Quiz Summary →" : "🎓 Next Question →";
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderHudAndTrophies();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function showQuizSummary() {
+        if (quizScore > stats.quizBest) stats.quizBest = quizScore;
+        saveStats();
+        renderHudAndTrophies();
+        document.getElementById("quizActiveView").classList.add("hidden");
+        document.getElementById("quizSummaryView").classList.remove("hidden");
+        document.getElementById("quizSummaryTitle").textContent = "🎓 Quiz Complete: " + quizScore + " / 8!";
+        document.getElementById("quizSummaryText").textContent =
+          quizScore >= 6
+            ? "Incredible brainpower! You unlocked the Grandmaster Mind badge!"
+            : "Awesome practice! Try more patterns, mirror missions, and codes, then retry!";
+        if (quizScore >= 6) { launchConfetti(); playSound("fanfare"); }
+      }
+
+      /* ================= TAB & AGE TIER SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        ["pattern", "mirror", "code", "riddles", "quiz", "trophy"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "pattern") {
+          document.getElementById("coachKicker").textContent = "🔮 Pattern Lab";
+          setPartnerSpeech("Spot the secret rule and pick what belongs in the glowing mystery box!");
+          loadPattern();
+        } else if (tab === "mirror") {
+          document.getElementById("coachKicker").textContent = "🪞 Mirror Symmetry Studio";
+          setPartnerSpeech("Paint glowing pixel art across the gold Line of Symmetry or try 8 Mirror Missions!");
+          renderMirrorPalette();
+          initMirrorGrid();
+        } else if (tab === "code") {
+          document.getElementById("coachKicker").textContent = "🔐 Secret Code Breaker";
+          setPartnerSpeech("Use the decoder key to crack secret Pokémon words, or invent your own code!");
+          if (codeSub === "crack") loadCodePuzzle();
+          else updateMakeCodeOutput();
+        } else if (tab === "riddles") {
+          document.getElementById("coachKicker").textContent = "🧩 Logic Riddles";
+          setPartnerSpeech("Read each clever riddle carefully and tap Hint if you want a psychic clue!");
+          loadRiddle();
+        } else if (tab === "quiz") {
+          document.getElementById("coachKicker").textContent = "🎓 Psychic Quiz";
+          setPartnerSpeech("Answer 8 age-scaled pattern, symmetry, cipher & riddle questions for +15 ⭐ each!");
+          startQuiz();
+        } else {
+          document.getElementById("coachKicker").textContent = "🏆 Trophy Case";
+          setPartnerSpeech("Collect all 6 Psychic Badges and reach Psychic Grandmaster!");
+          renderHudAndTrophies();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.ageTier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        if (activeTab === "pattern") loadPattern();
+        else if (activeTab === "mirror") initMirrorGrid();
+        else if (activeTab === "code" && codeSub === "crack") loadCodePuzzle();
+        else if (activeTab === "riddles") loadRiddle();
+        else if (activeTab === "quiz") startQuiz();
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      let savedVoiceStyle = "sweet";
+      try {
+        const s = localStorage.getItem("pkw_voice_style");
+        if (s && VOICE_PRESETS[s.toLowerCase()]) savedVoiceStyle = s.toLowerCase();
+      } catch (e) {}
+      applyVoiceStyle(savedVoiceStyle, false);
+
+      document.querySelectorAll(".voice-style-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyVoiceStyle(btn.getAttribute("data-style"), true); });
+      });
+
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        this.textContent = sfxOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        this.classList.toggle("off", !sfxOn);
+      });
+
+      document.getElementById("voiceBtn").addEventListener("click", function () {
+        voiceOn = !voiceOn;
+        this.textContent = voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+        this.classList.toggle("off", !voiceOn);
+        if (!voiceOn && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        speakKidFriendly(currentSpeakText || document.getElementById("coachBubble").textContent);
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+
+      ["pattern", "mirror", "code", "riddles", "quiz", "trophy"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 1 events
+      document.getElementById("patHintBtn").addEventListener("click", function () {
+        const p = PATTERN_BANK[stats.ageTier][patIdx % PATTERN_BANK[stats.ageTier].length];
+        const hb = document.getElementById("patHintBox");
+        hb.textContent = "💡 Rule Hint: " + p.hint;
+        hb.classList.remove("hidden");
+        speakKidFriendly(p.hint);
+      });
+      document.getElementById("patReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("patNextBtn").addEventListener("click", function () { patIdx += 1; loadPattern(); });
+
+      // Tab 2 Mirror events
+      document.getElementById("mirrorFreeBtn").addEventListener("click", function () {
+        mirrorMissionMode = false;
+        this.classList.add("active");
+        document.getElementById("mirrorMissionBtn").classList.remove("active");
+        document.getElementById("mirrorMissionBox").classList.add("hidden");
+        document.getElementById("checkMirrorBtn").classList.add("hidden");
+        initMirrorGrid();
+      });
+      document.getElementById("mirrorMissionBtn").addEventListener("click", function () {
+        mirrorMissionMode = true;
+        this.classList.add("active");
+        document.getElementById("mirrorFreeBtn").classList.remove("active");
+        document.getElementById("mirrorMissionBox").classList.remove("hidden");
+        document.getElementById("checkMirrorBtn").classList.remove("hidden");
+        initMirrorGrid();
+      });
+      document.getElementById("nextMirrorMissionBtn").addEventListener("click", function () {
+        mirrorMissionIdx += 1;
+        initMirrorGrid();
+      });
+      document.getElementById("clearMirrorBtn").addEventListener("click", function () {
+        if (mirrorMissionMode) {
+          const half = gridSize / 2;
+          for (let r = 0; r < gridSize; r++) {
+            for (let c = half; c < gridSize; c++) mirrorCells[r][c] = "";
+          }
+          renderMirrorGrid();
+        } else {
+          initMirrorGrid();
+        }
+      });
+      document.getElementById("checkMirrorBtn").addEventListener("click", function () {
+        if (!mirrorMissionMode || mirrorMissionSolved) return;
+        const pct = computeSymmetryPct();
+        const fb = document.getElementById("mirrorFeedback");
+        if (pct === 100) {
+          mirrorMissionSolved = true;
+          stats.stars += 15;
+          stats.mirrorMissions += 1;
+          saveStats();
+          renderHudAndTrophies();
+          launchConfetti();
+          playSound("fanfare");
+          fb.className = "feedback-box good";
+          fb.textContent = "🪞 100% PERFECT SYMMETRY! Mirror Mission Complete! +15 ⭐";
+          speakKidFriendly("Perfect symmetry! Awesome mirror art!");
+        } else {
+          playSound("boop");
+          fb.className = "feedback-box hint";
+          fb.textContent = "🪞 Currently " + pct + "% matched! Check each row so the right side mirrors the left side!";
+        }
+        fb.classList.remove("hidden");
+      });
+
+      // Tab 3 Secret Code events
+      document.getElementById("sub-crack").addEventListener("click", function () {
+        codeSub = "crack";
+        this.classList.add("active");
+        document.getElementById("sub-make").classList.remove("active");
+        document.getElementById("view-crack").classList.remove("hidden");
+        document.getElementById("view-make").classList.add("hidden");
+        loadCodePuzzle();
+      });
+      document.getElementById("sub-make").addEventListener("click", function () {
+        codeSub = "make";
+        this.classList.add("active");
+        document.getElementById("sub-crack").classList.remove("active");
+        document.getElementById("view-make").classList.remove("hidden");
+        document.getElementById("view-crack").classList.add("hidden");
+        updateMakeCodeOutput();
+      });
+      document.getElementById("codeHintBtn").addEventListener("click", function () {
+        if (codeSolved) return;
+        const nextIdx = decodedLetters.length;
+        if (nextIdx < currentWord.length) {
+          decodedLetters.push(currentWord[nextIdx]);
+          playSound("sparkle");
+          renderCodeAnswerSlots();
+        }
+      });
+      document.getElementById("codeClearBtn").addEventListener("click", function () {
+        if (codeSolved) return;
+        decodedLetters = [];
+        document.getElementById("codeFeedback").classList.add("hidden");
+        renderCodeAnswerSlots();
+      });
+      document.getElementById("codeCheckBtn").addEventListener("click", function () {
+        if (codeSolved) return;
+        const attempt = decodedLetters.join("");
+        const fb = document.getElementById("codeFeedback");
+        if (attempt === currentWord) {
+          codeSolved = true;
+          stats.stars += 15;
+          stats.codesCracked += 1;
+          saveStats();
+          renderHudAndTrophies();
+          launchConfetti();
+          playSound("fanfare");
+          fb.className = "feedback-box good";
+          fb.textContent = "🔓 CODE CRACKED! The secret word is " + currentWord + "! +15 ⭐";
+          document.getElementById("codeNextBtn").classList.remove("hidden");
+          speakKidFriendly("Code cracked! The secret word is " + currentWord + "!");
+        } else {
+          playSound("boop");
+          fb.className = "feedback-box bad";
+          fb.textContent = "🔐 Not quite yet! Double-check the decoder key or tap 💡 Reveal 1 Letter!";
+        }
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("codeNextBtn").addEventListener("click", function () { codeIdx += 1; loadCodePuzzle(); });
+      document.getElementById("makeCodeInput").addEventListener("input", updateMakeCodeOutput);
+      document.getElementById("readSecretCluesBtn").addEventListener("click", function () {
+        const nums = document.getElementById("makeNumOut").textContent;
+        speakKidFriendly("Here is your secret number code: " + nums);
+      });
+
+      // Tab 4 Riddle events
+      document.getElementById("ridReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("ridHintBtn").addEventListener("click", function () {
+        const r = RIDDLE_BANK[stats.ageTier][ridIdx % RIDDLE_BANK[stats.ageTier].length];
+        const hb = document.getElementById("ridHintBox");
+        hb.textContent = "💡 Hint: " + r.hint;
+        hb.classList.remove("hidden");
+        speakKidFriendly(r.hint);
+      });
+      document.getElementById("ridNextBtn").addEventListener("click", function () { ridIdx += 1; loadRiddle(); });
+
+      // Tab 5 Quiz events
+      document.getElementById("quizReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        if (quizPos === 7) showQuizSummary();
+        else { quizPos += 1; loadQuizQuestion(); }
+      });
+      document.getElementById("quizReplayBtn").addEventListener("click", startQuiz);
+      document.getElementById("quizNextTierBtn").addEventListener("click", function () {
+        const next = stats.ageTier === "easy" ? "med" : stats.ageTier === "med" ? "hard" : "easy";
+        setAgeTier(next);
+      });
+
+      // Tab 6 Safe Two-Step Inline Reset
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = {
+          stars: 0, badges: [], patternsSolved: 0, mirrorMissions: 0,
+          codesCracked: 0, riddlesSolved: 0, bestStreak: 0, quizBest: 0,
+          partnerId: 65, ageTier: stats.ageTier
+        };
+        patStreak = 0;
+        ridStreak = 0;
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderPartners();
+        renderHudAndTrophies();
+        playSound("sparkle");
+      });
+
+      // Boot
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.ageTier);
+      });
+      renderPartners();
+      renderHudAndTrophies();
+      switchTab("pattern");
+    });
+  </script>
+</body>
+</html>
