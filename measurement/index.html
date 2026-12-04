@@ -1,1 +1,2346 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#b45309" />
+  <title>Machamp's Measurement &amp; Weight Workshop — Pokémon Kids World</title>
+  <style>
+    /* ================= CARPENTRY & FIGHTING GYM DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(170deg, #fef3c7 0%, #ffedd5 45%, #e0f2fe 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #fffbeb;
+      --surface-wood: #fef3c7;
+      --wood-dark: #78350f;
+      --wood-mid: #b45309;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --steel: #334155;
+      --steel-light: #cbd5e1;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --violet: #7c3aed;
+      --text-main: #1e1b18;
+      --text-muted: #57534e;
+      --radius: 20px;
+      --shadow: 0 12px 26px rgba(120, 53, 15, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 56px;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP HUD HEADER ================= */
+    .top-hud {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
+      background: linear-gradient(135deg, #78350f 0%, #b45309 55%, #991b1b 100%);
+      color: #ffffff;
+      border: 2px solid var(--amber-bright);
+      border-bottom: 4px solid #451a03;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #fef3c7;
+      border: 2px solid var(--amber-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.04rem, 2.7vw, 1.38rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .hud-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-link, .hud-toggle {
+      border: 2px solid rgba(254, 240, 138, 0.65);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 48px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-link:active, .hud-toggle:active {
+      transform: translateY(2px);
+    }
+
+    .hud-toggle.off {
+      opacity: 0.55;
+    }
+
+    .age-bar {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.42);
+      border: 2px solid rgba(254, 240, 138, 0.45);
+      border-radius: 15px;
+      padding: 2px;
+      gap: 3px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #fef9c3;
+      border-radius: 12px;
+      padding: 6px 9px;
+      min-height: 42px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: var(--amber-bright);
+      color: #451a03;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #fbbf24);
+      color: #451a03;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #78350f;
+      border-radius: 14px;
+      padding: 6px 13px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    /* ================= PARTNER SELECTOR STRIP ================= */
+    .partner-strip {
+      background: var(--card-bg);
+      border: 2px solid #fcd34d;
+      border-bottom: 4px solid #d97706;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-btn {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 5px 12px 5px 6px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-btn svg {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .partner-btn.active {
+      border-color: var(--crimson);
+      border-bottom-color: var(--crimson-dark);
+      background: #fee2e2;
+      transform: translateY(-1px);
+    }
+
+    /* ================= 4 MODE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      border: 2px solid #fcd34d;
+      border-bottom: 4px solid #b45309;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 11px 10px;
+      min-height: 52px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(120, 53, 15, 0.12);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active {
+      transform: translateY(2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fef08a;
+      border-color: #facc15;
+      border-bottom-color: #7f1d1d;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2px solid #fcd34d;
+      border-bottom: 5px solid #d97706;
+      border-radius: var(--radius);
+      padding: 16px 14px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #92400e 0%, #b91c1c 55%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      border: 2px solid var(--amber-bright);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 250px;
+    }
+
+    .partner-portrait {
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .partner-portrait svg {
+      width: 74px;
+      height: 74px;
+      display: block;
+    }
+
+    .partner-portrait.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-7px) scale(1.06); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fde047;
+    }
+
+    .coach-text {
+      margin: 2px 0 0;
+      font-size: clamp(0.98rem, 2.3vw, 1.18rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 16px;
+      min-height: 48px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .tactile-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.65); }
+    .btn-wood    { background: #b45309; border-bottom-color: #78350f; }
+    .btn-crimson { background: #dc2626; border-bottom-color: #7f1d1d; }
+    .btn-sky     { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-violet  { background: #7c3aed; border-bottom-color: #4c1d95; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid #f59e0b;
+      border-bottom: 4px solid #b45309;
+      background: #fffbeb;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 48px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-bottom-color: #78350f;
+    }
+
+    /* ================= TAB 1: LENGTH & RULER LAB ================= */
+    .bench-box {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 3px solid #b45309;
+      border-radius: var(--radius);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: inset 0 4px 10px rgba(120, 53, 15, 0.14);
+    }
+
+    .ruler-svg {
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .slider-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 620px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #d97706;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .slider-strip input[type="range"] {
+      flex: 1 1 180px;
+      height: 10px;
+      accent-color: #dc2626;
+      cursor: pointer;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 1rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      border-color: var(--wood-mid);
+      transform: translateY(-2px);
+    }
+
+    .choice-card.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      border-bottom-color: #047857;
+      color: #064e3b;
+    }
+
+    .choice-card.wrong {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      border-bottom-color: #be123c;
+      color: #881337;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .helper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* ================= TAB 2: BALANCE SCALE & WEIGHT ================= */
+    .scale-stage {
+      background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 100%);
+      border: 3px solid #0284c7;
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scale-svg {
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      display: block;
+    }
+
+    .scale-beam-group {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: 290px 96px;
+    }
+
+    .pan-hang-group {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .scale-readout-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .digital-box {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .weights-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .weight-btn {
+      border: 2px solid #475569;
+      border-bottom: 4px solid #1e293b;
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 8px 13px;
+      min-height: 48px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .weight-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* ================= TAB 3: VOLUME & LIQUID LAB ================= */
+    .potion-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .potion-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .beaker-stage {
+      background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
+      border: 3px solid #38bdf8;
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .beaker-svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+
+    #liquidRect {
+      transition: y 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes bubbleFloat {
+      0%   { transform: translateY(0); opacity: 0.85; }
+      100% { transform: translateY(-75px); opacity: 0; }
+    }
+
+    .potion-bubble {
+      animation: bubbleFloat 1.6s ease-in infinite;
+    }
+
+    .pour-panel {
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pour-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .pour-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pour-btn {
+      border: 2px solid #0284c7;
+      border-bottom: 4px solid #0c4a6e;
+      background: #ffffff;
+      color: #0369a1;
+      border-radius: 14px;
+      padding: 9px 6px;
+      min-height: 48px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .pour-btn:active {
+      transform: translateY(2px);
+      background: #e0f2fe;
+    }
+
+    /* ================= TAB 4: QUIZ DIAGRAM & FEEDBACK ================= */
+    .quiz-stage {
+      background: var(--surface-soft);
+      border: 2px solid #fcd34d;
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 13px;
+    }
+
+    .quiz-diagram {
+      width: 190px;
+      height: 130px;
+      background: #ffffff;
+      border: 3px solid #d97706;
+      border-radius: 18px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-diagram svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #d1fae5;
+      border: 2px solid #10b981;
+      color: #064e3b;
+    }
+
+    .feedback-box.bad {
+      background: #ffe4e6;
+      border: 2px solid #f43f5e;
+      color: #881337;
+    }
+
+    .feedback-box.hint {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    /* ================= TROPHY CASE / 6 BADGES ================= */
+    .trophy-card {
+      background: var(--card-bg);
+      border: 2px solid #fcd34d;
+      border-bottom: 5px solid #d97706;
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .trophy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .trophy-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--wood-dark);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 9px;
+    }
+
+    .badge-item {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: var(--amber);
+      border-bottom: 4px solid #b45309;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      opacity: 1;
+    }
+
+    .badge-svg-wrap {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-svg-wrap svg {
+      width: 42px;
+      height: 42px;
+      display: block;
+    }
+
+    .badge-name {
+      font-size: 0.83rem;
+      font-weight: 900;
+      color: #451a03;
+    }
+
+    .badge-desc {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sticky Top HUD Header -->
+    <header class="top-hud">
+      <div class="brand">
+        <div class="brand-emblem" id="headerEmblem" aria-hidden="true"></div>
+        <div>
+          <h1>Machamp's Measurement &amp; Weight Workshop</h1>
+          <p>Measure lengths, balance heavy scales &amp; brew exact Pokémon Potions!</p>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <a class="hud-link" href="../index.html">⬅️ All Games</a>
+        <div class="age-bar" role="group" aria-label="Age Tier Selector">
+          <button id="lvl-easy" class="age-btn active" type="button">Ages 5–6 (Rookie)</button>
+          <button id="lvl-med" class="age-btn" type="button">Ages 7–8 (Trainer)</button>
+          <button id="lvl-hard" class="age-btn" type="button">Ages 9–10 (Ace)</button>
+        </div>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <button id="soundToggleBtn" class="hud-toggle" type="button">🔊 SFX: On</button>
+        <button id="voiceToggleBtn" class="hud-toggle" type="button">🗣️ Voice: On</button>
+      </div>
+    </header>
+
+    <!-- Partner Selector Strip -->
+    <section class="partner-strip">
+      <div class="partner-list" id="partnerList">
+        <span style="font-weight:900; font-size:0.86rem; color:#78350f;">💪 Workshop Coach:</span>
+      </div>
+      <span style="font-size:0.84rem; font-weight:900; color:#b91c1c;">🔥 Quiz Streak: <span id="streakVal">0</span></span>
+    </section>
+
+    <!-- 4 Interactive Mode Tabs -->
+    <nav class="mode-tabs" aria-label="Workshop Modes">
+      <button id="tab-ruler" class="tab-btn active" type="button">📏 Length &amp; Ruler Lab</button>
+      <button id="tab-scale" class="tab-btn" type="button">⚖️ Balance Scale &amp; Weight</button>
+      <button id="tab-volume" class="tab-btn" type="button">🧪 Volume &amp; Liquid Lab</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Measurement Quiz</button>
+    </nav>
+
+    <!-- Main Stage -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerPortrait" class="partner-portrait" role="img" aria-label="Workshop Coach"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">📏 Length &amp; Ruler Lab</div>
+            <p id="coachText" class="coach-text">Line up the workshop item with the ruler and measure its exact length!</p>
+          </div>
+        </div>
+        <button id="speakBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: LENGTH & RULER LAB ================= -->
+      <section id="panel-ruler" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="sub-tabs">
+          <button id="sub-rulerMeas" class="sub-btn active" type="button">📐 Interactive Ruler Measure</button>
+          <button id="sub-unitConv" class="sub-btn" type="button">🔄 Unit Converter &amp; Estimate</button>
+        </div>
+
+        <!-- Sub-mode A: Interactive Ruler Measure -->
+        <div id="view-rulerMeas" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <strong id="rulerItemTitle" style="font-size:1.18rem; color:#78350f;">Measure: Farfetch'd's Leek</strong>
+            <div style="display:flex; gap:6px;">
+              <button id="unit-in" class="sub-btn active" style="padding:6px 12px; min-height:42px; font-size:0.84rem;" type="button">📏 Inches (0–12 in)</button>
+              <button id="unit-cm" class="sub-btn" style="padding:6px 12px; min-height:42px; font-size:0.84rem;" type="button">📐 Centimeters (0–30 cm)</button>
+            </div>
+          </div>
+
+          <div class="bench-box">
+            <svg id="rulerSvg" class="ruler-svg" viewBox="0 0 740 230" role="img" aria-label="Dual Scale Workshop Ruler"></svg>
+
+            <div class="slider-strip">
+              <span>↔️ Slide Item Position:</span>
+              <input id="itemOffsetSlider" type="range" min="0" max="5" step="1" value="0" aria-label="Align object start edge on ruler" />
+              <button id="alignZeroBtn" class="tactile-btn btn-wood" style="padding:6px 12px; min-height:40px; font-size:0.82rem;" type="button">🎯 Snap to 0</button>
+            </div>
+          </div>
+
+          <div id="rulerOpts" class="choices-grid"></div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:9px;">
+            <button id="rulerHintBtn" class="tactile-btn btn-wood" type="button">💡 Ruler Hint</button>
+            <button id="rulerNextBtn" class="tactile-btn btn-emerald hidden" type="button">📏 Next Item →</button>
+          </div>
+          <div id="rulerFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Sub-mode B: Unit Converter & Estimate -->
+        <div id="view-unitConv" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="helper-bar">
+            <span>📏 1 ft = 12 in</span>
+            <span>•</span>
+            <span>🏈 1 yd = 3 ft</span>
+            <span>•</span>
+            <span>📐 1 m = 100 cm</span>
+            <span>•</span>
+            <span>🛣️ 1 km = 1,000 m</span>
+          </div>
+
+          <div class="quiz-stage">
+            <h2 id="convQuestionText" style="margin:0; max-width:650px; font-size:1.26rem; color:#1e1b18;">
+              Loading conversion question...
+            </h2>
+            <div id="convOpts" class="choices-grid"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="convHintBtn" class="tactile-btn btn-wood" type="button">💡 Hint</button>
+              <button id="convNextBtn" class="tactile-btn btn-emerald hidden" type="button">🔄 Next Challenge →</button>
+            </div>
+            <div id="convFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: BALANCE SCALE & WEIGHT ================= -->
+      <section id="panel-scale" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <strong id="scaleMissionLabel" style="font-size:1.12rem; color:#0369a1;">Mission 1 / 10: Iron Dumbbell</strong>
+          <div style="display:flex; gap:6px;">
+            <button id="wUnit-metric" class="sub-btn active" style="padding:6px 12px; min-height:42px; font-size:0.84rem;" type="button">⚖️ Grams &amp; kg</button>
+            <button id="wUnit-custom" class="sub-btn" style="padding:6px 12px; min-height:42px; font-size:0.84rem;" type="button">🏋️ Ounces &amp; lb</button>
+          </div>
+        </div>
+
+        <div class="scale-stage">
+          <svg id="balanceScaleSvg" class="scale-svg" viewBox="0 0 580 250" role="img" aria-label="Animated Two-Pan Balance Scale"></svg>
+
+          <div class="scale-readout-row">
+            <div class="digital-box">📦 Left Pan Target: <span id="leftTargetReadout">50 g</span></div>
+            <div class="digital-box">🏋️ Right Pan Total: <span id="rightTotalReadout">0 g</span></div>
+            <div class="digital-box" id="tiltStatusBox">⚖️ Tilt: Too Light!</div>
+          </div>
+        </div>
+
+        <div style="text-align:center; font-weight:900; font-size:0.88rem; color:#475569;">
+          Tap calibrated weights to add them to the Right Pan:
+        </div>
+        <div id="weightsTray" class="weights-tray"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:9px;">
+          <button id="removeLastWeightBtn" class="tactile-btn btn-wood" type="button">↩️ Remove Last</button>
+          <button id="clearScaleBtn" class="tactile-btn btn-slate" type="button">🧹 Clear Pan</button>
+          <button id="nextScaleMissionBtn" class="tactile-btn btn-emerald hidden" type="button">⚖️ Next Weighing Mission →</button>
+        </div>
+
+        <div id="scaleFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- ================= TAB 3: VOLUME & LIQUID LAB ================= -->
+      <section id="panel-volume" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="helper-bar">
+          <span>🧪 1 L = 1,000 mL</span>
+          <span>•</span>
+          <span>🥛 2 cups = 1 pint</span>
+          <span>•</span>
+          <span>🫙 2 pints = 1 quart</span>
+          <span>•</span>
+          <span>🪣 4 quarts = 1 gallon</span>
+        </div>
+
+        <div class="potion-layout">
+          <!-- Left: Graduated Measuring Beaker SVG -->
+          <div class="beaker-stage">
+            <div style="color:#7dd3fc; font-weight:900; font-size:0.95rem;" id="beakerCurrentLabel">
+              Current Beaker: 0 mL
+            </div>
+            <svg id="beakerSvg" class="beaker-svg" viewBox="0 0 280 300" role="img" aria-label="Graduated Measuring Beaker"></svg>
+          </div>
+
+          <!-- Right: Potion Recipe & Pouring Bottles -->
+          <div class="pour-panel">
+            <div style="font-size:0.8rem; font-weight:900; color:#0369a1; text-transform:uppercase;">
+              🧪 Pokémon Potion Recipe (<span id="potionNum">1</span> / 8)
+            </div>
+            <h2 id="potionName" style="margin:0; font-size:1.38rem; color:#0f172a;">Super Potion</h2>
+            <div style="background:#ffffff; border:2px solid #0284c7; border-radius:14px; padding:10px 12px; font-weight:900; font-size:1.05rem; color:#0369a1;">
+              🎯 Target Volume: <span id="potionTargetText">250 mL</span>
+            </div>
+
+            <div style="font-weight:900; font-size:0.86rem; color:#334155;">
+              Tap a bottle to pour into the beaker:
+            </div>
+            <div id="pourGrid" class="pour-grid"></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="drainBeakerBtn" class="tactile-btn btn-crimson" type="button">🚰 Pour Out / Reset</button>
+              <button id="nextPotionBtn" class="tactile-btn btn-emerald hidden" type="button">🧪 Brew Next Potion →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="volumeFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- ================= TAB 4: MEASUREMENT QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="quiz-stage">
+          <div style="font-weight:900; font-size:0.88rem; color:#b45309;">
+            Question <span id="quizNum">1</span> / 8 • Round Score: <span id="roundScoreVal">0</span>/8
+          </div>
+          <div id="quizDiagram" class="quiz-diagram"></div>
+          <h2 id="quizQText" style="margin:0; max-width:660px; font-size:clamp(1.1rem, 2.5vw, 1.32rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="tactile-btn btn-wood" type="button">💡 Hint</button>
+            <button id="quizReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Aloud</button>
+            <button id="quizNextBtn" class="tactile-btn btn-violet hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Trophy Case: 6 Collectible Workshop Badges -->
+    <section class="trophy-card">
+      <div class="trophy-head">
+        <h2>🏆 Workshop Trophy Case (<span id="badgeCountVal">0</span> / 6 Badges Unlocked)</h2>
+        <span style="font-size:0.84rem; font-weight:900; color:#b45309;">Saved Automatically!</span>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= 5 CUSTOM INLINE SVG POKEMON WORKSHOP PARTNERS ================= */
+      const PARTNER_SVGS = {
+        machamp:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>' +
+          '<!-- 3 Golden Head Crests -->' +
+          '<polygon points="36,28 32,12 43,24" fill="#facc15" stroke="#92400e" stroke-width="2"/>' +
+          '<polygon points="45,26 50,8 55,26" fill="#facc15" stroke="#92400e" stroke-width="2"/>' +
+          '<polygon points="64,28 68,12 57,24" fill="#facc15" stroke="#92400e" stroke-width="2"/>' +
+          '<!-- 4 Muscular Arms -->' +
+          '<path d="M26,46 Q8,32 16,18" fill="none" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M74,46 Q92,32 84,18" fill="none" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M26,64 Q10,66 16,80" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M74,64 Q90,66 84,80" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>' +
+          '<!-- Head & Champion Belt -->' +
+          '<ellipse cx="50" cy="48" rx="22" ry="22" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>' +
+          '<circle cx="41" cy="44" r="3.5" fill="#ef4444"/><circle cx="59" cy="44" r="3.5" fill="#ef4444"/>' +
+          '<rect x="30" y="72" width="40" height="11" rx="4" fill="#facc15" stroke="#78350f" stroke-width="2"/>' +
+          '<circle cx="50" cy="77.5" r="4" fill="#dc2626"/>' +
+          '</svg>',
+        conkeldurr:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ffedd5" stroke="#9a3412" stroke-width="4"/>' +
+          '<!-- Concrete Pillars -->' +
+          '<rect x="12" y="28" width="12" height="52" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/>' +
+          '<rect x="76" y="28" width="12" height="52" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/>' +
+          '<!-- Brown Builder Body & Red Nose -->' +
+          '<ellipse cx="50" cy="54" rx="24" ry="26" fill="#a16207" stroke="#451a03" stroke-width="2.5"/>' +
+          '<path d="M36,28 L50,16 L64,28" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>' +
+          '<circle cx="41" cy="46" r="3.5" fill="#facc15"/><circle cx="59" cy="46" r="3.5" fill="#facc15"/>' +
+          '<ellipse cx="50" cy="56" rx="9" ry="7" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>' +
+          '</svg>',
+        hariyama:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef9c3" stroke="#d97706" stroke-width="4"/>' +
+          '<!-- Topknot & Wide Sumo Head -->' +
+          '<circle cx="50" cy="20" r="9" fill="#1e293b"/>' +
+          '<ellipse cx="50" cy="54" rx="28" ry="26" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>' +
+          '<circle cx="34" cy="56" r="5" fill="#f97316"/><circle cx="66" cy="56" r="5" fill="#f97316"/>' +
+          '<line x1="36" y1="44" x2="45" y2="46" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="44" x2="55" y2="46" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<path d="M40,64 Q50,72 60,64" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>' +
+          '</svg>',
+        snorlax:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>' +
+          '<!-- Pointed Ears & Teal Body -->' +
+          '<polygon points="30,36 24,14 42,26" fill="#0f766e" stroke="#134e4a" stroke-width="2"/>' +
+          '<polygon points="70,36 76,14 58,26" fill="#0f766e" stroke="#134e4a" stroke-width="2"/>' +
+          '<ellipse cx="50" cy="56" rx="28" ry="26" fill="#0f766e" stroke="#134e4a" stroke-width="2.5"/>' +
+          '<ellipse cx="50" cy="56" rx="21" ry="18" fill="#fef3c7"/>' +
+          '<line x1="36" y1="48" x2="45" y2="48" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>' +
+          '<line x1="55" y1="48" x2="64" y2="48" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M42,60 Q50,66 58,60" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</svg>',
+        timburr:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef3c7" stroke="#92400e" stroke-width="4"/>' +
+          '<!-- Wooden Timber Beam -->' +
+          '<rect x="14" y="18" width="72" height="14" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>' +
+          '<!-- Small Carpenter Head -->' +
+          '<ellipse cx="50" cy="58" rx="22" ry="22" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>' +
+          '<circle cx="40" cy="52" r="3.5" fill="#0f172a"/><circle cx="60" cy="52" r="3.5" fill="#0f172a"/>' +
+          '<ellipse cx="50" cy="61" rx="8" ry="6" fill="#f472b6" stroke="#9d174d" stroke-width="1.5"/>' +
+          '</svg>'
+      };
+
+      const PARTNERS = [
+        { id: "machamp",    name: "Machamp",    quote: "Four arms ready! Let's measure twice and build once!" },
+        { id: "conkeldurr", name: "Conkeldurr", quote: "Heavy-duty pillars balanced! Check both sides of the scale!" },
+        { id: "hariyama",   name: "Hariyama",   quote: "Steady stance! Line up the zero mark on your ruler!" },
+        { id: "snorlax",    name: "Snorlax",    quote: "Yawn... How many berries and liters of Moomoo Milk do we need?" },
+        { id: "timburr",    name: "Timburr",    quote: "Junior carpenter reporting! Let's check inches and centimeters!" }
+      ];
+
+      /* ================= TAB 1A: 6 WORKSHOP ITEMS FOR RULER LAB ================= */
+      const RULER_ITEMS = [
+        {
+          id: "leek", name: "Farfetch'd's Leek", inLen: 6, cmLen: 15,
+          draw: function (x, y, w) {
+            return '<g transform="translate(' + x + ',' + y + ')">' +
+              '<rect x="0" y="14" width="' + (w * 0.65) + '" height="16" rx="8" fill="#f8fafc" stroke="#15803d" stroke-width="2.5"/>' +
+              '<polygon points="' + (w * 0.62) + ',12 ' + w + ',4 ' + (w * 0.92) + ',22 ' + w + ',40 ' + (w * 0.62) + ',32" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>' +
+              '</g>';
+          }
+        },
+        {
+          id: "plank", name: "Timburr's Oak Plank", inLen: 8, cmLen: 20,
+          draw: function (x, y, w) {
+            return '<g transform="translate(' + x + ',' + y + ')">' +
+              '<rect x="0" y="8" width="' + w + '" height="28" rx="5" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>' +
+              '<line x1="12" y1="17" x2="' + (w - 12) + '" y2="17" stroke="#92400e" stroke-width="2"/>' +
+              '<line x1="18" y1="27" x2="' + (w - 18) + '" y2="27" stroke="#92400e" stroke-width="2"/>' +
+              '</g>';
+          }
+        },
+        {
+          id: "bolt", name: "Pikachu's Lightning Tail", inLen: 5, cmLen: 12,
+          draw: function (x, y, w) {
+            return '<g transform="translate(' + x + ',' + y + ')">' +
+              '<polygon points="0,28 ' + (w * 0.42) + ',8 ' + (w * 0.36) + ',22 ' + w + ',12 ' + (w * 0.56) + ',36 ' + (w * 0.62) + ',22" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>' +
+              '</g>';
+          }
+        },
+        {
+          id: "flute", name: "Poké Flute", inLen: 7, cmLen: 18,
+          draw: function (x, y, w) {
+            return '<g transform="translate(' + x + ',' + y + ')">' +
+              '<rect x="0" y="14" width="' + w + '" height="16" rx="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>' +
+              '<circle cx="' + (w * 0.3) + '" cy="22" r="3" fill="#fef08a"/>' +
+              '<circle cx="' + (w * 0.5) + '" cy="22" r="3" fill="#fef08a"/>' +
+              '<circle cx="' + (w * 0.7) + '" cy="22" r="3" fill="#fef08a"/>' +
+              '</g>';
+          }
+        },
+        {
+          id: "candy", name: "Rare Candy Wrapper", inLen: 4, cmLen: 10,
+          draw: function (x, y, w) {
+            return '<g transform="translate(' + x + ',' + y + ')">' +
+              '<polygon points="0,8 22,22 0,36" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>' +
+              '<polygon points="' + w + ',8 ' + (w - 22) + ',22 ' + w + ',36" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>' +
+              '<rect x="18" y="8" width="' + Math.max(20, w - 36) + '" height="28" rx="10" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2.5"/>' +
+              '</g>';
+          }
+        },
+        {
+          id: "belt", name: "Machamp's Power Belt", inLen: 9, cmLen: 24,
+          draw: function (x, y, w) {
+            return '<g transform="translate(' + x + ',' + y + ')">' +
+              '<rect x="0" y="12" width="' + w + '" height="20" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>' +
+              '<rect x="' + (w * 0.5 - 16) + '" y="8" width="32" height="28" rx="6" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>' +
+              '</g>';
+          }
+        }
+      ];
+
+      /* ================= TAB 1B: UNIT CONVERTER & ESTIMATE BANK ================= */
+      const CONV_QUESTIONS = {
+        easy: [
+          { q: "Which unit is best for measuring the length of a short pencil?", opts: ["Inches (in)", "Miles (mi)", "Gallons (gal)", "Pounds (lb)"], ans: 0, hint: "Pencils fit right next to a classroom ruler!", exp: "Inches or centimeters measure small everyday objects like pencils!" },
+          { q: "Which unit is best for measuring a tall Snorlax's height?", opts: ["Feet or Meters", "Milliliters", "Ounces", "Drops"], ans: 0, hint: "Snorlax is taller than a grown-up!", exp: "Feet (ft) and meters (m) measure tall heights!" },
+          { q: "Which is longer: 1 Foot or 1 Inch?", opts: ["1 Foot (12 inches!)", "1 Inch", "They are equal", "Neither"], ans: 0, hint: "A whole classroom ruler is 1 foot long!", exp: "1 Foot equals 12 inches, so 1 Foot is much longer!" },
+          { q: "Which is longer: 1 Meter or 1 Centimeter?", opts: ["1 Meter (100 centimeters!)", "1 Centimeter", "They are equal", "Neither"], ans: 0, hint: "A centimeter is about the width of your pinky fingernail!", exp: "1 Meter equals 100 centimeters!" }
+        ],
+        med: [
+          { q: "How many inches are in 2 feet?  (1 ft = 12 in)", opts: ["24 inches", "12 inches", "14 inches", "36 inches"], ans: 0, hint: "Add 12 + 12!", exp: "2 feet × 12 inches = 24 inches!" },
+          { q: "How many centimeters are in 3 meters?  (1 m = 100 cm)", opts: ["300 cm", "30 cm", "3,000 cm", "103 cm"], ans: 0, hint: "Multiply 3 × 100!", exp: "3 meters × 100 cm = 300 centimeters!" },
+          { q: "How many feet are in 4 yards?  (1 yd = 3 ft)", opts: ["12 feet", "7 feet", "9 feet", "40 feet"], ans: 0, hint: "Multiply 4 yards × 3 feet!", exp: "4 yards × 3 feet = 12 feet!" },
+          { q: "Timburr's wooden plank is 1 foot 6 inches long. How many total inches is that?", opts: ["18 inches", "16 inches", "12 inches", "24 inches"], ans: 0, hint: "12 inches + 6 inches = ?", exp: "1 foot (12 in) + 6 in = 18 inches!" }
+        ],
+        hard: [
+          { q: "How many meters are in 3.5 kilometers?  (1 km = 1,000 m)", opts: ["3,500 meters", "350 meters", "35,000 meters", "305 meters"], ans: 0, hint: "Multiply 3.5 × 1,000!", exp: "3.5 km × 1,000 = 3,500 meters!" },
+          { q: "A marathon race is about 42 kilometers. Which unit measures the distance between two cities?", opts: ["Kilometers or Miles", "Millimeters", "Grams", "Cups"], ans: 0, hint: "Long road distances use the largest length units!", exp: "Kilometers (km) and Miles (mi) measure long travel distances!" },
+          { q: "Convert 450 centimeters into meters:  (100 cm = 1 m)", opts: ["4.5 meters", "45 meters", "0.45 meters", "450 meters"], ans: 0, hint: "Divide 450 by 100!", exp: "450 cm ÷ 100 = 4.5 meters!" },
+          { q: "How many inches are in 1 yard?  (1 yd = 3 ft, and 1 ft = 12 in)", opts: ["36 inches", "24 inches", "48 inches", "15 inches"], ans: 0, hint: "Multiply 3 feet × 12 inches!", exp: "1 yard = 3 feet = 36 inches!" }
+        ]
+      };
+
+      /* ================= TAB 2: 10 BALANCE SCALE MISSIONS ================= */
+      const SCALE_MISSIONS = [
+        { name: "Oran Berry Basket",  metricG: 35,   customOz: 6,  color: "#38bdf8" },
+        { name: "Iron Dumbbell",      metricG: 80,   customOz: 12, color: "#64748b" },
+        { name: "Dusk Stone",         metricG: 125,  customOz: 14, color: "#7c3aed" },
+        { name: "Metal Coat",         metricG: 260,  customOz: 16, color: "#94a3b8" },
+        { name: "Heavy Poké Ball",    metricG: 450,  customOz: 20, color: "#1e293b" },
+        { name: "Machamp's Belt",     metricG: 615,  customOz: 24, color: "#facc15" },
+        { name: "Conkeldurr Brick",   metricG: 1000, customOz: 32, color: "#d97706" },
+        { name: "Snorlax Snack Pack", metricG: 1250, customOz: 36, color: "#0f766e" },
+        { name: "Steel Anvil",        metricG: 1550, customOz: 40, color: "#475569" },
+        { name: "Champion Trophy",    metricG: 1875, customOz: 48, color: "#f59e0b" }
+      ];
+
+      /* ================= TAB 3: 8 POTION RECIPES ================= */
+      const POTION_RECIPES = [
+        { name: "Basic Potion",        mL: 100,  cups: 1,   color: "#a855f7" },
+        { name: "Berry Juice",         mL: 250,  cups: 2,   color: "#ec4899" },
+        { name: "Super Potion",        mL: 450,  cups: 3,   color: "#f97316" },
+        { name: "Moomoo Milk Shake",   mL: 500,  cups: 4,   color: "#f8fafc" },
+        { name: "Hyper Potion",        mL: 750,  cups: 6,   color: "#f43f5e" },
+        { name: "Max Elixir",          mL: 850,  cups: 8,   color: "#10b981" },
+        { name: "Full Restore",        mL: 1000, cups: 10,  color: "#facc15" },
+        { name: "Champion Tonic",      mL: 625,  cups: 12,  color: "#38bdf8" }
+      ];
+
+      /* ================= TAB 4: 24 AGE-SCALED MEASUREMENT QUIZ QUESTIONS ================= */
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "Which tool should Machamp use to measure the length of a wooden board?", opts: ["A Ruler or Tape Measure", "A Measuring Cup", "A Thermometer", "A Clock"], ans: 0, hint: "It has inches and centimeters marked along its edge!", exp: "Rulers and tape measures measure length!" },
+          { q: "Which tool tells you which of two Poké Balls is HEAVIER?", opts: ["A Balance Scale", "A Ruler", "A Magnifying Glass", "A Compass"], ans: 0, hint: "The heavier side dips down!", exp: "A balance scale compares weight and mass!" },
+          { q: "Which tool should you use to measure 1 cup of Moomoo Milk?", opts: ["A Measuring Cup", "A Yardstick", "A Bathroom Scale", "A Stopwatch"], ans: 0, hint: "It holds liquids without spilling!", exp: "Measuring cups and beakers measure liquid volume (capacity)!" },
+          { q: "If the left side of a balance scale goes DOWN and the right side goes UP, which side is heavier?", opts: ["The Left Side", "The Right Side", "They weigh the exact same", "Neither side"], ans: 0, hint: "Think of a playground seesaw!", exp: "Gravity pulls the heavier side downward on a balance scale!" },
+          { q: "How many inches are on a standard 1-foot school ruler?", opts: ["12 inches", "5 inches", "100 inches", "2 inches"], ans: 0, hint: "Count from 0 to the end of a standard ruler!", exp: "1 foot = 12 inches!" },
+          { q: "Which unit measures how much liquid a big milk jug holds?", opts: ["Gallons or Liters", "Inches", "Minutes", "Degrees"], ans: 0, hint: "Think of a 1-___ jug of milk at the grocery store!", exp: "Gallons and Liters measure large liquid capacities!" },
+          { q: "Where should you line up the start of a pencil when measuring with a ruler?", opts: ["Right at the 0 mark", "At the 5 mark", "Off the edge", "In the middle"], ans: 0, hint: "Always start counting from zero!", exp: "Lining up at 0 gives an accurate measurement!" },
+          { q: "Which Pokémon is heavier: a tiny Caterpie or a giant Snorlax?", opts: ["Snorlax", "Caterpie", "They weigh the same", "Neither has weight"], ans: 0, hint: "Snorlax weighs over 1,000 pounds!", exp: "Snorlax is much heavier than Caterpie!" }
+        ],
+        med: [
+          { q: "How many milliliters (mL) make 1 full Liter (L)?", opts: ["1,000 mL", "100 mL", "10 mL", "500 mL"], ans: 0, hint: "'Milli' means one-thousandth!", exp: "1 Liter = 1,000 milliliters!" },
+          { q: "How many grams (g) are in 1 Kilogram (kg)?", opts: ["1,000 g", "100 g", "10 g", "500 g"], ans: 0, hint: "'Kilo' means one thousand!", exp: "1 Kilogram = 1,000 grams!" },
+          { q: "How many ounces (oz) equal 1 Pound (lb)?", opts: ["16 ounces", "12 ounces", "10 ounces", "8 ounces"], ans: 0, hint: "1 lb = 16 oz!", exp: "There are 16 ounces in 1 pound!" },
+          { q: "If a Poké Flute starts at the 2-inch mark on a ruler and ends at the 9-inch mark, how long is it?", opts: ["7 inches", "9 inches", "11 inches", "2 inches"], ans: 0, hint: "Subtract the start from the end: 9 − 2!", exp: "9 inches − 2 inches = 7 inches!" },
+          { q: "How many cups are in 1 Quart?  (2 cups = 1 pint, 2 pints = 1 quart)", opts: ["4 cups", "2 cups", "8 cups", "16 cups"], ans: 0, hint: "2 pints × 2 cups per pint = ?", exp: "1 Quart = 2 pints = 4 cups!" },
+          { q: "Which metric unit is best for measuring the mass of a single paperclip?", opts: ["Grams (about 1 g)", "Kilograms", "Liters", "Kilometers"], ans: 0, hint: "A paperclip is super light!", exp: "A standard metal paperclip has a mass of about 1 gram!" },
+          { q: "Timburr's plank is 3 feet long. How many inches long is it?", opts: ["36 inches", "15 inches", "24 inches", "30 inches"], ans: 0, hint: "Multiply 3 feet × 12 inches!", exp: "3 × 12 = 36 inches (which is also 1 yard)!" },
+          { q: "A Super Potion bottle holds 500 mL. How many Super Potion bottles fill a 2-Liter pitcher?", opts: ["4 bottles", "2 bottles", "5 bottles", "10 bottles"], ans: 0, hint: "2 Liters = 2,000 mL. Divide 2,000 by 500!", exp: "4 × 500 mL = 2,000 mL = 2 Liters!" }
+        ],
+        hard: [
+          { q: "How many quarts are in 2.5 gallons?  (1 gallon = 4 quarts)", opts: ["10 quarts", "8 quarts", "6 quarts", "12 quarts"], ans: 0, hint: "Multiply 2.5 × 4!", exp: "2.5 gallons × 4 quarts = 10 quarts!" },
+          { q: "A Dusk Stone has a mass of 1.35 kilograms. How many grams is that?", opts: ["1,350 grams", "135 grams", "13,500 grams", "103.5 grams"], ans: 0, hint: "Multiply 1.35 × 1,000!", exp: "1.35 kg × 1,000 = 1,350 grams!" },
+          { q: "Conkeldurr carries two beams: one weighs 2 lb 10 oz and the other weighs 1 lb 8 oz. What is their total weight?", opts: ["4 lb 2 oz", "3 lb 18 oz", "3 lb 2 oz", "4 lb 8 oz"], ans: 0, hint: "10 oz + 8 oz = 18 oz, which equals 1 lb 2 oz!", exp: "2 lb + 1 lb = 3 lb, plus 18 oz (1 lb 2 oz) = 4 lb 2 oz!" },
+          { q: "How many fluid ounces are in 1 Gallon?  (1 cup = 8 fl oz, 16 cups = 1 gallon)", opts: ["128 fl oz", "64 fl oz", "32 fl oz", "100 fl oz"], ans: 0, hint: "Multiply 16 cups × 8 fluid ounces!", exp: "16 × 8 = 128 fluid ounces in 1 gallon!" },
+          { q: "A ribbon is 2.4 meters long. If Machamp cuts off 75 centimeters, how many centimeters remain?", opts: ["165 cm", "232.5 cm", "175 cm", "125 cm"], ans: 0, hint: "First convert 2.4 m to 240 cm, then subtract 75 cm!", exp: "240 cm − 75 cm = 165 cm!" },
+          { q: "What is the key scientific difference between MASS and WEIGHT?", opts: ["Mass is the amount of matter in an object (stays same everywhere); weight is gravity's pull on it", "They are completely unrelated", "Mass is measured in liters", "Weight never changes on the Moon"], ans: 0, hint: "On the Moon, your weight is 1/6th of Earth's, but your mass stays identical!", exp: "Mass (in grams/kg) stays constant anywhere in space, while weight depends on gravity!" },
+          { q: "How many millimeters (mm) are in 4.5 centimeters?  (1 cm = 10 mm)", opts: ["45 mm", "450 mm", "4.5 mm", "405 mm"], ans: 0, hint: "Multiply 4.5 × 10!", exp: "4.5 cm × 10 = 45 millimeters!" },
+          { q: "A beaker has 350 mL of Potion. After pouring in 0.45 Liters more, what is the total volume?", opts: ["800 mL", "395 mL", "750 mL", "485 mL"], ans: 0, hint: "Convert 0.45 L to 450 mL, then add 350 + 450!", exp: "350 mL + 450 mL = 800 mL!" }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE WORKSHOP BADGES ================= */
+      const BADGES = [
+        { id: "ruler_rookie", icon: "📏", name: "Ruler Rookie",              desc: "Measure 3 items on the ruler" },
+        { id: "scale_master", icon: "⚖️", name: "Scale Master",              desc: "Balance 3 weight missions" },
+        { id: "potion_brew",  icon: "🧪", name: "Potion Brewer",             desc: "Brew 3 exact potions" },
+        { id: "unit_pro",     icon: "🔄", name: "Metric & Customary Pro",    desc: "Solve 3 Unit Converter Qs" },
+        { id: "star_coll",    icon: "⭐", name: "Workshop Star Collector",   desc: "Earn 100+ total stars" },
+        { id: "grand_meas",   icon: "🏆", name: "Grandmaster Measurer",      desc: "Answer 10+ Quiz Qs correctly" }
+      ];
+
+      function getBadgeSvg(id) {
+        const open = '<svg width="42" height="42" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+        switch (id) {
+          case "ruler_rookie":
+            return open + '<rect x="8" y="16" width="32" height="16" rx="3" fill="#facc15" stroke="#78350f" stroke-width="3"/><line x1="16" y1="16" x2="16" y2="24" stroke="#78350f" stroke-width="2.5"/><line x1="24" y1="16" x2="24" y2="26" stroke="#78350f" stroke-width="2.5"/><line x1="32" y1="16" x2="32" y2="24" stroke="#78350f" stroke-width="2.5"/></svg>';
+          case "scale_master":
+            return open + '<line x1="24" y1="10" x2="24" y2="38" stroke="#334155" stroke-width="4"/><line x1="10" y1="16" x2="38" y2="16" stroke="#0284c7" stroke-width="4"/><circle cx="12" cy="24" r="5" fill="#f59e0b"/><circle cx="36" cy="24" r="5" fill="#f59e0b"/></svg>';
+          case "potion_brew":
+            return open + '<path d="M18,12 L30,12 L36,36 L12,36 Z" fill="#a855f7" stroke="#4c1d95" stroke-width="3"/><circle cx="24" cy="26" r="4" fill="#fef08a"/></svg>';
+          case "unit_pro":
+            return open + '<circle cx="24" cy="24" r="17" fill="#0284c7" stroke="#0c4a6e" stroke-width="3"/><path d="M16,20 L32,20 M28,16 L32,20 L28,24 M32,28 L16,28 M20,24 L16,28 L20,32" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></svg>';
+          case "star_coll":
+            return open + '<polygon points="24,6 29,18 42,18 32,26 35,39 24,31 13,39 16,26 6,18 19,18" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/></svg>';
+          default:
+            return open + '<polygon points="10,34 12,16 20,24 24,12 28,24 36,16 38,34" fill="#fbbf24" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+      }
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        partnerId: "machamp",
+        level: "easy",
+        soundOn: true,
+        voiceOn: true,
+        stars: 0,
+        rulersMeasured: 0,
+        convsSolved: 0,
+        scalesBalanced: 0,
+        potionsMixed: 0,
+        quizScore: 0,
+        quizStreak: 0,
+        badges: {}
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "ruler";
+      let currentSpeakText = "";
+
+      // Tab 1 State
+      let rulerSubMode = "rulerMeas";
+      let rulerUnit = "in"; // "in" | "cm"
+      let rulerItemIdx = 0;
+      let rulerOffset = 0;
+      let rulerAnswered = false;
+      let convIdx = 0;
+      let convAnswered = false;
+
+      // Tab 2 Scale State
+      let scaleUnitMode = "metric"; // "metric" | "custom"
+      let scaleMissionIdx = 0;
+      let rightWeights = [];
+      let scaleSolvedRound = false;
+
+      // Tab 3 Volume State
+      let potionIdx = 0;
+      let currentVolume = 0;
+      let potionSolvedRound = false;
+
+      // Tab 4 Quiz State
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let roundScore = 0;
+      let roundCount = 0;
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._measUtterance = null;
+
+      /* ================= WEB AUDIO & SPEECH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playToolClink(freq) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq || 640, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime((freq || 640) * 1.35, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.13, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.1);
+        } catch (e) {}
+      }
+
+      function playLiquidPour() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          [380, 520, 680].forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            const t = ctx.currentTime + i * 0.05;
+            osc.frequency.setValueAtTime(f, t);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.4, t + 0.07);
+            gain.gain.setValueAtTime(0.09, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.09);
+          });
+        } catch (e) {}
+      }
+
+      function playFanfare(freqs) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const notes = freqs || [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function playGentleBuzz() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(155, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.17);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!stats.voiceOn) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._measUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.04;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_measurement_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_measurement_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.rulersMeasured >= 3) stats.badges.ruler_rookie = true;
+        if (stats.scalesBalanced >= 3) stats.badges.scale_master = true;
+        if (stats.potionsMixed >= 3) stats.badges.potion_brew = true;
+        if (stats.convsSolved >= 3) stats.badges.unit_pro = true;
+        if (stats.stars >= 100) stats.badges.star_coll = true;
+        if (stats.quizScore >= 10) stats.badges.grand_meas = true;
+      }
+
+      function renderHudAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.quizStreak;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let count = 0;
+        BADGES.forEach(function (b) {
+          const unlocked = !!stats.badges[b.id];
+          if (unlocked) count += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (unlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<div class="badge-svg-wrap">' + (unlocked ? getBadgeSvg(b.id) : '<span style="font-size:1.5rem;">🔒</span>') + '</div>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = count;
+      }
+
+      /* ================= PARTNERS ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#78350f;">💪 Workshop Coach:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-btn" + (p.id === stats.partnerId ? " active" : "");
+          btn.innerHTML = (PARTNER_SVGS[p.id] || PARTNER_SVGS.machamp) + '<span>' + p.name + '</span>';
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            document.getElementById("partnerPortrait").innerHTML = PARTNER_SVGS[stats.partnerId];
+            document.getElementById("coachText").textContent = p.name + " says: \"" + p.quote + "\"";
+            playToolClink(700);
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        document.getElementById("partnerPortrait").innerHTML = PARTNER_SVGS[stats.partnerId] || PARTNER_SVGS.machamp;
+      }
+
+      /* ================= TAB 1A: INTERACTIVE RULER MEASURE ================= */
+      function loadRulerRound() {
+        rulerAnswered = false;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("rulerFeedback").classList.add("hidden");
+        document.getElementById("rulerNextBtn").classList.add("hidden");
+
+        const item = RULER_ITEMS[rulerItemIdx % RULER_ITEMS.length];
+        // Ages 9-10 gets non-zero start alignment challenges!
+        rulerOffset = stats.level === "hard" ? (1 + (rulerItemIdx % 3)) : 0;
+        const slider = document.getElementById("itemOffsetSlider");
+        slider.max = rulerUnit === "in" ? "3" : "6";
+        slider.value = String(rulerOffset);
+
+        const trueLen = rulerUnit === "in" ? item.inLen : item.cmLen;
+        const unitStr = rulerUnit === "in" ? "inches" : "cm";
+
+        document.getElementById("rulerItemTitle").textContent = "Measure: " + item.name + " (in " + unitStr + ")";
+        currentSpeakText = "Measure " + item.name + " in " + unitStr + " using the workshop ruler.";
+
+        renderRulerSvg();
+
+        // Generate 4 choices
+        const step = rulerUnit === "in" ? 1 : 2;
+        const raw = [trueLen, trueLen + step, Math.max(1, trueLen - step), trueLen + rulerOffset + step];
+        const unique = [];
+        raw.forEach(function (v) { if (unique.indexOf(v) === -1) unique.push(v); });
+        while (unique.length < 4) unique.push(trueLen + unique.length * 2 + 1);
+
+        const choices = shuffle(unique);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("rulerOpts");
+        wrap.innerHTML = "";
+
+        choices.forEach(function (val, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = val === trueLen ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + val + ' ' + unitStr + '</span>';
+          btn.addEventListener("click", function () {
+            if (rulerAnswered) return;
+            rulerAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const endMark = rulerOffset + trueLen;
+            const fb = document.getElementById("rulerFeedback");
+            const expl = rulerOffset === 0
+              ? (item.name + " starts at 0 and ends at " + trueLen + " " + unitStr + "!")
+              : (item.name + " starts at " + rulerOffset + " and ends at " + endMark + " (" + endMark + " − " + rulerOffset + " = " + trueLen + " " + unitStr + ")!");
+
+            if (val === trueLen) {
+              stats.stars += 10;
+              stats.rulersMeasured += 1;
+              saveStats();
+              renderHudAndBadges();
+              document.getElementById("partnerPortrait").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "📏 Exact Measurement! +10 ⭐ — " + expl;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "📐 Good try! " + expl;
+              playGentleBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("rulerNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderRulerSvg() {
+        const svg = document.getElementById("rulerSvg");
+        const item = RULER_ITEMS[rulerItemIdx % RULER_ITEMS.length];
+        const maxTicks = rulerUnit === "in" ? 12 : 30;
+        const pxPerUnit = 660 / maxTicks;
+        const startX = 40;
+
+        const itemLen = rulerUnit === "in" ? item.inLen : item.cmLen;
+        const objX = startX + rulerOffset * pxPerUnit;
+        const objW = itemLen * pxPerUnit;
+
+        // Alignment guide lines
+        const guides =
+          '<line x1="' + objX.toFixed(1) + '" y1="18" x2="' + objX.toFixed(1) + '" y2="122" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+          '<line x1="' + (objX + objW).toFixed(1) + '" y1="18" x2="' + (objX + objW).toFixed(1) + '" y2="122" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>';
+
+        // Ruler Body
+        let rulerMarks = '<rect x="20" y="108" width="700" height="86" rx="10" fill="#facc15" stroke="#78350f" stroke-width="3.5"/>';
+        for (let i = 0; i <= maxTicks; i++) {
+          const tx = startX + i * pxPerUnit;
+          const isMajor = rulerUnit === "in" ? true : (i % 5 === 0);
+          const tickH = isMajor ? 28 : 16;
+          rulerMarks += '<line x1="' + tx.toFixed(1) + '" y1="108" x2="' + tx.toFixed(1) + '" y2="' + (108 + tickH) + '" stroke="#451a03" stroke-width="' + (isMajor ? 2.5 : 1.5) + '"/>';
+          if (rulerUnit === "in" || i % 2 === 0) {
+            rulerMarks += '<text x="' + tx.toFixed(1) + '" y="156" font-size="13" font-weight="900" fill="#451a03" text-anchor="middle">' + i + '</text>';
+          }
+          // Half-inch sub-ticks
+          if (rulerUnit === "in" && i < maxTicks) {
+            const hx = tx + pxPerUnit * 0.5;
+            rulerMarks += '<line x1="' + hx.toFixed(1) + '" y1="108" x2="' + hx.toFixed(1) + '" y2="126" stroke="#78350f" stroke-width="1.5"/>';
+          }
+        }
+        rulerMarks += '<text x="370" y="182" font-size="12" font-weight="900" fill="#78350f" text-anchor="middle">' +
+          (rulerUnit === "in" ? "INCHES (in) — Workshop Carpenter Ruler" : "CENTIMETERS (cm) — Metric Workshop Ruler") + '</text>';
+
+        svg.innerHTML = item.draw(objX, 34, objW) + rulerMarks + guides;
+      }
+
+      /* ================= TAB 1B: UNIT CONVERTER & ESTIMATE ================= */
+      function loadConvRound() {
+        convAnswered = false;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("convFeedback").classList.add("hidden");
+        document.getElementById("convNextBtn").classList.add("hidden");
+
+        const pool = CONV_QUESTIONS[stats.level];
+        const qObj = pool[convIdx % pool.length];
+        document.getElementById("convQuestionText").textContent = qObj.q;
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("convOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (convAnswered) return;
+            convAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("convFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.convsSolved += 1;
+              saveStats();
+              renderHudAndBadges();
+              document.getElementById("partnerPortrait").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🔄 Spot On! +10 ⭐ — " + qObj.exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "📏 Good try! " + qObj.exp;
+              playGentleBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("convNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 2: BALANCE SCALE & WEIGHT ================= */
+      function formatWeight(val) {
+        if (scaleUnitMode === "metric") {
+          if (val >= 1000 && val % 1000 === 0) return (val / 1000) + " kg (" + val + " g)";
+          return val + " g";
+        } else {
+          if (val >= 16) {
+            const lbs = Math.floor(val / 16);
+            const oz = val % 16;
+            return oz === 0 ? (lbs + " lb (" + val + " oz)") : (lbs + " lb " + oz + " oz (" + val + " oz)");
+          }
+          return val + " oz";
+        }
+      }
+
+      function getTargetWeight() {
+        const m = SCALE_MISSIONS[scaleMissionIdx % SCALE_MISSIONS.length];
+        return scaleUnitMode === "metric" ? m.metricG : m.customOz;
+      }
+
+      function loadScaleMission() {
+        rightWeights = [];
+        scaleSolvedRound = false;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("scaleFeedback").classList.add("hidden");
+        document.getElementById("nextScaleMissionBtn").classList.add("hidden");
+
+        const m = SCALE_MISSIONS[scaleMissionIdx % SCALE_MISSIONS.length];
+        const target = getTargetWeight();
+        document.getElementById("scaleMissionLabel").textContent =
+          "Mission " + ((scaleMissionIdx % SCALE_MISSIONS.length) + 1) + " / 10: " + m.name;
+        document.getElementById("leftTargetReadout").textContent = formatWeight(target);
+        currentSpeakText = "Balance the scale for " + m.name + " weighing " + formatWeight(target);
+
+        renderWeightsTray();
+        renderBalanceScaleSvg();
+      }
+
+      function renderWeightsTray() {
+        const tray = document.getElementById("weightsTray");
+        tray.innerHTML = "";
+        const opts = scaleUnitMode === "metric"
+          ? [
+              { label: "+5 g", val: 5 },
+              { label: "+10 g", val: 10 },
+              { label: "+25 g", val: 25 },
+              { label: "+50 g", val: 50 },
+              { label: "+100 g", val: 100 },
+              { label: "+250 g", val: 250 },
+              { label: "+500 g", val: 500 },
+              { label: "+1 kg (1000 g)", val: 1000 }
+            ]
+          : [
+              { label: "+1 oz", val: 1 },
+              { label: "+2 oz", val: 2 },
+              { label: "+4 oz", val: 4 },
+              { label: "+8 oz", val: 8 },
+              { label: "+1 lb (16 oz)", val: 16 }
+            ];
+
+        opts.forEach(function (w) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "weight-btn";
+          btn.textContent = w.label;
+          btn.addEventListener("click", function () {
+            if (scaleSolvedRound) return;
+            rightWeights.push(w.val);
+            playToolClink(520 + Math.min(300, w.val));
+            renderBalanceScaleSvg();
+          });
+          tray.appendChild(btn);
+        });
+      }
+
+      function renderBalanceScaleSvg() {
+        const m = SCALE_MISSIONS[scaleMissionIdx % SCALE_MISSIONS.length];
+        const target = getTargetWeight();
+        const rightTotal = rightWeights.reduce(function (sum, x) { return sum + x; }, 0);
+
+        document.getElementById("rightTotalReadout").textContent = formatWeight(rightTotal);
+
+        const diff = rightTotal - target;
+        const maxTilt = 16;
+        const angle = diff === 0 ? 0 : Math.max(-maxTilt, Math.min(maxTilt, (diff / Math.max(10, target)) * 22));
+
+        const statusBox = document.getElementById("tiltStatusBox");
+        if (diff === 0) {
+          statusBox.textContent = "✨ Perfectly Balanced!";
+          statusBox.style.color = "#4ade80";
+        } else if (diff < 0) {
+          statusBox.textContent = "⚖️ Tilt: Too Light!";
+          statusBox.style.color = "#fef08a";
+        } else {
+          statusBox.textContent = "⚖️ Tilt: Too Heavy!";
+          statusBox.style.color = "#fca5a5";
+        }
+
+        // Compute pan vertical shift from beam rotation around (290, 96) with arm length 165
+        const rad = (angle * Math.PI) / 180;
+        const dy = Math.sin(rad) * 165;
+
+        // Stacked right-pan weight blocks
+        let weightBlocks = "";
+        rightWeights.slice(-6).forEach(function (wVal, idx) {
+          const by = 152 - idx * 14;
+          weightBlocks += '<rect x="430" y="' + by + '" width="50" height="12" rx="3" fill="#475569" stroke="#facc15" stroke-width="1.5"/>';
+        });
+
+        const svg = document.getElementById("balanceScaleSvg");
+        svg.innerHTML =
+          '<!-- Center Pillar & Base -->' +
+          '<rect x="210" y="218" width="160" height="20" rx="8" fill="#78350f" stroke="#451a03" stroke-width="3"/>' +
+          '<rect x="280" y="88" width="20" height="132" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="3"/>' +
+          '<!-- Tilting Balance Beam -->' +
+          '<g class="scale-beam-group" transform="rotate(' + angle.toFixed(1) + ')">' +
+          '<rect x="115" y="90" width="350" height="12" rx="6" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>' +
+          '<circle cx="125" cy="96" r="7" fill="#334155"/><circle cx="455" cy="96" r="7" fill="#334155"/>' +
+          '</g>' +
+          '<circle cx="290" cy="96" r="14" fill="#dc2626" stroke="#ffffff" stroke-width="3"/>' +
+          '<!-- Left Pan (Mystery Item) -->' +
+          '<g class="pan-hang-group" transform="translate(0, ' + (-dy).toFixed(1) + ')">' +
+          '<line x1="125" y1="96" x2="85" y2="164" stroke="#475569" stroke-width="2.5"/>' +
+          '<line x1="125" y1="96" x2="165" y2="164" stroke="#475569" stroke-width="2.5"/>' +
+          '<rect x="85" y="120" width="80" height="44" rx="10" fill="' + m.color + '" stroke="#ffffff" stroke-width="2.5"/>' +
+          '<text x="125" y="146" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">' + m.name.split(" ")[0] + '</text>' +
+          '<path d="M70,164 Q125,184 180,164 Z" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>' +
+          '</g>' +
+          '<!-- Right Pan (Calibrated Weights) -->' +
+          '<g class="pan-hang-group" transform="translate(0, ' + dy.toFixed(1) + ')">' +
+          '<line x1="455" y1="96" x2="415" y2="164" stroke="#475569" stroke-width="2.5"/>' +
+          '<line x1="455" y1="96" x2="495" y2="164" stroke="#475569" stroke-width="2.5"/>' +
+          weightBlocks +
+          '<path d="M400,164 Q455,184 510,164 Z" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>' +
+          '</g>';
+
+        if (diff === 0 && !scaleSolvedRound) {
+          scaleSolvedRound = true;
+          stats.stars += 15;
+          stats.scalesBalanced += 1;
+          saveStats();
+          renderHudAndBadges();
+
+          const fb = document.getElementById("scaleFeedback");
+          fb.className = "feedback-box good";
+          fb.textContent = "⚖️ PERFECTLY BALANCED! Both sides equal " + formatWeight(target) + "! +15 ⭐";
+          fb.classList.remove("hidden");
+          document.getElementById("nextScaleMissionBtn").classList.remove("hidden");
+          document.getElementById("partnerPortrait").classList.add("bounce");
+          playFanfare();
+          speakText("Perfectly balanced! Both sides equal " + formatWeight(target));
+        }
+      }
+
+      /* ================= TAB 3: VOLUME & LIQUID LAB ================= */
+      function getPotionTarget() {
+        const rec = POTION_RECIPES[potionIdx % POTION_RECIPES.length];
+        return stats.level === "hard" ? rec.cups : rec.mL;
+      }
+
+      function getPotionMaxCap() {
+        return stats.level === "hard" ? 16 : 1000;
+      }
+
+      function formatVolume(val) {
+        if (stats.level === "hard") {
+          if (val === 16) return "16 cups (1 Gallon)";
+          if (val === 8) return "8 cups (2 Quarts)";
+          if (val === 4) return "4 cups (1 Quart)";
+          return val + " cups";
+        }
+        return val === 1000 ? "1,000 mL (1 L)" : (val + " mL");
+      }
+
+      function loadPotionMission() {
+        currentVolume = 0;
+        potionSolvedRound = false;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("volumeFeedback").classList.add("hidden");
+        document.getElementById("nextPotionBtn").classList.add("hidden");
+
+        const rec = POTION_RECIPES[potionIdx % POTION_RECIPES.length];
+        const target = getPotionTarget();
+        document.getElementById("potionNum").textContent = (potionIdx % POTION_RECIPES.length) + 1;
+        document.getElementById("potionName").textContent = "🧪 " + rec.name;
+        document.getElementById("potionTargetText").textContent = formatVolume(target);
+        currentSpeakText = "Brew a " + rec.name + " by filling the beaker to " + formatVolume(target);
+
+        renderPourBottles();
+        renderBeakerSvg();
+      }
+
+      function renderPourBottles() {
+        const grid = document.getElementById("pourGrid");
+        grid.innerHTML = "";
+        const bottles = stats.level === "hard"
+          ? [
+              { label: "+1 cup", val: 1 },
+              { label: "+1 pint (2 cups)", val: 2 },
+              { label: "+1 quart (4 cups)", val: 4 },
+              { label: "+2 quarts (8 cups)", val: 8 }
+            ]
+          : [
+              { label: "+25 mL", val: 25 },
+              { label: "+50 mL", val: 50 },
+              { label: "+100 mL", val: 100 },
+              { label: "+250 mL", val: 250 },
+              { label: "+500 mL", val: 500 }
+            ];
+
+        bottles.forEach(function (b) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pour-btn";
+          btn.textContent = "🫗 " + b.label;
+          btn.addEventListener("click", function () {
+            if (potionSolvedRound) return;
+            currentVolume += b.val;
+            playLiquidPour();
+            renderBeakerSvg();
+            checkPotionVolume();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderBeakerSvg() {
+        const rec = POTION_RECIPES[potionIdx % POTION_RECIPES.length];
+        const maxCap = getPotionMaxCap();
+        const target = getPotionTarget();
+        const clamped = Math.min(maxCap, currentVolume);
+        const fillPct = clamped / maxCap;
+
+        document.getElementById("beakerCurrentLabel").textContent = "Current Beaker: " + formatVolume(currentVolume);
+
+        const beakerTop = 44;
+        const beakerH = 220;
+        const liqH = Math.round(fillPct * beakerH);
+        const liqY = beakerTop + beakerH - liqH;
+        const targetY = beakerTop + beakerH - Math.round((target / maxCap) * beakerH);
+
+        // Graduated tick marks
+        const steps = stats.level === "hard" ? 8 : 10;
+        let ticks = "";
+        for (let i = 1; i <= steps; i++) {
+          const ty = beakerTop + beakerH - (i / steps) * beakerH;
+          const labelVal = Math.round((i / steps) * maxCap);
+          ticks += '<line x1="78" y1="' + ty.toFixed(1) + '" x2="104" y2="' + ty.toFixed(1) + '" stroke="#bae6fd" stroke-width="2"/>' +
+                   '<text x="110" y="' + (ty + 4).toFixed(1) + '" font-size="11" font-weight="900" fill="#bae6fd">' + labelVal + '</text>';
+        }
+
+        const bubbles = currentVolume > 0
+          ? '<circle class="potion-bubble" cx="135" cy="' + (liqY + 18) + '" r="5" fill="#ffffff" opacity="0.7"/>' +
+            '<circle class="potion-bubble" cx="165" cy="' + (liqY + 26) + '" r="4" fill="#ffffff" opacity="0.6" style="animation-delay:0.5s;"/>'
+          : '';
+
+        const svg = document.getElementById("beakerSvg");
+        svg.innerHTML =
+          '<!-- Liquid Fill -->' +
+          '<rect id="liquidRect" x="78" y="' + liqY + '" width="124" height="' + liqH + '" fill="' + rec.color + '" opacity="0.88"/>' +
+          bubbles +
+          '<!-- Target Dashed Line -->' +
+          '<line x1="66" y1="' + targetY + '" x2="214" y2="' + targetY + '" stroke="#facc15" stroke-width="3.5" stroke-dasharray="7 5"/>' +
+          '<text x="218" y="' + (targetY + 4) + '" font-size="11" font-weight="900" fill="#fef08a">TARGET</text>' +
+          '<!-- Glass Beaker Outline & Ticks -->' +
+          '<path d="M68,40 L78,44 L78,264 L202,264 L202,44 L212,40" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>' +
+          ticks;
+      }
+
+      function checkPotionVolume() {
+        const target = getPotionTarget();
+        const rec = POTION_RECIPES[potionIdx % POTION_RECIPES.length];
+        const fb = document.getElementById("volumeFeedback");
+
+        if (currentVolume === target) {
+          potionSolvedRound = true;
+          stats.stars += 15;
+          stats.potionsMixed += 1;
+          saveStats();
+          renderHudAndBadges();
+
+          document.getElementById("partnerPortrait").classList.add("bounce");
+          fb.className = "feedback-box good";
+          fb.textContent = "🧪 POTION BREWED! Exact volume of " + formatVolume(target) + " for " + rec.name + "! +15 ⭐";
+          fb.classList.remove("hidden");
+          document.getElementById("nextPotionBtn").classList.remove("hidden");
+          playFanfare();
+          speakText("Potion brewed! Exact volume of " + formatVolume(target));
+        } else if (currentVolume > target) {
+          fb.className = "feedback-box bad";
+          fb.textContent = "💦 Overflow! You poured " + formatVolume(currentVolume) + ", which is more than " + formatVolume(target) + ". Tap 🚰 Pour Out / Reset to try again!";
+          fb.classList.remove("hidden");
+          playGentleBuzz();
+        } else {
+          fb.classList.add("hidden");
+        }
+      }
+
+      /* ================= TAB 4: MEASUREMENT QUIZ ================= */
+      function buildQuizDiagramSvg(idx) {
+        const mod = idx % 4;
+        if (mod === 0) {
+          return '<svg viewBox="0 0 180 120"><rect x="20" y="54" width="140" height="32" rx="6" fill="#facc15" stroke="#78350f" stroke-width="3"/><line x1="40" y1="54" x2="40" y2="72" stroke="#451a03" stroke-width="2.5"/><line x1="70" y1="54" x2="70" y2="72" stroke="#451a03" stroke-width="2.5"/><line x1="100" y1="54" x2="100" y2="72" stroke="#451a03" stroke-width="2.5"/><line x1="130" y1="54" x2="130" y2="72" stroke="#451a03" stroke-width="2.5"/></svg>';
+        } else if (mod === 1) {
+          return '<svg viewBox="0 0 180 120"><rect x="65" y="96" width="50" height="10" rx="4" fill="#78350f"/><rect x="86" y="42" width="8" height="56" fill="#64748b"/><line x1="36" y1="44" x2="144" y2="44" stroke="#f59e0b" stroke-width="5"/><circle cx="42" cy="66" r="14" fill="#facc15" stroke="#92400e" stroke-width="2"/><circle cx="138" cy="66" r="14" fill="#facc15" stroke="#92400e" stroke-width="2"/></svg>';
+        } else if (mod === 2) {
+          return '<svg viewBox="0 0 180 120"><rect x="64" y="46" width="52" height="54" fill="#38bdf8" opacity="0.8"/><path d="M60,22 L64,26 L64,100 L116,100 L116,26 L120,22" fill="none" stroke="#0f172a" stroke-width="3.5"/></svg>';
+        }
+        return '<svg viewBox="0 0 180 120"><circle cx="90" cy="60" r="38" fill="#fef3c7" stroke="#b45309" stroke-width="4"/><text x="90" y="68" font-size="26" font-weight="900" fill="#dc2626" text-anchor="middle">?</text></svg>';
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("quizNum").textContent = (roundCount % 8) + 1;
+        document.getElementById("roundScoreVal").textContent = roundScore;
+        document.getElementById("quizDiagram").innerHTML = buildQuizDiagramSvg(idx);
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            roundCount += 1;
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.quizScore += 1;
+              stats.quizStreak += 1;
+              roundScore += 1;
+              let roundBonusMsg = "";
+              if (roundCount % 8 === 0) {
+                stats.stars += 25;
+                roundBonusMsg = " 🏆 8-Question Round Complete! +25 ⭐ Round Bonus!";
+                roundScore = 0;
+              }
+              document.getElementById("roundScoreVal").textContent = roundScore;
+              document.getElementById("partnerPortrait").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "💪 Workshop Ace! +10 ⭐ — Machamp's Tip: " + currentQuiz.exp + roundBonusMsg;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.quizStreak = 0;
+              if (roundCount % 8 === 0) roundScore = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🛠️ Good try! Machamp's Tip: " + currentQuiz.exp;
+              playGentleBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderHudAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & AGE LEVEL SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerPortrait").classList.remove("bounce");
+        document.getElementById("panel-ruler").classList.toggle("hidden", tab !== "ruler");
+        document.getElementById("panel-scale").classList.toggle("hidden", tab !== "scale");
+        document.getElementById("panel-volume").classList.toggle("hidden", tab !== "volume");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        ["ruler", "scale", "volume", "quiz"].forEach(function (k) {
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "ruler") {
+          document.getElementById("coachKicker").textContent = "📏 Length & Ruler Lab";
+          document.getElementById("coachText").textContent = "Line up the workshop item with the ruler and measure its exact length!";
+          if (rulerSubMode === "rulerMeas") loadRulerRound();
+          else loadConvRound();
+        } else if (tab === "scale") {
+          document.getElementById("coachKicker").textContent = "⚖️ Balance Scale & Weight";
+          document.getElementById("coachText").textContent = "Add calibrated weights to the Right Pan until both sides balance at 0° tilt!";
+          loadScaleMission();
+        } else if (tab === "volume") {
+          document.getElementById("coachKicker").textContent = "🧪 Volume & Liquid Lab";
+          document.getElementById("coachText").textContent = "Pour the exact liquid volume into the graduated beaker to brew Pokémon Potions!";
+          loadPotionMission();
+        } else {
+          document.getElementById("coachKicker").textContent = "🎓 Measurement Quiz";
+          document.getElementById("coachText").textContent = "Answer measurement tool & conversion questions to earn +10 ⭐ Stars!";
+          loadQuizQuestion();
+        }
+      }
+
+      function setAgeLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "ruler") {
+          if (rulerSubMode === "rulerMeas") loadRulerRound();
+          else loadConvRound();
+        } else if (activeTab === "volume") {
+          loadPotionMission();
+        } else if (activeTab === "quiz") {
+          loadQuizQuestion();
+        }
+      }
+
+      /* ================= INITIALIZATION ================= */
+      loadStats();
+      document.getElementById("headerEmblem").innerHTML = PARTNER_SVGS.machamp;
+
+      document.getElementById("soundToggleBtn").textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+      document.getElementById("soundToggleBtn").classList.toggle("off", !stats.soundOn);
+      document.getElementById("voiceToggleBtn").textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+      document.getElementById("voiceToggleBtn").classList.toggle("off", !stats.voiceOn);
+
+      document.getElementById("soundToggleBtn").addEventListener("click", function () {
+        stats.soundOn = !stats.soundOn;
+        this.textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !stats.soundOn);
+        saveStats();
+      });
+
+      document.getElementById("voiceToggleBtn").addEventListener("click", function () {
+        stats.voiceOn = !stats.voiceOn;
+        this.textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+        this.classList.toggle("off", !stats.voiceOn);
+        if (!stats.voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveStats();
+      });
+
+      document.getElementById("speakBannerBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setAgeLevel(lvl); });
+      });
+
+      ["ruler", "scale", "volume", "quiz"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 1 Ruler & Converter listeners
+      document.getElementById("sub-rulerMeas").addEventListener("click", function () {
+        rulerSubMode = "rulerMeas";
+        this.classList.add("active");
+        document.getElementById("sub-unitConv").classList.remove("active");
+        document.getElementById("view-rulerMeas").classList.remove("hidden");
+        document.getElementById("view-unitConv").classList.add("hidden");
+        loadRulerRound();
+      });
+      document.getElementById("sub-unitConv").addEventListener("click", function () {
+        rulerSubMode = "unitConv";
+        this.classList.add("active");
+        document.getElementById("sub-rulerMeas").classList.remove("active");
+        document.getElementById("view-unitConv").classList.remove("hidden");
+        document.getElementById("view-rulerMeas").classList.add("hidden");
+        loadConvRound();
+      });
+      document.getElementById("unit-in").addEventListener("click", function () {
+        rulerUnit = "in";
+        this.classList.add("active");
+        document.getElementById("unit-cm").classList.remove("active");
+        loadRulerRound();
+      });
+      document.getElementById("unit-cm").addEventListener("click", function () {
+        rulerUnit = "cm";
+        this.classList.add("active");
+        document.getElementById("unit-in").classList.remove("active");
+        loadRulerRound();
+      });
+      document.getElementById("itemOffsetSlider").addEventListener("input", function () {
+        rulerOffset = parseInt(this.value, 10);
+        renderRulerSvg();
+      });
+      document.getElementById("alignZeroBtn").addEventListener("click", function () {
+        rulerOffset = 0;
+        document.getElementById("itemOffsetSlider").value = "0";
+        playToolClink(740);
+        renderRulerSvg();
+      });
+      document.getElementById("rulerHintBtn").addEventListener("click", function () {
+        if (rulerAnswered) return;
+        const item = RULER_ITEMS[rulerItemIdx % RULER_ITEMS.length];
+        const trueLen = rulerUnit === "in" ? item.inLen : item.cmLen;
+        const endMark = rulerOffset + trueLen;
+        const fb = document.getElementById("rulerFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = rulerOffset === 0
+          ? ("💡 Hint: Follow the right red dashed line straight down to number " + endMark + "!")
+          : ("💡 Hint: Subtract the start mark from the end mark: " + endMark + " − " + rulerOffset + "!");
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("rulerNextBtn").addEventListener("click", function () {
+        rulerItemIdx += 1;
+        loadRulerRound();
+      });
+
+      document.getElementById("convHintBtn").addEventListener("click", function () {
+        if (convAnswered) return;
+        const pool = CONV_QUESTIONS[stats.level];
+        const qObj = pool[convIdx % pool.length];
+        const fb = document.getElementById("convFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + qObj.hint;
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("convNextBtn").addEventListener("click", function () {
+        convIdx += 1;
+        loadConvRound();
+      });
+
+      // Tab 2 Balance Scale listeners
+      document.getElementById("wUnit-metric").addEventListener("click", function () {
+        scaleUnitMode = "metric";
+        this.classList.add("active");
+        document.getElementById("wUnit-custom").classList.remove("active");
+        loadScaleMission();
+      });
+      document.getElementById("wUnit-custom").addEventListener("click", function () {
+        scaleUnitMode = "custom";
+        this.classList.add("active");
+        document.getElementById("wUnit-metric").classList.remove("active");
+        loadScaleMission();
+      });
+      document.getElementById("removeLastWeightBtn").addEventListener("click", function () {
+        if (scaleSolvedRound || rightWeights.length === 0) return;
+        rightWeights.pop();
+        playToolClink(420);
+        renderBalanceScaleSvg();
+      });
+      document.getElementById("clearScaleBtn").addEventListener("click", function () {
+        if (scaleSolvedRound) return;
+        rightWeights = [];
+        playToolClink(360);
+        renderBalanceScaleSvg();
+      });
+      document.getElementById("nextScaleMissionBtn").addEventListener("click", function () {
+        scaleMissionIdx += 1;
+        loadScaleMission();
+      });
+
+      // Tab 3 Volume Lab listeners
+      document.getElementById("drainBeakerBtn").addEventListener("click", function () {
+        currentVolume = 0;
+        potionSolvedRound = false;
+        document.getElementById("volumeFeedback").classList.add("hidden");
+        document.getElementById("nextPotionBtn").classList.add("hidden");
+        playLiquidPour();
+        renderBeakerSvg();
+      });
+      document.getElementById("nextPotionBtn").addEventListener("click", function () {
+        potionIdx += 1;
+        loadPotionMission();
+      });
+
+      // Tab 4 Quiz listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Boot
+      if (!PARTNER_SVGS[stats.partnerId]) stats.partnerId = "machamp";
+      renderPartners();
+      renderHudAndBadges();
+      setAgeLevel(stats.level);
+      switchTab("ruler");
+    });
+  </script>
+</body>
+</html>
