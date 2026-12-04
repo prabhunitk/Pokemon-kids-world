@@ -1,1 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>🏆 Victini's Grand 50th Milestone Championship — Pokémon Kids World</title>
+  <style>
+    /* ================= GOLDEN CHAMPIONSHIP STADIUM DESIGN TOKENS ================= */
+    :root {
+      --bg-page: linear-gradient(160deg, #eff6ff 0%, #fef9c3 48%, #ffedd5 100%);
+      --bg-dots: radial-gradient(rgba(234, 88, 12, 0.12) 2px, transparent 2px);
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-gold: #fffbeb;
+      --navy-deep: #0b1437;
+      --navy-mid: #172554;
+      --navy-bright: #1e3a8a;
+      --gold-bright: #facc15;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --victini-orange: #ea580c;
+      --victini-red: #ef4444;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --purple: #7c3aed;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --radius: 20px;
+      --shadow: 0 12px 28px rgba(11, 20, 55, 0.14);
+    }
 
+    html[data-theme="night"] {
+      --bg-page: linear-gradient(160deg, #060b21 0%, #0f172a 50%, #1e1b4b 100%);
+      --bg-dots: radial-gradient(rgba(250, 204, 21, 0.2) 1.5px, transparent 1.5px);
+      --card-bg: #131c3d;
+      --surface-soft: #1b2652;
+      --surface-gold: #262245;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-light: #3b4b82;
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 72px;
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.3s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-dots);
+      background-size: 34px 34px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a, input, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP STADIUM HEADER ================= */
+    .top-bar {
+      position: sticky;
+      top: 6px;
+      z-index: 60;
+      background: linear-gradient(135deg, #0b1437 0%, #1e3a8a 48%, #ea580c 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--gold-bright);
+      border-bottom: 5px solid var(--gold-dark);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 100%);
+      border: 2.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(0.98rem, 2.5vw, 1.38rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #ffedd5;
+      font-weight: 800;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.8);
+      border-bottom: 4px solid rgba(11, 20, 55, 0.55);
+      background: rgba(11, 20, 55, 0.35);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .rank-pill {
+      background: linear-gradient(135deg, #ea580c, #ef4444);
+      color: #ffffff;
+      border: 2px solid #fef08a;
+      border-bottom: 4px solid #991b1b;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+
+    .voice-style-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(11, 20, 55, 0.48);
+      border: 2px solid rgba(254, 240, 138, 0.75);
+      border-bottom: 4px solid rgba(11, 20, 55, 0.55);
+      border-radius: 14px;
+      padding: 2px;
+      gap: 2px;
+      min-height: 44px;
+    }
+
+    .voice-style-btn {
+      border: none;
+      background: transparent;
+      color: #fef9c3;
+      border-radius: 11px;
+      padding: 6px 9px;
+      min-height: 36px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .voice-style-btn.active {
+      background: #fef08a;
+      color: #0b1437;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ================= HERO BANNER, PARTNERS & AGE TIER ================= */
+    .hero-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--gold-bright);
+      border-bottom: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .hero-top {
+      background: linear-gradient(135deg, #172554 0%, #1e40af 50%, #ea580c 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 2.5px solid var(--gold-bright);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.48) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border: 2.5px solid rgba(250, 204, 21, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #fef08a;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .hero-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid var(--border-light);
+      border-bottom: 4px solid var(--border-light);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--victini-orange);
+      border-bottom-color: #9a3412;
+      background: var(--surface-gold);
+      transform: translateY(-1px);
+    }
+
+    .age-group {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 2px solid var(--border-light);
+      border-radius: 15px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-height: 40px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
+    }
+
+    /* ================= 6 INTERACTIVE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 920px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 500px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid var(--border-light);
+      border-bottom: 4px solid var(--navy-bright);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(11, 20, 55, 0.12);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #ea580c);
+      color: #ffffff;
+      border-color: #fef08a;
+      border-bottom-color: #9a3412;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--gold-bright);
+      border-bottom: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.38);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.72); }
+    .btn-gold    { background: #facc15; border-bottom-color: #a16207; color: #422006; }
+    .btn-victini { background: #ea580c; border-bottom-color: #9a3412; }
+    .btn-navy    { background: #1e3a8a; border-bottom-color: #0b1437; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-sky     { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-purple  { background: #7c3aed; border-bottom-color: #4c1d95; }
+    .btn-rose    { background: #e11d48; border-bottom-color: #881337; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--navy-bright);
+      border-bottom: 4px solid var(--navy-deep);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 44px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #1e3a8a, #ea580c);
+      color: #ffffff;
+      border-color: #fef08a;
+      border-bottom-color: #9a3412;
+    }
+
+    /* ================= TAB 1: GRAND TOURNAMENT (5-ARENA CUP) ================= */
+    .arena-bracket {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .arena-bracket { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .arena-bracket { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .arena-node {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--border-light);
+      border-radius: 16px;
+      padding: 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .arena-node.current {
+      border-color: var(--gold-bright);
+      background: var(--surface-gold);
+      color: var(--text-main);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .arena-node.won {
+      border-color: var(--emerald);
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .arena-host-banner {
+      background: linear-gradient(135deg, #0b1437 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--gold-bright);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .arena-host-banner img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+      display: block;
+    }
+
+    /* ================= TAB 2: SPEED BLITZ ================= */
+    .blitz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .blitz-pill {
+      background: #0b1437;
+      color: #fef08a;
+      border: 2px solid #facc15;
+      border-radius: 14px;
+      padding: 7px 14px;
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+
+    /* ================= TAB 3: LEGENDARY VAULTS ================= */
+    .vaults-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .vaults-grid { grid-template-columns: 1fr; }
+    }
+
+    .vault-card {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--border-light);
+      border-bottom: 5px solid var(--navy-bright);
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .vault-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .vault-card.active { border-color: var(--victini-orange); background: var(--surface-gold); }
+    .vault-card.unlocked { border-color: var(--emerald); background: #dcfce7; color: #14532d; }
+
+    .vault-card img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ================= TAB 4: 50TH WORLD PASSPORT & CERTIFICATE ================= */
+    .passport-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .passport-stats { grid-template-columns: 1fr; }
+    }
+
+    .pass-card {
+      background: linear-gradient(135deg, #0b1437 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--gold-bright);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .pass-val {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #fef08a;
+    }
+
+    .pass-lbl {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #bfdbfe;
+      margin-top: 2px;
+    }
+
+    .cert-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cert-input {
+      padding: 11px 14px;
+      min-height: 46px;
+      border-radius: 14px;
+      border: 2.5px solid var(--gold);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 900;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .cert-canvas-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    #certCanvas {
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      border-radius: 18px;
+      border: 3px solid var(--gold-bright);
+      box-shadow: 0 12px 28px rgba(11, 20, 55, 0.25);
+      display: block;
+    }
+
+    /* ================= SHARED CENTER CARDS, CHOICES, QUIZ & TROPHIES ================= */
+    .center-card {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--border-light);
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      border: 2px solid var(--border-light);
+      border-bottom: 4px solid var(--border-light);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 54px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); }
+    .choice-card.correct { background: #dcfce7; border-color: #16a34a; border-bottom-color: #14532d; color: #14532d; }
+    .choice-card.wrong   { background: #ffe4e6; border-color: #e11d48; border-bottom-color: #881337; color: #881337; }
+    .choice-card.eliminated { opacity: 0.28; pointer-events: none; text-decoration: line-through; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #ea580c, #facc15, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #e11d48; color: #881337; }
+    .feedback-box.hint { background: #fef9c3; border: 2px solid #f59e0b; color: #78350f; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed var(--border-light);
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      border-bottom: 5px solid var(--gold-dark);
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      color: #0f172a;
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.3);
+      opacity: 1;
+    }
+
+    .badge-name { font-size: 0.92rem; font-weight: 900; }
+    .badge-desc { font-size: 0.75rem; font-weight: 700; opacity: 0.85; }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: #0b1437;
+      color: #fef08a;
+      border: 2.5px solid #facc15;
+      border-radius: 18px;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 160;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <div class="container">
+    <!-- ================= TOP STADIUM HEADER ================= -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🏆</div>
+        <div>
+          <h1>🏆 Victini's Grand 50th Milestone Championship</h1>
+          <p>Celebrating 50 Pokémon Kids World Adventures! Win Cups, Unlock Vaults &amp; Claim Your Certificate!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">← Hub</a>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="rank-pill">🎖️ <span id="hudRankVal">Milestone Challenger</span></span>
+        <div class="voice-style-pill" role="group" aria-label="Voice Style">
+          <button class="voice-style-btn active" data-style="sweet" type="button">Sweet</button>
+          <button class="voice-style-btn" data-style="playful" type="button">Playful</button>
+          <button class="voice-style-btn" data-style="calm" type="button">Calm</button>
+        </div>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 Sound: On</button>
+        <button id="themeBtn" class="hud-btn" type="button">🌙 Night</button>
+      </div>
+    </header>
+
+    <!-- ================= HERO BANNER, PARTNERS & AGE TIER ================= -->
+    <section class="hero-card" aria-label="Championship Partner and Age Selector">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Selected Championship Partner"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🏟️ Grand Tournament (5-Arena Cup)</div>
+            <p id="coachBubble" class="coach-bubble">V for Victory! Welcome to our 50th Milestone Championship! Conquer all 5 Arenas to win the Golden Cup!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <div class="hero-controls-row">
+        <div class="partner-list" id="partnerList">
+          <span style="font-weight:900; font-size:0.86rem; color:var(--victini-orange);">🔥 Champion Partner:</span>
+        </div>
+
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 INTERACTIVE TABS ================= -->
+    <nav class="mode-tabs" aria-label="Championship Modes">
+      <button id="tab-cup" class="tab-btn active" type="button">🏟️ 5-Arena Cup</button>
+      <button id="tab-blitz" class="tab-btn" type="button">⚡ Speed Blitz</button>
+      <button id="tab-vaults" class="tab-btn" type="button">🔐 Legendary Vaults</button>
+      <button id="tab-passport" class="tab-btn" type="button">🌟 50th Passport</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Grandmaster Quiz</button>
+      <button id="tab-trophy" class="tab-btn" type="button">🏆 Trophy Case</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- ================= TAB 1: GRAND TOURNAMENT (5-ARENA CUP) ================= -->
+      <section id="panel-cup" style="display:flex; flex-direction:column; gap:13px;">
+        <div id="arenaBracket" class="arena-bracket"></div>
+
+        <div id="cupActiveView" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="arena-host-banner">
+            <div id="cupHostImgWrap"></div>
+            <div>
+              <div id="cupArenaLabel" style="font-size:0.8rem; font-weight:900; color:#fef08a; text-transform:uppercase;">
+                Arena 1 of 5 • Question 1 of 2
+              </div>
+              <h2 id="cupArenaTitle" style="margin:3px 0 0; font-size:1.25rem; color:#ffffff;">
+                Math &amp; Numbers — Hosted by Abra
+              </h2>
+            </div>
+          </div>
+
+          <div class="center-card">
+            <h2 id="cupQText" style="margin:0; max-width:660px; font-size:clamp(1.08rem, 2.5vw, 1.32rem); line-height:1.4;">
+              Loading championship question...
+            </h2>
+            <div id="cupOpts" class="choices-grid"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="cupReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Aloud</button>
+              <button id="cupHintBtn" class="tactile-btn btn-gold" type="button">✌️ Victini V-Hint</button>
+              <button id="cupNextBtn" class="tactile-btn btn-emerald hidden" type="button">🏟️ Next Challenge →</button>
+            </div>
+            <div id="cupHintBox" class="feedback-box hint hidden"></div>
+            <div id="cupFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+
+        <div id="cupVictoryView" class="center-card hidden">
+          <div style="font-size:3.8rem;">🏆🎆✌️</div>
+          <h2 style="margin:0; font-size:1.5rem; color:var(--victini-orange);">GRAND CHAMPION OF THE 5-ARENA CUP!</h2>
+          <p id="cupVictoryText" style="margin:0; max-width:560px; font-size:1.04rem; font-weight:800;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button id="cupReplayBtn" class="tactile-btn btn-victini" type="button">🏆 Play Another Cup Run</button>
+            <button id="cupGoPassportBtn" class="tactile-btn btn-gold" type="button">🌟 Claim 50th Certificate →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: SPEED BLITZ ================= -->
+      <section id="panel-blitz" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="blitzTimedBtn" class="sub-btn active" type="button">⏱️ 60-Second Blitz</button>
+          <button id="blitzRelaxBtn" class="sub-btn" type="button">😌 Relaxed Mode (No Timer)</button>
+        </div>
+
+        <div class="blitz-hud">
+          <span class="blitz-pill" id="blitzTimerPill">⏱️ 60s</span>
+          <span class="blitz-pill">🎯 Score: <span id="blitzScoreVal">0</span></span>
+          <span class="blitz-pill">🔥 Streak: <span id="blitzStreakVal">0</span></span>
+          <span class="blitz-pill">🏆 Best Streak: <span id="blitzBestVal">0</span></span>
+        </div>
+
+        <div id="blitzStartView" class="center-card">
+          <div style="font-size:3.2rem;">⚡🔥</div>
+          <h2 style="margin:0;">Ready for Victini's Speed Blitz?</h2>
+          <p style="margin:0; max-width:540px; font-weight:800; color:var(--text-muted);">
+            Answer mixed-subject rapid-fire questions for +10 ⭐ each! Use Victini's 50/50 Spark once per round!
+          </p>
+          <button id="blitzStartBtn" class="tactile-btn btn-victini" style="font-size:1.05rem; padding:12px 24px;" type="button">⚡ Start Speed Blitz!</button>
+        </div>
+
+        <div id="blitzPlayView" class="center-card hidden">
+          <span id="blitzSubjectPill" style="background:#fef3c7; color:#92400e; border:1.5px solid #f59e0b; border-radius:999px; padding:3px 12px; font-size:0.78rem; font-weight:900;">Math</span>
+          <h2 id="blitzQText" style="margin:0; max-width:650px; font-size:clamp(1.06rem, 2.4vw, 1.28rem); line-height:1.38;"></h2>
+          <div id="blitzOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="blitzReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Aloud</button>
+            <button id="blitzSparkBtn" class="tactile-btn btn-gold" type="button">⚡ 50/50 Spark (1 Left)</button>
+            <button id="blitzEndBtn" class="tactile-btn btn-slate" type="button">⏹️ Finish</button>
+          </div>
+          <div id="blitzFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: LEGENDARY VAULTS ================= -->
+      <section id="panel-vaults" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div style="text-align:center; font-weight:900; font-size:0.94rem; color:var(--victini-orange);">
+          🔐 Select a Golden Vault for your Age Tier — Solve all 3 Clues (Math, Science, Logic) to reveal a Legendary Pokémon! (+20 ⭐ each)
+        </div>
+
+        <div id="vaultsGrid" class="vaults-grid"></div>
+
+        <div id="vaultStage" class="center-card">
+          <div id="vaultClueBadge" style="background:#1e3a8a; color:#fef08a; border-radius:999px; padding:4px 14px; font-size:0.8rem; font-weight:900;">
+            Clue 1 of 3: Math Lock
+          </div>
+          <h2 id="vaultQText" style="margin:0; max-width:640px; font-size:1.2rem;"></h2>
+          <div id="vaultOpts" class="choices-grid"></div>
+          <button id="vaultReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Clue</button>
+          <div id="vaultFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: 50TH WORLD PASSPORT & CERTIFICATE ================= -->
+      <section id="panel-passport" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="passport-stats">
+          <div class="pass-card">
+            <div class="pass-val" id="worldStarsVal">0</div>
+            <div class="pass-lbl">⭐ Total World Stars (All Games)</div>
+          </div>
+          <div class="pass-card">
+            <div class="pass-val"><span id="worldGamesVal">1</span> / 50</div>
+            <div class="pass-lbl">🎮 Adventures Played</div>
+          </div>
+          <div class="pass-card">
+            <div class="pass-val" id="worldBadgesVal">0</div>
+            <div class="pass-lbl">🏆 Total World Badges</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="launchFireworksBtn" class="tactile-btn btn-victini" style="font-size:1.05rem; padding:12px 22px;" type="button">
+            🎆 Launch 50th Milestone Fireworks!
+          </button>
+        </div>
+
+        <div class="center-card">
+          <h2 style="margin:0; color:var(--navy-bright);">📜 Grand 50th Champion Certificate</h2>
+          <div class="cert-controls">
+            <input id="trainerNameInput" class="cert-input" type="text" maxlength="22" placeholder="Enter Trainer Name..." aria-label="Trainer Name" />
+            <button id="downloadCertBtn" class="tactile-btn btn-emerald" type="button">📥 Download Certificate (PNG)</button>
+          </div>
+          <div class="cert-canvas-wrap">
+            <canvas id="certCanvas" width="900" height="580"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: GRANDMASTER QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div id="quizActiveView" class="center-card">
+          <div style="font-weight:900; font-size:0.9rem; color:var(--sky);">
+            Question <span id="quizNumVal">1</span> / 10 • Score: <span id="quizScoreVal">0</span> / 10 • Total Right: <span id="quizTotalRightVal">0</span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:660px; font-size:clamp(1.08rem, 2.5vw, 1.3rem); line-height:1.4;"></h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Aloud</button>
+            <button id="quizNextBtn" class="tactile-btn btn-emerald hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <div id="quizSummaryView" class="center-card hidden">
+          <div style="font-size:3.5rem;">🎓🏆</div>
+          <h2 id="quizSummaryTitle" style="margin:0;">Grandmaster Quiz Complete!</h2>
+          <p id="quizSummaryText" style="margin:0; font-size:1.05rem; font-weight:800;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReplayBtn" class="tactile-btn btn-emerald" type="button">🔄 Play Quiz Again</button>
+            <button id="quizNextTierBtn" class="tactile-btn btn-gold" type="button">⬆️ Try Next Age Tier</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 6: TROPHY CASE ================= -->
+      <section id="panel-trophy" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="center-card">
+          <div style="font-size:1.2rem; font-weight:900; color:var(--victini-orange);">
+            🎖️ Trainer Rank: <span id="trophyRankName">Milestone Challenger</span>
+          </div>
+          <div class="progress-track">
+            <div id="rankProgressFill" class="progress-fill" style="width:10%;"></div>
+          </div>
+          <div id="rankNextHint" style="font-size:0.86rem; font-weight:800; color:var(--text-muted);">
+            Earn 75 stars to reach Arena Star!
+          </div>
+
+          <div class="blitz-hud">
+            <span class="blitz-pill">🏆 Cups Won: <span id="statCups">0</span></span>
+            <span class="blitz-pill">🔐 Vaults Unlocked: <span id="statVaults">0</span></span>
+            <span class="blitz-pill">⚡ Blitz Best Streak: <span id="statBlitzBest">0</span></span>
+            <span class="blitz-pill">🎓 Quiz Right: <span id="statQuizRight">0</span></span>
+          </div>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid"></div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="resetInitBtn" class="tactile-btn btn-rose" type="button">🗑️ Reset Progress</button>
+        </div>
+        <div id="resetConfirmBox" class="reset-confirm-box hidden">
+          <span>Reset all Championship stars, cups, vaults, and badges?</span>
+          <button id="resetYesBtn" class="tactile-btn btn-rose" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+          <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + GOLDEN VICTINI V-STAR POKEBALL FALLBACK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG_URI =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<circle cx="40" cy="40" r="36" fill="#0b1437" stroke="#facc15" stroke-width="4"/>' +
+          '<circle cx="40" cy="40" r="24" fill="#ffffff" stroke="#0b1437" stroke-width="3.5"/>' +
+          '<path d="M16,40 A24,24 0 0,1 64,40 Z" fill="#ea580c" stroke="#0b1437" stroke-width="3.5"/>' +
+          '<line x1="16" y1="40" x2="64" y2="40" stroke="#0b1437" stroke-width="4"/>' +
+          '<path d="M28,28 L40,46 L52,28" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="40" cy="40" r="6" fill="#fef08a" stroke="#0b1437" stroke-width="2.5"/>' +
+          '</svg>'
+        );
+
+      function createPokeImg(id, altText) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = FALLBACK_SVG_URI;
+        };
+        return img;
+      }
+
+      /* ================= KID-FRIENDLY VOICE ENGINE ================= */
+      const VOICE_PRESETS = {
+        sweet:   { pitch: 1.18, rate: 0.96 },
+        playful: { pitch: 1.28, rate: 1.04 },
+        calm:    { pitch: 1.05, rate: 0.90 }
+      };
+
+      let preferredVoice = null;
+      let voiceStyle = "sweet";
+      let sfxOn = true;
+
+      function pickKidFriendlyVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+
+        const priorityNames = [
+          "Microsoft Ana",
+          "Microsoft Aria",
+          "Microsoft Jenny",
+          "Google US English",
+          "Samantha",
+          "Flo",
+          "Sandy",
+          "Karen",
+          "Google UK English Female"
+        ];
+
+        for (let i = 0; i < priorityNames.length; i++) {
+          const target = priorityNames[i];
+          const match = voices.find(function (v) { return v.name && v.name.indexOf(target) !== -1; });
+          if (match) return match;
+        }
+
+        return (
+          voices.find(function (v) { return /en/i.test(v.lang) && /natural|female|samantha|zira|jenny|aria/i.test(v.name); }) ||
+          voices.find(function (v) { return /en/i.test(v.lang); }) ||
+          voices[0]
+        );
+      }
+
+      if ("speechSynthesis" in window) {
+        preferredVoice = pickKidFriendlyVoice();
+        window.speechSynthesis.onvoiceschanged = function () {
+          preferredVoice = pickKidFriendlyVoice();
+        };
+      }
+
+      function speakKidFriendly(text) {
+        if (!text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          if (!preferredVoice) preferredVoice = pickKidFriendlyVoice();
+          if (preferredVoice) utter.voice = preferredVoice;
+          const preset = VOICE_PRESETS[voiceStyle] || VOICE_PRESETS.sweet;
+          utter.lang = "en-US";
+          utter.pitch = preset.pitch;
+          utter.rate = preset.rate;
+          utter.volume = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function applyVoiceStyle(styleKey, playSample) {
+        const key = VOICE_PRESETS[styleKey] ? styleKey : "sweet";
+        voiceStyle = key;
+        try { localStorage.setItem("pkw_voice_style", key); } catch (e) {}
+        document.querySelectorAll(".voice-style-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-style") === key);
+        });
+        if (playSample) speakKidFriendly("V for Victory! Welcome to the 50th Milestone Championship!");
+      }
+
+      /* ================= 5 SELECTABLE CHAMPIONSHIP PARTNERS ================= */
+      const PARTNERS = [
+        { id: 494, name: "Victini",   quote: "V for Victory! Together we can conquer all 5 Arenas and celebrate 50 amazing games!" },
+        { id: 25,  name: "Pikachu",   quote: "Pika-pi! I've been with you since Adventure #1—let's win the Grand Cup!" },
+        { id: 448, name: "Lucario",   quote: "Focus your aura, stay calm, and unlock every Legendary Vault!" },
+        { id: 133, name: "Eevee",     quote: "So many subjects to explore—every star makes you stronger!" },
+        { id: 149, name: "Dragonite", quote: "Soaring high above the 50th Milestone Stadium! You've got this, Champion!" }
+      ];
+
+      /* ================= TAB 1: 5-ARENA CUP DATA ================= */
+      const ARENAS = [
+        { id: "math",    name: "Math & Numbers",          hostId: 63,  hostName: "Abra",     icon: "🔢" },
+        { id: "science", name: "Science & Matter",        hostId: 351, hostName: "Castform", icon: "🧪" },
+        { id: "nature",  name: "Nature & Earth",          hostId: 389, hostName: "Torterra", icon: "🌿" },
+        { id: "space",   name: "Light, Space & Discovery",hostId: 181, hostName: "Ampharos", icon: "🌈" },
+        { id: "logic",   name: "Logic, Patterns & Safety",hostId: 65,  hostName: "Alakazam", icon: "🔮" }
+      ];
+
+      const CUP_QUESTIONS = {
+        easy: {
+          math: [
+            { q: "What is 7 + 5?", opts: ["12", "11", "13", "10"], ans: 0, hint: "Count 5 up from 7: 8, 9, 10, 11, 12!", exp: "7 + 5 = 12!" },
+            { q: "How many tens are in the number 40?", opts: ["4 tens", "40 tens", "0 tens", "1 ten"], ans: 0, hint: "Count by 10s: 10, 20, 30, 40!", exp: "40 is made of 4 tens!" }
+          ],
+          science: [
+            { q: "When an ice cube gets warm, it melts into a:", opts: ["Liquid", "Rock", "Cloud", "Brick"], ans: 0, hint: "Think of water you can pour!", exp: "Melting turns solid ice into liquid water!" },
+            { q: "Which simple machine is a playground slide?", opts: ["Inclined Plane", "Pulley", "Screw", "Magnet"], ans: 0, hint: "It's a smooth slanted ramp!", exp: "A slide is an inclined plane!" }
+          ],
+          nature: [
+            { q: "Which biome is super dry and home to cacti and camels?", opts: ["Hot Desert", "Coral Ocean", "Frozen Tundra", "Rainforest"], ans: 0, hint: "Think of sunny sand dunes!", exp: "Cacti and camels thrive in the Hot Desert!" },
+            { q: "Which bin does a Banana Peel belong in?", opts: ["Compost", "Recycle", "Trash", "Toy Box"], ans: 0, hint: "Fruit peels turn into rich garden soil!", exp: "Banana peels go into Compost!" }
+          ],
+          space: [
+            { q: "How many colors are in a rainbow (ROYGBIV)?", opts: ["7 colors", "3 colors", "2 colors", "10 colors"], ans: 0, hint: "Red, Orange, Yellow, Green, Blue, Indigo, Violet!", exp: "A rainbow has 7 classic colors!" },
+            { q: "Which star gives Earth warmth and daylight?", opts: ["The Sun", "The Moon", "Mars", "Saturn"], ans: 0, hint: "It shines bright in the daytime sky!", exp: "The Sun is our closest star!" }
+          ],
+          logic: [
+            { q: "What comes next?  ⭐, 🌙, ⭐, 🌙, ⭐, ___", opts: ["🌙", "⭐", "☀️", "⚡"], ans: 0, hint: "Star and Moon take turns!", exp: "🌙 continues the ABAB pattern!" },
+            { q: "What should you always wear buckled when riding a bike?", opts: ["A Bike Helmet", "Flip-flops", "A Pillow", "Nothing"], ans: 0, hint: "It protects your head!", exp: "Always wear a buckled bike helmet!" }
+          ]
+        },
+        med: {
+          math: [
+            { q: "What is 6 × 7?", opts: ["42", "36", "48", "35"], ans: 0, hint: "6 × 6 is 36, add 6 more!", exp: "6 × 7 = 42!" },
+            { q: "Round 68 to the nearest TEN:", opts: ["70", "60", "65", "80"], ans: 0, hint: "8 is 5 or more, so round UP!", exp: "68 rounds up to 70!" }
+          ],
+          science: [
+            { q: "Mixing Baking Soda and Vinegar creates fizzy CO₂ gas. What kind of change is this?", opts: ["Chemical Reaction", "Physical Mixture", "Freezing", "Melting"], ans: 0, hint: "A brand-new gas substance is formed!", exp: "Making new CO₂ gas is a Chemical Reaction!" },
+            { q: "What is the pivot point of a Lever called?", opts: ["Fulcrum", "Axle", "Prism", "Magnet"], ans: 0, hint: "Starts with F—the triangle under a seesaw!", exp: "A lever balances on its Fulcrum!" }
+          ],
+          nature: [
+            { q: "In the food chain Sun → Grass → Zebra → Lion, what is the Grass?", opts: ["Producer", "Carnivore", "Decomposer", "Predator"], ans: 0, hint: "Green plants produce their own food from sunlight!", exp: "Grass is a Producer!" },
+            { q: "Which vitamin in Carrots helps keep your eyesight sharp?", opts: ["Vitamin A", "Vitamin Z", "Salt", "Sugar"], ans: 0, hint: "The very first letter of the alphabet!", exp: "Carrots are rich in Vitamin A!" }
+          ],
+          space: [
+            { q: "Which planet is famous for its giant icy rings?", opts: ["Saturn", "Mercury", "Mars", "Venus"], ans: 0, hint: "Starts with S!", exp: "Saturn is famous for its dazzling rings!" },
+            { q: "What does a Glass Prism do to white sunlight?", opts: ["Splits it into 7 rainbow colors", "Turns it black", "Makes it louder", "Freezes it"], ans: 0, hint: "Think of ROYGBIV!", exp: "A prism refracts white light into a rainbow!" }
+          ],
+          logic: [
+            { q: "What number comes next?  4, 8, 12, 16, ___", opts: ["20", "18", "22", "24"], ans: 0, hint: "Skip count by +4!", exp: "16 + 4 = 20!" },
+            { q: "If a smoke alarm beeps in your house, what is the golden rule?", opts: ["Get outside fast and stay out", "Hide under a blanket", "Look for toys", "Ignore it"], ans: 0, hint: "Go straight to your outdoor meeting spot!", exp: "Get out fast and stay out!" }
+          ]
+        },
+        hard: {
+          math: [
+            { q: "A spinner has 8 equal slices and 6 are Blue. What is the probability of Blue?", opts: ["75% (3/4)", "50% (1/2)", "25% (1/4)", "60%"], ans: 0, hint: "6/8 simplifies to 3/4!", exp: "6/8 = 3/4 = 75%!" },
+            { q: "What is 12 × 11?", opts: ["132", "121", "144", "122"], ans: 0, hint: "12 × 10 = 120, plus 12 more!", exp: "12 × 11 = 132!" }
+          ],
+          science: [
+            { q: "Which 4th state of matter is found in lightning and stars?", opts: ["Plasma", "Liquid", "Vapor", "Solid"], ans: 0, hint: "Super-energized, electrically charged glowing gas!", exp: "Plasma is an ionized gas found in stars and lightning!" },
+            { q: "Machoke uses 4 pulleys to lift a 120 kg crate. How much force is needed?", opts: ["30 N", "60 N", "120 N", "40 N"], ans: 0, hint: "Divide 120 by 4 pulleys!", exp: "120 ÷ 4 = 30 N!" }
+          ],
+          nature: [
+            { q: "What is the vital job of Decomposers (fungi & worms) in an ecosystem?", opts: ["Recycle nutrients back into soil", "Make sunlight", "Hunt apex predators", "Create smog"], ans: 0, hint: "They break down fallen leaves and dead matter!", exp: "Decomposers return nutrients to the soil!" },
+            { q: "About how much energy is saved by recycling an aluminum can?", opts: ["Up to 95%", "Only 5%", "0%", "15%"], ans: 0, hint: "Almost all the energy is saved!", exp: "Recycling aluminum saves up to 95% of the energy!" }
+          ],
+          space: [
+            { q: "Why can astronauts see each other in space, but NOT hear each other without radios?", opts: ["Sound needs air/matter to travel; light travels through empty space", "Light needs air", "Space is too loud", "Sound is faster than light"], ans: 0, hint: "Sound is a mechanical vibration!", exp: "Light travels through a vacuum, while sound requires a medium!" },
+            { q: "What unit measures the frequency (pitch) of a sound wave?", opts: ["Hertz (Hz)", "Meters", "Kilograms", "Liters"], ans: 0, hint: "Abbreviated Hz!", exp: "Frequency is measured in Hertz (Hz)!" }
+          ],
+          logic: [
+            { q: "What comes next in the Fibonacci sequence?  1, 1, 2, 3, 5, 8, ___", opts: ["13", "11", "12", "15"], ans: 0, hint: "Add the last two numbers: 5 + 8!", exp: "5 + 8 = 13!" },
+            { q: "In a Caesar Shift +1 code (A→B, B→C), what does 'DBU' decode to?", opts: ["CAT", "DOG", "BAT", "HAT"], ans: 0, hint: "Shift each letter back by 1!", exp: "D→C, B→A, U→T spells CAT!" }
+          ]
+        }
+      };
+
+      /* ================= TAB 3: 9 LEGENDARY VAULTS (3 PER AGE TIER) ================= */
+      const VAULTS = {
+        easy: [
+          {
+            id: "v_mew", name: "Vault of Mew", pokeId: 151, pokeName: "Mew",
+            clues: [
+              { type: "Math Lock", q: "5 + 4 = ?", opts: ["9", "8", "10", "7"], ans: 0 },
+              { type: "Science Lock", q: "Which state of matter pours like juice?", opts: ["Liquid", "Solid", "Brick", "Rock"], ans: 0 },
+              { type: "Logic Lock", q: "What comes next? 🔴, 🔵, 🔴, 🔵, ___", opts: ["🔴", "🔵", "🟢", "🟡"], ans: 0 }
+            ]
+          },
+          {
+            id: "v_jirachi", name: "Vault of Jirachi", pokeId: 385, pokeName: "Jirachi",
+            clues: [
+              { type: "Math Lock", q: "10 − 3 = ?", opts: ["7", "6", "8", "5"], ans: 0 },
+              { type: "Nature Lock", q: "Which animal eats only plants?", opts: ["Zebra", "Lion", "Shark", "Owl"], ans: 0 },
+              { type: "Riddle Lock", q: "What has hands and a face and tells time?", opts: ["A Clock", "A Hat", "A Shoe", "A Spoon"], ans: 0 }
+            ]
+          },
+          {
+            id: "v_shaymin", name: "Vault of Shaymin", pokeId: 492, pokeName: "Shaymin",
+            clues: [
+              { type: "Math Lock", q: "2 + 2 + 2 = ?", opts: ["6", "4", "8", "5"], ans: 0 },
+              { type: "Eco Lock", q: "Which energy comes from bright sunshine?", opts: ["Solar Energy", "Coal Smoke", "Trash", "Mud"], ans: 0 },
+              { type: "Safety Lock", q: "What number do you call in a real emergency?", opts: ["911", "123", "555", "000"], ans: 0 }
+            ]
+          }
+        ],
+        med: [
+          {
+            id: "v_lugia", name: "Vault of Lugia", pokeId: 249, pokeName: "Lugia",
+            clues: [
+              { type: "Math Lock", q: "8 × 5 = ?", opts: ["40", "35", "45", "30"], ans: 0 },
+              { type: "Science Lock", q: "At what temperature does water boil?", opts: ["100°C", "0°C", "34°C", "50°C"], ans: 0 },
+              { type: "Code Lock", q: "In A=1, B=2, C=3... what word is 3-1-20?", opts: ["CAT", "DOG", "SUN", "MAP"], ans: 0 }
+            ]
+          },
+          {
+            id: "v_rayquaza", name: "Vault of Rayquaza", pokeId: 384, pokeName: "Rayquaza",
+            clues: [
+              { type: "Math Lock", q: "What is 1/2 of 24?", opts: ["12", "10", "14", "8"], ans: 0 },
+              { type: "Light Lock", q: "A material that blocks ALL light is:", opts: ["Opaque", "Transparent", "Translucent", "Clear"], ans: 0 },
+              { type: "Logic Lock", q: "What comes next? 3, 6, 9, 12, ___", opts: ["15", "14", "16", "18"], ans: 0 }
+            ]
+          },
+          {
+            id: "v_gardevoir", name: "Vault of Gardevoir", pokeId: 282, pokeName: "Gardevoir",
+            clues: [
+              { type: "Math Lock", q: "What is the chance of flipping Heads on a fair coin?", opts: ["50/50 (1/2)", "0%", "100%", "1/6"], ans: 0 },
+              { type: "Health Lock", q: "Which mineral in milk builds strong bones?", opts: ["Calcium", "Sugar", "Sodium", "Starch"], ans: 0 },
+              { type: "Riddle Lock", q: "What gets wetter the more it dries?", opts: ["A Towel", "A Rock", "A Hat", "A Book"], ans: 0 }
+            ]
+          }
+        ],
+        hard: [
+          {
+            id: "v_charizard", name: "Vault of Charizard", pokeId: 6, pokeName: "Charizard",
+            clues: [
+              { type: "Math Lock", q: "What is 15 × 12?", opts: ["180", "150", "165", "190"], ans: 0 },
+              { type: "Physics Lock", q: "A 6m ramp rises 2m high. What is its Mechanical Advantage?", opts: ["3", "12", "4", "8"], ans: 0 },
+              { type: "Logic Lock", q: "What comes next? 1, 4, 9, 16, 25, ___", opts: ["36", "30", "32", "49"], ans: 0 }
+            ]
+          },
+          {
+            id: "v_lapras", name: "Vault of Lapras", pokeId: 131, pokeName: "Lapras",
+            clues: [
+              { type: "Math Lock", q: "When rolling 2 dice, which sum is MOST likely?", opts: ["7", "12", "2", "11"], ans: 0 },
+              { type: "Ocean Lock", q: "Which tiny ocean producers make a huge share of Earth's oxygen?", opts: ["Phytoplankton", "Sharks", "Crabs", "Rocks"], ans: 0 },
+              { type: "Cipher Lock", q: "Caesar +2 (A→C): Encode 'SUN':", opts: ["UWP", "TVO", "RTM", "VXP"], ans: 0 }
+            ]
+          },
+          {
+            id: "v_snorlax", name: "Vault of Snorlax", pokeId: 143, pokeName: "Snorlax",
+            clues: [
+              { type: "Math Lock", q: "What is 25% of 80?", opts: ["20", "15", "25", "40"], ans: 0 },
+              { type: "Light Lock", q: "Which visible color bends the MOST in a glass prism?", opts: ["Violet", "Red", "Orange", "Yellow"], ans: 0 },
+              { type: "Riddle Lock", q: "What can fill an entire room yet take up zero space?", opts: ["Light", "Water", "Furniture", "Boxes"], ans: 0 }
+            ]
+          }
+        ]
+      };
+
+      /* ================= TAB 5: 30 GRANDMASTER QUIZ QUESTIONS (10 PER TIER) ================= */
+      const GRAND_QUIZ = {
+        easy: [
+          { sub: "Math",    q: "What is 9 + 6?", opts: ["15", "14", "16", "13"], ans: 0, exp: "9 + 6 = 15!" },
+          { sub: "Science", q: "Which state of matter keeps its own firm shape, like a wooden block?", opts: ["Solid", "Liquid", "Gas", "Steam"], ans: 0, exp: "Solids keep their own shape!" },
+          { sub: "Nature",  q: "Where do Polar Bears live?", opts: ["Frozen Tundra", "Hot Desert", "Rainforest", "Coral Ocean"], ans: 0, exp: "Polar bears thrive in the Frozen Tundra!" },
+          { sub: "Health",  q: "Which drink is the #1 best Everyday Fuel for your body?", opts: ["Water", "Sugary Soda", "Candy Syrup", "Fruit Punch"], ans: 0, exp: "Water keeps your body hydrated and energized!" },
+          { sub: "Eco",     q: "What should you do with the faucet while brushing your teeth?", opts: ["Turn it OFF", "Leave it blasting", "Fill the sink", "Splash it"], ans: 0, exp: "Turning off the tap saves gallons of fresh water!" },
+          { sub: "Space",   q: "Which planet do we live on?", opts: ["Earth", "Mars", "Jupiter", "Venus"], ans: 0, exp: "Earth is our amazing home planet!" },
+          { sub: "Safety",  q: "Before crossing a street, which way should you look?", opts: ["Left, Right, and Left again", "Straight up", "Close eyes", "Behind you"], ans: 0, exp: "Always check both ways twice!" },
+          { sub: "Light",   q: "What does a Mirror do when light hits it?", opts: ["Bounces (reflects) the light", "Eats the light", "Makes music", "Freezes water"], ans: 0, exp: "Mirrors reflect light rays!" },
+          { sub: "Odds",    q: "A bag has ONLY Yellow balls. Pulling a Yellow ball is:", opts: ["Certain", "Impossible", "Unlikely", "50/50"], ans: 0, exp: "100% Certain!" },
+          { sub: "Logic",   q: "What number comes next?  2, 4, 6, 8, ___", opts: ["10", "9", "12", "7"], ans: 0, exp: "Count by +2: 8 + 2 = 10!" }
+        ],
+        med: [
+          { sub: "Math",    q: "What is 8 × 7?", opts: ["56", "54", "48", "64"], ans: 0, exp: "8 × 7 = 56!" },
+          { sub: "Science", q: "What is it called when liquid water heats up and turns into gas?", opts: ["Evaporation", "Freezing", "Melting", "Condensation"], ans: 0, exp: "Evaporation turns liquid into gas!" },
+          { sub: "Machines",q: "If Gear 1 spins Clockwise, which way does meshed Gear 2 spin?", opts: ["Counter-Clockwise", "Clockwise", "It stops", "Upward"], ans: 0, exp: "Interlocking gears reverse direction!" },
+          { sub: "Nature",  q: "What do the arrows (→) in a food chain show?", opts: ["The direction energy flows", "Which animal is taller", "Which runs faster", "How old it is"], ans: 0, exp: "Arrows show energy flowing from food to eater!" },
+          { sub: "Health",  q: "Which vitamin in Oranges helps protect you from colds?", opts: ["Vitamin C", "Calcium", "Iron", "Sodium"], ans: 0, exp: "Vitamin C boosts your immune shield!" },
+          { sub: "Eco",     q: "What are the famous '3 Rs' of protecting Earth?", opts: ["Reduce, Reuse, Recycle", "Run, Rest, Read", "Rain, Rock, River", "Red, Round, Ready"], ans: 0, exp: "Reduce, Reuse, Recycle!" },
+          { sub: "Sound",   q: "On a sound wave, what happens when the volume gets LOUDER?", opts: ["Waves grow TALLER", "Waves disappear", "Waves turn flat", "Pitch vanishes"], ans: 0, exp: "Taller waves = bigger amplitude = louder sound!" },
+          { sub: "Safety",  q: "What is the best first aid for a minor kitchen burn?", opts: ["Run cool water over it & tell an adult", "Put butter on it", "Hide it", "Put hot water on it"], ans: 0, exp: "Cool running water soothes minor burns!" },
+          { sub: "World",   q: "How many continents are on Earth?", opts: ["7 continents", "5 continents", "12 continents", "3 continents"], ans: 0, exp: "Earth has 7 continents!" },
+          { sub: "Logic",   q: "What comes next?  50, 45, 40, 35, ___", opts: ["30", "25", "32", "40"], ans: 0, exp: "Subtract 5 each time: 35 − 5 = 30!" }
+        ],
+        hard: [
+          { sub: "Math",    q: "What is 3/4 written as a percentage?", opts: ["75%", "25%", "50%", "60%"], ans: 0, exp: "3 ÷ 4 = 0.75 = 75%!" },
+          { sub: "Science", q: "What gas is released when Baking Soda reacts with Vinegar?", opts: ["Carbon Dioxide (CO₂)", "Helium", "Liquid Gold", "Solid Iron"], ans: 0, exp: "Acid + base produces fizzy CO₂ gas!" },
+          { sub: "Machines",q: "A 16-tooth Driver Gear drives an 8-tooth Output Gear. How fast does the Output spin?", opts: ["2× faster", "Half as fast", "Same speed", "4× slower"], ans: 0, exp: "16 ÷ 8 = 2× faster!" },
+          { sub: "Nature",  q: "Why can't tall oak trees grow in the Arctic Tundra?", opts: ["Frozen permafrost stops deep roots", "Too much rain", "Too hot", "No air"], ans: 0, exp: "Permafrost blocks deep tree roots!" },
+          { sub: "Health",  q: "What are the tiny building blocks that make up Proteins?", opts: ["Amino Acids", "Simple Sugars", "Salt Crystals", "Water Drops"], ans: 0, exp: "Proteins are chains of Amino Acids!" },
+          { sub: "Light",   q: "What is the bending of light as it enters a glass prism called?", opts: ["Refraction", "Reflection", "Amplitude", "Vibration"], ans: 0, exp: "Refraction bends light into a rainbow!" },
+          { sub: "Odds",    q: "You roll 2 dice. What is the probability of rolling a sum of 12 (6 and 6)?", opts: ["1/36", "1/12", "1/6", "2/36"], ans: 0, exp: "Only 1 out of 36 pairs makes 12!" },
+          { sub: "Safety",  q: "If someone has a serious fall and might have a neck injury, what should you do?", opts: ["Keep them still, do NOT move them, and call 911", "Pull them up", "Give a piggyback ride", "Wait until tomorrow"], ans: 0, exp: "Never move someone with a suspected neck injury—call 911!" },
+          { sub: "World",   q: "Which ocean is the largest and deepest on Earth?", opts: ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"], ans: 0, exp: "The Pacific Ocean covers nearly a third of Earth!" },
+          { sub: "Logic",   q: "How many lines of symmetry does a regular square have?", opts: ["4 lines", "1 line", "2 lines", "8 lines"], ans: 0, exp: "Vertical, horizontal, and 2 diagonals = 4 lines!" }
+        ]
+      };
+
+      /* ================= TAB 6: 6 CUSTOM INLINE SVG BADGES ================= */
+      const BADGES = [
+        {
+          id: "golden_vstar", name: "Golden V-Star", desc: "Earn 50+ Championship Stars",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,4 30,17 44,19 34,29 36,43 24,36 12,43 14,29 4,19 18,17" fill="#facc15" stroke="#b45309" stroke-width="2.5"/><path d="M18,18 L24,30 L30,18" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "arena_victor", name: "5-Arena Victor", desc: "Win a Grand Tournament Cup",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M12,10 H36 V22 C36,30 30,34 24,34 C18,34 12,30 12,22 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/><rect x="19" y="34" width="10" height="6" fill="#f59e0b"/><rect x="14" y="40" width="20" height="4" rx="2" fill="#92400e"/></svg>'
+        },
+        {
+          id: "blitz_champ", name: "Blitz Champion", desc: "Get a 5-streak in Speed Blitz",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="20" fill="#1e3a8a" stroke="#facc15" stroke-width="3"/><polygon points="26,8 14,26 24,26 22,40 34,22 24,22" fill="#facc15"/></svg>'
+        },
+        {
+          id: "vault_breaker", name: "Vault Breaker", desc: "Unlock 3 Legendary Vaults",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><rect x="10" y="18" width="28" height="22" rx="5" fill="#ea580c" stroke="#facc15" stroke-width="3"/><path d="M16,18 V12 A8,8 0 0,1 32,12 V18" fill="none" stroke="#facc15" stroke-width="3.5"/></svg>'
+        },
+        {
+          id: "quiz_grandmaster", name: "Quiz Grandmaster", desc: "Answer 10 Grandmaster Quiz questions right",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,8 44,18 24,28 4,18" fill="#0284c7" stroke="#0b1437" stroke-width="2.5"/><rect x="14" y="26" width="20" height="10" rx="3" fill="#38bdf8" stroke="#0b1437" stroke-width="2"/></svg>'
+        },
+        {
+          id: "milestone_legend", name: "50th Milestone Legend", desc: "Create a Certificate or reach 300⭐",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M8,36 L12,14 L24,23 L36,14 L40,36 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/><circle cx="24" cy="11" r="4.5" fill="#ea580c"/></svg>'
+        }
+      ];
+
+      /* ================= PERSISTENT STATE (KEY: pkw_championship_stats) ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        cupsWon: 0,
+        vaultsUnlocked: [],
+        blitzBestStreak: 0,
+        quizTotalRight: 0,
+        certCreated: false,
+        trainerName: "",
+        partnerId: 494,
+        ageTier: "easy"
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "cup";
+      let currentSpeakText = "";
+
+      // Tab 1: 5-Arena Cup
+      let cupArenaIdx = 0;
+      let cupQIdx = 0;
+      let cupAnswered = false;
+      let cupCorrectCount = 0;
+
+      // Tab 2: Speed Blitz
+      let blitzTimed = true;
+      let blitzActive = false;
+      let blitzTimeLeft = 60;
+      let blitzTimerId = null;
+      let blitzScore = 0;
+      let blitzStreak = 0;
+      let blitzSparkUsed = false;
+      let blitzDeck = [];
+      let blitzPos = 0;
+      let blitzLocked = false;
+
+      // Tab 3: Legendary Vaults
+      let activeVaultIdx = 0;
+      let vaultClueIdx = 0;
+      let vaultLocked = false;
+
+      // Tab 5: Grandmaster Quiz
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let toastTimer = null;
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "click") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine"; osc.frequency.setValueAtTime(720, now);
+            g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.07);
+          } else if (type === "pop") {
+            const bufferSize = ctx.sampleRate * 0.16;
+            const buf = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2);
+            const src = ctx.createBufferSource(), g = ctx.createGain();
+            src.buffer = buf; g.gain.setValueAtTime(0.14, now);
+            src.connect(g); g.connect(ctx.destination); src.start(now);
+          } else if (type === "boop") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.16);
+            g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.18);
+          } else {
+            const seq = type === "fanfare" ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [587.33, 880];
+            seq.forEach(function (f, i) {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "triangle";
+              const t = now + i * 0.085;
+              osc.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+              osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.25);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById("toastBox");
+        box.textContent = msg;
+        box.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { box.classList.remove("show"); }, 3400);
+      }
+
+      /* ================= CONFETTI & GOLDEN FIREWORKS CANVAS ================= */
+      function launchFireworks(heavy) {
+        const canvas = document.getElementById("fxCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#facc15", "#ea580c", "#ef4444", "#38bdf8", "#10b981", "#ffffff"];
+        const particles = [];
+        const bursts = heavy ? 4 : 2;
+
+        for (let b = 0; b < bursts; b++) {
+          const bx = canvas.width * (0.2 + Math.random() * 0.6);
+          const by = canvas.height * (0.18 + Math.random() * 0.32);
+          for (let i = 0; i < 36; i++) {
+            const ang = (Math.PI * 2 * i) / 36 + Math.random() * 0.15;
+            const spd = 2.5 + Math.random() * 6.5;
+            particles.push({
+              x: bx, y: by,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              size: 4 + Math.random() * 5,
+              color: colors[(i + b) % colors.length],
+              alpha: 1
+            });
+          }
+        }
+        playSound("pop");
+
+        let frame = 0;
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.14;
+            p.alpha -= 0.014;
+            if (p.alpha > 0) {
+              ctx.globalAlpha = Math.max(0, p.alpha);
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+          ctx.globalAlpha = 1;
+          frame += 1;
+          if (frame < 75) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_championship_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_championship_stats");
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              stats = Object.assign(stats, p);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+              if (!Array.isArray(stats.vaultsUnlocked)) stats.vaultsUnlocked = [];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 500) return { name: "Grand 50th World Champion", pct: 100, next: "Max Championship Rank Reached! 🏆👑" };
+        if (stars >= 300) return { name: "Victory Master", pct: Math.round(((stars - 300) / 200) * 100), next: "Earn " + (500 - stars) + " more ⭐ to reach Grand 50th World Champion!" };
+        if (stars >= 175) return { name: "Elite Scholar", pct: Math.round(((stars - 175) / 125) * 100), next: "Earn " + (300 - stars) + " more ⭐ to reach Victory Master!" };
+        if (stars >= 75)  return { name: "Arena Star", pct: Math.round(((stars - 75) / 100) * 100), next: "Earn " + (175 - stars) + " more ⭐ to reach Elite Scholar!" };
+        return { name: "Milestone Challenger", pct: Math.round((stars / 75) * 100), next: "Earn " + (75 - stars) + " more ⭐ to reach Arena Star!" };
+      }
+
+      function unlockBadge(id, name) {
+        if (stats.badges.indexOf(id) === -1) {
+          stats.badges.push(id);
+          launchFireworks(true);
+          playSound("fanfare");
+          showToast("🏆 Badge Unlocked: " + name + "!");
+        }
+      }
+
+      function evaluateBadges() {
+        if (stats.stars >= 50) unlockBadge("golden_vstar", "Golden V-Star");
+        if (stats.cupsWon >= 1) unlockBadge("arena_victor", "5-Arena Victor");
+        if (stats.blitzBestStreak >= 5) unlockBadge("blitz_champ", "Blitz Champion");
+        if (stats.vaultsUnlocked.length >= 3) unlockBadge("vault_breaker", "Vault Breaker");
+        if (stats.quizTotalRight >= 10) unlockBadge("quiz_grandmaster", "Quiz Grandmaster");
+        if (stats.certCreated || stats.stars >= 300) unlockBadge("milestone_legend", "50th Milestone Legend");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const r = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("hudRankVal").textContent = r.name;
+
+        document.getElementById("trophyRankName").textContent = r.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, r.pct) + "%";
+        document.getElementById("rankNextHint").textContent = r.next;
+        document.getElementById("statCups").textContent = stats.cupsWon;
+        document.getElementById("statVaults").textContent = stats.vaultsUnlocked.length;
+        document.getElementById("statBlitzBest").textContent = stats.blitzBestStreak;
+        document.getElementById("statQuizRight").textContent = stats.quizTotalRight;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "badge-card" + (unlocked ? " unlocked" : "");
+          card.innerHTML =
+            '<div>' + (unlocked ? b.svg : '<span style="font-size:1.8rem;">🔒</span>') + '</div>' +
+            '<div class="badge-name">' + b.name + '</div>' +
+            '<div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      function setPartnerSpeech(msg) {
+        document.getElementById("coachBubble").textContent = msg;
+      }
+
+      /* ================= PARTNER BAR ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:var(--victini-orange);">🔥 Champion Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            playSound("click");
+            saveStats();
+            renderPartners();
+            setPartnerSpeech(p.name + " says: \"" + p.quote + "\"");
+            if (activeTab === "passport") drawCertificate();
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const wrap = document.getElementById("partnerFloatWrap");
+        wrap.innerHTML = "";
+        wrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= TAB 1: GRAND TOURNAMENT (5-ARENA CUP) ================= */
+      function startCup() {
+        cupArenaIdx = 0;
+        cupQIdx = 0;
+        cupCorrectCount = 0;
+        document.getElementById("cupActiveView").classList.remove("hidden");
+        document.getElementById("cupVictoryView").classList.add("hidden");
+        renderCupQuestion();
+      }
+
+      function renderArenaBracket() {
+        const wrap = document.getElementById("arenaBracket");
+        wrap.innerHTML = "";
+        ARENAS.forEach(function (a, i) {
+          const node = document.createElement("div");
+          const isWon = i < cupArenaIdx;
+          const isCur = i === cupArenaIdx;
+          node.className = "arena-node" + (isWon ? " won" : isCur ? " current" : "");
+          node.innerHTML =
+            '<span style="font-size:1.35rem;">' + (isWon ? "🏅" : a.icon) + '</span>' +
+            '<span>Arena ' + (i + 1) + '</span>' +
+            '<span style="font-size:0.7rem;">' + a.hostName + '</span>';
+          wrap.appendChild(node);
+        });
+      }
+
+      function renderCupQuestion() {
+        cupAnswered = false;
+        renderArenaBracket();
+
+        const arena = ARENAS[cupArenaIdx];
+        const qObj = CUP_QUESTIONS[stats.ageTier][arena.id][cupQIdx];
+
+        const hostWrap = document.getElementById("cupHostImgWrap");
+        hostWrap.innerHTML = "";
+        hostWrap.appendChild(createPokeImg(arena.hostId, arena.hostName));
+
+        document.getElementById("cupArenaLabel").textContent =
+          "Arena " + (cupArenaIdx + 1) + " of 5 • Question " + (cupQIdx + 1) + " of 2";
+        document.getElementById("cupArenaTitle").textContent = arena.icon + " " + arena.name + " — Hosted by " + arena.hostName;
+        document.getElementById("cupQText").textContent = qObj.q;
+        document.getElementById("cupHintBox").classList.add("hidden");
+        document.getElementById("cupFeedback").classList.add("hidden");
+        document.getElementById("cupNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("cupOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (cupAnswered) return;
+            cupAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("cupFeedback");
+            if (txt === correctText) {
+              cupCorrectCount += 1;
+              stats.stars += 10;
+              saveStats();
+              renderHudAndTrophies();
+              fb.className = "feedback-box good";
+              fb.textContent = "🏆 Victory Point! +10 ⭐ — " + qObj.exp;
+              playSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + qObj.exp;
+              playSound("boop");
+            }
+            fb.classList.remove("hidden");
+            const isLast = cupArenaIdx === 4 && cupQIdx === 1;
+            document.getElementById("cupNextBtn").textContent = isLast ? "🏆 Claim the Golden Cup!" : "🏟️ Next Challenge →";
+            document.getElementById("cupNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function finishCupVictory() {
+        cupArenaIdx = 5;
+        renderArenaBracket();
+        stats.stars += 50;
+        stats.cupsWon += 1;
+        saveStats();
+        renderHudAndTrophies();
+        launchFireworks(true);
+        playSound("fanfare");
+
+        document.getElementById("cupActiveView").classList.add("hidden");
+        document.getElementById("cupVictoryView").classList.remove("hidden");
+        document.getElementById("cupVictoryText").textContent =
+          "You conquered all 5 Arenas (" + cupCorrectCount + "/10 right) and earned a +50 ⭐ Grand Cup Bonus! Total Cups Won: " + stats.cupsWon + "!";
+        speakKidFriendly("Congratulations, Grand Champion! You won the 5-Arena Cup!");
+      }
+
+      /* ================= TAB 2: SPEED BLITZ ================= */
+      function stopBlitzTimer() {
+        if (blitzTimerId) { clearInterval(blitzTimerId); blitzTimerId = null; }
+      }
+
+      function startBlitz() {
+        stopBlitzTimer();
+        blitzActive = true;
+        blitzScore = 0;
+        blitzStreak = 0;
+        blitzSparkUsed = false;
+        blitzTimeLeft = 60;
+        blitzDeck = shuffle(GRAND_QUIZ[stats.ageTier]);
+        blitzPos = 0;
+
+        document.getElementById("blitzStartView").classList.add("hidden");
+        document.getElementById("blitzPlayView").classList.remove("hidden");
+        document.getElementById("blitzScoreVal").textContent = 0;
+        document.getElementById("blitzStreakVal").textContent = 0;
+        document.getElementById("blitzBestVal").textContent = stats.blitzBestStreak;
+        document.getElementById("blitzSparkBtn").disabled = false;
+        document.getElementById("blitzSparkBtn").textContent = "⚡ 50/50 Spark (1 Left)";
+        document.getElementById("blitzTimerPill").textContent = blitzTimed ? "⏱️ 60s" : "😌 Relaxed";
+
+        if (blitzTimed) {
+          blitzTimerId = setInterval(function () {
+            blitzTimeLeft -= 1;
+            document.getElementById("blitzTimerPill").textContent = "⏱️ " + blitzTimeLeft + "s";
+            if (blitzTimeLeft <= 0) {
+              endBlitz("⏱️ Time's Up! Final Blitz Score: " + blitzScore + "!");
+            }
+          }, 1000);
+        }
+        loadBlitzQuestion();
+      }
+
+      function endBlitz(msg) {
+        stopBlitzTimer();
+        blitzActive = false;
+        document.getElementById("blitzPlayView").classList.add("hidden");
+        document.getElementById("blitzStartView").classList.remove("hidden");
+        if (msg) {
+          showToast(msg);
+          launchFireworks(false);
+        }
+      }
+
+      function loadBlitzQuestion() {
+        blitzLocked = false;
+        const qObj = blitzDeck[blitzPos % blitzDeck.length];
+        document.getElementById("blitzSubjectPill").textContent = qObj.sub;
+        document.getElementById("blitzQText").textContent = qObj.q;
+        document.getElementById("blitzFeedback").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("blitzOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (blitzLocked || !blitzActive) return;
+            blitzLocked = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+            const fb = document.getElementById("blitzFeedback");
+            if (txt === correctText) {
+              blitzScore += 1;
+              blitzStreak += 1;
+              stats.stars += 10;
+              if (blitzStreak > stats.blitzBestStreak) stats.blitzBestStreak = blitzStreak;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("blitzScoreVal").textContent = blitzScore;
+              document.getElementById("blitzStreakVal").textContent = blitzStreak;
+              document.getElementById("blitzBestVal").textContent = stats.blitzBestStreak;
+              fb.className = "feedback-box good";
+              fb.textContent = "⚡ Fast & Correct! +10 ⭐";
+              playSound("chime");
+              if (blitzStreak > 0 && blitzStreak % 5 === 0) launchFireworks(false);
+            } else {
+              btn.classList.add("wrong");
+              blitzStreak = 0;
+              document.getElementById("blitzStreakVal").textContent = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 " + qObj.exp;
+              playSound("boop");
+            }
+            fb.classList.remove("hidden");
+            setTimeout(function () {
+              if (blitzActive) {
+                blitzPos += 1;
+                loadBlitzQuestion();
+              }
+            }, 950);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 3: LEGENDARY VAULTS ================= */
+      function renderVaultsGrid() {
+        const list = VAULTS[stats.ageTier];
+        const grid = document.getElementById("vaultsGrid");
+        grid.innerHTML = "";
+        list.forEach(function (v, idx) {
+          const isUnlocked = stats.vaultsUnlocked.indexOf(v.id) !== -1;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "vault-card" + (idx === activeVaultIdx ? " active" : "") + (isUnlocked ? " unlocked" : "");
+          if (isUnlocked) {
+            card.appendChild(createPokeImg(v.pokeId, v.pokeName));
+            const title = document.createElement("div");
+            title.style.fontWeight = "900";
+            title.textContent = "🔓 " + v.pokeName + " Unlocked!";
+            card.appendChild(title);
+          } else {
+            card.innerHTML = '<div style="font-size:2.4rem;">🔐</div><div style="font-weight:900;">' + v.name + '</div><div style="font-size:0.76rem; font-weight:800;">3 Clues to Unlock</div>';
+          }
+          card.addEventListener("click", function () {
+            activeVaultIdx = idx;
+            vaultClueIdx = 0;
+            playSound("click");
+            renderVaultsGrid();
+            loadVaultClue();
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function loadVaultClue() {
+        vaultLocked = false;
+        const v = VAULTS[stats.ageTier][activeVaultIdx % 3];
+        const clue = v.clues[vaultClueIdx];
+        document.getElementById("vaultClueBadge").textContent =
+          v.name + " • Clue " + (vaultClueIdx + 1) + " of 3 (" + clue.type + ")";
+        document.getElementById("vaultQText").textContent = clue.q;
+        document.getElementById("vaultFeedback").classList.add("hidden");
+        currentSpeakText = clue.q;
+
+        const correctText = clue.opts[clue.ans];
+        const shuffled = shuffle(clue.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("vaultOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (vaultLocked) return;
+            vaultLocked = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("vaultFeedback");
+            if (txt === correctText) {
+              if (vaultClueIdx < 2) {
+                playSound("chime");
+                fb.className = "feedback-box good";
+                fb.textContent = "🔓 Lock " + (vaultClueIdx + 1) + " opened! Loading next clue...";
+                fb.classList.remove("hidden");
+                setTimeout(function () { vaultClueIdx += 1; loadVaultClue(); }, 950);
+              } else {
+                if (stats.vaultsUnlocked.indexOf(v.id) === -1) {
+                  stats.vaultsUnlocked.push(v.id);
+                  stats.stars += 20;
+                } else {
+                  stats.stars += 5;
+                }
+                saveStats();
+                renderHudAndTrophies();
+                renderVaultsGrid();
+                launchFireworks(true);
+                playSound("fanfare");
+                fb.className = "feedback-box good";
+                fb.textContent = "🎉 VAULT UNLOCKED! You revealed " + v.pokeName + "! +20 ⭐";
+                fb.classList.remove("hidden");
+                speakKidFriendly("Vault unlocked! You revealed " + v.pokeName + "!");
+              }
+            } else {
+              btn.classList.add("wrong");
+              playSound("boop");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🔐 Almost! Try that clue again!";
+              fb.classList.remove("hidden");
+              setTimeout(function () { loadVaultClue(); }, 1100);
+            }
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: 50TH WORLD PASSPORT & CERTIFICATE ================= */
+      function scanWorldPassport() {
+        let totalStars = 0;
+        let totalBadges = 0;
+        let gamesPlayed = 0;
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (!key || !/^pkw_.*_stats$/.test(key)) continue;
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const d = JSON.parse(raw);
+            if (!d || typeof d !== "object") continue;
+            gamesPlayed += 1;
+            if (typeof d.stars === "number") totalStars += d.stars;
+            else if (typeof d.totalStars === "number") totalStars += d.totalStars;
+            if (Array.isArray(d.badges)) totalBadges += d.badges.length;
+            else if (Array.isArray(d.unlockedBadges)) totalBadges += d.unlockedBadges.length;
+            else if (typeof d.badges === "number") totalBadges += d.badges;
+          }
+        } catch (e) {}
+
+        document.getElementById("worldStarsVal").textContent = totalStars.toLocaleString();
+        document.getElementById("worldGamesVal").textContent = Math.min(50, Math.max(1, gamesPlayed));
+        document.getElementById("worldBadgesVal").textContent = totalBadges.toLocaleString();
+        return { totalStars: totalStars, gamesPlayed: Math.min(50, Math.max(1, gamesPlayed)), totalBadges: totalBadges };
+      }
+
+      function drawCertificate() {
+        const canvas = document.getElementById("certCanvas");
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width, h = canvas.height;
+        const name = (document.getElementById("trainerNameInput").value || stats.trainerName || "Super Trainer").trim();
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const world = scanWorldPassport();
+
+        // Royal Navy & Gold Championship Certificate Background
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#0b1437");
+        grad.addColorStop(0.5, "#172554");
+        grad.addColorStop(1, "#1e3a8a");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ornate Gold Borders
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(20, 20, w - 40, h - 40);
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(38, 38, w - 76, h - 76);
+
+        // Corner Stars
+        ctx.fillStyle = "#facc15";
+        ctx.font = "bold 30px sans-serif";
+        ctx.textAlign = "center";
+        [[64, 76], [w - 64, 76], [64, h - 54], [w - 64, h - 54]].forEach(function (pt) {
+          ctx.fillText("★", pt[0], pt[1]);
+        });
+
+        // Header
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "900 26px Trebuchet MS, sans-serif";
+        ctx.fillText("POKÉMON KIDS WORLD • 50TH MILESTONE", w / 2, 102);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 44px Trebuchet MS, sans-serif";
+        ctx.fillText("GRAND CHAMPION CERTIFICATE", w / 2, 162);
+
+        ctx.fillStyle = "#bfdbfe";
+        ctx.font = "700 22px Trebuchet MS, sans-serif";
+        ctx.fillText("Proudly Presented To", w / 2, 222);
+
+        // Trainer Name
+        ctx.fillStyle = "#facc15";
+        ctx.font = "900 54px Trebuchet MS, sans-serif";
+        ctx.fillText(name, w / 2, 294);
+
+        // Underline
+        ctx.strokeStyle = "#ea580c";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 220, 312);
+        ctx.lineTo(w / 2 + 220, 312);
+        ctx.stroke();
+
+        // Achievement Details
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 22px Trebuchet MS, sans-serif";
+        ctx.fillText("For Outstanding Curiosity, Courage & Mastery Across 50 Adventures!", w / 2, 366);
+
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "900 24px Trebuchet MS, sans-serif";
+        ctx.fillText(
+          "⭐ " + world.totalStars + " World Stars   •   🏆 " + world.totalBadges + " Badges   •   Partner: " + activeP.name,
+          w / 2, 424
+        );
+
+        // Golden Seal
+        ctx.fillStyle = "#ea580c";
+        ctx.beginPath();
+        ctx.arc(w / 2, 496, 36, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "900 24px Trebuchet MS, sans-serif";
+        ctx.fillText("#50", w / 2, 505);
+      }
+
+      /* ================= TAB 5: GRANDMASTER QUIZ ================= */
+      function startGrandQuiz() {
+        quizPos = 0; quizScore = 0;
+        document.getElementById("quizActiveView").classList.remove("hidden");
+        document.getElementById("quizSummaryView").classList.add("hidden");
+        loadGrandQuizQuestion();
+      }
+
+      function loadGrandQuizQuestion() {
+        quizAnswered = false;
+        const pool = GRAND_QUIZ[stats.ageTier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizTotalRightVal").textContent = stats.quizTotalRight;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 10) * 100) + "%";
+        document.getElementById("quizQText").textContent = "[" + qObj.sub + "] " + qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 15;
+              stats.quizTotalRight += 1;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              document.getElementById("quizTotalRightVal").textContent = stats.quizTotalRight;
+              fb.className = "feedback-box good";
+              fb.textContent = "🎓 Grandmaster Correct! +15 ⭐ — " + qObj.exp;
+              playSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + qObj.exp;
+              playSound("boop");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").textContent = quizPos === 9 ? "🏆 See Quiz Summary →" : "🎓 Next Question →";
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderHudAndTrophies();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function showQuizSummary() {
+        document.getElementById("quizActiveView").classList.add("hidden");
+        document.getElementById("quizSummaryView").classList.remove("hidden");
+        document.getElementById("quizSummaryTitle").textContent = "🎓 Grandmaster Quiz: " + quizScore + " / 10!";
+        document.getElementById("quizSummaryText").textContent =
+          quizScore >= 7
+            ? "V for Victory! What a brilliant multi-subject Champion!"
+            : "Awesome effort! Play again or try another Age Tier to earn even more stars!";
+        if (quizScore >= 7) { launchFireworks(true); playSound("fanfare"); }
+      }
+
+      /* ================= TAB, THEME & AGE SWITCHING ================= */
+      function switchTab(tab) {
+        stopBlitzTimer();
+        blitzActive = false;
+        activeTab = tab;
+        ["cup", "blitz", "vaults", "passport", "quiz", "trophy"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "cup") {
+          document.getElementById("coachKicker").textContent = "🏟️ Grand Tournament (5-Arena Cup)";
+          setPartnerSpeech("Conquer all 5 Arenas—Math, Science, Nature, Space & Logic—to win the Golden Cup (+50 ⭐)!");
+          startCup();
+        } else if (tab === "blitz") {
+          document.getElementById("coachKicker").textContent = "⚡ Speed Blitz";
+          setPartnerSpeech("Pick 60-Second Blitz or Relaxed Mode and build a fiery 5-streak!");
+          document.getElementById("blitzStartView").classList.remove("hidden");
+          document.getElementById("blitzPlayView").classList.add("hidden");
+          document.getElementById("blitzBestVal").textContent = stats.blitzBestStreak;
+        } else if (tab === "vaults") {
+          document.getElementById("coachKicker").textContent = "🔐 Legendary Vaults";
+          setPartnerSpeech("Solve 3 multi-subject clues to unlock each Golden Vault and reveal a Legendary Pokémon!");
+          activeVaultIdx = 0;
+          vaultClueIdx = 0;
+          renderVaultsGrid();
+          loadVaultClue();
+        } else if (tab === "passport") {
+          document.getElementById("coachKicker").textContent = "🌟 50th World Passport & Certificate";
+          setPartnerSpeech("Look at your grand totals across Pokémon Kids World—and download your 50th Champion Certificate!");
+          scanWorldPassport();
+          drawCertificate();
+        } else if (tab === "quiz") {
+          document.getElementById("coachKicker").textContent = "🎓 Grandmaster Quiz";
+          setPartnerSpeech("Test your knowledge across 10 multi-subject championship questions (+15 ⭐ each)!");
+          startGrandQuiz();
+        } else {
+          document.getElementById("coachKicker").textContent = "🏆 Trophy Case";
+          setPartnerSpeech("Collect all 6 Championship Badges and become Grand 50th World Champion!");
+          renderHudAndTrophies();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.ageTier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        if (activeTab === "cup") startCup();
+        else if (activeTab === "vaults") { activeVaultIdx = 0; vaultClueIdx = 0; renderVaultsGrid(); loadVaultClue(); }
+        else if (activeTab === "quiz") startGrandQuiz();
+      }
+
+      function applyTheme(t) {
+        const isNight = t === "night";
+        document.documentElement.setAttribute("data-theme", isNight ? "night" : "day");
+        document.getElementById("themeBtn").textContent = isNight ? "☀️ Day" : "🌙 Night";
+        try { localStorage.setItem("pkw_theme", isNight ? "night" : "day"); } catch (e) {}
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      // Theme & Voice init
+      let savedTheme = "day";
+      try { const t = localStorage.getItem("pkw_theme"); if (t === "night") savedTheme = "night"; } catch (e) {}
+      applyTheme(savedTheme);
+
+      let savedVoice = "sweet";
+      try { const v = localStorage.getItem("pkw_voice_style"); if (v && VOICE_PRESETS[v.toLowerCase()]) savedVoice = v.toLowerCase(); } catch (e) {}
+      applyVoiceStyle(savedVoice, false);
+
+      document.querySelectorAll(".voice-style-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyVoiceStyle(btn.getAttribute("data-style"), true); });
+      });
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        this.textContent = sfxOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        this.classList.toggle("off", !sfxOn);
+      });
+      document.getElementById("themeBtn").addEventListener("click", function () {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "night" ? "day" : "night");
+      });
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        speakKidFriendly(currentSpeakText || document.getElementById("coachBubble").textContent);
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+      ["cup", "blitz", "vaults", "passport", "quiz", "trophy"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 1: Cup events
+      document.getElementById("cupReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("cupHintBtn").addEventListener("click", function () {
+        const arena = ARENAS[cupArenaIdx];
+        const qObj = CUP_QUESTIONS[stats.ageTier][arena.id][cupQIdx];
+        const hb = document.getElementById("cupHintBox");
+        hb.textContent = "✌️ Victini V-Hint: " + qObj.hint;
+        hb.classList.remove("hidden");
+        speakKidFriendly(qObj.hint);
+      });
+      document.getElementById("cupNextBtn").addEventListener("click", function () {
+        if (cupQIdx === 0) {
+          cupQIdx = 1;
+          renderCupQuestion();
+        } else if (cupArenaIdx < 4) {
+          cupArenaIdx += 1;
+          cupQIdx = 0;
+          launchFireworks(false);
+          renderCupQuestion();
+        } else {
+          finishCupVictory();
+        }
+      });
+      document.getElementById("cupReplayBtn").addEventListener("click", startCup);
+      document.getElementById("cupGoPassportBtn").addEventListener("click", function () { switchTab("passport"); });
+
+      // Tab 2: Blitz events
+      document.getElementById("blitzTimedBtn").addEventListener("click", function () {
+        blitzTimed = true;
+        this.classList.add("active");
+        document.getElementById("blitzRelaxBtn").classList.remove("active");
+      });
+      document.getElementById("blitzRelaxBtn").addEventListener("click", function () {
+        blitzTimed = false;
+        this.classList.add("active");
+        document.getElementById("blitzTimedBtn").classList.remove("active");
+      });
+      document.getElementById("blitzStartBtn").addEventListener("click", startBlitz);
+      document.getElementById("blitzEndBtn").addEventListener("click", function () {
+        endBlitz("⚡ Blitz Finished! Score: " + blitzScore + "!");
+      });
+      document.getElementById("blitzReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("blitzSparkBtn").addEventListener("click", function () {
+        if (blitzSparkUsed || blitzLocked) return;
+        blitzSparkUsed = true;
+        this.disabled = true;
+        this.textContent = "⚡ 50/50 Spark (Used)";
+        const wrongs = Array.from(document.querySelectorAll("#blitzOpts .choice-card")).filter(function (b) { return b.dataset.correct === "0"; });
+        shuffle(wrongs).slice(0, 2).forEach(function (b) { b.classList.add("eliminated"); b.disabled = true; });
+        playSound("click");
+      });
+
+      // Tab 3: Vaults events
+      document.getElementById("vaultReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+
+      // Tab 4: Passport & Certificate events
+      document.getElementById("launchFireworksBtn").addEventListener("click", function () {
+        launchFireworks(true);
+        playSound("fanfare");
+        speakKidFriendly("Happy 50th Milestone, Pokémon Kids World!");
+      });
+      const nameInput = document.getElementById("trainerNameInput");
+      nameInput.value = stats.trainerName || "";
+      nameInput.addEventListener("input", function () {
+        stats.trainerName = this.value;
+        saveStats();
+        drawCertificate();
+      });
+      document.getElementById("downloadCertBtn").addEventListener("click", function () {
+        drawCertificate();
+        stats.certCreated = true;
+        saveStats();
+        renderHudAndTrophies();
+        try {
+          const link = document.createElement("a");
+          link.download = "Pokemon-Kids-World-50th-Champion-Certificate.png";
+          link.href = document.getElementById("certCanvas").toDataURL("image/png");
+          link.click();
+          showToast("📥 Certificate Downloaded! You're a 50th Milestone Legend!");
+        } catch (e) {
+          showToast("📜 Certificate ready on screen!");
+        }
+      });
+
+      // Tab 5: Quiz events
+      document.getElementById("quizReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        if (quizPos === 9) showQuizSummary();
+        else { quizPos += 1; loadGrandQuizQuestion(); }
+      });
+      document.getElementById("quizReplayBtn").addEventListener("click", startGrandQuiz);
+      document.getElementById("quizNextTierBtn").addEventListener("click", function () {
+        const next = stats.ageTier === "easy" ? "med" : stats.ageTier === "med" ? "hard" : "easy";
+        setAgeTier(next);
+      });
+
+      // Tab 6: Safe Two-Step Inline Reset
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = {
+          stars: 0, badges: [], cupsWon: 0, vaultsUnlocked: [],
+          blitzBestStreak: 0, quizTotalRight: 0, certCreated: false,
+          trainerName: "", partnerId: 494, ageTier: stats.ageTier
+        };
+        nameInput.value = "";
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderPartners();
+        renderHudAndTrophies();
+        playSound("click");
+      });
+
+      // Initial Boot
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.ageTier);
+      });
+      renderPartners();
+      renderHudAndTrophies();
+      switchTab("cup");
+    });
+  </script>
+</body>
+</html>
