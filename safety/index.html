@@ -1,1 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#ef4444" />
+  <title>🚒 Growlithe's Safety &amp; First Aid Academy — Pokémon Kids World</title>
+  <style>
+    /* ================= RESCUE HERO ACADEMY DESIGN TOKENS ================= */
+    :root {
+      --bg-page: linear-gradient(160deg, #fff7ed 0%, #e0f2fe 48%, #dcfce7 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-warm: #fffbeb;
+      --coral: #ef4444;
+      --coral-dark: #b91c1c;
+      --coral-soft: #fef2f2;
+      --amber: #f59e0b;
+      --amber-bright: #facc15;
+      --amber-dark: #b45309;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --sky: #0284c7;
+      --sky-dark: #0369a1;
+      --sky-soft: #f0f9ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --radius: 20px;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.11);
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 72px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle reassuring polka-dot background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(239, 68, 68, 0.10) 2px, transparent 2px),
+        radial-gradient(rgba(16, 185, 129, 0.10) 2px, transparent 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP BAR ================= */
+    .top-bar {
+      position: sticky;
+      top: 6px;
+      z-index: 60;
+      background: linear-gradient(135deg, #dc2626 0%, #f59e0b 52%, #0284c7 100%);
+      color: #ffffff;
+      border: 2.5px solid #fef08a;
+      border-bottom: 5px solid #991b1b;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef9c3, #facc15);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(0.98rem, 2.5vw, 1.36rem);
+      font-weight: 900;
+      color: #fef9c3;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #ffffff;
+      font-weight: 700;
+      opacity: 0.96;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.8);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .badge-pill {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid #facc15;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .voice-style-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.38);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      border-radius: 14px;
+      padding: 2px;
+      gap: 2px;
+      min-height: 44px;
+    }
+
+    .voice-style-btn {
+      border: none;
+      background: transparent;
+      color: #fef9c3;
+      border-radius: 11px;
+      padding: 6px 9px;
+      min-height: 36px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .voice-style-btn.active {
+      background: #fef08a;
+      color: #422006;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ================= HERO BANNER, PARTNERS & AGE TIER ================= */
+    .hero-card {
+      background: var(--card-bg);
+      border: 2.5px solid #fde047;
+      border-bottom: 5px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .hero-top {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 52%, #10b981 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 2.5px solid #fef08a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border: 2.5px solid rgba(250, 204, 21, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .hero-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--coral);
+      border-bottom-color: var(--coral-dark);
+      background: var(--coral-soft);
+      transform: translateY(-1px);
+    }
+
+    .age-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      border: 2px solid #94a3b8;
+      border-radius: 15px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-height: 40px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+    }
+
+    /* ================= 6 INTERACTIVE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 500px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid #a7f3d0;
+      border-bottom: 4px solid var(--emerald-dark);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(4, 120, 87, 0.1);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #422006;
+      border-color: #fef08a;
+      border-bottom-color: #92400e;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid #a7f3d0;
+      border-bottom: 5px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.72); }
+    .btn-coral   { background: #ef4444; border-bottom-color: #991b1b; }
+    .btn-amber   { background: #f59e0b; border-bottom-color: #92400e; color: #422006; }
+    .btn-emerald { background: #10b981; border-bottom-color: #065f46; }
+    .btn-sky     { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--sky);
+      border-bottom: 4px solid var(--sky-dark);
+      background: var(--sky-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 44px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      color: #ffffff;
+      border-color: #fef08a;
+      border-bottom-color: #991b1b;
+    }
+
+    /* ================= TAB 1: SAFETY EXPLORER ================= */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .explorer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .explorer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .topic-card-btn {
+      border: 2.5px solid #cbd5e1;
+      border-bottom: 5px solid #94a3b8;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 11px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      position: relative;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .topic-card-btn:hover { transform: translateY(-2px); border-color: var(--coral); }
+    .topic-card-btn.active {
+      background: var(--surface-warm);
+      border-color: var(--amber);
+      border-bottom-color: var(--amber-dark);
+    }
+
+    .explored-check {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      font-size: 0.76rem;
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .spotlight-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: linear-gradient(135deg, #fff7ed 0%, #e0f2fe 100%);
+      border: 3px solid var(--amber);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 230px;
+      height: auto;
+      display: block;
+    }
+
+    .info-panel {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .hero-tip-box {
+      background: #fef9c3;
+      border: 2px solid var(--amber);
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.4;
+    }
+
+    /* ================= TAB 2: FIRST AID KIT BUILDER ================= */
+    .kit-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .kit-layout { grid-template-columns: 1fr; }
+    }
+
+    .kit-box-visual {
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
+      border: 3px solid var(--coral);
+      border-radius: 22px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .packed-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      min-height: 64px;
+      width: 100%;
+      background: #ffffff;
+      border: 2px dashed #fca5a5;
+      border-radius: 14px;
+      padding: 8px;
+    }
+
+    .packed-chip {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1.5px solid #16a34a;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kit-item-btn {
+      border: 2.5px solid #cbd5e1;
+      border-bottom: 5px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 10px 8px;
+      min-height: 54px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      text-align: left;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .kit-item-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--emerald); }
+    .kit-item-btn.packed { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .kit-item-btn.silly  { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+
+    /* ================= TAB 3 & 4: SAFE OR RISKY & EMERGENCY DRILL ================= */
+    .center-card {
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border: 2.5px solid #7dd3fc;
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .two-col-btns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    @media (max-width: 480px) {
+      .two-col-btns { grid-template-columns: 1fr; }
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 780px) {
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .hero-step-card {
+      background: #ffffff;
+      border: 2.5px solid #bae6fd;
+      border-bottom: 5px solid #0284c7;
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #ffffff;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= SHARED CHOICES, QUIZ, TROPHIES & FEEDBACK ================= */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) { border-color: var(--sky); transform: translateY(-2px); }
+    .choice-card.correct { background: #dcfce7; border-color: #16a34a; border-bottom-color: #14532d; color: #14532d; }
+    .choice-card.wrong   { background: #ffe4e6; border-color: #e11d48; border-bottom-color: #881337; color: #881337; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #ef4444, #facc15, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #e11d48; color: #881337; }
+    .feedback-box.hint { background: #fef9c3; border: 2px solid #f59e0b; color: #78350f; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--amber);
+      border-bottom: 5px solid var(--amber-dark);
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+      opacity: 1;
+    }
+
+    .badge-name { font-size: 0.92rem; font-weight: 900; color: #0f172a; }
+    .badge-desc { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .metric-pill {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .metric-lbl { font-size: 0.7rem; font-weight: 900; color: #7dd3fc; text-transform: uppercase; }
+    .metric-val { font-size: 1.15rem; font-weight: 900; color: #fef08a; margin-top: 2px; }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    /* Celebratory Badge Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: #0f172a;
+      color: #fef08a;
+      border: 2.5px solid #facc15;
+      border-radius: 18px;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 160;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <div class="container">
+    <!-- ================= TOP BAR ================= -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🚒</div>
+        <div>
+          <h1>🚒 Growlithe's Safety &amp; First Aid Academy</h1>
+          <p>Stay calm, stay smart, pack a First Aid Kit &amp; become a Safety Hero!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">← Back to Hub</a>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="badge-pill">🏆 <span id="hudBadgeCount">0</span>/6</span>
+        <div class="voice-style-pill" role="group" aria-label="Voice Style">
+          <button class="voice-style-btn active" data-style="sweet" type="button">Sweet</button>
+          <button class="voice-style-btn" data-style="playful" type="button">Playful</button>
+          <button class="voice-style-btn" data-style="calm" type="button">Calm</button>
+        </div>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 Sound: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Voice: On</button>
+      </div>
+    </header>
+
+    <!-- ================= HERO BANNER, PARTNERS & AGE TIER ================= -->
+    <section class="hero-card" aria-label="Rescue Partner and Age Selector">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Selected Rescue Partner"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🛡️ Safety Explorer</div>
+            <p id="coachBubble" class="coach-bubble">Woof! Tap any safety card below to learn smart hero rules and earn stars!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <div class="hero-controls-row">
+        <div class="partner-list" id="partnerList">
+          <span style="font-weight:900; font-size:0.86rem; color:#b91c1c;">🚒 Rescue Partner:</span>
+        </div>
+
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 INTERACTIVE TABS ================= -->
+    <nav class="mode-tabs" aria-label="Academy Modes">
+      <button id="tab-explorer" class="tab-btn active" type="button">🛡️ Safety Explorer</button>
+      <button id="tab-kit" class="tab-btn" type="button">🩹 First Aid Kit</button>
+      <button id="tab-choices" class="tab-btn" type="button">🚦 Safe or Risky?</button>
+      <button id="tab-drill" class="tab-btn" type="button">🚨 Helper Drill</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Safety Quiz</button>
+      <button id="tab-trophy" class="tab-btn" type="button">🏆 Trophy Case</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- ================= TAB 1: SAFETY EXPLORER ================= -->
+      <section id="panel-explorer" style="display:flex; flex-direction:column; gap:13px;">
+        <div id="explorerGrid" class="explorer-grid"></div>
+
+        <div class="spotlight-grid">
+          <div class="svg-stage">
+            <div id="expSvgWrap"></div>
+          </div>
+
+          <div class="info-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <h2 id="expTitle" style="margin:0; font-size:1.28rem; color:#b91c1c;">🚲 Road &amp; Bike Safety</h2>
+              <button id="expReadBtn" class="tactile-btn btn-sky" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🔊 Read Aloud</button>
+            </div>
+            <ul id="expRulesList" class="rules-list"></ul>
+            <div class="hero-tip-box">
+              ⭐ <strong>Hero Tip:</strong> <span id="expHeroTip"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: FIRST AID KIT BUILDER ================= -->
+      <section id="panel-kit" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="sub-pack" class="sub-btn active" type="button">🎒 Pack the Kit (+5 ⭐)</button>
+          <button id="sub-missions" class="sub-btn" type="button">🩹 Rescue Missions (+15 ⭐)</button>
+        </div>
+
+        <!-- Sub-mode A: Pack the Kit -->
+        <div id="view-pack" class="kit-layout">
+          <div class="kit-box-visual">
+            <div style="font-size:2.6rem; line-height:1;">🧰➕</div>
+            <h3 style="margin:0; color:#b91c1c;">Rescue First Aid Kit (<span id="packedCountVal">0</span> / 8 Real Items)</h3>
+            <div id="packedChips" class="packed-chips"></div>
+            <div id="kitItemInfo" style="font-size:0.9rem; font-weight:800; color:#334155; min-height:42px;">
+              Tap real first aid supplies on the right to pack your kit! Watch out for 2 silly items!
+            </div>
+            <button id="resetKitBtn" class="tactile-btn btn-slate" style="padding:7px 14px; min-height:40px; font-size:0.82rem;" type="button">🔄 Unpack Kit</button>
+          </div>
+
+          <div class="info-panel">
+            <div style="font-weight:900; font-size:0.9rem; color:#047857;">Tap items to pack into your First Aid Kit:</div>
+            <div id="kitItemsGrid" class="items-grid"></div>
+          </div>
+        </div>
+
+        <!-- Sub-mode B: Rescue Missions -->
+        <div id="view-missions" class="hidden">
+          <div class="center-card">
+            <div style="font-weight:900; font-size:0.88rem; color:#047857;">
+              🩹 Rescue Mission <span id="missionNumVal">1</span> / 8 • Completed: <span id="missionsDoneVal">0</span>
+            </div>
+            <div id="missionEmoji" style="font-size:3.6rem; line-height:1;">🛴</div>
+            <h2 id="missionTitle" style="margin:0; font-size:1.25rem; color:#0f172a;">Scraped Knee on a Scooter</h2>
+            <p id="missionDesc" style="margin:0; max-width:580px; font-size:0.98rem; font-weight:800; color:#334155; line-height:1.42;"></p>
+            <div id="missionOpts" class="choices-grid"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="missionReadBtn" class="tactile-btn btn-sky" style="min-height:42px; font-size:0.84rem;" type="button">🔊 Read Mission</button>
+              <button id="missionNextBtn" class="tactile-btn btn-emerald hidden" type="button">🩹 Next Rescue Mission →</button>
+            </div>
+            <div id="missionFeedback" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: SAFE OR RISKY? LAB ================= -->
+      <section id="panel-choices" class="hidden">
+        <div class="center-card">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:900; font-size:0.9rem; color:#047857;">
+            <span>🔥 Safe Choice Streak: <span id="choiceStreakVal">0</span></span>
+            <span>•</span>
+            <span>🏆 Best Streak: <span id="choiceBestVal">0</span></span>
+          </div>
+
+          <div id="choiceEmoji" style="font-size:4rem; line-height:1;">🪖</div>
+          <span id="choiceCatPill" style="background:#e0f2fe; color:#0369a1; border:1.5px solid #7dd3fc; border-radius:999px; padding:3px 12px; font-size:0.78rem; font-weight:900;">Road &amp; Bike</span>
+          <h2 id="choiceScenarioText" style="margin:0; max-width:600px; font-size:1.24rem; color:#0f172a; line-height:1.38;">
+            Loading scenario...
+          </h2>
+
+          <div class="two-col-btns">
+            <button id="btnSafeChoice" class="tactile-btn btn-emerald" style="min-height:58px; font-size:1.05rem;" type="button">✅ Safe Choice</button>
+            <button id="btnRiskyChoice" class="tactile-btn btn-amber" style="min-height:58px; font-size:1.05rem;" type="button">⚠️ Risky Choice</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="choiceReadBtn" class="tactile-btn btn-sky" style="min-height:42px; font-size:0.84rem;" type="button">🔊 Read Scenario</button>
+            <button id="choiceNextBtn" class="tactile-btn btn-coral hidden" type="button">🚦 Next Scenario →</button>
+          </div>
+          <div id="choiceFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: EMERGENCY HELPER DRILL ================= -->
+      <section id="panel-drill" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="steps-grid">
+          <div class="hero-step-card">
+            <span class="step-num">1</span>
+            <span style="font-size:1.6rem;">🌬️</span>
+            <strong style="font-size:0.88rem; color:#0f172a;">Stay Calm &amp; Safe</strong>
+            <span style="font-size:0.76rem; font-weight:700; color:#475569;">Take a deep breath and move to a safe spot.</span>
+          </div>
+          <div class="hero-step-card">
+            <span class="step-num">2</span>
+            <span style="font-size:1.6rem;">🧑‍🤝‍🧑</span>
+            <strong style="font-size:0.88rem; color:#0f172a;">Get a Trusted Adult</strong>
+            <span style="font-size:0.76rem; font-weight:700; color:#475569;">Tell a parent, teacher, or store helper right away.</span>
+          </div>
+          <div class="hero-step-card">
+            <span class="step-num">3</span>
+            <span style="font-size:1.6rem;">📞</span>
+            <strong style="font-size:0.88rem; color:#0f172a;">Know When to Call 911</strong>
+            <span style="font-size:0.76rem; font-weight:700; color:#475569;">Only for real emergencies like fire or serious injury.</span>
+          </div>
+          <div class="hero-step-card">
+            <span class="step-num">4</span>
+            <span style="font-size:1.6rem;">🏠</span>
+            <strong style="font-size:0.88rem; color:#0f172a;">Share Name &amp; Address</strong>
+            <span style="font-size:0.76rem; font-weight:700; color:#475569;">Speak clearly and stay on the line with the helper.</span>
+          </div>
+        </div>
+
+        <div class="center-card">
+          <div style="font-weight:900; font-size:0.9rem; color:#b91c1c;">
+            🚨 Emergency (911) or Ask an Adult? • Correct: <span id="drillCorrectVal">0</span>
+          </div>
+          <div id="drillEmoji" style="font-size:3.8rem; line-height:1;">🔥</div>
+          <h2 id="drillScenarioText" style="margin:0; max-width:580px; font-size:1.22rem; color:#0f172a;">
+            You smell smoke and hear the smoke alarm beeping in your house.
+          </h2>
+          <div class="two-col-btns">
+            <button id="btnCall911" class="tactile-btn btn-coral" style="min-height:56px; font-size:1.02rem;" type="button">🚨 Emergency (Call 911)</button>
+            <button id="btnAskAdult" class="tactile-btn btn-sky" style="min-height:56px; font-size:1.02rem;" type="button">🧑‍🤝‍🧑 Ask a Trusted Adult</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="drillReadBtn" class="tactile-btn btn-amber" style="min-height:42px; font-size:0.84rem;" type="button">🔊 Read Situation</button>
+            <button id="drillNextBtn" class="tactile-btn btn-emerald hidden" type="button">🚨 Next Situation →</button>
+          </div>
+          <div id="drillFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: SAFETY ACADEMY QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div id="quizActiveView" class="center-card">
+          <div style="font-weight:900; font-size:0.9rem; color:#0369a1;">
+            Question <span id="quizNumVal">1</span> / 8 • Score: <span id="quizScoreVal">0</span> / 8 • Best: <span id="quizBestVal">0</span>/8
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:650px; font-size:clamp(1.08rem, 2.5vw, 1.3rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Aloud</button>
+            <button id="quizNextBtn" class="tactile-btn btn-emerald hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <div id="quizSummaryView" class="center-card hidden">
+          <div style="font-size:3.5rem;">🎉🚒</div>
+          <h2 id="quizSummaryTitle" style="margin:0; color:#0f172a;">Quiz Complete!</h2>
+          <p id="quizSummaryText" style="margin:0; font-size:1.05rem; font-weight:800; color:#334155;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReplayBtn" class="tactile-btn btn-emerald" type="button">🔄 Play Again</button>
+            <button id="quizNextTierBtn" class="tactile-btn btn-amber" type="button">⬆️ Try Next Age Tier</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 6: TROPHY CASE ================= -->
+      <section id="panel-trophy" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="info-panel" style="align-items:center; text-align:center;">
+          <div style="font-size:1.18rem; font-weight:900; color:#b91c1c;">
+            🎖️ Hero Rank: <span id="trophyRankName">Safety Cub</span>
+          </div>
+          <div class="progress-track">
+            <div id="rankProgressFill" class="progress-fill" style="width:10%;"></div>
+          </div>
+          <div id="rankNextHint" style="font-size:0.84rem; font-weight:800; color:#475569;">
+            Earn 60 stars to reach Junior Ranger!
+          </div>
+
+          <div class="metrics-row" style="max-width:740px;">
+            <div class="metric-pill"><div class="metric-lbl">Topics Explored</div><div class="metric-val" id="statExplored">1/6</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Rescue Missions</div><div class="metric-val" id="statMissions">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Safe Best Streak</div><div class="metric-val" id="statChoiceBest">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Drill Correct</div><div class="metric-val" id="statDrill">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Best Quiz</div><div class="metric-val" id="statQuizBest">0/8</div></div>
+          </div>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid"></div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="resetInitBtn" class="tactile-btn btn-coral" type="button">🗑️ Reset Progress</button>
+        </div>
+        <div id="resetConfirmBox" class="reset-confirm-box hidden">
+          <span>Are you sure you want to reset all stars and badges?</span>
+          <button id="resetYesBtn" class="tactile-btn btn-coral" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+          <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + SAFETY-SHIELD POKEBALL FALLBACK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG_URI =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<path d="M40,6 L68,18 V40 C68,58 54,70 40,75 C26,70 12,58 12,40 V18 Z" fill="#ef4444" stroke="#facc15" stroke-width="4"/>' +
+          '<circle cx="40" cy="40" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>' +
+          '<path d="M22,40 A18,18 0 0,1 58,40 Z" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>' +
+          '<line x1="22" y1="40" x2="58" y2="40" stroke="#0f172a" stroke-width="3.5"/>' +
+          '<circle cx="40" cy="40" r="6" fill="#fef08a" stroke="#0f172a" stroke-width="2.5"/>' +
+          '</svg>'
+        );
+
+      function createPokeImg(id, altText) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = FALLBACK_SVG_URI;
+        };
+        return img;
+      }
+
+      /* ================= KID-FRIENDLY VOICE ENGINE ================= */
+      const VOICE_PRESETS = {
+        sweet:   { pitch: 1.18, rate: 0.96 },
+        playful: { pitch: 1.28, rate: 1.03 },
+        calm:    { pitch: 1.05, rate: 0.90 }
+      };
+
+      let preferredVoice = null;
+      let voiceStyle = "sweet";
+      let sfxOn = true;
+      let voiceOn = true;
+
+      function pickKidFriendlyVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+
+        const priorityNames = [
+          "Microsoft Ana",
+          "Microsoft Aria",
+          "Microsoft Jenny",
+          "Google US English",
+          "Samantha",
+          "Flo",
+          "Sandy",
+          "Karen",
+          "Google UK English Female"
+        ];
+
+        for (let i = 0; i < priorityNames.length; i++) {
+          const target = priorityNames[i];
+          const match = voices.find(function (v) { return v.name && v.name.indexOf(target) !== -1; });
+          if (match) return match;
+        }
+
+        return (
+          voices.find(function (v) { return /en/i.test(v.lang) && /natural|female|samantha|zira|jenny|aria/i.test(v.name); }) ||
+          voices.find(function (v) { return /en/i.test(v.lang); }) ||
+          voices[0]
+        );
+      }
+
+      if ("speechSynthesis" in window) {
+        preferredVoice = pickKidFriendlyVoice();
+        window.speechSynthesis.onvoiceschanged = function () {
+          preferredVoice = pickKidFriendlyVoice();
+        };
+      }
+
+      function speakKidFriendly(text) {
+        if (!voiceOn || !text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          if (!preferredVoice) preferredVoice = pickKidFriendlyVoice();
+          if (preferredVoice) utter.voice = preferredVoice;
+          const preset = VOICE_PRESETS[voiceStyle] || VOICE_PRESETS.sweet;
+          utter.lang = "en-US";
+          utter.pitch = preset.pitch;
+          utter.rate = preset.rate;
+          utter.volume = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function applyVoiceStyle(styleKey, playSample) {
+        const key = VOICE_PRESETS[styleKey] ? styleKey : "sweet";
+        voiceStyle = key;
+        try { localStorage.setItem("pkw_voice_style", key); } catch (e) {}
+        document.querySelectorAll(".voice-style-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-style") === key);
+        });
+        if (playSample) speakKidFriendly("Hi Rescue Hero! We are ready to stay safe!");
+      }
+
+      /* ================= 5 SELECTABLE RESCUE PARTNERS ================= */
+      const PARTNERS = [
+        { id: 58,  name: "Growlithe", quote: "Woof! I'm your Fire & Home Safety Pup! Stay calm and practice smart habits!" },
+        { id: 113, name: "Chansey",   quote: "A well-packed First Aid Kit and a trusted adult make every scrape feel better!" },
+        { id: 7,   name: "Squirtle",  quote: "Splish-splash! Always swim with a buddy and wear sunscreen in the sun!" },
+        { id: 531, name: "Audino",    quote: "Take a slow breath—listening carefully helps you make safe choices!" },
+        { id: 25,  name: "Pikachu",   quote: "Pika-pi! Buckle your helmet, look both ways, and keep passwords private!" }
+      ];
+
+      /* ================= TAB 1: 6 SAFETY EXPLORER TOPICS ================= */
+      const SAFETY_TOPICS = [
+        {
+          id: "road", name: "Road & Bike", icon: "🚲",
+          tip: "Always buckle your bike helmet snug and flat—protecting your super brain!",
+          rules: {
+            easy: ["Stop at the curb and look Left, Right, and Left again.", "Hold a grown-up's hand when crossing the street.", "Wear a buckled helmet every time you ride a bike or scooter."],
+            med:  ["Use crosswalks and make eye contact with drivers before crossing.", "Buckle your seat belt in the back seat on every car ride.", "Wear bright colors or reflectors when riding near dusk."],
+            hard: ["Always ride bikes in the same direction as traffic and obey stop signs.", "Check your helmet fit: two fingers above eyebrows, snug chin strap.", "Keep headphones off near roads so you can hear approaching vehicles."]
+          },
+          svg: '<svg viewBox="0 0 220 140"><rect x="14" y="96" width="192" height="32" rx="6" fill="#334155"/><rect x="34" y="109" width="26" height="6" fill="#fef08a"/><rect x="97" y="109" width="26" height="6" fill="#fef08a"/><rect x="160" y="109" width="26" height="6" fill="#fef08a"/><path d="M62,74 A48,44 0 0,1 158,74 Z" fill="#ef4444" stroke="#0f172a" stroke-width="3.5"/><rect x="54" y="70" width="112" height="12" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="3"/><text x="110" y="60" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">HELMET</text></svg>'
+        },
+        {
+          id: "fire", name: "Fire & Home", icon: "🔥",
+          tip: "If a smoke alarm beeps, get outside fast and stay out at your family meeting spot!",
+          rules: {
+            easy: ["Never touch hot stoves, matches, or lighters.", "Keep water far away from electrical outlets.", "If a smoke alarm beeps, go outside right away with your family."],
+            med:  ["Stay low under smoke if there is ever a fire—cleaner air is near the floor.", "Know two ways out of every room and your family's outdoor meeting spot.", "Never take medicine or touch cleaning bottles without a parent."],
+            hard: ["Remember Stop, Drop, and Roll if clothes ever catch fire.", "Never go back inside a burning building for toys or pets—tell firefighters.", "Practice your home fire escape plan twice a year and test smoke alarms."]
+          },
+          svg: '<svg viewBox="0 0 220 140"><polygon points="110,20 42,68 178,68" fill="#ef4444" stroke="#991b1b" stroke-width="3"/><rect x="56" y="68" width="108" height="58" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><rect x="96" y="88" width="28" height="38" rx="4" fill="#0284c7"/><circle cx="110" cy="48" r="10" fill="#fef08a"/><text x="110" y="53" font-size="12" text-anchor="middle">🔔</text></svg>'
+        },
+        {
+          id: "water", name: "Water & Sun", icon: "🌊",
+          tip: "Always swim with a trusted adult watching, and reapply sunscreen on sunny days!",
+          rules: {
+            easy: ["Never go near a pool, lake, or ocean without a grown-up.", "Walk—don't run—on slippery pool decks.", "Wear sunscreen, a hat, and drink plenty of water in the sun."],
+            med:  ["Wear a properly fitted life jacket on boats and in open water.", "Listen to lifeguards and stay inside safe swimming ropes.", "Rest in the shade and sip water before you feel super thirsty."],
+            hard: ["Learn basic floating and treading water skills with an instructor.", "If you hear thunder or see lightning, get out of the water immediately.", "Use broad-spectrum sunscreen (SPF 30+) and reapply after swimming."]
+          },
+          svg: '<svg viewBox="0 0 220 140"><circle cx="164" cy="38" r="22" fill="#facc15" stroke="#f59e0b" stroke-width="3"/><path d="M10,96 Q45,78 80,96 T150,96 T210,96 L210,132 L10,132 Z" fill="#0284c7"/><circle cx="78" cy="76" r="24" fill="none" stroke="#ef4444" stroke-width="10"/><circle cx="78" cy="76" r="24" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="14 24"/></svg>'
+        },
+        {
+          id: "cyber", name: "Internet Smarts", icon: "💻",
+          tip: "Keep your full name, home address, school name, and passwords private online!",
+          rules: {
+            easy: ["Ask a parent before clicking new links or downloading games.", "Never share your real name or address with strangers online.", "Take screen breaks to play, stretch, and rest your eyes."],
+            med:  ["Keep passwords secret—only share them with your parents.", "Be kind in chats and never reply to mean or weird messages.", "Tell a trusted adult right away if something online makes you uncomfortable."],
+            hard: ["Recognize pop-up tricks: 'You won a free prize!' links are usually scams.", "Once a photo or message is posted online, it can be shared forever.", "Use strong, unique passwords and always ask before joining new online groups."]
+          },
+          svg: '<svg viewBox="0 0 220 140"><rect x="44" y="24" width="132" height="84" rx="10" fill="#1e293b" stroke="#0284c7" stroke-width="4"/><rect x="54" y="34" width="112" height="64" rx="5" fill="#e0f2fe"/><rect x="30" y="108" width="160" height="12" rx="6" fill="#64748b"/><text x="110" y="76" font-size="30" text-anchor="middle">🔒</text></svg>'
+        },
+        {
+          id: "adults", name: "Trusted Adults", icon: "🤝",
+          tip: "If you ever feel unsure or lost, look for a trusted adult like a teacher, parent, or store worker with a name badge!",
+          rules: {
+            easy: ["Always tell your parent where you are going.", "You are allowed to say 'No!' if something feels unsafe.", "If you get lost in a store, stay put and find a worker with a name badge."],
+            med:  ["Memorize your parent's phone number and your home address.", "Never go anywhere or accept treats from someone without your parent's okay.", "Safe adults never ask kids to keep unsafe secrets."],
+            hard: ["Use the buddy system when walking in parks or neighborhoods.", "Set up a family 'code word' so you always know who is truly sent by your parents.", "Trust your instincts—if a situation feels wrong, leave and tell a trusted adult."]
+          },
+          svg: '<svg viewBox="0 0 220 140"><path d="M110,16 L168,38 V76 C168,106 140,122 110,130 C80,122 52,106 52,76 V38 Z" fill="#10b981" stroke="#047857" stroke-width="4"/><text x="110" y="84" font-size="38" text-anchor="middle">🤝</text></svg>'
+        },
+        {
+          id: "firstaid", name: "First Aid Basics", icon: "🩹",
+          tip: "First Aid means giving calm, gentle first help—and ALWAYS letting a trusted adult know!",
+          rules: {
+            easy: ["Tell a grown-up right away if you or a friend gets hurt.", "Wash small scrapes gently with clean water before putting on a bandage.", "Put a cool ice pack wrapped in cloth on bumps and bug bites."],
+            med:  ["For a minor burn, run cool (not icy) water over it for 10 minutes and tell an adult.", "For a nosebleed, sit up, lean slightly forward, and pinch the soft nose gently.", "Wash your hands before and after helping with a scrape."],
+            hard: ["Never move someone who has a serious fall or head/neck injury—call 911.", "Apply gentle pressure with clean gauze to help a small cut stop bleeding.", "Know where your home's First Aid Kit is kept so you can fetch it quickly."]
+          },
+          svg: '<svg viewBox="0 0 220 140"><rect x="44" y="34" width="132" height="88" rx="14" fill="#ffffff" stroke="#ef4444" stroke-width="5"/><rect x="86" y="18" width="48" height="16" rx="5" fill="none" stroke="#ef4444" stroke-width="5"/><rect x="98" y="54" width="24" height="48" rx="4" fill="#ef4444"/><rect x="86" y="66" width="48" height="24" rx="4" fill="#ef4444"/></svg>'
+        }
+      ];
+
+      /* ================= TAB 2: FIRST AID KIT ITEMS & 8 RESCUE MISSIONS ================= */
+      const KIT_ITEMS = [
+        { id: "bandage",  emoji: "🩹", name: "Adhesive Bandages",   real: true,  info: "Covers and protects small scrapes and cuts so they stay clean!" },
+        { id: "wipes",    emoji: "🧻", name: "Antiseptic Wipes",    real: true,  info: "Gently cleans away germs around a small scrape!" },
+        { id: "gauze",    emoji: "⬜", name: "Gauze Pad",           real: true,  info: "Soft sterile pad to gently press on bigger scrapes or cuts!" },
+        { id: "icepack",  emoji: "🧊", name: "Cool Ice Pack",       real: true,  info: "Soothes bumps, bruises, and itchy bug bites!" },
+        { id: "tape",     emoji: "📼", name: "Medical Tape",        real: true,  info: "Holds gauze pads safely in place without hurting skin!" },
+        { id: "water",    emoji: "💧", name: "Clean Water",         real: true,  info: "Rinses dirt out of scrapes and cools minor burns!" },
+        { id: "flash",    emoji: "🔦", name: "Flashlight",          real: true,  info: "Helps you see clearly if the power ever goes out!" },
+        { id: "contact",  emoji: "📋", name: "Emergency Card",      real: true,  info: "Lists parent phone numbers and home address for quick help!" },
+        { id: "candy",    emoji: "🍫", name: "Candy Bar",           real: false, info: "Haha! A Candy Bar is a yummy snack, not a First Aid Kit tool!" },
+        { id: "gamepad",  emoji: "🎮", name: "Game Controller",     real: false, info: "Silly! Save the Video Game Controller for playtime, not First Aid!" }
+      ];
+
+      const RESCUE_MISSIONS = [
+        {
+          emoji: "🛴", title: "Scraped Knee on a Scooter",
+          desc: "Pikachu tripped on his scooter and got a small scraped knee. What is the best first aid step?",
+          opts: ["Clean with water & put on a Bandage", "Put a Candy Bar on it", "Ignore it and keep riding", "Put hot water on it"],
+          ans: 0, exp: "Clean the scrape gently with water, cover with an Adhesive Bandage, and always tell a trusted adult!"
+        },
+        {
+          emoji: "🍳", title: "Minor Kitchen Burn",
+          desc: "Growlithe accidentally touched a warm baking tray and got a tiny red burn on his paw. What helps right away?",
+          opts: ["Run cool water over it & tell an adult", "Put butter or oil on it", "Rub ice directly on it hard", "Hide it in a mitten"],
+          ans: 0, exp: "Cool running water gently eases a minor burn—and always tell a trusted adult right away!"
+        },
+        {
+          emoji: "🦟", title: "Itchy Park Bug Bite",
+          desc: "Squirtle got an itchy mosquito bite at the park. What First Aid item soothes it best?",
+          opts: ["A Cool Ice Pack wrapped in cloth", "Scratching it super hard", "Medical Tape", "A Flashlight"],
+          ans: 0, exp: "A Cool Ice Pack calms swelling and itching—and tell a grown-up so they can check it!"
+        },
+        {
+          emoji: "⚽", title: "Mild Bump on the Arm",
+          desc: "Chansey bumped her arm gently during a soccer game. What helps keep the bump from swelling?",
+          opts: ["Rest & apply a Cool Ice Pack", "Jump up and down", "Put a Game Controller on it", "Pour soda on it"],
+          ans: 0, exp: "Resting with a Cool Ice Pack soothes mild bumps—always let a parent or coach know!"
+        },
+        {
+          emoji: "👃", title: "Sudden Nosebleed",
+          desc: "Audino got a mild nosebleed on a dry day. What is the right calm posture?",
+          opts: ["Sit up, lean slightly forward & pinch gently", "Tilt head way back and lie flat", "Run around the room", "Blow nose super hard"],
+          ans: 0, exp: "Leaning slightly forward and gently pinching the soft part of the nose helps it stop—tell an adult!"
+        },
+        {
+          emoji: "🏬", title: "Lost in a Big Store",
+          desc: "Pikachu got separated from his parent in a busy store. What is the safest thing to do?",
+          opts: ["Stay calm & ask a store worker with a name badge", "Walk out to the parking lot alone", "Hide under a clothing rack", "Leave with a stranger"],
+          ans: 0, exp: "Stay inside the store and find a store employee with a name badge so they can page your parent!"
+        },
+        {
+          emoji: "🪵", title: "Tiny Wooden Splinter",
+          desc: "Growlithe got a tiny splinter in his finger from a wooden bench. What should he do?",
+          opts: ["Wash hands & ask a trusted adult to help remove it", "Dig at it with a pencil", "Cover it with mud", "Pull it with teeth"],
+          ans: 0, exp: "Wash gently and let a trusted adult safely remove the splinter with clean tweezers!"
+        },
+        {
+          emoji: "☀️", title: "Hot Sunny Park Day",
+          desc: "Squirtle feels hot and tired after running in the bright afternoon sun. What should he do?",
+          opts: ["Rest in the shade & drink Cool Clean Water", "Keep sprinting in the sun", "Wear a heavy winter coat", "Skip drinking water"],
+          ans: 0, exp: "Moving to the shade and sipping clean water cools your body safely—tell a grown-up if you feel dizzy!"
+        }
+      ];
+
+      /* ================= TAB 3: 16 SAFE OR RISKY SCENARIOS ================= */
+      const SAFE_RISKY_ITEMS = [
+        { emoji: "🪖", cat: "Road & Bike", text: "Buckling your bike helmet snug before riding your scooter.", safe: true, exp: "Safe Choice! A snug helmet protects your head on every ride!" },
+        { emoji: "👀", cat: "Road & Bike", text: "Stopping at the curb and looking Left, Right, and Left again.", safe: true, exp: "Safe Choice! Checking both ways twice keeps you safe from cars!" },
+        { emoji: "🏃", cat: "Road & Bike", text: "Chasing a rolling soccer ball straight into the street without looking.", safe: false, exp: "Risky Choice! Always stop at the curb and ask an adult to help get the ball." },
+        { emoji: "🔒", cat: "Online Smarts", text: "Keeping your home address and passwords private when playing online.", safe: true, exp: "Safe Choice! Never share personal details or passwords online!" },
+        { emoji: "💬", cat: "Online Smarts", text: "Telling a stranger in an online game what school you go to.", safe: false, exp: "Risky Choice! Keep your school name, address, and full name private!" },
+        { emoji: "🔌", cat: "Home Safety", text: "Plugging in a charger with wet hands right next to the sink.", safe: false, exp: "Risky Choice! Water and electricity never mix—dry hands first and ask an adult!" },
+        { emoji: "🔔", cat: "Fire Safety", text: "Getting outside right away when the smoke alarm beeps and staying out.", safe: true, exp: "Safe Choice! 'Get out and stay out' is the golden smoke alarm rule!" },
+        { emoji: "💊", cat: "Home Safety", text: "Tasting colorful pills on the counter because they look like candy.", safe: false, exp: "Risky Choice! Never take medicine unless your parent or doctor hands it to you!" },
+        { emoji: "🏊", cat: "Water Safety", text: "Waiting for a grown-up to be right there before getting into the pool.", safe: true, exp: "Safe Choice! Always swim with an adult watching!" },
+        { emoji: "💦", cat: "Water Safety", text: "Running super fast on a wet, slippery pool deck.", safe: false, exp: "Risky Choice! Always walk slowly around pools so you don't slip!" },
+        { emoji: "🚗", cat: "Road & Bike", text: "Clicking your seat belt in the back seat before the car moves.", safe: true, exp: "Safe Choice! Seat belts keep you snug and protected on every trip!" },
+        { emoji: "🔥", cat: "Fire Safety", text: "Playing with matches or a lighter you found in a drawer.", safe: false, exp: "Risky Choice! Matches and lighters are tools for adults only—leave them alone and tell a grown-up!" },
+        { emoji: "🧴", cat: "Water & Sun", text: "Putting on sunscreen and a sun hat before playing at the beach.", safe: true, exp: "Safe Choice! Sunscreen and shade protect your skin from sunburn!" },
+        { emoji: "🎁", cat: "Online Smarts", text: "Clicking a flashy pop-up that says 'FREE PRIZE! Click now!' without asking.", safe: false, exp: "Risky Choice! Pop-up prize links are tricks—always close them or ask a parent!" },
+        { emoji: "🤝", cat: "Trusted Adults", text: "Telling your parent or teacher if someone makes you feel uncomfortable.", safe: true, exp: "Safe Choice! Trusted adults are always ready to listen and help you!" },
+        { emoji: "🐕", cat: "Neighborhood", text: "Asking the owner's permission before petting a dog you don't know.", safe: true, exp: "Safe Choice! Always ask the owner first and let the dog sniff your hand gently!" }
+      ];
+
+      /* ================= TAB 4: 10 EMERGENCY (911) OR ASK AN ADULT ITEMS ================= */
+      const DRILL_ITEMS = [
+        { emoji: "🔥", text: "You smell smoke and hear the smoke alarm beeping in your house.", ans: "911", exp: "Emergency (911)! Get outside fast and have an adult (or you, if safe outside) call 911!" },
+        { emoji: "🩹", text: "You scraped your knee on the sidewalk and need a bandage.", ans: "adult", exp: "Ask a Trusted Adult! Small scrapes just need clean water, a bandage, and a grown-up's care." },
+        { emoji: "🚑", text: "A grown-up falls down and won't wake up when you call their name.", ans: "911", exp: "Emergency (911)! If someone is unconscious and won't wake up, call 911 right away!" },
+        { emoji: "🧸", text: "You can't find your favorite plush toy before bedtime.", ans: "adult", exp: "Ask a Trusted Adult! Losing a toy is sad, but 911 is only for urgent safety emergencies." },
+        { emoji: "🚗", text: "Two cars crash loudly outside and someone looks hurt.", ans: "911", exp: "Emergency (911)! Firefighters and paramedics need to be called right away!" },
+        { emoji: "🤢", text: "You have a mild tummy ache after eating lunch.", ans: "adult", exp: "Ask a Trusted Adult! Tell your parent or school nurse so they can help you rest." },
+        { emoji: "🌊", text: "Someone is struggling in deep water and needs rescue right now.", ans: "911", exp: "Emergency (911)! Alert a lifeguard/adult and call 911 immediately—never jump in after them!" },
+        { emoji: "🐱", text: "Your pet cat knocked over a cup of water on the kitchen floor.", ans: "adult", exp: "Ask a Trusted Adult! Grab a towel with a grown-up—no 911 needed!" },
+        { emoji: "⚡", text: "A power line fell down onto the street during a storm and is sparking.", ans: "911", exp: "Emergency (911)! Stay far away from downed wires and call 911 right away!" },
+        { emoji: "🚲", text: "Your bicycle chain slipped off in the driveway.", ans: "adult", exp: "Ask a Trusted Adult! A parent can help fix your bike chain safely." }
+      ];
+
+      /* ================= TAB 5: 24-QUESTION AGE-SCALED QUIZ ================= */
+      const QUIZ_BANK = {
+        easy: [
+          { q: "What should you wear buckled on your head every time you ride a bike?", opts: ["A bike helmet", "A baseball cap", "Sunglasses only", "Nothing"], ans: 0, exp: "A snug, buckled bike helmet protects your head!" },
+          { q: "Before crossing a street, which way should you look?", opts: ["Left, Right, and Left again", "Straight up at the clouds", "Close your eyes", "Only behind you"], ans: 0, exp: "Looking Left, Right, and Left again helps you spot any cars!" },
+          { q: "If a smoke alarm beeps in your house, what should you do?", opts: ["Get outside fast and stay out", "Hide under the bed", "Look for all your toys first", "Turn up the TV"], ans: 0, exp: "Get outside right away to your family meeting spot!" },
+          { q: "Which item belongs inside a real First Aid Kit?", opts: ["Adhesive Bandages", "Video Game Controller", "Candy Bar", "Toy Truck"], ans: 0, exp: "Bandages protect small scrapes and cuts!" },
+          { q: "When is it safe to swim in a pool?", opts: ["When a trusted adult is watching you", "All by yourself", "During a lightning storm", "When running on the wet deck"], ans: 0, exp: "Always swim with a grown-up watching!" },
+          { q: "What number do you call in a real emergency like a fire?", opts: ["911", "123", "555", "000"], ans: 0, exp: "911 connects you to emergency helpers right away!" },
+          { q: "Should you ever taste pills or medicine without your parent?", opts: ["No—never without a parent or doctor!", "Yes, if they are colorful", "Yes, if you are hungry", "Only on weekends"], ans: 0, exp: "Only take medicine when your parent or doctor gives it to you!" },
+          { q: "If you get a small scraped knee, what should you do?", opts: ["Tell a trusted adult, wash with water & bandage", "Put dirt on it", "Hide it", "Put candy on it"], ans: 0, exp: "Clean water, a bandage, and telling a grown-up is the best care!" }
+        ],
+        med: [
+          { q: "What is the best first aid for a minor kitchen burn on a finger?", opts: ["Run cool (not icy) water over it & tell an adult", "Put butter on it", "Wrap it in a hot towel", "Ignore it"], ans: 0, exp: "Cool running water gently eases minor burns!" },
+          { q: "If you get a nosebleed, how should you sit?", opts: ["Sit up, lean slightly forward & pinch the soft nose gently", "Tilt your head way back", "Lie flat on your back", "Jump up and down"], ans: 0, exp: "Leaning slightly forward keeps blood from going down your throat!" },
+          { q: "Which information should you NEVER share with strangers online?", opts: ["Your home address, school name, and passwords", "Your favorite Pokémon color", "That you like soccer", "That you like pizza"], ans: 0, exp: "Keep personal info and passwords private to stay cyber-safe!" },
+          { q: "If you get separated from your parent in a store, who is the safest person to ask for help?", opts: ["A store worker wearing a name badge", "Someone outside in the parking lot", "Nobody—hide in a closet", "Anyone who offers candy"], ans: 0, exp: "Store employees can safely page your parent over the loudspeaker!" },
+          { q: "Why should you stay low to the floor if there is ever smoke in a room?", opts: ["Smoke rises, so cleaner, cooler air is near the floor", "To find lost toys", "Because doors are on the ceiling", "To move slower"], ans: 0, exp: "Heat and smoke rise up, leaving clearer air down low!" },
+          { q: "Which situation is a true 911 Emergency?", opts: ["A house fire or someone who won't wake up", "A scraped knee", "A lost plush toy", "A slipped bike chain"], ans: 0, exp: "Save 911 for urgent dangers like fire, crashes, or serious medical help!" },
+          { q: "Why should you keep water away from electrical outlets?", opts: ["Water conducts electricity and can cause a dangerous shock", "Outlets get thirsty", "Water makes lights brighter", "It wastes soap"], ans: 0, exp: "Electricity and water are a dangerous mix—always keep outlets dry!" },
+          { q: "What should you do if you hear thunder while swimming at the beach?", opts: ["Get out of the water and go indoors right away", "Swim out deeper", "Stand under a tall tree", "Wait 20 minutes in the pool"], ans: 0, exp: "When thunder roars, go indoors—water conducts lightning!" }
+        ],
+        hard: [
+          { q: "Why should you NEVER go back inside a burning building for a toy or pet?", opts: ["Smoke and fire spread in seconds—tell firefighters so trained pros can help", "The door locks automatically", "Firefighters prefer you go first", "Toys are fireproof"], ans: 0, exp: "Once you are safely outside, stay out and alert firefighters!" },
+          { q: "What are the 4 Calm Hero Steps in an emergency?", opts: ["Stay Calm & Safe, Get a Trusted Adult, Know When to Call 911, Share Name & Address", "Run, Shout, Hide, Forget", "Click, Share, Post, Wait", "Eat, Sleep, Play, Repeat"], ans: 0, exp: "Staying calm and knowing your name and address helps rescuers find you fast!" },
+          { q: "If you see a flashy pop-up online saying 'YOU WON A FREE TABLET! Click here!', what is it most likely?", opts: ["A phishing or scam link—do not click it and tell an adult", "A real free gift", "A homework assignment", "A system update"], ans: 0, exp: "Too-good-to-be-true pop-ups are classic online scams!" },
+          { q: "What should you do if someone has a serious fall and might have hurt their head or neck?", opts: ["Keep them still, do NOT move them, and call 911 immediately", "Pull them up to walk around", "Give them a piggyback ride", "Wait until tomorrow"], ans: 0, exp: "Moving someone with a head or neck injury can make it worse—call 911!" },
+          { q: "What is the proper way to check if a bike helmet fits correctly?", opts: ["Level on your head, 2 fingers above eyebrows, snug V-straps around ears", "Tilted way back on your neck", "Unbuckled so it feels loose", "Covering your eyes"], ans: 0, exp: "A level, snug helmet protects your forehead and brain properly!" },
+          { q: "Why is a family 'code word' helpful?", opts: ["It lets you verify if a grown-up was truly sent by your parents to pick you up", "It unlocks video games", "It replaces 911", "It is for passwords online"], ans: 0, exp: "A secret family code word gives you an instant safety check!" },
+          { q: "When helping with a small bleeding cut, what is the purpose of a sterile Gauze Pad?", opts: ["To apply gentle, clean pressure to help stop bleeding and keep germs out", "To cool a sunburn", "To measure temperature", "To shine light"], ans: 0, exp: "Clean pressure with sterile gauze helps clotting while preventing infection!" },
+          { q: "Why should you always stay on the phone if you ever have to call 911?", opts: ["So the dispatcher can ask questions, guide you, and confirm helpers arrived", "To play hold music", "Because the phone won't hang up", "To save battery"], ans: 0, exp: "Never hang up on 911 until the dispatcher tells you it's okay!" }
+        ]
+      };
+
+      /* ================= TAB 6: 6 CUSTOM INLINE SVG BADGES ================= */
+      const BADGES = [
+        {
+          id: "safety_explorer", name: "Safety Explorer", desc: "Explore all 6 Safety Explorer topics",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M24,5 L40,12 V25 C40,35 32,41 24,44 C16,41 8,35 8,25 V12 Z" fill="#0284c7" stroke="#0c4a6e" stroke-width="3"/><text x="24" y="30" font-size="16" text-anchor="middle">🛡️</text></svg>'
+        },
+        {
+          id: "kit_master", name: "Kit Master", desc: "Pack a complete Kit & finish 2 Rescue Missions",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><rect x="7" y="13" width="34" height="26" rx="6" fill="#ffffff" stroke="#ef4444" stroke-width="3"/><rect x="21" y="19" width="6" height="14" rx="2" fill="#ef4444"/><rect x="17" y="23" width="14" height="6" rx="2" fill="#ef4444"/></svg>'
+        },
+        {
+          id: "safe_choice_star", name: "Safe Choice Star", desc: "Reach a 5-streak in Safe or Risky",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,5 30,17 43,19 33,28 36,41 24,35 12,41 15,28 5,19 18,17" fill="#10b981" stroke="#065f46" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "calm_helper", name: "Calm Helper", desc: "Get 5 correct in Emergency Helper Drill",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="19" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><text x="24" y="30" font-size="18" text-anchor="middle">🚨</text></svg>'
+        },
+        {
+          id: "quiz_champion", name: "Quiz Champion", desc: "Score 6/8+ on the Safety Academy Quiz",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,8 44,18 24,28 4,18" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/><rect x="14" y="26" width="20" height="10" rx="3" fill="#facc15" stroke="#92400e" stroke-width="2"/></svg>'
+        },
+        {
+          id: "rescue_legend", name: "Rescue Legend", desc: "Earn 260+ total Stars",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M8,36 L12,14 L24,23 L36,14 L40,36 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/><circle cx="24" cy="11" r="4.5" fill="#ef4444"/></svg>'
+        }
+      ];
+
+      /* ================= PERSISTENT STATE (EXACT KEY: pkw_safety_stats) ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        explored: ["road"],
+        kitPacked: false,
+        missionsCompleted: 0,
+        choiceCorrect: 0,
+        choiceBestStreak: 0,
+        drillCorrect: 0,
+        quizCorrect: 0,
+        quizBest: 0,
+        gamesPlayed: 1,
+        partnerId: 58,
+        ageTier: "easy"
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "explorer";
+      let currentSpeakText = "";
+
+      // Tab 1
+      let activeTopicId = "road";
+
+      // Tab 2
+      let kitSub = "pack";
+      let packedIds = [];
+      let missionIdx = 0;
+      let missionAnswered = false;
+
+      // Tab 3
+      let choiceDeck = [];
+      let choiceIdx = 0;
+      let choiceStreak = 0;
+      let choiceAnswered = false;
+
+      // Tab 4
+      let drillDeck = [];
+      let drillIdx = 0;
+      let drillAnswered = false;
+
+      // Tab 5
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let toastTimer = null;
+
+      /* ================= WEB AUDIO SYNTH (WARM & FRIENDLY) ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "ding") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(660, now);
+            osc.frequency.exponentialRampToValueAtTime(990, now + 0.1);
+            g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.15);
+          } else if (type === "boop") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.14);
+            g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.17);
+          } else {
+            const seq = type === "fanfare" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+            seq.forEach(function (f, i) {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "triangle";
+              const t = now + i * 0.085;
+              osc.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.10, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.24);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById("toastBox");
+        box.textContent = msg;
+        box.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { box.classList.remove("show"); }, 3400);
+      }
+
+      /* ================= CONFETTI CANVAS ================= */
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#ef4444", "#f59e0b", "#10b981", "#0284c7", "#facc15"];
+        const pieces = [];
+        for (let i = 0; i < 65; i++) {
+          pieces.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.18,
+            vx: (Math.random() - 0.5) * 10,
+            vy: -Math.random() * 8 - 2,
+            size: 6 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * 360
+          });
+        }
+        let frame = 0;
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += 8;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          });
+          frame += 1;
+          if (frame < 75) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_safety_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_safety_stats");
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              stats = Object.assign(stats, p);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+              if (!Array.isArray(stats.explored)) stats.explored = ["road"];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 400) return { name: "Grand Rescue Guardian", pct: 100, next: "Max Rescue Rank Reached! 🚒👑" };
+        if (stars >= 260) return { name: "Safety Hero", pct: Math.round(((stars - 260) / 140) * 100), next: "Earn " + (400 - stars) + " more ⭐ to reach Grand Rescue Guardian!" };
+        if (stars >= 150) return { name: "Rescue Captain", pct: Math.round(((stars - 150) / 110) * 100), next: "Earn " + (260 - stars) + " more ⭐ to reach Safety Hero!" };
+        if (stars >= 60)  return { name: "Junior Ranger", pct: Math.round(((stars - 60) / 90) * 100), next: "Earn " + (150 - stars) + " more ⭐ to reach Rescue Captain!" };
+        return { name: "Safety Cub", pct: Math.round((stars / 60) * 100), next: "Earn " + (60 - stars) + " more ⭐ to reach Junior Ranger!" };
+      }
+
+      function unlockBadge(id, name) {
+        if (stats.badges.indexOf(id) === -1) {
+          stats.badges.push(id);
+          launchConfetti();
+          playSound("fanfare");
+          showToast("🏆 Badge Unlocked: " + name + "!");
+        }
+      }
+
+      function evaluateBadges() {
+        if (stats.explored.length >= 6) unlockBadge("safety_explorer", "Safety Explorer");
+        if (stats.kitPacked && stats.missionsCompleted >= 2) unlockBadge("kit_master", "Kit Master");
+        if (stats.choiceBestStreak >= 5) unlockBadge("safe_choice_star", "Safe Choice Star");
+        if (stats.drillCorrect >= 5) unlockBadge("calm_helper", "Calm Helper");
+        if (stats.quizBest >= 6) unlockBadge("quiz_champion", "Quiz Champion");
+        if (stats.stars >= 260) unlockBadge("rescue_legend", "Rescue Legend");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const r = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("hudBadgeCount").textContent = stats.badges.length;
+
+        document.getElementById("trophyRankName").textContent = r.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, r.pct) + "%";
+        document.getElementById("rankNextHint").textContent = r.next;
+        document.getElementById("statExplored").textContent = stats.explored.length + "/6";
+        document.getElementById("statMissions").textContent = stats.missionsCompleted;
+        document.getElementById("statChoiceBest").textContent = stats.choiceBestStreak;
+        document.getElementById("statDrill").textContent = stats.drillCorrect;
+        document.getElementById("statQuizBest").textContent = stats.quizBest + "/8";
+        document.getElementById("quizBestVal").textContent = stats.quizBest;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "badge-card" + (unlocked ? " unlocked" : "");
+          card.innerHTML =
+            '<div>' + (unlocked ? b.svg : '<span style="font-size:1.8rem;">🔒</span>') + '</div>' +
+            '<div class="badge-name">' + b.name + '</div>' +
+            '<div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      function setPartnerSpeech(msg) {
+        document.getElementById("coachBubble").textContent = msg;
+      }
+
+      /* ================= PARTNER BAR ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#b91c1c;">🚒 Rescue Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            playSound("ding");
+            saveStats();
+            renderPartners();
+            setPartnerSpeech(p.name + " says: \"" + p.quote + "\"");
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const wrap = document.getElementById("partnerFloatWrap");
+        wrap.innerHTML = "";
+        wrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= TAB 1: SAFETY EXPLORER ================= */
+      function renderExplorer() {
+        const grid = document.getElementById("explorerGrid");
+        grid.innerHTML = "";
+        SAFETY_TOPICS.forEach(function (t) {
+          const isExp = stats.explored.indexOf(t.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "topic-card-btn" + (t.id === activeTopicId ? " active" : "");
+          btn.innerHTML =
+            (isExp ? '<span class="explored-check">✅</span>' : '') +
+            '<span style="font-size:1.6rem;">' + t.icon + '</span><span>' + t.name + '</span>';
+          btn.addEventListener("click", function () {
+            activeTopicId = t.id;
+            if (stats.explored.indexOf(t.id) === -1) {
+              stats.explored.push(t.id);
+              stats.stars += 5;
+              saveStats();
+              renderHudAndTrophies();
+              setPartnerSpeech("Awesome! You explored " + t.name + " Safety! +5 ⭐");
+            }
+            playSound("ding");
+            renderExplorer();
+          });
+          grid.appendChild(btn);
+        });
+
+        const cur = SAFETY_TOPICS.find(function (x) { return x.id === activeTopicId; }) || SAFETY_TOPICS[0];
+        const rules = cur.rules[stats.ageTier] || cur.rules.easy;
+        document.getElementById("expSvgWrap").innerHTML = cur.svg;
+        document.getElementById("expTitle").textContent = cur.icon + " " + cur.name + " Safety";
+        document.getElementById("expRulesList").innerHTML = rules.map(function (r) { return "<li>" + r + "</li>"; }).join("");
+        document.getElementById("expHeroTip").textContent = cur.tip;
+        currentSpeakText = cur.name + " Safety. " + rules.join(" ") + " Hero Tip: " + cur.tip;
+      }
+
+      /* ================= TAB 2: FIRST AID KIT BUILDER ================= */
+      function renderPackKit() {
+        document.getElementById("packedCountVal").textContent = packedIds.length;
+        const chips = document.getElementById("packedChips");
+        chips.innerHTML = packedIds.length
+          ? packedIds.map(function (id) {
+              const it = KIT_ITEMS.find(function (x) { return x.id === id; });
+              return '<span class="packed-chip">' + it.emoji + ' ' + it.name + '</span>';
+            }).join("")
+          : '<span style="font-size:0.82rem; font-weight:800; color:#94a3b8; align-self:center;">Your First Aid Kit is empty—tap items to pack!</span>';
+
+        const grid = document.getElementById("kitItemsGrid");
+        grid.innerHTML = "";
+        KIT_ITEMS.forEach(function (it) {
+          const isPacked = packedIds.indexOf(it.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "kit-item-btn" + (isPacked ? " packed" : "");
+          btn.innerHTML = '<span style="font-size:1.5rem;">' + it.emoji + '</span><span>' + it.name + '</span>';
+          btn.addEventListener("click", function () {
+            if (!it.real) {
+              btn.classList.add("silly");
+              playSound("boop");
+              document.getElementById("kitItemInfo").textContent = "😄 " + it.info;
+              speakKidFriendly(it.info);
+              return;
+            }
+            if (!isPacked) {
+              packedIds.push(it.id);
+              playSound("ding");
+              document.getElementById("kitItemInfo").textContent = "✅ " + it.name + ": " + it.info;
+              if (packedIds.length === 8) {
+                if (!stats.kitPacked) {
+                  stats.kitPacked = true;
+                  stats.stars += 5;
+                  saveStats();
+                  renderHudAndTrophies();
+                }
+                launchConfetti();
+                playSound("fanfare");
+                document.getElementById("kitItemInfo").textContent = "🎉 COMPLETE FIRST AID KIT PACKED! +5 ⭐ Now try Rescue Missions!";
+                speakKidFriendly("Awesome! You packed a complete First Aid Kit!");
+              }
+              renderPackKit();
+            }
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function loadRescueMission() {
+        missionAnswered = false;
+        const m = RESCUE_MISSIONS[missionIdx % RESCUE_MISSIONS.length];
+        document.getElementById("missionNumVal").textContent = (missionIdx % RESCUE_MISSIONS.length) + 1;
+        document.getElementById("missionsDoneVal").textContent = stats.missionsCompleted;
+        document.getElementById("missionEmoji").textContent = m.emoji;
+        document.getElementById("missionTitle").textContent = m.title;
+        document.getElementById("missionDesc").textContent = m.desc;
+        document.getElementById("missionFeedback").classList.add("hidden");
+        document.getElementById("missionNextBtn").classList.add("hidden");
+        currentSpeakText = m.title + ". " + m.desc;
+
+        const correctText = m.opts[m.ans];
+        const shuffled = shuffle(m.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("missionOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (missionAnswered) return;
+            missionAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+            const fb = document.getElementById("missionFeedback");
+            if (txt === correctText) {
+              stats.stars += 15;
+              stats.missionsCompleted += 1;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("missionsDoneVal").textContent = stats.missionsCompleted;
+              launchConfetti();
+              playSound("fanfare");
+              fb.className = "feedback-box good";
+              fb.textContent = "🩹 Rescue Mission Complete! +15 ⭐ — " + m.exp;
+              speakKidFriendly("Awesome job! " + m.exp);
+            } else {
+              btn.classList.add("wrong");
+              playSound("boop");
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + m.exp;
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("missionNextBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 3: SAFE OR RISKY LAB ================= */
+      function loadChoiceScenario() {
+        choiceAnswered = false;
+        if (choiceDeck.length === 0) choiceDeck = shuffle(SAFE_RISKY_ITEMS);
+        const item = choiceDeck[choiceIdx % choiceDeck.length];
+
+        document.getElementById("choiceStreakVal").textContent = choiceStreak;
+        document.getElementById("choiceBestVal").textContent = stats.choiceBestStreak;
+        document.getElementById("choiceEmoji").textContent = item.emoji;
+        document.getElementById("choiceCatPill").textContent = item.cat;
+        document.getElementById("choiceScenarioText").textContent = item.text;
+        document.getElementById("choiceFeedback").classList.add("hidden");
+        document.getElementById("choiceNextBtn").classList.add("hidden");
+        document.getElementById("btnSafeChoice").disabled = false;
+        document.getElementById("btnRiskyChoice").disabled = false;
+        currentSpeakText = item.text + " Is this a Safe Choice or a Risky Choice?";
+      }
+
+      function answerSafeRisky(pickedSafe) {
+        if (choiceAnswered) return;
+        choiceAnswered = true;
+        document.getElementById("btnSafeChoice").disabled = true;
+        document.getElementById("btnRiskyChoice").disabled = true;
+
+        const item = choiceDeck[choiceIdx % choiceDeck.length];
+        const fb = document.getElementById("choiceFeedback");
+        if (pickedSafe === item.safe) {
+          stats.stars += 10;
+          stats.choiceCorrect += 1;
+          choiceStreak += 1;
+          if (choiceStreak > stats.choiceBestStreak) stats.choiceBestStreak = choiceStreak;
+          saveStats();
+          renderHudAndTrophies();
+          document.getElementById("choiceStreakVal").textContent = choiceStreak;
+          document.getElementById("choiceBestVal").textContent = stats.choiceBestStreak;
+          fb.className = "feedback-box good";
+          fb.textContent = "✅ Smart Safety Hero! +10 ⭐ — " + item.exp;
+          playSound("fanfare");
+          if (choiceStreak > 0 && choiceStreak % 5 === 0) launchConfetti();
+        } else {
+          choiceStreak = 0;
+          document.getElementById("choiceStreakVal").textContent = 0;
+          fb.className = "feedback-box bad";
+          fb.textContent = "💡 Good try! " + item.exp;
+          playSound("boop");
+        }
+        fb.classList.remove("hidden");
+        document.getElementById("choiceNextBtn").classList.remove("hidden");
+      }
+
+      /* ================= TAB 4: EMERGENCY HELPER DRILL ================= */
+      function loadDrillItem() {
+        drillAnswered = false;
+        if (drillDeck.length === 0) drillDeck = shuffle(DRILL_ITEMS);
+        const item = drillDeck[drillIdx % drillDeck.length];
+
+        document.getElementById("drillCorrectVal").textContent = stats.drillCorrect;
+        document.getElementById("drillEmoji").textContent = item.emoji;
+        document.getElementById("drillScenarioText").textContent = item.text;
+        document.getElementById("drillFeedback").classList.add("hidden");
+        document.getElementById("drillNextBtn").classList.add("hidden");
+        document.getElementById("btnCall911").disabled = false;
+        document.getElementById("btnAskAdult").disabled = false;
+        currentSpeakText = item.text + " Is this a 911 Emergency, or should you Ask a Trusted Adult?";
+      }
+
+      function answerDrill(pick) {
+        if (drillAnswered) return;
+        drillAnswered = true;
+        document.getElementById("btnCall911").disabled = true;
+        document.getElementById("btnAskAdult").disabled = true;
+
+        const item = drillDeck[drillIdx % drillDeck.length];
+        const fb = document.getElementById("drillFeedback");
+        if (pick === item.ans) {
+          stats.stars += 10;
+          stats.drillCorrect += 1;
+          saveStats();
+          renderHudAndTrophies();
+          document.getElementById("drillCorrectVal").textContent = stats.drillCorrect;
+          fb.className = "feedback-box good";
+          fb.textContent = "🚨 Calm & Smart! +10 ⭐ — " + item.exp;
+          playSound("fanfare");
+        } else {
+          fb.className = "feedback-box bad";
+          fb.textContent = "💡 Good try! " + item.exp;
+          playSound("boop");
+        }
+        fb.classList.remove("hidden");
+        document.getElementById("drillNextBtn").classList.remove("hidden");
+      }
+
+      /* ================= TAB 5: SAFETY ACADEMY QUIZ ================= */
+      function startQuiz() {
+        quizPos = 0; quizScore = 0;
+        document.getElementById("quizActiveView").classList.remove("hidden");
+        document.getElementById("quizSummaryView").classList.add("hidden");
+        loadQuizQuestion();
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        const pool = QUIZ_BANK[stats.ageTier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 8) * 100) + "%";
+        document.getElementById("quizQText").textContent = qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 15;
+              stats.quizCorrect += 1;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              fb.className = "feedback-box good";
+              fb.textContent = "🚒 Safety Hero Correct! +15 ⭐ — " + qObj.exp;
+              playSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + qObj.exp;
+              playSound("boop");
+            }
+
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").textContent = quizPos === 7 ? "🏆 See Quiz Summary →" : "🎓 Next Question →";
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderHudAndTrophies();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function showQuizSummary() {
+        if (quizScore > stats.quizBest) stats.quizBest = quizScore;
+        saveStats();
+        renderHudAndTrophies();
+        document.getElementById("quizActiveView").classList.add("hidden");
+        document.getElementById("quizSummaryView").classList.remove("hidden");
+        document.getElementById("quizSummaryTitle").textContent = "🎓 Quiz Complete: " + quizScore + " / 8!";
+        document.getElementById("quizSummaryText").textContent =
+          quizScore >= 6
+            ? "Awesome work, Rescue Hero! You unlocked the Quiz Champion badge!"
+            : "Great practice! Review the Safety Explorer cards and try again!";
+        if (quizScore >= 6) { launchConfetti(); playSound("fanfare"); }
+      }
+
+      /* ================= TAB & AGE TIER SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        ["explorer", "kit", "choices", "drill", "quiz", "trophy"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "explorer") {
+          document.getElementById("coachKicker").textContent = "🛡️ Safety Explorer";
+          setPartnerSpeech("Tap any of the 6 safety cards below to learn smart rules and Hero Tips!");
+          renderExplorer();
+        } else if (tab === "kit") {
+          document.getElementById("coachKicker").textContent = "🩹 First Aid Kit Builder";
+          setPartnerSpeech("Pack a real First Aid Kit or help your Pokémon buddies in 8 Rescue Missions!");
+          if (kitSub === "pack") renderPackKit();
+          else loadRescueMission();
+        } else if (tab === "choices") {
+          document.getElementById("coachKicker").textContent = "🚦 Safe or Risky? Lab";
+          setPartnerSpeech("Read each everyday scene and tap Safe Choice or Risky Choice!");
+          loadChoiceScenario();
+        } else if (tab === "drill") {
+          document.getElementById("coachKicker").textContent = "🚨 Emergency Helper Drill";
+          setPartnerSpeech("Learn the 4 Calm Hero Steps and sort 911 Emergencies vs. Ask a Trusted Adult!");
+          loadDrillItem();
+        } else if (tab === "quiz") {
+          document.getElementById("coachKicker").textContent = "🎓 Safety Academy Quiz";
+          setPartnerSpeech("Answer 8 age-scaled safety questions to earn +15 ⭐ each!");
+          startQuiz();
+        } else {
+          document.getElementById("coachKicker").textContent = "🏆 Trophy Case";
+          setPartnerSpeech("Collect all 6 Rescue Hero Badges and climb to Grand Rescue Guardian!");
+          renderHudAndTrophies();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.ageTier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        if (activeTab === "explorer") renderExplorer();
+        else if (activeTab === "quiz") startQuiz();
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      let savedVoiceStyle = "sweet";
+      try {
+        const s = localStorage.getItem("pkw_voice_style");
+        if (s && VOICE_PRESETS[s.toLowerCase()]) savedVoiceStyle = s.toLowerCase();
+      } catch (e) {}
+      applyVoiceStyle(savedVoiceStyle, false);
+
+      document.querySelectorAll(".voice-style-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyVoiceStyle(btn.getAttribute("data-style"), true); });
+      });
+
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        this.textContent = sfxOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        this.classList.toggle("off", !sfxOn);
+      });
+
+      document.getElementById("voiceBtn").addEventListener("click", function () {
+        voiceOn = !voiceOn;
+        this.textContent = voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+        this.classList.toggle("off", !voiceOn);
+        if (!voiceOn && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        speakKidFriendly(currentSpeakText || document.getElementById("coachBubble").textContent);
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+
+      ["explorer", "kit", "choices", "drill", "quiz", "trophy"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 1 events
+      document.getElementById("expReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+
+      // Tab 2 events
+      document.getElementById("sub-pack").addEventListener("click", function () {
+        kitSub = "pack";
+        this.classList.add("active");
+        document.getElementById("sub-missions").classList.remove("active");
+        document.getElementById("view-pack").classList.remove("hidden");
+        document.getElementById("view-missions").classList.add("hidden");
+        renderPackKit();
+      });
+      document.getElementById("sub-missions").addEventListener("click", function () {
+        kitSub = "missions";
+        this.classList.add("active");
+        document.getElementById("sub-pack").classList.remove("active");
+        document.getElementById("view-missions").classList.remove("hidden");
+        document.getElementById("view-pack").classList.add("hidden");
+        loadRescueMission();
+      });
+      document.getElementById("resetKitBtn").addEventListener("click", function () {
+        packedIds = [];
+        document.getElementById("kitItemInfo").textContent = "Tap real first aid supplies on the right to pack your kit! Watch out for 2 silly items!";
+        renderPackKit();
+      });
+      document.getElementById("missionReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("missionNextBtn").addEventListener("click", function () { missionIdx += 1; loadRescueMission(); });
+
+      // Tab 3 events
+      document.getElementById("btnSafeChoice").addEventListener("click", function () { answerSafeRisky(true); });
+      document.getElementById("btnRiskyChoice").addEventListener("click", function () { answerSafeRisky(false); });
+      document.getElementById("choiceReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("choiceNextBtn").addEventListener("click", function () { choiceIdx += 1; loadChoiceScenario(); });
+
+      // Tab 4 events
+      document.getElementById("btnCall911").addEventListener("click", function () { answerDrill("911"); });
+      document.getElementById("btnAskAdult").addEventListener("click", function () { answerDrill("adult"); });
+      document.getElementById("drillReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("drillNextBtn").addEventListener("click", function () { drillIdx += 1; loadDrillItem(); });
+
+      // Tab 5 events
+      document.getElementById("quizReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        if (quizPos === 7) showQuizSummary();
+        else { quizPos += 1; loadQuizQuestion(); }
+      });
+      document.getElementById("quizReplayBtn").addEventListener("click", startQuiz);
+      document.getElementById("quizNextTierBtn").addEventListener("click", function () {
+        const next = stats.ageTier === "easy" ? "med" : stats.ageTier === "med" ? "hard" : "easy";
+        setAgeTier(next);
+      });
+
+      // Tab 6 Safe Two-Step Inline Reset
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = {
+          stars: 0, badges: [], explored: ["road"], kitPacked: false, missionsCompleted: 0,
+          choiceCorrect: 0, choiceBestStreak: 0, drillCorrect: 0, quizCorrect: 0,
+          quizBest: 0, gamesPlayed: 1, partnerId: 58, ageTier: stats.ageTier
+        };
+        packedIds = [];
+        choiceStreak = 0;
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderPartners();
+        renderHudAndTrophies();
+        playSound("ding");
+      });
+
+      // Boot
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.ageTier);
+      });
+      renderPartners();
+      renderHudAndTrophies();
+      switchTab("explorer");
+    });
+  </script>
+</body>
+</html>
