@@ -1,1 +1,2727 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f59e0b" />
+  <title>🎲 Togepi's Probability, Spinners &amp; Fair Games Lab — Pokémon Kids World</title>
+  <style>
+    /* ================= TOGEPI CARNIVAL & EGGSHELL DESIGN TOKENS ================= */
+    :root {
+      --bg-page: linear-gradient(160deg, #fffbeb 0%, #e0f2fe 48%, #fce7f3 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #fffdf7;
+      --surface-sky: #f0f9ff;
+      --cream: #fef3c7;
+      --red: #ef4444;
+      --red-dark: #b91c1c;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-dark: #b45309;
+      --green: #10b981;
+      --green-dark: #047857;
+      --purple: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --radius: 20px;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 64px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Togepi carnival dot pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(239, 68, 68, 0.12) 2px, transparent 2px),
+        radial-gradient(rgba(2, 132, 199, 0.12) 2px, transparent 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP BAR ================= */
+    .top-bar {
+      position: sticky;
+      top: 6px;
+      z-index: 60;
+      background: linear-gradient(135deg, #ef4444 0%, #f59e0b 52%, #0284c7 100%);
+      color: #ffffff;
+      border: 2.5px solid #fef08a;
+      border-bottom: 5px solid #b45309;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef9c3, #facc15);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(0.98rem, 2.5vw, 1.36rem);
+      font-weight: 900;
+      color: #fef9c3;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #ffffff;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.8);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .badge-pill {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid #facc15;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    /* Voice Style Pill */
+    .voice-style-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.38);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.45);
+      border-radius: 14px;
+      padding: 2px;
+      gap: 2px;
+      min-height: 44px;
+    }
+
+    .voice-style-btn {
+      border: none;
+      background: transparent;
+      color: #fef9c3;
+      border-radius: 11px;
+      padding: 6px 9px;
+      min-height: 36px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .voice-style-btn.active {
+      background: #fef08a;
+      color: #422006;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ================= HERO BANNER, PARTNERS & AGE TIER ================= */
+    .hero-card {
+      background: var(--card-bg);
+      border: 2.5px solid #fde047;
+      border-bottom: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .hero-top {
+      background: linear-gradient(135deg, #0284c7 0%, #6366f1 52%, #ec4899 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 2.5px solid #fef08a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border: 2.5px solid rgba(250, 204, 21, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .hero-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--red);
+      border-bottom-color: var(--red-dark);
+      background: #fef2f2;
+      transform: translateY(-1px);
+    }
+
+    .age-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      border: 2px solid #94a3b8;
+      border-radius: 15px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-height: 40px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+    }
+
+    /* ================= 6 INTERACTIVE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 500px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid #bae6fd;
+      border-bottom: 4px solid var(--blue);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.1);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #422006;
+      border-color: #fef08a;
+      border-bottom-color: #92400e;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid #bae6fd;
+      border-bottom: 5px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-speak  { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.72); }
+    .btn-red    { background: #ef4444; border-bottom-color: #991b1b; }
+    .btn-blue   { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-gold   { background: #facc15; border-bottom-color: #a16207; color: #422006; }
+    .btn-green  { background: #10b981; border-bottom-color: #065f46; }
+    .btn-purple { background: #8b5cf6; border-bottom-color: #5b21b6; }
+    .btn-slate  { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--blue);
+      border-bottom: 4px solid var(--blue-dark);
+      background: var(--surface-sky);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 46px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      color: #ffffff;
+      border-color: #fef08a;
+      border-bottom-color: #991b1b;
+    }
+
+    /* ================= TAB 1: CHANCE METER & SORTER ================= */
+    .chance-scale-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .chance-scale-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .chance-level-btn {
+      border: 3px solid #cbd5e1;
+      border-bottom: 6px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .chance-level-btn:hover { transform: translateY(-2px); }
+    .chance-level-btn.active { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14); }
+    .chance-level-btn[data-lvl="impossible"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    .chance-level-btn[data-lvl="unlikely"]   { border-color: #f97316; background: #fff7ed; color: #9a3412; }
+    .chance-level-btn[data-lvl="equal"]      { border-color: #eab308; background: #fefce8; color: #854d0e; }
+    .chance-level-btn[data-lvl="likely"]     { border-color: #22c55e; background: #f0fdf4; color: #166534; }
+    .chance-level-btn[data-lvl="certain"]    { border-color: #0284c7; background: #f0f9ff; color: #075985; }
+
+    .chance-detail-card {
+      background: var(--surface-soft);
+      border: 2.5px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 620px) {
+      .chance-detail-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+
+    .sorter-box {
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border: 2.5px solid #7dd3fc;
+      border-radius: 22px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      text-align: center;
+    }
+
+    /* ================= TAB 2: SPINNER STUDIO ================= */
+    .spinner-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 15px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .spinner-layout { grid-template-columns: 1fr; }
+    }
+
+    .spinner-stage {
+      background: radial-gradient(circle, #fffbeb 0%, #e0f2fe 100%);
+      border: 3px solid var(--gold);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spinner-svg-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+    }
+
+    .spinner-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .slice-path {
+      cursor: pointer;
+      transition: opacity 0.14s ease;
+    }
+
+    .slice-path:hover {
+      opacity: 0.86;
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      width: 100%;
+    }
+
+    @media (max-width: 480px) {
+      .palette-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .paint-btn {
+      border: 3px solid transparent;
+      border-bottom: 5px solid rgba(15, 23, 42, 0.3);
+      border-radius: 14px;
+      padding: 8px 6px;
+      min-height: 46px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .paint-btn.active {
+      box-shadow: 0 0 0 4px #0f172a;
+      transform: translateY(-2px);
+    }
+
+    .odds-panel {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .odds-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .mission-box {
+      background: linear-gradient(135deg, #fef9c3, #fde68a);
+      border: 2.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: #451a03;
+      font-weight: 900;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ================= TAB 3: BAG & DICE LAB ================= */
+    .bag-dice-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .bag-dice-grid { grid-template-columns: 1fr; }
+    }
+
+    .lab-card {
+      background: var(--surface-soft);
+      border: 2.5px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      text-align: center;
+    }
+
+    .bag-pouch {
+      width: 100%;
+      max-width: 320px;
+      min-height: 112px;
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 3px solid #b45309;
+      border-radius: 26px 26px 36px 36px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: inset 0 4px 10px rgba(180, 83, 9, 0.16);
+    }
+
+    .bag-ball {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .pulled-ball-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid #facc15;
+    }
+
+    .dice-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 92px;
+    }
+
+    @keyframes diceBounce {
+      0%   { transform: rotate(0deg) scale(1); }
+      35%  { transform: rotate(18deg) scale(1.12); }
+      70%  { transform: rotate(-14deg) scale(0.95); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .rolling-anim {
+      animation: diceBounce 0.36s ease;
+    }
+
+    /* ================= TAB 4: FAIR OR UNFAIR ================= */
+    .carnival-card {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border: 2.5px solid #fde047;
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .fair-btns-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    @media (max-width: 460px) {
+      .fair-btns-row { grid-template-columns: 1fr; }
+    }
+
+    /* ================= SHARED CHOICES, QUIZ, TROPHIES & FEEDBACK ================= */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) { border-color: var(--blue); transform: translateY(-2px); }
+    .choice-card.correct { background: #dcfce7; border-color: #16a34a; border-bottom-color: #14532d; color: #14532d; }
+    .choice-card.wrong   { background: #ffe4e6; border-color: #e11d48; border-bottom-color: #881337; color: #881337; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #ef4444, #facc15, #0284c7);
+      transition: width 0.3s ease;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #e11d48; color: #881337; }
+    .feedback-box.hint { background: #fef9c3; border: 2px solid #f59e0b; color: #78350f; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      border-bottom: 5px solid var(--gold-dark);
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+      opacity: 1;
+    }
+
+    .badge-name { font-size: 0.92rem; font-weight: 900; color: #0f172a; }
+    .badge-desc { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .metric-pill {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .metric-lbl { font-size: 0.7rem; font-weight: 900; color: #7dd3fc; text-transform: uppercase; }
+    .metric-val { font-size: 1.15rem; font-weight: 900; color: #fef08a; margin-top: 2px; }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <!-- ================= TOP BAR ================= -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎲</div>
+        <div>
+          <h1>🎲 Togepi's Probability, Spinners &amp; Fair Games Lab</h1>
+          <p>Explore chance, design spinners, roll dice &amp; spot fair carnival games!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">← Back to Hub</a>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="badge-pill">🏆 <span id="hudBadgeCount">0</span>/6</span>
+        <div class="voice-style-pill" role="group" aria-label="Voice Style">
+          <button class="voice-style-btn active" data-style="sweet" type="button">Sweet</button>
+          <button class="voice-style-btn" data-style="playful" type="button">Playful</button>
+          <button class="voice-style-btn" data-style="calm" type="button">Calm</button>
+        </div>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 Sound: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Voice: On</button>
+      </div>
+    </header>
+
+    <!-- ================= HERO BANNER, PARTNERS & AGE TIER ================= -->
+    <section class="hero-card" aria-label="Partner and Age Selector">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Selected Lucky Partner"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🌈 Chance Meter</div>
+            <p id="coachBubble" class="coach-bubble">Toge-prii! Tap any level on the Chance Meter to discover how likely things are!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <div class="hero-controls-row">
+        <div class="partner-list" id="partnerList">
+          <span style="font-weight:900; font-size:0.86rem; color:#b91c1c;">🍀 Lucky Partner:</span>
+        </div>
+
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">⚡ Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">🚀 Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 INTERACTIVE TABS ================= -->
+    <nav class="mode-tabs" aria-label="Probability Lab Modes">
+      <button id="tab-chance" class="tab-btn active" type="button">🌈 Chance Meter</button>
+      <button id="tab-spinner" class="tab-btn" type="button">🎡 Spinner Studio</button>
+      <button id="tab-bag" class="tab-btn" type="button">🎲 Bag &amp; Dice Lab</button>
+      <button id="tab-fair" class="tab-btn" type="button">⚖️ Fair or Unfair?</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Lucky Quiz</button>
+      <button id="tab-trophy" class="tab-btn" type="button">🏆 Trophy Case</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- ================= TAB 1: CHANCE METER & SORTER ================= -->
+      <section id="panel-chance" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="chanceScaleRow" class="chance-scale-row"></div>
+
+        <div class="chance-detail-card">
+          <div id="chanceSvgWrap"></div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <h2 id="chanceTitle" style="margin:0; font-size:1.25rem; color:#0f172a;">🚫 Impossible (0%)</h2>
+              <button id="chanceReadBtn" class="tactile-btn btn-blue" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🔊 Read Aloud</button>
+            </div>
+            <p id="chanceDesc" style="margin:0; font-size:0.95rem; font-weight:700; color:#334155; line-height:1.45;"></p>
+            <div style="font-size:0.86rem; font-weight:800; color:#0369a1;" id="chanceExamples"></div>
+          </div>
+        </div>
+
+        <!-- Chance Sorter Mini-Game -->
+        <div class="sorter-box">
+          <div style="font-weight:900; font-size:0.88rem; color:#0369a1;">
+            🎯 Chance Sorter Mini-Game • 🔥 Streak: <span id="sorterStreakVal">0</span>
+          </div>
+          <h3 id="sorterScenarioText" style="margin:0; max-width:640px; font-size:1.18rem; color:#0f172a;">
+            The sun rises in the morning.
+          </h3>
+          <div id="sorterBtnsRow" class="chance-scale-row" style="width:100%; max-width:720px;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="sorterReadBtn" class="tactile-btn btn-blue" style="min-height:42px; padding:7px 13px; font-size:0.84rem;" type="button">🔊 Read Scenario</button>
+            <button id="sorterNextBtn" class="tactile-btn btn-green hidden" type="button">🌈 Next Scenario →</button>
+          </div>
+          <div id="sorterFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: SPINNER STUDIO ================= -->
+      <section id="panel-spinner" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="sub-tabs">
+          <button id="spinFreeBtn" class="sub-btn active" type="button">🎡 Free Spin Lab</button>
+          <button id="spinMissionBtn" class="sub-btn" type="button">🎯 Spinner Missions (+15 ⭐)</button>
+        </div>
+
+        <div id="spinnerMissionBox" class="mission-box hidden">
+          <span id="spinnerMissionText">🎯 Mission: Make Pikachu Yellow LIKELY to win!</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="spinnerHintBtn" class="tactile-btn btn-blue" style="padding:6px 12px; min-height:38px; font-size:0.8rem;" type="button">💡 Hint</button>
+            <button id="spinnerCheckBtn" class="tactile-btn btn-green" style="padding:6px 12px; min-height:38px; font-size:0.8rem;" type="button">✅ Check My Spinner</button>
+            <button id="spinnerNextMissionBtn" class="tactile-btn btn-purple" style="padding:6px 12px; min-height:38px; font-size:0.8rem;" type="button">🎲 Next</button>
+          </div>
+        </div>
+
+        <div class="spinner-layout">
+          <div class="spinner-stage">
+            <div style="display:flex; gap:7px; flex-wrap:wrap; justify-content:center; align-items:center;">
+              <span style="font-size:0.82rem; font-weight:900; color:#475569;">Slices:</span>
+              <button class="sub-btn slice-count-btn active" data-slices="4" style="min-height:36px; padding:5px 12px; font-size:0.82rem;" type="button">4</button>
+              <button class="sub-btn slice-count-btn" data-slices="6" style="min-height:36px; padding:5px 12px; font-size:0.82rem;" type="button">6</button>
+              <button class="sub-btn slice-count-btn" data-slices="8" style="min-height:36px; padding:5px 12px; font-size:0.82rem;" type="button">8</button>
+            </div>
+
+            <div class="spinner-svg-wrap">
+              <svg id="spinnerSvg" viewBox="0 0 300 310" role="img" aria-label="Interactive Probability Spinner"></svg>
+            </div>
+
+            <div style="font-size:0.8rem; font-weight:800; color:#475569; text-align:center;">
+              🎨 Tap a color below, then tap any slice on the spinner to paint it!
+            </div>
+
+            <div class="palette-row" id="paletteRow"></div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="spinOneBtn" class="tactile-btn btn-red" type="button">🎡 Spin x1</button>
+              <button id="spinTenBtn" class="tactile-btn btn-purple" type="button">⚡ Fast Spin x10</button>
+              <button id="resetSpinsBtn" class="tactile-btn btn-slate" style="padding:8px 12px; font-size:0.82rem;" type="button">🧹 Reset Tally</button>
+            </div>
+          </div>
+
+          <div class="odds-panel">
+            <div style="font-weight:900; font-size:0.9rem; color:#0369a1;">📊 Live Predicted Odds</div>
+            <div id="oddsBreakdownList" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+            <div style="font-weight:900; font-size:0.9rem; color:#6d28d9; margin-top:6px;">
+              🧪 Experimental Results (<span id="totalSpinsVal">0</span> Spins)
+            </div>
+            <div id="expResultsList" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+        </div>
+
+        <div id="spinnerFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- ================= TAB 3: POKE-BAG & DICE LAB ================= -->
+      <section id="panel-bag" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="bag-dice-grid">
+          <!-- Section A: Mystery Poké-Bag -->
+          <div class="lab-card">
+            <div style="font-size:0.84rem; font-weight:900; color:#b45309; text-transform:uppercase;">🎒 Mystery Poké-Bag</div>
+            <div id="bagPouch" class="bag-pouch" aria-label="Colored Pokéballs inside the bag"></div>
+            <div id="pulledBallWrap" class="pulled-ball-badge hidden">Pulled: 🔴 Red!</div>
+            <h3 id="bagQuestionText" style="margin:0; font-size:1.06rem; color:#0f172a;">Which color is MOST likely to be pulled?</h3>
+            <div id="bagOpts" class="choices-grid" style="max-width:100%;"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="pullBagBtn" class="tactile-btn btn-gold" type="button">✋ Pull from Bag!</button>
+              <button id="nextBagBtn" class="tactile-btn btn-green hidden" type="button">🎒 New Bag →</button>
+            </div>
+            <div id="bagFeedback" class="feedback-box hidden"></div>
+          </div>
+
+          <!-- Section B: Lucky Dice & Coin Roller -->
+          <div class="lab-card">
+            <div style="font-size:0.84rem; font-weight:900; color:#0369a1; text-transform:uppercase;">🎲 Lucky Dice &amp; Coin Roller</div>
+            <div class="sub-tabs">
+              <button class="sub-btn roller-mode-btn active" data-mode="coin" style="min-height:38px; padding:6px 11px; font-size:0.82rem;" type="button">🪙 Coin</button>
+              <button class="sub-btn roller-mode-btn" data-mode="die1" style="min-height:38px; padding:6px 11px; font-size:0.82rem;" type="button">🎲 1 Die</button>
+              <button class="sub-btn roller-mode-btn" data-mode="die2" style="min-height:38px; padding:6px 11px; font-size:0.82rem;" type="button">🎲🎲 2 Dice</button>
+            </div>
+
+            <div id="diceStage" class="dice-stage"></div>
+            <div id="diceResultTxt" style="font-weight:900; font-size:1rem; color:#0f172a;">Tap Roll / Flip to test!</div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="rollNowBtn" class="tactile-btn btn-blue" type="button">🎲 Roll / Flip!</button>
+              <button id="clearTallyBtn" class="tactile-btn btn-slate" style="padding:8px 12px; font-size:0.82rem;" type="button">🧹 Clear Tally</button>
+            </div>
+
+            <div id="diceTallyBox" style="width:100%; display:flex; flex-direction:column; gap:4px; max-height:140px; overflow-y:auto;"></div>
+
+            <div style="width:100%; background:#f0f9ff; border:2px solid #7dd3fc; border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+              <div style="font-size:0.8rem; font-weight:900; color:#0369a1;">💡 Quick Odds Challenge (+10 ⭐):</div>
+              <div id="diceChallengeQ" style="font-size:0.92rem; font-weight:900; color:#0f172a;"></div>
+              <div id="diceChallengeOpts" style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;"></div>
+              <div id="diceChallengeFb" class="feedback-box hidden" style="font-size:0.86rem; padding:8px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: FAIR OR UNFAIR? ================= -->
+      <section id="panel-fair" class="hidden">
+        <div class="carnival-card">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:900; font-size:0.9rem; color:#b45309;">
+            <span>🔥 Fair Judge Streak: <span id="fairStreakVal">0</span></span>
+            <span>•</span>
+            <span>🏆 Best Streak: <span id="fairBestVal">0</span></span>
+          </div>
+
+          <div id="fairSvgWrap" style="min-height:130px; display:flex; align-items:center; justify-content:center;"></div>
+          <h2 id="fairTitle" style="margin:0; font-size:1.25rem; color:#0f172a;">Carnival Game</h2>
+          <p id="fairDesc" style="margin:0; max-width:580px; font-size:0.98rem; font-weight:800; color:#334155; line-height:1.42;"></p>
+
+          <div class="fair-btns-row">
+            <button id="btnFair" class="tactile-btn btn-green" style="min-height:56px; font-size:1.06rem;" type="button">⚖️ FAIR!</button>
+            <button id="btnUnfair" class="tactile-btn btn-red" style="min-height:56px; font-size:1.06rem;" type="button">🚫 UNFAIR!</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="fairReadBtn" class="tactile-btn btn-blue" style="min-height:42px; font-size:0.84rem;" type="button">🔊 Read Game Rule</button>
+            <button id="fairNextBtn" class="tactile-btn btn-gold hidden" type="button">⚖️ Next Carnival Game →</button>
+          </div>
+          <div id="fairFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: LUCKY QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div id="quizActiveView" class="carnival-card">
+          <div style="font-weight:900; font-size:0.9rem; color:#0369a1;">
+            Question <span id="quizNumVal">1</span> / 8 • Score: <span id="quizScoreVal">0</span> / 8 • Best: <span id="quizBestVal">0</span>/8
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+          <div id="quizVisualWrap" class="hidden"></div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:650px; font-size:clamp(1.08rem, 2.5vw, 1.3rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-blue" type="button">🔊 Read Aloud</button>
+            <button id="quizNextBtn" class="tactile-btn btn-green hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <div id="quizSummaryView" class="carnival-card hidden">
+          <div style="font-size:3.5rem;">🎉🎲</div>
+          <h2 id="quizSummaryTitle" style="margin:0; color:#0f172a;">Quiz Complete!</h2>
+          <p id="quizSummaryText" style="margin:0; font-size:1.05rem; font-weight:800; color:#334155;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReplayBtn" class="tactile-btn btn-green" type="button">🔄 Play Again</button>
+            <button id="quizNextTierBtn" class="tactile-btn btn-gold" type="button">⬆️ Try Next Age Tier</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 6: TROPHY CASE ================= -->
+      <section id="panel-trophy" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="lab-card" style="width:100%;">
+          <div style="font-size:1.18rem; font-weight:900; color:#b45309;">
+            🎖️ Probability Rank: <span id="trophyRankName">Lucky Hatchling</span>
+          </div>
+          <div class="progress-track">
+            <div id="rankProgressFill" class="progress-fill" style="width:10%;"></div>
+          </div>
+          <div id="rankNextHint" style="font-size:0.84rem; font-weight:800; color:#475569;">
+            Earn 50 stars to reach Spinner Scout!
+          </div>
+
+          <div class="metrics-row" style="max-width:740px;">
+            <div class="metric-pill"><div class="metric-lbl">Chance Levels</div><div class="metric-val" id="statLevels">1/5</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Spinner Missions</div><div class="metric-val" id="statSpinners">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Bag/Dice Wins</div><div class="metric-val" id="statBags">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Fair Best Streak</div><div class="metric-val" id="statFairBest">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Best Quiz</div><div class="metric-val" id="statQuizBest">0/8</div></div>
+          </div>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid"></div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="resetInitBtn" class="tactile-btn btn-red" type="button">🗑️ Reset Progress</button>
+        </div>
+        <div id="resetConfirmBox" class="reset-confirm-box hidden">
+          <span>Are you sure?</span>
+          <button id="resetYesBtn" class="tactile-btn btn-red" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+          <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + TOGEPI EGGSHELL FALLBACK SVG ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG_URI =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<circle cx="40" cy="40" r="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="3.5"/>' +
+          '<path d="M16,44 Q16,70 40,70 Q64,70 64,44 L54,50 L46,42 L40,50 L34,42 L26,50 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>' +
+          '<polygon points="30,54 36,54 33,60" fill="#ef4444"/><polygon points="46,56 52,56 49,62" fill="#0284c7"/>' +
+          '<circle cx="40" cy="30" r="14" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/>' +
+          '<circle cx="35" cy="29" r="2" fill="#0f172a"/><circle cx="45" cy="29" r="2" fill="#0f172a"/>' +
+          '<path d="M36,34 Q40,38 44,34" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>' +
+          '</svg>'
+        );
+
+      function createPokeImg(id, altText) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = FALLBACK_SVG_URI;
+        };
+        return img;
+      }
+
+      /* ================= KID-FRIENDLY VOICE HELPER ================= */
+      const VOICE_PRESETS = {
+        sweet:   { pitch: 1.18, rate: 0.96 },
+        playful: { pitch: 1.28, rate: 1.03 },
+        calm:    { pitch: 1.06, rate: 0.90 }
+      };
+
+      let preferredVoice = null;
+      let voiceStyle = "sweet";
+      let sfxOn = true;
+      let voiceOn = true;
+
+      function pickKidFriendlyVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+
+        const priorityNames = [
+          "Microsoft Ana",
+          "Microsoft Aria",
+          "Microsoft Jenny",
+          "Google US English",
+          "Samantha",
+          "Flo",
+          "Sandy",
+          "Karen",
+          "Google UK English Female"
+        ];
+
+        for (let i = 0; i < priorityNames.length; i++) {
+          const target = priorityNames[i];
+          const match = voices.find(function (v) { return v.name && v.name.indexOf(target) !== -1; });
+          if (match) return match;
+        }
+
+        return (
+          voices.find(function (v) { return /en/i.test(v.lang) && /natural|female|samantha|zira|jenny|aria/i.test(v.name); }) ||
+          voices.find(function (v) { return /en/i.test(v.lang); }) ||
+          voices[0]
+        );
+      }
+
+      if ("speechSynthesis" in window) {
+        preferredVoice = pickKidFriendlyVoice();
+        window.speechSynthesis.onvoiceschanged = function () {
+          preferredVoice = pickKidFriendlyVoice();
+        };
+      }
+
+      function speakKidFriendly(text) {
+        if (!voiceOn || !text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          if (!preferredVoice) preferredVoice = pickKidFriendlyVoice();
+          if (preferredVoice) utter.voice = preferredVoice;
+          const preset = VOICE_PRESETS[voiceStyle] || VOICE_PRESETS.sweet;
+          utter.lang = "en-US";
+          utter.pitch = preset.pitch;
+          utter.rate = preset.rate;
+          utter.volume = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function applyVoiceStyle(styleKey, playSample) {
+        const key = VOICE_PRESETS[styleKey] ? styleKey : "sweet";
+        voiceStyle = key;
+        try { localStorage.setItem("pkw_voice_style", key); } catch (e) {}
+        document.querySelectorAll(".voice-style-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-style") === key);
+        });
+        if (playSample) speakKidFriendly("Yay! Let's play with probability!");
+      }
+
+      /* ================= 5 SELECTABLE LUCKY PARTNERS ================= */
+      const PARTNERS = [
+        { id: 175, name: "Togepi",  quote: "Toge-prii! Let's spin, roll, and discover how lucky every game really is!" },
+        { id: 385, name: "Jirachi", quote: "Wishes are fun, but knowing the odds helps you predict the future!" },
+        { id: 52,  name: "Meowth",  quote: "Hey! Always check if a carnival spinner is FAIR before you play!" },
+        { id: 113, name: "Chansey", quote: "With equal chances, everyone gets a happy, fair turn!" },
+        { id: 25,  name: "Pikachu", quote: "Pika-pi! Let's test our predictions with 10 super-fast spins!" }
+      ];
+
+      /* ================= TAB 1: 5 CHANCE METER LEVELS & 15 SCENARIOS ================= */
+      const CHANCE_LEVELS = [
+        {
+          id: "impossible", label: "Impossible", pct: "0%", icon: "🚫",
+          pokeEx: "Pokémon Example: A Magikarp flying to the moon.",
+          realEx: "Real-World Example: Rolling a 9 on a normal 6-sided die.",
+          desc: {
+            easy: "Impossible means it can NEVER happen—not even once!",
+            med: "Impossible means 0 out of all chances (fraction 0/6). There is zero way for it to happen.",
+            hard: "An impossible event has a theoretical probability of 0 (0%). No favorable outcomes exist in the sample space."
+          },
+          svg: '<svg viewBox="0 0 80 80" width="76" height="76"><circle cx="40" cy="40" r="34" fill="#fef2f2" stroke="#ef4444" stroke-width="5"/><line x1="18" y1="18" x2="62" y2="62" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/><text x="40" y="48" font-size="22" font-weight="900" fill="#991b1b" text-anchor="middle">0%</text></svg>'
+        },
+        {
+          id: "unlikely", label: "Unlikely", pct: "1%–49%", icon: "🌦️",
+          pokeEx: "Pokémon Example: Pulling 1 Blue ball from a bag with 9 Red and 1 Blue.",
+          realEx: "Real-World Example: Rolling a 6 on your very first roll of a die (1/6).",
+          desc: {
+            easy: "Unlikely means it probably WON'T happen, though it still could!",
+            med: "Unlikely means fewer than half of the outcomes match—like 1/4 or 1/6.",
+            hard: "An unlikely event has a probability strictly between 0% and 50% (0 < P < 0.5)."
+          },
+          svg: '<svg viewBox="0 0 80 80" width="76" height="76"><circle cx="40" cy="40" r="34" fill="#fff7ed" stroke="#f97316" stroke-width="5"/><path d="M40,40 L40,10 A30,30 0 0,1 66,25 Z" fill="#f97316"/><text x="40" y="62" font-size="14" font-weight="900" fill="#9a3412" text-anchor="middle">1/6</text></svg>'
+        },
+        {
+          id: "equal", label: "Equally Likely", pct: "50/50", icon: "⚖️",
+          pokeEx: "Pokémon Example: A spinner with 2 Red slices and 2 Blue slices.",
+          realEx: "Real-World Example: Flipping a fair coin and landing on Heads.",
+          desc: {
+            easy: "Equally Likely (50/50) means both choices have the exact same chance!",
+            med: "Equally Likely means exactly half (1/2 or 50%) of the outcomes are favorable—completely fair!",
+            hard: "An equally likely event has a probability of 1/2 = 0.5 = 50%, balancing favorable and unfavorable outcomes."
+          },
+          svg: '<svg viewBox="0 0 80 80" width="76" height="76"><circle cx="40" cy="40" r="34" fill="#fefce8" stroke="#eab308" stroke-width="5"/><path d="M40,6 A34,34 0 0,1 40,74 Z" fill="#facc15"/><text x="40" y="46" font-size="16" font-weight="900" fill="#422006" text-anchor="middle">50/50</text></svg>'
+        },
+        {
+          id: "likely", label: "Likely", pct: "51%–99%", icon: "🌤️",
+          pokeEx: "Pokémon Example: Picking a Red berry from a bag of 9 Red and 1 Blue.",
+          realEx: "Real-World Example: Rolling a number LESS than 6 on a regular die (5/6).",
+          desc: {
+            easy: "Likely means it will PROBABLY happen most of the time!",
+            med: "Likely means more than half of the outcomes match—like 3/4 or 5/6.",
+            hard: "A likely event has a probability strictly between 50% and 100% (0.5 < P < 1)."
+          },
+          svg: '<svg viewBox="0 0 80 80" width="76" height="76"><circle cx="40" cy="40" r="34" fill="#f0fdf4" stroke="#22c55e" stroke-width="5"/><path d="M40,40 L40,8 A32,32 0 1,1 12,56 Z" fill="#22c55e"/><text x="40" y="48" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">75%</text></svg>'
+        },
+        {
+          id: "certain", label: "Certain", pct: "100%", icon: "☀️",
+          pokeEx: "Pokémon Example: Pulling a Yellow ball from a bag that ONLY has Yellow balls.",
+          realEx: "Real-World Example: The sun rising in the morning.",
+          desc: {
+            easy: "Certain means it will ALWAYS happen, 100% for sure!",
+            med: "Certain means every single outcome matches (like 4/4 = 1 whole = 100%).",
+            hard: "A certain event has a probability of 1 (100%)—every outcome in the sample space is favorable."
+          },
+          svg: '<svg viewBox="0 0 80 80" width="76" height="76"><circle cx="40" cy="40" r="34" fill="#0284c7" stroke="#0c4a6e" stroke-width="5"/><text x="40" y="48" font-size="18" font-weight="900" fill="#fef08a" text-anchor="middle">100%</text></svg>'
+        }
+      ];
+
+      const SORTER_SCENARIOS = [
+        { q: "The sun rises in the morning.", ans: "certain", exp: "Every morning the sun rises—that's 100% Certain!" },
+        { q: "A Magikarp flies to the moon.", ans: "impossible", exp: "Magikarp can only splash, never fly to the moon—Impossible (0%)!" },
+        { q: "Flipping a fair coin lands on Heads.", ans: "equal", exp: "A fair coin has 1 Heads and 1 Tails—Equally Likely (50/50)!" },
+        { q: "Picking a Red berry from a bag of 9 Red and 1 Blue.", ans: "likely", exp: "9 out of 10 are Red—very Likely!" },
+        { q: "Picking a Blue berry from a bag of 9 Red and 1 Blue.", ans: "unlikely", exp: "Only 1 out of 10 is Blue—Unlikely!" },
+        { q: "Rolling a 7 on a standard 6-sided die.", ans: "impossible", exp: "A standard die only has numbers 1 through 6—Impossible!" },
+        { q: "Pulling a Yellow Pokéball from a bag of 5 Yellow Pokéballs.", ans: "certain", exp: "Every single ball is Yellow—100% Certain!" },
+        { q: "Rolling an EVEN number (2, 4, or 6) on a fair 6-sided die.", ans: "equal", exp: "3 even numbers and 3 odd numbers—Equally Likely (3/6 = 50%)!" },
+        { q: "Rolling a number less than 6 on a regular die.", ans: "likely", exp: "1, 2, 3, 4, and 5 all win (5 out of 6)—Likely!" },
+        { q: "Spinning a 4-slice spinner with 3 Green and 1 Red, and landing on Red.", ans: "unlikely", exp: "Only 1 out of 4 slices is Red—Unlikely (25%)!" },
+        { q: "Tomorrow comes right after today.", ans: "certain", exp: "Tomorrow always follows today—100% Certain!" },
+        { q: "Snow falling in the middle of a scorching hot desert noon.", ans: "unlikely", exp: "It almost never snows in a hot desert—Unlikely!" },
+        { q: "Picking a Green marble from a jar with ONLY Red and Blue marbles.", ans: "impossible", exp: "There are zero Green marbles in the jar—Impossible!" },
+        { q: "Spinning a 6-slice spinner with 3 Yellow and 3 Blue, and landing on Yellow.", ans: "equal", exp: "3 out of 6 slices is exactly half—Equally Likely (50/50)!" },
+        { q: "Spinning an 8-slice spinner with 7 Red and 1 Green, and landing on Red.", ans: "likely", exp: "7 out of 8 slices are Red—very Likely!" }
+      ];
+
+      /* ================= TAB 2: SPINNER COLORS & 8 MISSIONS ================= */
+      const SPIN_COLORS = [
+        { id: "red",    name: "Charmander Red",  short: "Red",    hex: "#ef4444", emoji: "🔥" },
+        { id: "blue",   name: "Squirtle Blue",   short: "Blue",   hex: "#0284c7", emoji: "💧" },
+        { id: "yellow", name: "Pikachu Yellow",  short: "Yellow", hex: "#facc15", emoji: "⚡" },
+        { id: "green",  name: "Bulbasaur Green", short: "Green",  hex: "#10b981", emoji: "🌿" }
+      ];
+
+      const SPINNER_MISSIONS = [
+        {
+          text: "🎯 Mission 1: Make Pikachu Yellow LIKELY to win (more than half the slices)!",
+          hint: "Paint more than half of the slices Yellow, but leave at least 1 slice another color!",
+          check: function (s) { const c = countColor(s, "yellow"); return c > s.length / 2 && c < s.length; }
+        },
+        {
+          text: "🎯 Mission 2: Make Squirtle Blue IMPOSSIBLE to win (0 Blue slices)!",
+          hint: "Make sure ZERO slices are painted Blue!",
+          check: function (s) { return countColor(s, "blue") === 0; }
+        },
+        {
+          text: "🎯 Mission 3: Make a 50/50 FAIR spinner between Red and Blue only!",
+          hint: "Paint half the slices Red and the other half Blue!",
+          check: function (s) { return countColor(s, "red") === s.length / 2 && countColor(s, "blue") === s.length / 2; }
+        },
+        {
+          text: "🎯 Mission 4: Make Charmander Red CERTAIN to win (100% Red)!",
+          hint: "Paint EVERY single slice Red!",
+          check: function (s) { return countColor(s, "red") === s.length; }
+        },
+        {
+          text: "🎯 Mission 5: Make ALL 4 Pokémon colors EQUALLY LIKELY to win!",
+          hint: "Use 4 or 8 slices and give every color the exact same number of slices!",
+          check: function (s) {
+            const per = s.length / 4;
+            return s.length % 4 === 0 && SPIN_COLORS.every(function (c) { return countColor(s, c.id) === per; });
+          }
+        },
+        {
+          text: "🎯 Mission 6: Make Bulbasaur Green UNLIKELY (at least 1 slice, but less than half)!",
+          hint: "Paint 1 slice Green, and paint the rest other colors!",
+          check: function (s) { const c = countColor(s, "green"); return c >= 1 && c < s.length / 2; }
+        },
+        {
+          text: "🎯 Mission 7: Set Slices to 8 and give Bulbasaur Green an exact 3/8 chance!",
+          hint: "Switch Slices to 8, then paint exactly 3 slices Green!",
+          check: function (s) { return s.length === 8 && countColor(s, "green") === 3; }
+        },
+        {
+          text: "🎯 Mission 8: Set Slices to 4 and give Pikachu Yellow a 75% (3/4) chance!",
+          hint: "Switch Slices to 4, then paint 3 slices Yellow and 1 slice another color!",
+          check: function (s) { return s.length === 4 && countColor(s, "yellow") === 3; }
+        }
+      ];
+
+      /* ================= TAB 4: 12 FAIR OR UNFAIR CARNIVAL GAMES ================= */
+      const FAIR_GAMES = [
+        {
+          title: "Equal Halves Spinner",
+          desc: "Red wins on 2 slices, Blue wins on 2 slices. Is this carnival spinner FAIR?",
+          fair: true,
+          exp: "FAIR! Both Red and Blue have 2 out of 4 slices (50/50)!",
+          svg: '<svg viewBox="0 0 120 120" width="110" height="110"><circle cx="60" cy="60" r="52" fill="#ef4444" stroke="#0f172a" stroke-width="3"/><path d="M60,8 A52,52 0 0,1 60,112 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3"/><line x1="8" y1="60" x2="112" y2="60" stroke="#0f172a" stroke-width="2"/><circle cx="60" cy="60" r="6" fill="#fef08a"/></svg>'
+        },
+        {
+          title: "Meowth's Giant Red Spinner",
+          desc: "Meowth wins on Red (3 slices). You win on Blue (1 slice). Is this FAIR?",
+          fair: false,
+          exp: "UNFAIR! Meowth has 3/4 (75%) of the spinner while you only have 1/4 (25%)!",
+          svg: '<svg viewBox="0 0 120 120" width="110" height="110"><circle cx="60" cy="60" r="52" fill="#ef4444" stroke="#0f172a" stroke-width="3"/><path d="M60,60 L60,8 A52,52 0 0,1 112,60 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3"/><circle cx="60" cy="60" r="6" fill="#fef08a"/></svg>'
+        },
+        {
+          title: "Odd vs. Even Dice Duel",
+          desc: "Player A wins on Even rolls (2, 4, 6). Player B wins on Odd rolls (1, 3, 5). FAIR?",
+          fair: true,
+          exp: "FAIR! There are 3 even numbers and 3 odd numbers—exact 50/50 odds!",
+          svg: '<svg viewBox="0 0 180 80" width="170" height="76"><rect x="10" y="14" width="72" height="52" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text x="46" y="46" font-size="14" font-weight="900" fill="#14532d" text-anchor="middle">2, 4, 6</text><rect x="98" y="14" width="72" height="52" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><text x="134" y="46" font-size="14" font-weight="900" fill="#075985" text-anchor="middle">1, 3, 5</text></svg>'
+        },
+        {
+          title: "1–2 vs. 3–6 Dice Rule",
+          desc: "You win if the die lands on 1 or 2. Team Rocket wins on 3, 4, 5, or 6. FAIR?",
+          fair: false,
+          exp: "UNFAIR! Team Rocket has 4 winning numbers (4/6) while you only have 2 (2/6)!",
+          svg: '<svg viewBox="0 0 180 80" width="170" height="76"><rect x="10" y="14" width="66" height="52" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><text x="43" y="46" font-size="14" font-weight="900" fill="#78350f" text-anchor="middle">1, 2</text><rect x="88" y="14" width="84" height="52" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/><text x="130" y="46" font-size="13" font-weight="900" fill="#991b1b" text-anchor="middle">3, 4, 5, 6</text></svg>'
+        },
+        {
+          title: "Mystery Berry Bag (3 Red, 3 Blue)",
+          desc: "Pikachu wins if you pull Red. Eevee wins if you pull Blue. FAIR?",
+          fair: true,
+          exp: "FAIR! Both colors have 3 berries in the bag (3/6 each)!",
+          svg: '<svg viewBox="0 0 160 80" width="150" height="76"><rect x="10" y="10" width="140" height="60" rx="18" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><circle cx="38" cy="40" r="10" fill="#ef4444"/><circle cx="62" cy="40" r="10" fill="#ef4444"/><circle cx="86" cy="40" r="10" fill="#ef4444"/><circle cx="110" cy="40" r="10" fill="#0284c7"/><circle cx="132" cy="40" r="10" fill="#0284c7"/><circle cx="110" cy="22" r="0"/></svg>'
+        },
+        {
+          title: "Loaded Berry Bag (5 Yellow, 1 Green)",
+          desc: "Player A wins on Yellow. Player B wins on Green. Is this bag FAIR?",
+          fair: false,
+          exp: "UNFAIR! Yellow has 5 chances while Green only has 1 chance!",
+          svg: '<svg viewBox="0 0 160 80" width="150" height="76"><rect x="10" y="10" width="140" height="60" rx="18" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><circle cx="32" cy="40" r="9" fill="#facc15"/><circle cx="52" cy="40" r="9" fill="#facc15"/><circle cx="72" cy="40" r="9" fill="#facc15"/><circle cx="92" cy="40" r="9" fill="#facc15"/><circle cx="112" cy="40" r="9" fill="#facc15"/><circle cx="132" cy="40" r="9" fill="#10b981"/></svg>'
+        },
+        {
+          title: "Fair Coin Toss",
+          desc: "Togepi picks Heads. Jirachi picks Tails on a normal two-sided coin. FAIR?",
+          fair: true,
+          exp: "FAIR! A normal coin gives Heads and Tails an equal 1/2 (50%) chance!",
+          svg: '<svg viewBox="0 0 160 80" width="150" height="76"><circle cx="48" cy="40" r="26" fill="#facc15" stroke="#b45309" stroke-width="3"/><text x="48" y="46" font-size="16" font-weight="900" fill="#422006" text-anchor="middle">H</text><circle cx="112" cy="40" r="26" fill="#fde68a" stroke="#b45309" stroke-width="3"/><text x="112" y="46" font-size="16" font-weight="900" fill="#422006" text-anchor="middle">T</text></svg>'
+        },
+        {
+          title: "Double-Heads Trick Coin",
+          desc: "A trick coin has Heads on BOTH sides! You pick Tails, Meowth picks Heads. FAIR?",
+          fair: false,
+          exp: "UNFAIR! It is 100% Certain to land on Heads and 0% Impossible for Tails!",
+          svg: '<svg viewBox="0 0 160 80" width="150" height="76"><circle cx="48" cy="40" r="26" fill="#facc15" stroke="#ef4444" stroke-width="3"/><text x="48" y="46" font-size="16" font-weight="900" fill="#991b1b" text-anchor="middle">H</text><circle cx="112" cy="40" r="26" fill="#facc15" stroke="#ef4444" stroke-width="3"/><text x="112" y="46" font-size="16" font-weight="900" fill="#991b1b" text-anchor="middle">H</text></svg>'
+        },
+        {
+          title: "4-Player Rainbow Spinner",
+          desc: "4 friends each pick 1 color on an equal 4-slice spinner (Red, Blue, Yellow, Green). FAIR?",
+          fair: true,
+          exp: "FAIR! Every player has an equal 1/4 (25%) chance to win!",
+          svg: '<svg viewBox="0 0 120 120" width="110" height="110"><path d="M60,60 L60,8 A52,52 0 0,1 112,60 Z" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><path d="M60,60 L112,60 A52,52 0 0,1 60,112 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/><path d="M60,60 L60,112 A52,52 0 0,1 8,60 Z" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/><path d="M60,60 L8,60 A52,52 0 0,1 60,8 Z" fill="#10b981" stroke="#0f172a" stroke-width="2.5"/></svg>'
+        },
+        {
+          title: "Big Slice vs. Tiny Slice",
+          desc: "Red covers half the wheel, while Blue and Green share the other half. Is this 3-player game FAIR?",
+          fair: false,
+          exp: "UNFAIR! Red has 50% of the wheel while Blue and Green only have 25% each!",
+          svg: '<svg viewBox="0 0 120 120" width="110" height="110"><path d="M60,8 A52,52 0 0,0 60,112 Z" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/><path d="M60,60 L60,8 A52,52 0 0,1 112,60 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/><path d="M60,60 L112,60 A52,52 0 0,1 60,112 Z" fill="#10b981" stroke="#0f172a" stroke-width="2.5"/></svg>'
+        },
+        {
+          title: "Low (1–3) vs. High (4–6) Dice",
+          desc: "Chansey wins on 1, 2, or 3. Togepi wins on 4, 5, or 6. Is this FAIR?",
+          fair: true,
+          exp: "FAIR! Both players have 3 winning numbers out of 6 (50/50)!",
+          svg: '<svg viewBox="0 0 180 80" width="170" height="76"><rect x="10" y="14" width="72" height="52" rx="12" fill="#fce7f3" stroke="#ec4899" stroke-width="3"/><text x="46" y="46" font-size="14" font-weight="900" fill="#9d174d" text-anchor="middle">1, 2, 3</text><rect x="98" y="14" width="72" height="52" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><text x="134" y="46" font-size="14" font-weight="900" fill="#78350f" text-anchor="middle">4, 5, 6</text></svg>'
+        },
+        {
+          title: "2-Dice Sum: 7 vs. 12",
+          desc: "Roll 2 dice: Player A wins on a sum of 7. Player B wins on a sum of 12. FAIR?",
+          fair: false,
+          exp: "UNFAIR! There are 6 ways to roll a 7, but only 1 way (6+6) to roll a 12!",
+          svg: '<svg viewBox="0 0 180 80" width="170" height="76"><rect x="10" y="14" width="72" height="52" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text x="46" y="45" font-size="13" font-weight="900" fill="#14532d" text-anchor="middle">Sum = 7</text><rect x="98" y="14" width="72" height="52" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/><text x="134" y="45" font-size="13" font-weight="900" fill="#991b1b" text-anchor="middle">Sum = 12</text></svg>'
+        }
+      ];
+
+      /* ================= TAB 5: 24-QUESTION HANDCRAFTED QUIZ ================= */
+      const QUIZ_BANK = {
+        easy: [
+          { q: "A bag has ONLY Red Pokéballs. Pulling a Red Pokéball is:", opts: ["Certain", "Impossible", "Unlikely", "50/50"], ans: 0, exp: "Every ball is Red, so it is 100% Certain!" },
+          { q: "A bag has ONLY Red Pokéballs. Pulling a Blue Pokéball is:", opts: ["Impossible", "Certain", "Likely", "50/50"], ans: 0, exp: "There are zero Blue balls, so it is Impossible!" },
+          { q: "Flipping a fair coin and landing on Heads is:", opts: ["Equally Likely (50/50)", "Impossible", "Certain", "Unlikely"], ans: 0, exp: "Heads and Tails have the exact same chance!" },
+          { q: "Look at this spinner. Which color is MOST likely to win?", svg: '<svg viewBox="0 0 100 100" width="88" height="88"><circle cx="50" cy="50" r="44" fill="#facc15" stroke="#0f172a" stroke-width="3"/><path d="M50,50 L50,6 A44,44 0 0,1 94,50 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3"/></svg>', opts: ["Yellow", "Blue", "Green", "Red"], ans: 0, exp: "Yellow covers 3/4 of the spinner, so Yellow is most likely!" },
+          { q: "Which word means 'it can NEVER happen'?", opts: ["Impossible", "Certain", "Likely", "Fair"], ans: 0, exp: "Impossible means 0% chance—it can never happen!" },
+          { q: "If a game gives BOTH players the exact same chance to win, the game is:", opts: ["Fair", "Unfair", "Impossible", "Broken"], ans: 0, exp: "Equal chances make a game Fair!" },
+          { q: "A jar has 9 Green berries and 1 Red berry. Picking a Green berry is:", opts: ["Likely", "Impossible", "Unlikely", "50/50"], ans: 0, exp: "Almost all the berries are Green, so Green is Likely!" },
+          { q: "Rolling a 10 on a regular 6-sided die is:", opts: ["Impossible", "Certain", "Likely", "50/50"], ans: 0, exp: "A regular die only has numbers 1 to 6!" }
+        ],
+        med: [
+          { q: "A spinner has 4 equal slices: 1 Red, 1 Blue, 1 Yellow, 1 Green. What fraction is the chance of landing on Red?", opts: ["1/4", "1/2", "3/4", "4/4"], ans: 0, exp: "1 Red slice out of 4 equal slices = 1/4!" },
+          { q: "What is the probability of rolling an EVEN number (2, 4, or 6) on a 6-sided die?", opts: ["3/6 (or 1/2)", "1/6", "5/6", "0/6"], ans: 0, exp: "3 even numbers out of 6 total faces = 3/6 = 1/2!" },
+          { q: "A bag has 3 Blue balls and 5 Red balls (8 total). What is the fraction for pulling Blue?", opts: ["3/8", "5/8", "3/5", "1/8"], ans: 0, exp: "3 Blue out of 8 total balls = 3/8!" },
+          { q: "Look at this spinner: 2 Green slices and 2 Red slices. Is it FAIR?", svg: '<svg viewBox="0 0 100 100" width="88" height="88"><circle cx="50" cy="50" r="44" fill="#10b981" stroke="#0f172a" stroke-width="3"/><path d="M50,6 A44,44 0 0,1 50,94 Z" fill="#ef4444" stroke="#0f172a" stroke-width="3"/></svg>', opts: ["Yes, both have 2/4 (50/50)", "No, Red is bigger", "No, Green is impossible", "Only on Tuesdays"], ans: 0, exp: "Both colors cover half the spinner, so it is completely Fair!" },
+          { q: "Which fraction represents an UNLIKELY event?", opts: ["1/8", "7/8", "4/8", "8/8"], ans: 0, exp: "1/8 is much less than half, making it Unlikely!" },
+          { q: "If a bag has 6 marbles and 4 are Yellow, how many are NOT Yellow?", opts: ["2 marbles (2/6)", "4 marbles", "6 marbles", "0 marbles"], ans: 0, exp: "6 − 4 = 2 marbles are not Yellow!" },
+          { q: "Why is a dice game where Player A wins on 1–2 and Player B wins on 3–6 UNFAIR?", opts: ["Player B has 4/6 chances while Player A has only 2/6", "Dice can't roll 6", "Both have 3/6", "1 and 2 are impossible"], ans: 0, exp: "Player B has twice as many winning numbers as Player A!" },
+          { q: "Which fraction means CERTAIN?", opts: ["6/6 (1 whole)", "3/6", "1/6", "0/6"], ans: 0, exp: "6 out of 6 means every single outcome wins—Certain!" }
+        ],
+        hard: [
+          { q: "A spinner has 8 equal slices and 6 are Blue. What is the probability of Blue as a percentage?", opts: ["75% (6/8 = 3/4)", "50%", "25%", "60%"], ans: 0, exp: "6/8 simplifies to 3/4, which equals 75%!" },
+          { q: "When rolling TWO 6-sided dice, which sum is MOST likely to appear?", opts: ["7 (6 ways out of 36)", "12 (1 way)", "2 (1 way)", "11 (2 ways)"], ans: 0, exp: "7 can be rolled as 1+6, 2+5, 3+4, 4+3, 5+2, or 6+1 (6/36 = 1/6)!" },
+          { q: "You flip a fair coin 10 times and get 7 Heads and 3 Tails. What is the EXPERIMENTAL probability of Heads?", opts: ["7/10 (70%)", "5/10 (50%)", "3/10 (30%)", "10/10 (100%)"], ans: 0, exp: "Experimental probability comes from actual trials: 7 Heads out of 10 flips = 70%!" },
+          { q: "What is the THEORETICAL probability of flipping Heads on a fair coin?", opts: ["1/2 (50%)", "7/10 (70%)", "1/4 (25%)", "100%"], ans: 0, exp: "Theoretical probability is what math predicts: 1/2 = 50%!" },
+          { q: "A bag has 4 Red, 4 Blue, and 2 Green balls (10 total). What is the probability of NOT pulling Green?", opts: ["8/10 = 80%", "2/10 = 20%", "4/10 = 40%", "5/10 = 50%"], ans: 0, exp: "4 Red + 4 Blue = 8 non-Green balls out of 10 = 80%!" },
+          { q: "You roll 2 dice. What is the probability of rolling 'Boxcars' (a sum of 12: 6 and 6)?", opts: ["1/36", "1/12", "1/6", "2/36"], ans: 0, exp: "There are 6 × 6 = 36 total pairs, and only (6,6) makes 12 → 1/36!" },
+          { q: "Which fraction is EQUIVALENT to a 25% chance?", opts: ["2/8 (1/4)", "2/6", "3/8", "4/8"], ans: 0, exp: "2/8 simplifies to 1/4 = 25%!" },
+          { q: "Why do experimental results get closer to theoretical odds when you spin 100 times instead of 4 times?", opts: ["More trials smooth out random lucky streaks (Law of Large Numbers)", "The spinner gets tired", "Coins stop flipping", "Math changes after 10 spins"], ans: 0, exp: "With more trials, experimental probability gets closer and closer to theoretical probability!" }
+        ]
+      };
+
+      /* ================= TAB 6: 6 CUSTOM INLINE SVG BADGES ================= */
+      const BADGES = [
+        {
+          id: "chance_explorer", name: "Chance Explorer", desc: "Explore all 5 Chance Meter levels",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M6,34 A18,18 0 0,1 42,34" fill="none" stroke="#ef4444" stroke-width="4"/><path d="M11,34 A13,13 0 0,1 37,34" fill="none" stroke="#facc15" stroke-width="4"/><path d="M16,34 A8,8 0 0,1 32,34" fill="none" stroke="#0284c7" stroke-width="4"/></svg>'
+        },
+        {
+          id: "spinner_arch", name: "Spinner Architect", desc: "Complete 3 Spinner Missions",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="19" fill="#facc15" stroke="#0f172a" stroke-width="3"/><path d="M24,24 L24,5 A19,19 0 0,1 43,24 Z" fill="#ef4444"/><path d="M24,24 L43,24 A19,19 0 0,1 24,43 Z" fill="#0284c7"/><circle cx="24" cy="24" r="4" fill="#ffffff"/></svg>'
+        },
+        {
+          id: "bag_dice_pro", name: "Bag & Dice Pro", desc: "Solve 5 Bag/Dice challenges",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><rect x="8" y="8" width="32" height="32" rx="7" fill="#ffffff" stroke="#0284c7" stroke-width="3"/><circle cx="17" cy="17" r="3" fill="#0f172a"/><circle cx="31" cy="17" r="3" fill="#0f172a"/><circle cx="24" cy="24" r="3" fill="#ef4444"/><circle cx="17" cy="31" r="3" fill="#0f172a"/><circle cx="31" cy="31" r="3" fill="#0f172a"/></svg>'
+        },
+        {
+          id: "fair_judge", name: "Fair Play Judge", desc: "Reach a 5-streak in Fair or Unfair",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><line x1="24" y1="10" x2="24" y2="40" stroke="#0f172a" stroke-width="4"/><line x1="8" y1="18" x2="40" y2="18" stroke="#10b981" stroke-width="4"/><circle cx="10" cy="28" r="6" fill="#facc15"/><circle cx="38" cy="28" r="6" fill="#facc15"/></svg>'
+        },
+        {
+          id: "lucky_quiz_star", name: "Lucky Quiz Star", desc: "Score 6/8+ on the Lucky Quiz",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,5 30,17 43,19 33,28 36,41 24,35 12,41 15,28 5,19 18,17" fill="#facc15" stroke="#b45309" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "grand_odds", name: "Grand Master of Odds", desc: "Earn 250+ Total Stars",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M8,36 L12,14 L24,23 L36,14 L40,36 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/><circle cx="24" cy="11" r="4.5" fill="#ef4444"/></svg>'
+        }
+      ];
+
+      /* ================= PERSISTENT STATE (KEY: pkw_probability_stats) ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        exploredLevels: ["impossible"],
+        spinnerMissionsDone: 0,
+        bagSolved: 0,
+        fairStreakBest: 0,
+        quizBest: 0,
+        partnerId: 175,
+        ageTier: "easy"
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "chance";
+      let currentSpeakText = "";
+
+      // Tab 1
+      let activeChanceId = "impossible";
+      let sorterDeck = [];
+      let sorterIdx = 0;
+      let sorterStreak = 0;
+      let sorterAnswered = false;
+
+      // Tab 2: Spinner
+      let spinnerMissionMode = false;
+      let spinnerMissionIdx = 0;
+      let activePaintColor = "red";
+      let slices = ["red", "blue", "yellow", "green"];
+      let spinnerRot = 0;
+      let isSpinning = false;
+      let spinCounts = { red: 0, blue: 0, yellow: 0, green: 0 };
+
+      // Tab 3: Bag & Dice
+      let bagBalls = [];
+      let bagChallenge = null;
+      let bagAnswered = false;
+      let rollerMode = "coin"; // "coin" | "die1" | "die2"
+      let rollerTally = {};
+      let diceChallengeAnswered = false;
+
+      // Tab 4: Fair or Unfair
+      let fairDeck = [];
+      let fairIdx = 0;
+      let fairStreak = 0;
+      let fairAnswered = false;
+
+      // Tab 5: Quiz
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!sfxOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "tick") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(920, now);
+            g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.04);
+          } else if (type === "dice") {
+            [0, 0.06, 0.13].forEach(function (dt) {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "square";
+              osc.frequency.setValueAtTime(260 + Math.random() * 140, now + dt);
+              g.gain.setValueAtTime(0.07, now + dt); g.gain.exponentialRampToValueAtTime(0.001, now + dt + 0.045);
+              osc.connect(g); g.connect(ctx.destination); osc.start(now + dt); osc.stop(now + dt + 0.05);
+            });
+          } else if (type === "boop") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.16);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.18);
+          } else {
+            const notes = type === "fanfare" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+            notes.forEach(function (f, i) {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "triangle";
+              const t = now + i * 0.08;
+              osc.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.23);
+            });
+          }
+        } catch (e) {}
+      }
+
+      /* ================= CONFETTI CANVAS ================= */
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#ef4444", "#0284c7", "#facc15", "#10b981", "#8b5cf6"];
+        const pieces = [];
+        for (let i = 0; i < 65; i++) {
+          pieces.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.18,
+            vx: (Math.random() - 0.5) * 10,
+            vy: -Math.random() * 8 - 2,
+            size: 6 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * 360
+          });
+        }
+        let frame = 0;
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += 8;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          });
+          frame += 1;
+          if (frame < 75) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function countColor(arr, colorId) {
+        return arr.filter(function (c) { return c === colorId; }).length;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_probability_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_probability_stats");
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              stats = Object.assign(stats, p);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+              if (!Array.isArray(stats.exploredLevels)) stats.exploredLevels = ["impossible"];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 250) return { name: "Grand Master of Probability", pct: 100, next: "Max Rank Reached! 🎲👑" };
+        if (stars >= 170) return { name: "Fair Game Judge", pct: Math.round(((stars - 170) / 80) * 100), next: "Earn " + (250 - stars) + " more ⭐ to reach Grand Master of Probability!" };
+        if (stars >= 100) return { name: "Odds Detective", pct: Math.round(((stars - 100) / 70) * 100), next: "Earn " + (170 - stars) + " more ⭐ to reach Fair Game Judge!" };
+        if (stars >= 50)  return { name: "Spinner Scout", pct: Math.round(((stars - 50) / 50) * 100), next: "Earn " + (100 - stars) + " more ⭐ to reach Odds Detective!" };
+        return { name: "Lucky Hatchling", pct: Math.round((stars / 50) * 100), next: "Earn " + (50 - stars) + " more ⭐ to reach Spinner Scout!" };
+      }
+
+      function unlockBadge(id) {
+        if (stats.badges.indexOf(id) === -1) {
+          stats.badges.push(id);
+          launchConfetti();
+          playSound("fanfare");
+        }
+      }
+
+      function evaluateBadges() {
+        if (stats.exploredLevels.length >= 5) unlockBadge("chance_explorer");
+        if (stats.spinnerMissionsDone >= 3) unlockBadge("spinner_arch");
+        if (stats.bagSolved >= 5) unlockBadge("bag_dice_pro");
+        if (stats.fairStreakBest >= 5) unlockBadge("fair_judge");
+        if (stats.quizBest >= 6) unlockBadge("lucky_quiz_star");
+        if (stats.stars >= 250) unlockBadge("grand_odds");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const r = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("hudBadgeCount").textContent = stats.badges.length;
+
+        document.getElementById("trophyRankName").textContent = r.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, r.pct) + "%";
+        document.getElementById("rankNextHint").textContent = r.next;
+        document.getElementById("statLevels").textContent = stats.exploredLevels.length + "/5";
+        document.getElementById("statSpinners").textContent = stats.spinnerMissionsDone;
+        document.getElementById("statBags").textContent = stats.bagSolved;
+        document.getElementById("statFairBest").textContent = stats.fairStreakBest;
+        document.getElementById("statQuizBest").textContent = stats.quizBest + "/8";
+        document.getElementById("quizBestVal").textContent = stats.quizBest;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "badge-card" + (unlocked ? " unlocked" : "");
+          card.innerHTML =
+            '<div>' + (unlocked ? b.svg : '<span style="font-size:1.8rem;">🔒</span>') + '</div>' +
+            '<div class="badge-name">' + b.name + '</div>' +
+            '<div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      function setPartnerSpeech(msg) {
+        document.getElementById("coachBubble").textContent = msg;
+      }
+
+      /* ================= PARTNER BAR ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#b91c1c;">🍀 Lucky Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            playSound("chime");
+            saveStats();
+            renderPartners();
+            setPartnerSpeech(p.name + " says: \"" + p.quote + "\"");
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partnerId; }) || PARTNERS[0];
+        const wrap = document.getElementById("partnerFloatWrap");
+        wrap.innerHTML = "";
+        wrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= TAB 1: CHANCE METER & SORTER ================= */
+      function renderChanceMeter() {
+        const row = document.getElementById("chanceScaleRow");
+        row.innerHTML = "";
+        CHANCE_LEVELS.forEach(function (lvl) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chance-level-btn" + (lvl.id === activeChanceId ? " active" : "");
+          btn.setAttribute("data-lvl", lvl.id);
+          btn.innerHTML =
+            '<span style="font-size:1.5rem;">' + lvl.icon + '</span>' +
+            '<span>' + lvl.label + '</span>' +
+            '<span style="font-size:0.72rem; opacity:0.8;">' + lvl.pct + '</span>';
+          btn.addEventListener("click", function () {
+            activeChanceId = lvl.id;
+            if (stats.exploredLevels.indexOf(lvl.id) === -1) {
+              stats.exploredLevels.push(lvl.id);
+              stats.stars += 5;
+              saveStats();
+              renderHudAndTrophies();
+              setPartnerSpeech("Awesome! You explored " + lvl.label + "! +5 ⭐");
+            }
+            playSound("tick");
+            renderChanceMeter();
+          });
+          row.appendChild(btn);
+        });
+
+        const cur = CHANCE_LEVELS.find(function (x) { return x.id === activeChanceId; }) || CHANCE_LEVELS[0];
+        const desc = cur.desc[stats.ageTier] || cur.desc.easy;
+        document.getElementById("chanceSvgWrap").innerHTML = cur.svg;
+        document.getElementById("chanceTitle").textContent = cur.icon + " " + cur.label + " (" + cur.pct + ")";
+        document.getElementById("chanceDesc").textContent = desc;
+        document.getElementById("chanceExamples").textContent = cur.pokeEx + " • " + cur.realEx;
+        currentSpeakText = cur.label + ". " + desc + " " + cur.pokeEx;
+      }
+
+      function loadSorterScenario() {
+        sorterAnswered = false;
+        if (sorterDeck.length === 0) sorterDeck = shuffle(SORTER_SCENARIOS);
+        const sc = sorterDeck[sorterIdx % sorterDeck.length];
+        document.getElementById("sorterScenarioText").textContent = sc.q;
+        document.getElementById("sorterStreakVal").textContent = sorterStreak;
+        document.getElementById("sorterFeedback").classList.add("hidden");
+        document.getElementById("sorterNextBtn").classList.add("hidden");
+
+        const row = document.getElementById("sorterBtnsRow");
+        row.innerHTML = "";
+        CHANCE_LEVELS.forEach(function (lvl) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chance-level-btn";
+          btn.setAttribute("data-lvl", lvl.id);
+          btn.innerHTML = '<span style="font-size:1.3rem;">' + lvl.icon + '</span><span>' + lvl.label + '</span>';
+          btn.addEventListener("click", function () {
+            if (sorterAnswered) return;
+            sorterAnswered = true;
+            row.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+            const fb = document.getElementById("sorterFeedback");
+            if (lvl.id === sc.ans) {
+              stats.stars += 10;
+              sorterStreak += 1;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("sorterStreakVal").textContent = sorterStreak;
+              fb.className = "feedback-box good";
+              fb.textContent = "🌈 Spot On! +10 ⭐ — " + sc.exp;
+              playSound("fanfare");
+            } else {
+              sorterStreak = 0;
+              document.getElementById("sorterStreakVal").textContent = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + sc.exp;
+              playSound("boop");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("sorterNextBtn").classList.remove("hidden");
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 2: SPINNER STUDIO ================= */
+      function renderPalette() {
+        const row = document.getElementById("paletteRow");
+        row.innerHTML = "";
+        SPIN_COLORS.forEach(function (c) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "paint-btn" + (c.id === activePaintColor ? " active" : "");
+          btn.style.background = c.hex;
+          if (c.id === "yellow") btn.style.color = "#422006";
+          btn.textContent = c.emoji + " " + c.short;
+          btn.addEventListener("click", function () {
+            activePaintColor = c.id;
+            playSound("tick");
+            renderPalette();
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function getLikelihoodWord(count, total) {
+        if (count === 0) return "Impossible";
+        if (count === total) return "Certain";
+        if (count * 2 === total) return "Equally Likely";
+        return count * 2 < total ? "Unlikely" : "Likely";
+      }
+
+      function renderSpinner() {
+        const cx = 150, cy = 160, r = 122;
+        const n = slices.length;
+        const step = (Math.PI * 2) / n;
+
+        let wheelHtml = "";
+        for (let i = 0; i < n; i++) {
+          const a0 = i * step - Math.PI / 2;
+          const a1 = (i + 1) * step - Math.PI / 2;
+          const x1 = cx + r * Math.cos(a0), y1 = cy + r * Math.sin(a0);
+          const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1);
+          const cObj = SPIN_COLORS.find(function (c) { return c.id === slices[i]; }) || SPIN_COLORS[0];
+
+          const midA = (a0 + a1) / 2;
+          const ex = cx + (r * 0.64) * Math.cos(midA);
+          const ey = cy + (r * 0.64) * Math.sin(midA) + 7;
+
+          wheelHtml +=
+            '<path class="slice-path" data-idx="' + i + '" d="M ' + cx + ' ' + cy + ' L ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+            ' A ' + r + ' ' + r + ' 0 0 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' Z" fill="' + cObj.hex + '" stroke="#ffffff" stroke-width="3"/>' +
+            '<text x="' + ex.toFixed(1) + '" y="' + ey.toFixed(1) + '" font-size="20" text-anchor="middle" pointer-events="none">' + cObj.emoji + '</text>';
+        }
+
+        const svg = document.getElementById("spinnerSvg");
+        svg.innerHTML =
+          '<g id="spinnerWheelGroup" transform="rotate(' + spinnerRot.toFixed(1) + ' ' + cx + ' ' + cy + ')">' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 5) + '" fill="#0f172a"/>' +
+            wheelHtml +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#facc15"/>' +
+          '</g>' +
+          '<!-- Top Pointer -->' +
+          '<polygon points="150,48 136,14 164,14" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>';
+
+        svg.querySelectorAll(".slice-path").forEach(function (path) {
+          path.addEventListener("click", function () {
+            if (isSpinning) return;
+            const idx = parseInt(path.getAttribute("data-idx"), 10);
+            slices[idx] = activePaintColor;
+            playSound("tick");
+            renderSpinner();
+          });
+        });
+
+        renderOddsPanels();
+      }
+
+      function renderOddsPanels() {
+        const n = slices.length;
+        const oddsList = document.getElementById("oddsBreakdownList");
+        oddsList.innerHTML = "";
+        SPIN_COLORS.forEach(function (c) {
+          const cnt = countColor(slices, c.id);
+          const pct = Math.round((cnt / n) * 100);
+          const word = getLikelihoodWord(cnt, n);
+          const extra = stats.ageTier === "easy"
+            ? word
+            : stats.ageTier === "med"
+              ? (cnt + "/" + n + " (" + word + ")")
+              : (cnt + "/" + n + " • " + pct + "% (" + word + ")");
+          const row = document.createElement("div");
+          row.className = "odds-row";
+          row.innerHTML =
+            '<span>' + c.emoji + ' ' + c.short + '</span>' +
+            '<span style="color:#0369a1;">' + extra + '</span>';
+          oddsList.appendChild(row);
+        });
+
+        const totalSpins = spinCounts.red + spinCounts.blue + spinCounts.yellow + spinCounts.green;
+        document.getElementById("totalSpinsVal").textContent = totalSpins;
+        const expList = document.getElementById("expResultsList");
+        expList.innerHTML = "";
+        SPIN_COLORS.forEach(function (c) {
+          const cnt = spinCounts[c.id];
+          const pct = totalSpins ? Math.round((cnt / totalSpins) * 100) : 0;
+          const row = document.createElement("div");
+          row.className = "bar-row";
+          row.innerHTML =
+            '<span style="min-width:64px;">' + c.emoji + ' ' + cnt + '</span>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%; background:' + c.hex + ';"></div></div>' +
+            '<span style="min-width:34px; text-align:right;">' + pct + '%</span>';
+          expList.appendChild(row);
+        });
+      }
+
+      function spinWheelOnce() {
+        if (isSpinning) return;
+        isSpinning = true;
+        const extraDeg = 1080 + Math.random() * 360;
+        const startRot = spinnerRot;
+        const targetRot = startRot + extraDeg;
+        const duration = 1600;
+        const startTime = performance.now();
+        let lastSliceTick = -1;
+
+        function animate(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          spinnerRot = startRot + (targetRot - startRot) * ease;
+          const grp = document.getElementById("spinnerWheelGroup");
+          if (grp) grp.setAttribute("transform", "rotate(" + spinnerRot.toFixed(1) + " 150 160)");
+
+          const normDeg = ((360 - (spinnerRot % 360)) + 360) % 360;
+          const curSlice = Math.floor(normDeg / (360 / slices.length)) % slices.length;
+          if (curSlice !== lastSliceTick) {
+            lastSliceTick = curSlice;
+            playSound("tick");
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            isSpinning = false;
+            const winColorId = slices[curSlice];
+            const cObj = SPIN_COLORS.find(function (c) { return c.id === winColorId; });
+            spinCounts[winColorId] += 1;
+            renderOddsPanels();
+            playSound("chime");
+            const fb = document.getElementById("spinnerFeedback");
+            fb.className = "feedback-box good";
+            fb.textContent = "🎡 Landed on " + cObj.emoji + " " + cObj.name + "!";
+            fb.classList.remove("hidden");
+            setPartnerSpeech("Ooh! The spinner landed on " + cObj.name + "!");
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      function setupSpinnerMission() {
+        const m = SPINNER_MISSIONS[spinnerMissionIdx % SPINNER_MISSIONS.length];
+        document.getElementById("spinnerMissionText").textContent = m.text;
+        document.getElementById("spinnerFeedback").classList.add("hidden");
+        currentSpeakText = m.text;
+      }
+
+      /* ================= TAB 3A: MYSTERY POKE-BAG ================= */
+      function loadNewBag() {
+        bagAnswered = false;
+        document.getElementById("pulledBallWrap").classList.add("hidden");
+        document.getElementById("bagFeedback").classList.add("hidden");
+        document.getElementById("nextBagBtn").classList.add("hidden");
+
+        // Build random bag of 6-8 balls
+        const pool = [];
+        const c1 = SPIN_COLORS[Math.floor(Math.random() * 4)];
+        const others = SPIN_COLORS.filter(function (c) { return c.id !== c1.id; });
+        const c2 = others[0];
+        const c3 = others[1];
+        const missing = others[2];
+
+        const n1 = 4 + Math.floor(Math.random() * 2); // 4 or 5
+        const n2 = 2;
+        const n3 = 1;
+        for (let i = 0; i < n1; i++) pool.push(c1);
+        for (let i = 0; i < n2; i++) pool.push(c2);
+        for (let i = 0; i < n3; i++) pool.push(c3);
+        bagBalls = shuffle(pool);
+
+        const pouch = document.getElementById("bagPouch");
+        pouch.innerHTML = "";
+        bagBalls.forEach(function (b) {
+          const el = document.createElement("div");
+          el.className = "bag-ball";
+          el.style.background = b.hex;
+          el.textContent = b.emoji;
+          pouch.appendChild(el);
+        });
+
+        let qText, opts, correctVal, exp;
+        if (stats.ageTier === "hard") {
+          qText = "What is the exact fraction for pulling " + c1.emoji + " " + c1.short + "?";
+          correctVal = n1 + "/" + bagBalls.length;
+          opts = shuffle([correctVal, n2 + "/" + bagBalls.length, n3 + "/" + bagBalls.length, "1/2"]);
+          exp = "There are " + n1 + " " + c1.short + " balls out of " + bagBalls.length + " total → " + correctVal + "!";
+        } else if (Math.random() < 0.35) {
+          qText = "Which color is IMPOSSIBLE to pull from this bag?";
+          correctVal = missing.short;
+          opts = shuffle([missing.short, c1.short, c2.short, c3.short]);
+          exp = "There are zero " + missing.short + " balls in the bag—Impossible!";
+        } else {
+          qText = "Which color is MOST LIKELY to be pulled?";
+          correctVal = c1.short;
+          opts = shuffle([c1.short, c2.short, c3.short, missing.short]);
+          exp = c1.short + " has " + n1 + " balls—more than any other color!";
+        }
+
+        bagChallenge = { correctVal: correctVal, exp: exp };
+        document.getElementById("bagQuestionText").textContent = qText;
+        currentSpeakText = qText;
+
+        const wrap = document.getElementById("bagOpts");
+        wrap.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+        opts.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctVal ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (bagAnswered) return;
+            bagAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+            const fb = document.getElementById("bagFeedback");
+            if (txt === correctVal) {
+              stats.stars += 10;
+              stats.bagSolved += 1;
+              saveStats();
+              renderHudAndTrophies();
+              fb.className = "feedback-box good";
+              fb.textContent = "🎒 Awesome Prediction! +10 ⭐ — " + exp;
+              playSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🎒 Good try! " + exp;
+              playSound("boop");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("nextBagBtn").classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 3B: LUCKY DICE & COIN ROLLER ================= */
+      function renderDieSvg(val) {
+        const pips = {
+          1: [[36,36]],
+          2: [[20,20],[52,52]],
+          3: [[20,20],[36,36],[52,52]],
+          4: [[20,20],[52,20],[20,52],[52,52]],
+          5: [[20,20],[52,20],[36,36],[20,52],[52,52]],
+          6: [[20,18],[52,18],[20,36],[52,36],[20,54],[52,54]]
+        }[val] || [[36,36]];
+        return '<svg class="rolling-anim" viewBox="0 0 72 72" width="72" height="72"><rect x="4" y="4" width="64" height="64" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>' +
+          pips.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#0f172a"/>'; }).join("") + '</svg>';
+      }
+
+      function renderCoinSvg(side) {
+        return '<svg class="rolling-anim" viewBox="0 0 80 80" width="78" height="78"><circle cx="40" cy="40" r="34" fill="#facc15" stroke="#b45309" stroke-width="4"/><text x="40" y="48" font-size="22" font-weight="900" fill="#422006" text-anchor="middle">' + (side === "Heads" ? "H" : "T") + '</text></svg>';
+      }
+
+      function renderDiceTally() {
+        const box = document.getElementById("diceTallyBox");
+        box.innerHTML = "";
+        const keys = Object.keys(rollerTally);
+        const total = keys.reduce(function (s, k) { return s + rollerTally[k]; }, 0);
+        if (total === 0) {
+          box.innerHTML = '<div style="font-size:0.8rem; font-weight:800; color:#64748b;">Roll or flip to build your live tally chart!</div>';
+          return;
+        }
+        keys.forEach(function (k) {
+          const pct = Math.round((rollerTally[k] / total) * 100);
+          const row = document.createElement("div");
+          row.className = "bar-row";
+          row.innerHTML =
+            '<span style="min-width:48px; text-align:left;">' + k + '</span>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%; background:#0284c7;"></div></div>' +
+            '<span style="min-width:26px;">' + rollerTally[k] + '</span>';
+          box.appendChild(row);
+        });
+      }
+
+      function loadDiceOddsChallenge() {
+        diceChallengeAnswered = false;
+        document.getElementById("diceChallengeFb").classList.add("hidden");
+        const ch = rollerMode === "coin"
+          ? { q: "What is the chance of flipping Heads on a fair coin?", opts: ["50/50 (1/2)", "100% Certain", "0% Impossible"], ans: "50/50 (1/2)", exp: "A fair coin has 1 Heads and 1 Tails → 50/50!" }
+          : rollerMode === "die1"
+            ? { q: "What is the chance of rolling a 6 on 1 fair die?", opts: ["1/6 (Unlikely)", "1/2 (50/50)", "6/6 (Certain)"], ans: "1/6 (Unlikely)", exp: "Only 1 of the 6 faces is a 6 → 1/6!" }
+            : { q: "When rolling 2 dice, which sum is MOST likely?", opts: ["7", "12", "2"], ans: "7", exp: "There are 6 different ways to roll a sum of 7!" };
+
+        document.getElementById("diceChallengeQ").textContent = ch.q;
+        const wrap = document.getElementById("diceChallengeOpts");
+        wrap.innerHTML = "";
+        shuffle(ch.opts).forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sub-btn";
+          btn.style.minHeight = "38px";
+          btn.style.padding = "6px 12px";
+          btn.style.fontSize = "0.82rem";
+          btn.textContent = opt;
+          btn.addEventListener("click", function () {
+            if (diceChallengeAnswered) return;
+            diceChallengeAnswered = true;
+            wrap.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+            const fb = document.getElementById("diceChallengeFb");
+            if (opt === ch.ans) {
+              stats.stars += 10;
+              stats.bagSolved += 1;
+              saveStats();
+              renderHudAndTrophies();
+              fb.className = "feedback-box good";
+              fb.textContent = "🎲 Correct! +10 ⭐ — " + ch.exp;
+              playSound("fanfare");
+            } else {
+              fb.className = "feedback-box bad";
+              fb.textContent = "🎲 Good try! " + ch.exp;
+              playSound("boop");
+            }
+            fb.classList.remove("hidden");
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 4: FAIR OR UNFAIR ================= */
+      function loadFairGame() {
+        fairAnswered = false;
+        if (fairDeck.length === 0) fairDeck = shuffle(FAIR_GAMES);
+        const g = fairDeck[fairIdx % fairDeck.length];
+
+        document.getElementById("fairStreakVal").textContent = fairStreak;
+        document.getElementById("fairBestVal").textContent = stats.fairStreakBest;
+        document.getElementById("fairSvgWrap").innerHTML = g.svg;
+        document.getElementById("fairTitle").textContent = g.title;
+        document.getElementById("fairDesc").textContent = g.desc;
+        document.getElementById("fairFeedback").classList.add("hidden");
+        document.getElementById("fairNextBtn").classList.add("hidden");
+        document.getElementById("btnFair").disabled = false;
+        document.getElementById("btnUnfair").disabled = false;
+        currentSpeakText = g.title + ". " + g.desc;
+      }
+
+      function judgeFair(isFairPick) {
+        if (fairAnswered) return;
+        fairAnswered = true;
+        document.getElementById("btnFair").disabled = true;
+        document.getElementById("btnUnfair").disabled = true;
+
+        const g = fairDeck[fairIdx % fairDeck.length];
+        const fb = document.getElementById("fairFeedback");
+        if (isFairPick === g.fair) {
+          stats.stars += 10;
+          fairStreak += 1;
+          if (fairStreak > stats.fairStreakBest) stats.fairStreakBest = fairStreak;
+          saveStats();
+          renderHudAndTrophies();
+          document.getElementById("fairStreakVal").textContent = fairStreak;
+          document.getElementById("fairBestVal").textContent = stats.fairStreakBest;
+          fb.className = "feedback-box good";
+          fb.textContent = "⚖️ Great Judgment! +10 ⭐ — " + g.exp;
+          playSound("fanfare");
+        } else {
+          fairStreak = 0;
+          document.getElementById("fairStreakVal").textContent = 0;
+          fb.className = "feedback-box bad";
+          fb.textContent = "🔍 Good try! " + g.exp;
+          playSound("boop");
+        }
+        fb.classList.remove("hidden");
+        document.getElementById("fairNextBtn").classList.remove("hidden");
+      }
+
+      /* ================= TAB 5: LUCKY QUIZ ================= */
+      function startQuiz() {
+        quizPos = 0; quizScore = 0;
+        document.getElementById("quizActiveView").classList.remove("hidden");
+        document.getElementById("quizSummaryView").classList.add("hidden");
+        loadQuizQuestion();
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        const pool = QUIZ_BANK[stats.ageTier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 8) * 100) + "%";
+        document.getElementById("quizQText").textContent = qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const vis = document.getElementById("quizVisualWrap");
+        if (qObj.svg) { vis.innerHTML = qObj.svg; vis.classList.remove("hidden"); }
+        else { vis.innerHTML = ""; vis.classList.add("hidden"); }
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 10;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              fb.className = "feedback-box good";
+              fb.textContent = "🎲 Lucky Genius! +10 ⭐ — " + qObj.exp;
+              playSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "💡 Good try! " + qObj.exp;
+              playSound("boop");
+            }
+
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").textContent = quizPos === 7 ? "🏆 See Quiz Summary →" : "🎓 Next Question →";
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderHudAndTrophies();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function showQuizSummary() {
+        if (quizScore > stats.quizBest) stats.quizBest = quizScore;
+        stats.stars += 20;
+        saveStats();
+        renderHudAndTrophies();
+        document.getElementById("quizActiveView").classList.add("hidden");
+        document.getElementById("quizSummaryView").classList.remove("hidden");
+        document.getElementById("quizSummaryTitle").textContent = "🎓 Quiz Complete: " + quizScore + " / 8! (+20 ⭐ Bonus)";
+        document.getElementById("quizSummaryText").textContent =
+          quizScore >= 6
+            ? "Toge-prii! You're a Lucky Quiz Star!"
+            : "Great practice! Try spinning and testing odds, then play again!";
+        if (quizScore >= 6) { launchConfetti(); playSound("fanfare"); }
+      }
+
+      /* ================= TAB & AGE TIER SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        ["chance", "spinner", "bag", "fair", "quiz", "trophy"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "chance") {
+          document.getElementById("coachKicker").textContent = "🌈 Chance Meter";
+          setPartnerSpeech("Tap any level on the Chance Meter, then try the Chance Sorter below!");
+          renderChanceMeter();
+          loadSorterScenario();
+        } else if (tab === "spinner") {
+          document.getElementById("coachKicker").textContent = "🎡 Spinner Studio";
+          setPartnerSpeech("Paint your own Pokémon spinner, spin 1x or 10x, or take on Spinner Missions!");
+          renderPalette();
+          renderSpinner();
+        } else if (tab === "bag") {
+          document.getElementById("coachKicker").textContent = "🎲 Poké-Bag & Dice Lab";
+          setPartnerSpeech("Predict what's inside the Mystery Poké-Bag or test Coins and Dice!");
+          loadNewBag();
+          renderDiceTally();
+          loadDiceOddsChallenge();
+        } else if (tab === "fair") {
+          document.getElementById("coachKicker").textContent = "⚖️ Fair or Unfair?";
+          setPartnerSpeech("Inspect each Carnival Game diagram and decide if it's FAIR or UNFAIR!");
+          loadFairGame();
+        } else if (tab === "quiz") {
+          document.getElementById("coachKicker").textContent = "🎓 Lucky Quiz";
+          setPartnerSpeech("Answer 8 age-scaled probability questions for bonus stars!");
+          startQuiz();
+        } else {
+          document.getElementById("coachKicker").textContent = "🏆 Trophy Case";
+          setPartnerSpeech("Collect all 6 Probability Badges and reach Grand Master of Probability!");
+          renderHudAndTrophies();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.ageTier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        if (activeTab === "chance") renderChanceMeter();
+        else if (activeTab === "spinner") renderOddsPanels();
+        else if (activeTab === "bag") loadNewBag();
+        else if (activeTab === "quiz") startQuiz();
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      // Voice Style Init
+      let savedVoiceStyle = "sweet";
+      try {
+        const s = localStorage.getItem("pkw_voice_style");
+        if (s && VOICE_PRESETS[s.toLowerCase()]) savedVoiceStyle = s.toLowerCase();
+      } catch (e) {}
+      applyVoiceStyle(savedVoiceStyle, false);
+
+      document.querySelectorAll(".voice-style-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyVoiceStyle(btn.getAttribute("data-style"), true);
+        });
+      });
+
+      document.getElementById("sfxBtn").addEventListener("click", function () {
+        sfxOn = !sfxOn;
+        this.textContent = sfxOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        this.classList.toggle("off", !sfxOn);
+      });
+
+      document.getElementById("voiceBtn").addEventListener("click", function () {
+        voiceOn = !voiceOn;
+        this.textContent = voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+        this.classList.toggle("off", !voiceOn);
+        if (!voiceOn && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        speakKidFriendly(currentSpeakText || document.getElementById("coachBubble").textContent);
+      });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+
+      ["chance", "spinner", "bag", "fair", "quiz", "trophy"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Tab 1 events
+      document.getElementById("chanceReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("sorterReadBtn").addEventListener("click", function () {
+        speakKidFriendly(document.getElementById("sorterScenarioText").textContent);
+      });
+      document.getElementById("sorterNextBtn").addEventListener("click", function () { sorterIdx += 1; loadSorterScenario(); });
+
+      // Tab 2 Spinner events
+      document.getElementById("spinFreeBtn").addEventListener("click", function () {
+        spinnerMissionMode = false;
+        this.classList.add("active");
+        document.getElementById("spinMissionBtn").classList.remove("active");
+        document.getElementById("spinnerMissionBox").classList.add("hidden");
+        document.getElementById("spinnerFeedback").classList.add("hidden");
+      });
+      document.getElementById("spinMissionBtn").addEventListener("click", function () {
+        spinnerMissionMode = true;
+        this.classList.add("active");
+        document.getElementById("spinFreeBtn").classList.remove("active");
+        document.getElementById("spinnerMissionBox").classList.remove("hidden");
+        setupSpinnerMission();
+      });
+      document.getElementById("spinnerNextMissionBtn").addEventListener("click", function () {
+        spinnerMissionIdx += 1;
+        setupSpinnerMission();
+      });
+      document.getElementById("spinnerHintBtn").addEventListener("click", function () {
+        const m = SPINNER_MISSIONS[spinnerMissionIdx % SPINNER_MISSIONS.length];
+        const fb = document.getElementById("spinnerFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + m.hint;
+        fb.classList.remove("hidden");
+        speakKidFriendly(m.hint);
+      });
+      document.getElementById("spinnerCheckBtn").addEventListener("click", function () {
+        const m = SPINNER_MISSIONS[spinnerMissionIdx % SPINNER_MISSIONS.length];
+        const fb = document.getElementById("spinnerFeedback");
+        if (m.check(slices)) {
+          stats.stars += 15;
+          stats.spinnerMissionsDone += 1;
+          saveStats();
+          renderHudAndTrophies();
+          launchConfetti();
+          playSound("fanfare");
+          fb.className = "feedback-box good";
+          fb.textContent = "🎉 SPINNER MISSION COMPLETE! +15 ⭐ — Awesome design!";
+          speakKidFriendly("Yay! Spinner mission complete!");
+        } else {
+          playSound("boop");
+          fb.className = "feedback-box bad";
+          fb.textContent = "🎡 Not quite yet! Tap 💡 Hint if you want a clue!";
+        }
+        fb.classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".slice-count-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const n = parseInt(btn.getAttribute("data-slices"), 10);
+          document.querySelectorAll(".slice-count-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          const base = ["red", "blue", "yellow", "green"];
+          slices = [];
+          for (let i = 0; i < n; i++) slices.push(base[i % 4]);
+          playSound("tick");
+          renderSpinner();
+        });
+      });
+
+      document.getElementById("spinOneBtn").addEventListener("click", spinWheelOnce);
+      document.getElementById("spinTenBtn").addEventListener("click", function () {
+        if (isSpinning) return;
+        for (let i = 0; i < 10; i++) {
+          const pick = slices[Math.floor(Math.random() * slices.length)];
+          spinCounts[pick] += 1;
+        }
+        playSound("chime");
+        renderOddsPanels();
+        const fb = document.getElementById("spinnerFeedback");
+        fb.className = "feedback-box good";
+        fb.textContent = "⚡ Added 10 fast spins! Compare the Experimental Results bars with your Predicted Odds!";
+        fb.classList.remove("hidden");
+      });
+      document.getElementById("resetSpinsBtn").addEventListener("click", function () {
+        spinCounts = { red: 0, blue: 0, yellow: 0, green: 0 };
+        renderOddsPanels();
+      });
+
+      // Tab 3 Bag & Dice events
+      document.getElementById("pullBagBtn").addEventListener("click", function () {
+        if (!bagBalls.length) return;
+        const pick = bagBalls[Math.floor(Math.random() * bagBalls.length)];
+        const badge = document.getElementById("pulledBallWrap");
+        badge.textContent = "Pulled: " + pick.emoji + " " + pick.name + "!";
+        badge.classList.remove("hidden");
+        playSound("chime");
+      });
+      document.getElementById("nextBagBtn").addEventListener("click", loadNewBag);
+
+      document.querySelectorAll(".roller-mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          rollerMode = btn.getAttribute("data-mode");
+          rollerTally = {};
+          document.querySelectorAll(".roller-mode-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.getElementById("diceStage").innerHTML = "";
+          document.getElementById("diceResultTxt").textContent = "Tap Roll / Flip to test!";
+          renderDiceTally();
+          loadDiceOddsChallenge();
+        });
+      });
+
+      document.getElementById("rollNowBtn").addEventListener("click", function () {
+        playSound("dice");
+        const stage = document.getElementById("diceStage");
+        if (rollerMode === "coin") {
+          const side = Math.random() < 0.5 ? "Heads" : "Tails";
+          stage.innerHTML = renderCoinSvg(side);
+          document.getElementById("diceResultTxt").textContent = "Flipped: " + side + "!";
+          rollerTally[side] = (rollerTally[side] || 0) + 1;
+        } else if (rollerMode === "die1") {
+          const v = 1 + Math.floor(Math.random() * 6);
+          stage.innerHTML = renderDieSvg(v);
+          document.getElementById("diceResultTxt").textContent = "Rolled: " + v + "!";
+          rollerTally["Roll " + v] = (rollerTally["Roll " + v] || 0) + 1;
+        } else {
+          const v1 = 1 + Math.floor(Math.random() * 6);
+          const v2 = 1 + Math.floor(Math.random() * 6);
+          const sum = v1 + v2;
+          stage.innerHTML = renderDieSvg(v1) + renderDieSvg(v2);
+          document.getElementById("diceResultTxt").textContent = "Rolled: " + v1 + " + " + v2 + " = " + sum + "!";
+          rollerTally["Sum " + sum] = (rollerTally["Sum " + sum] || 0) + 1;
+        }
+        renderDiceTally();
+      });
+      document.getElementById("clearTallyBtn").addEventListener("click", function () {
+        rollerTally = {};
+        renderDiceTally();
+      });
+
+      // Tab 4 Fair or Unfair events
+      document.getElementById("btnFair").addEventListener("click", function () { judgeFair(true); });
+      document.getElementById("btnUnfair").addEventListener("click", function () { judgeFair(false); });
+      document.getElementById("fairReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("fairNextBtn").addEventListener("click", function () { fairIdx += 1; loadFairGame(); });
+
+      // Tab 5 Quiz events
+      document.getElementById("quizReadBtn").addEventListener("click", function () { speakKidFriendly(currentSpeakText); });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        if (quizPos === 7) showQuizSummary();
+        else { quizPos += 1; loadQuizQuestion(); }
+      });
+      document.getElementById("quizReplayBtn").addEventListener("click", startQuiz);
+      document.getElementById("quizNextTierBtn").addEventListener("click", function () {
+        const next = stats.ageTier === "easy" ? "med" : stats.ageTier === "med" ? "hard" : "easy";
+        setAgeTier(next);
+      });
+
+      // Tab 6 Safe Two-Step Inline Reset
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = {
+          stars: 0, badges: [], exploredLevels: ["impossible"], spinnerMissionsDone: 0,
+          bagSolved: 0, fairStreakBest: 0, quizBest: 0, partnerId: 175, ageTier: stats.ageTier
+        };
+        sorterStreak = 0;
+        fairStreak = 0;
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderPartners();
+        renderHudAndTrophies();
+        playSound("tick");
+      });
+
+      // Initial Boot
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.ageTier);
+      });
+      renderPartners();
+      renderHudAndTrophies();
+      switchTab("chance");
+    });
+  </script>
+</body>
+</html>
