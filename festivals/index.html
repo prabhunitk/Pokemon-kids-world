@@ -1,1 +1,2055 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#4c1d95" />
+  <title>Blacephalon's World Festivals &amp; Traditions — Pokémon Kids World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ================= CELEBRATORY LANTERN & PLUM DESIGN TOKENS ================= */
+    :root {
+      --bg-grad: linear-gradient(180deg, #fae8ff 0%, #fef3c7 48%, #e0e7ff 100%);
+      --card-bg: #ffffff;
+      --card-border: #d8b4fe;
+      --surface-soft: #faf5ff;
+      --plum: #4c1d95;
+      --plum-mid: #6d28d9;
+      --magenta: #db2777;
+      --magenta-dark: #9d174d;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-dark: #92400e;
+      --gold-soft: #fef9c3;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --emerald: #15803d;
+      --text-main: #1e1b4b;
+      --text-muted: #581c87;
+      --shadow: 0 12px 28px rgba(76, 29, 149, 0.14);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 12px 54px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .fredoka {
+      font-family: "Fredoka", "Nunito", sans-serif;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: linear-gradient(135deg, #3b0764 0%, #6d28d9 55%, #be185d 100%);
+      color: #ffffff;
+      border: 3px solid #facc15;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #fef9c3;
+      border: 2px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.16rem, 3vw, 1.54rem);
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: #f3e8ff;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-pill:active {
+      transform: scale(0.95);
+    }
+
+    .nav-pill.off {
+      opacity: 0.55;
+    }
+
+    .stat-badge {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ================= CONTROLS & PARTNER BAR ================= */
+    .controls-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .section-label {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--plum);
+    }
+
+    .lvl-btn {
+      border: 2px solid #c084fc;
+      background: #faf5ff;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lvl-btn.active {
+      background: linear-gradient(135deg, #6d28d9, #4c1d95);
+      color: #ffffff;
+      border-color: #2e1065;
+      box-shadow: 0 3px 0 #2e1065;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .partner-chip.active {
+      border-color: #f59e0b;
+      background: #fef3c7;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+      transform: scale(1.04);
+    }
+
+    /* ================= 4 MAIN QUEST TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      border: 3px solid #c084fc;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 13px 10px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active-explorer {
+      background: linear-gradient(135deg, #6d28d9, #4c1d95);
+      color: #ffffff;
+      border-color: #2e1065;
+      box-shadow: 0 5px 0 #2e1065;
+    }
+
+    .mode-tab.active-match {
+      background: linear-gradient(135deg, #db2777, #be185d);
+      color: #ffffff;
+      border-color: #831843;
+      box-shadow: 0 5px 0 #831843;
+    }
+
+    .mode-tab.active-studio {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border-color: #92400e;
+      box-shadow: 0 5px 0 #92400e;
+    }
+
+    .mode-tab.active-quiz {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      border-color: #134e4a;
+      box-shadow: 0 5px 0 #134e4a;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .coach-banner {
+      background: linear-gradient(135deg, #4c1d95 0%, #9d174d 54%, #b45309 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      border: 2px solid #facc15;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 250px;
+    }
+
+    .partner-avatar-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .partner-avatar-box svg {
+      width: 78px;
+      height: 78px;
+      display: block;
+    }
+
+    .partner-avatar-box.bounce {
+      animation: bounceHop 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounceHop {
+      from { transform: translateY(0); }
+      to { transform: translateY(-9px) scale(1.07); }
+    }
+
+    .coach-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-prompt {
+      margin: 3px 0 0;
+      font-size: clamp(1.04rem, 2.5vw, 1.26rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .big-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-read    { background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.65); }
+    .btn-plum    { background: linear-gradient(135deg, #7c3aed, #4c1d95); box-shadow: 0 4px 0 #2e1065; }
+    .btn-magenta { background: linear-gradient(135deg, #ec4899, #be185d); box-shadow: 0 4px 0 #831843; }
+    .btn-gold    { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #92400e; }
+    .btn-teal    { background: linear-gradient(135deg, #14b8a6, #0f766e); box-shadow: 0 4px 0 #134e4a; }
+    .btn-park    { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 4px 0 #14532d; }
+
+    /* ================= TAB 1: WORLD FESTIVAL EXPLORER ================= */
+    .fest-selector {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 740px) {
+      .fest-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .fest-pill {
+      border: 3px solid #d8b4fe;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 10px 8px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .fest-pill.stamped {
+      border-color: #16a34a;
+    }
+
+    .fest-pill.active {
+      background: linear-gradient(135deg, #6d28d9, #4c1d95);
+      color: #fef08a;
+      border-color: #facc15;
+      box-shadow: 0 4px 0 #2e1065;
+      transform: translateY(-2px);
+    }
+
+    .fest-showcase {
+      background: linear-gradient(135deg, #faf5ff 0%, #fefce8 100%);
+      border: 3px solid #6d28d9;
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(76, 29, 149, 0.12);
+    }
+
+    @media (max-width: 760px) {
+      .fest-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fest-art-box {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      background: #1e1b4b;
+      box-shadow: 0 8px 20px rgba(76, 29, 149, 0.22);
+    }
+
+    .fest-art-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0;
+    }
+
+    .meta-tag {
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .tag-reg { background: #6d28d9; }
+    .tag-cal { background: #db2777; }
+    .tag-grt { background: #d97706; }
+
+    .fest-story {
+      margin: 8px 0 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #1e1b4b;
+    }
+
+    .passport-tracker {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(21, 128, 61, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6d28d9, #16a34a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ================= TAB 2: TRADITIONS & SYMBOLS MATCH ================= */
+    .challenge-stage {
+      background: var(--surface-soft);
+      border: 3px solid #d8b4fe;
+      border-radius: 22px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .symbol-medallion {
+      width: 136px;
+      height: 136px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #3b0764, #6d28d9);
+      border: 4px solid #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(76, 29, 149, 0.25);
+    }
+
+    .symbol-medallion svg {
+      width: 98px;
+      height: 98px;
+      display: block;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    @media (max-width: 580px) {
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      box-shadow: 0 4px 0 rgba(76, 29, 149, 0.14);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: #6d28d9;
+      transform: translateY(-2px);
+    }
+
+    .opt-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .opt-card.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f3e8ff;
+      color: #581c87;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ================= TAB 3: GREETING & LANTERN STUDIO ================= */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .studio-box {
+      background: var(--surface-soft);
+      border: 3px solid #f59e0b;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .greeting-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .greet-row {
+      border: 2px solid #d8b4fe;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+
+    .greet-row:hover {
+      border-color: #db2777;
+      transform: translateX(3px);
+    }
+
+    .greet-phrase {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #4c1d95;
+    }
+
+    .greet-sub {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #64748b;
+    }
+
+    .craft-canvas-box {
+      background: radial-gradient(circle, #312e81 0%, #1e1b4b 100%);
+      border: 3px solid #facc15;
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .craft-canvas-box svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.18);
+      outline: 3px solid #4c1d95;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-box.hint {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    /* ================= TROPHY CASE / BADGES ================= */
+    .trophy-card {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .trophy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .trophy-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #4c1d95;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .badge-item {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .badge-svg-wrap {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-svg-wrap svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .badge-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #3b0764;
+    }
+
+    .badge-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎆</div>
+        <div>
+          <h1>Blacephalon's World Festivals &amp; Traditions</h1>
+          <p>Celebrate global holidays, light lanterns, learn greetings &amp; explore world cultures!</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="nav-pill" href="../index.html">← All Games</a>
+        <span class="stat-badge">⭐ <span id="starsVal">0</span></span>
+        <span class="stat-badge">🔥 <span id="streakVal">0</span></span>
+        <button id="voiceToggleBtn" class="nav-pill" type="button">🗣️ Voice: On</button>
+        <button id="soundToggleBtn" class="nav-pill" type="button">🔊 SFX: On</button>
+      </div>
+    </header>
+
+    <!-- Age Tier & Festival Partner Bar -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div class="pill-group">
+          <span class="section-label">🎓 Explorer Age:</span>
+          <button id="lvl-easy" class="lvl-btn active" type="button">🌱 Ages 5–6</button>
+          <button id="lvl-med" class="lvl-btn" type="button">🌿 Ages 7–8</button>
+          <button id="lvl-hard" class="lvl-btn" type="button">🔥 Ages 9–10</button>
+        </div>
+        <div class="pill-group" id="partnerList">
+          <span class="section-label">🎆 Festival Partner:</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Main Quest Tabs -->
+    <nav class="mode-tabs" aria-label="World Festivals Modes">
+      <button id="tab-explorer" class="mode-tab active-explorer" type="button">🌍 World Festival Explorer</button>
+      <button id="tab-match" class="mode-tab" type="button">🏮 Traditions &amp; Symbols</button>
+      <button id="tab-studio" class="mode-tab" type="button">🎨 Greeting &amp; Lantern Studio</button>
+      <button id="tab-quiz" class="mode-tab" type="button">🎓 World Culture Quiz</button>
+    </nav>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-card">
+      <!-- Coach Banner -->
+      <div class="coach-banner">
+        <div class="coach-left">
+          <div id="partnerAvatarBox" class="partner-avatar-box" role="img" aria-label="Festival Partner"></div>
+          <div>
+            <div id="bannerKicker" class="coach-kicker">🌍 World Festival Explorer</div>
+            <p id="bannerPrompt" class="coach-prompt">Select any world festival below to explore its story, greeting, and collect a Passport Stamp!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="big-btn btn-read" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <!-- ================= TAB 1: WORLD FESTIVAL EXPLORER ================= -->
+      <section id="panel-explorer" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="festSelector" class="fest-selector"></div>
+
+        <div class="fest-showcase">
+          <div id="festArtBox" class="fest-art-box"></div>
+          <div>
+            <h2 id="festTitle" style="margin:0; font-size:1.5rem; color:#4c1d95;">Diwali (Festival of Lights)</h2>
+            <div class="meta-tags">
+              <span id="festRegionTag" class="meta-tag tag-reg">📍 India &amp; South Asia</span>
+              <span id="festCalTag" class="meta-tag tag-cal">🗓️ Autumn (Lunar Calendar)</span>
+              <span id="festGreetTag" class="meta-tag tag-grt">💬 "Shubh Diwali!"</span>
+            </div>
+            <p id="festStory" class="fest-story"></p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button id="stampFestBtn" class="big-btn btn-park" type="button">✈️ Collect Festival Stamp (+15 ⭐)</button>
+              <button id="festReadBtn" class="big-btn btn-plum" type="button">🔊 Read Story &amp; Greeting</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="passport-tracker">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-weight:900; font-size:0.92rem;">
+            <span>🛂 World Celebration Passport</span>
+            <span><span id="festStampedCount">0</span> / 8 Festivals Celebrated</span>
+          </div>
+          <div class="prog-track">
+            <div id="festProgFill" class="prog-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: TRADITIONS & SYMBOLS MATCH ================= -->
+      <section id="panel-match" class="hidden">
+        <div class="challenge-stage">
+          <div style="font-weight:900; font-size:0.88rem; color:#9d174d;">
+            Symbol <span id="symNum">1</span> / 16 • Matched: <span id="symMatchedCount">0</span>/16
+          </div>
+          <div id="symMedallion" class="symbol-medallion"></div>
+          <h2 id="symName" style="margin:0; font-size:1.42rem; color:#4c1d95;">Clay Diya Lamp</h2>
+          <p id="symClue" style="margin:0; max-width:600px; font-size:1rem; font-weight:800; color:#334155;"></p>
+          <div id="symOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="symHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="symNextBtn" class="big-btn btn-magenta hidden" type="button">🏮 Next Tradition →</button>
+          </div>
+          <div id="symFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: GREETING & LANTERN STUDIO ================= -->
+      <section id="panel-studio" class="hidden">
+        <div class="studio-grid">
+          <!-- Left: Festive Greeting Translator -->
+          <div class="studio-box">
+            <h3 style="margin:0; font-size:1.2rem; color:#4c1d95;">🗣️ Festive Greeting Translator (Tap to Hear!)</h3>
+            <p style="margin:0; font-size:0.88rem; font-weight:800; color:#581c87;">
+              Tap any greeting card below to hear how families wish each other joy around the world!
+            </p>
+            <div id="greetingList" class="greeting-list"></div>
+          </div>
+
+          <!-- Right: Interactive Lantern & Rangoli Decorator -->
+          <div class="studio-box" style="border-color:#6d28d9;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <h3 style="margin:0; font-size:1.2rem; color:#4c1d95;">🏮 Lantern &amp; Rangoli Studio</h3>
+              <div style="display:flex; gap:6px;">
+                <button id="craftLanternBtn" class="lvl-btn active" style="padding:5px 10px; font-size:0.8rem;" type="button">🏮 Lantern</button>
+                <button id="craftRangoliBtn" class="lvl-btn" style="padding:5px 10px; font-size:0.8rem;" type="button">🌸 Rangoli</button>
+              </div>
+            </div>
+
+            <div class="craft-canvas-box">
+              <svg id="craftSvg" viewBox="0 0 240 240" role="img" aria-label="Custom Festival Lantern and Rangoli Art"></svg>
+            </div>
+
+            <div>
+              <div style="font-size:0.82rem; font-weight:900; color:#4c1d95; margin-bottom:5px;">🎨 Pick Festival Color:</div>
+              <div id="swatchRow" class="swatch-row"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="cyclePatternBtn" class="big-btn btn-plum" style="padding:9px 14px; font-size:0.88rem;" type="button">✨ Pattern: Stars</button>
+              <button id="toggleSparkleBtn" class="big-btn btn-gold" style="padding:9px 14px; font-size:0.88rem;" type="button">🎆 Sparkles: On</button>
+              <button id="saveCraftBtn" class="big-btn btn-park" style="padding:9px 14px; font-size:0.88rem;" type="button">🌟 Light &amp; Celebrate (+10 ⭐)</button>
+            </div>
+            <div id="craftFeedback" class="feedback-box good hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: WORLD CULTURE QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div class="challenge-stage" style="border-color:#0d9488;">
+          <div style="font-weight:900; font-size:0.88rem; color:#0f766e;">
+            Question <span id="quizNum">1</span> / 8
+          </div>
+          <h2 id="quizQText" style="margin:0; max-width:660px; font-size:clamp(1.12rem, 2.7vw, 1.36rem); color:#1e1b4b; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="opts-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizHintBtn" class="big-btn btn-gold" type="button">💡 Hint</button>
+            <button id="quizReadBtn" class="big-btn btn-plum" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="big-btn btn-teal hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Trophy Case: 6 Collectible Cultural Explorer Badges -->
+    <section class="trophy-card">
+      <div class="trophy-head">
+        <h2>🏆 World Culture Trophy Case (<span id="badgeCountVal">0</span> / 6 Badges Unlocked)</h2>
+        <span style="font-size:0.85rem; font-weight:900; color:#6d28d9;">Saved Automatically!</span>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= 5 CUSTOM INLINE SVG POKEMON FESTIVAL PARTNERS ================= */
+      const PARTNER_SVGS = {
+        blacephalon:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#3b0764" stroke="#facc15" stroke-width="4"/>' +
+          '<!-- Firework Spark Head -->' +
+          '<circle cx="50" cy="48" r="24" fill="#ffffff" stroke="#db2777" stroke-width="3"/>' +
+          '<!-- Colorful Polka-Dot Spots -->' +
+          '<circle cx="36" cy="34" r="6" fill="#ec4899"/>' +
+          '<circle cx="64" cy="34" r="6" fill="#38bdf8"/>' +
+          '<circle cx="34" cy="58" r="5.5" fill="#facc15"/>' +
+          '<circle cx="66" cy="58" r="5.5" fill="#4ade80"/>' +
+          '<circle cx="50" cy="28" r="5" fill="#f97316"/>' +
+          '<!-- Star Eyes & Joyful Smile -->' +
+          '<polygon points="41,44 43,49 48,49 44,52 45,57 41,54 37,57 38,52 34,49 39,49" fill="#0284c7"/>' +
+          '<polygon points="59,44 61,49 66,49 62,52 63,57 59,54 55,57 56,52 52,49 57,49" fill="#facc15"/>' +
+          '<path d="M43,62 Q50,69 57,62" fill="none" stroke="#db2777" stroke-width="3" stroke-linecap="round"/>' +
+          '<!-- Party Ruffle Collar -->' +
+          '<polygon points="32,76 42,70 50,78 58,70 68,76 62,86 38,86" fill="#ec4899" stroke="#facc15" stroke-width="2"/>' +
+          '</svg>',
+        chimecho:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>' +
+          '<circle cx="50" cy="18" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>' +
+          '<rect x="34" y="24" width="32" height="28" rx="14" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>' +
+          '<circle cx="43" cy="36" r="3" fill="#0f172a"/><circle cx="57" cy="36" r="3" fill="#0f172a"/>' +
+          '<path d="M45,42 Q50,46 55,42" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="M42,52 Q36,72 44,88 L56,88 Q64,72 58,52 Z" fill="#fef9c3" stroke="#d97706" stroke-width="2"/>' +
+          '<rect x="40" y="64" width="20" height="6" fill="#ef4444"/>' +
+          '</svg>',
+        oricorio:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#ffe4e6" stroke="#e11d48" stroke-width="4"/>' +
+          '<path d="M36,30 Q26,12 46,20 Q56,10 66,24 Q58,32 48,30 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/>' +
+          '<ellipse cx="50" cy="56" rx="22" ry="25" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>' +
+          '<circle cx="41" cy="48" r="3.5" fill="#0f172a"/><circle cx="42" cy="47" r="1.2" fill="#ffffff"/>' +
+          '<circle cx="59" cy="48" r="3.5" fill="#0f172a"/><circle cx="60" cy="47" r="1.2" fill="#ffffff"/>' +
+          '<polygon points="45,53 55,53 50,62" fill="#facc15" stroke="#b45309" stroke-width="1.5"/>' +
+          '</svg>',
+        ludicolo:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>' +
+          '<!-- Lily-Pad Sombrero Hat -->' +
+          '<ellipse cx="50" cy="34" rx="36" ry="12" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>' +
+          '<path d="M36,34 L42,16 L58,16 L64,34 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>' +
+          '<!-- Happy Face -->' +
+          '<ellipse cx="50" cy="60" rx="24" ry="22" fill="#854d0e" stroke="#422006" stroke-width="2.5"/>' +
+          '<circle cx="40" cy="54" r="3.5" fill="#ffffff"/><circle cx="40" cy="54" r="1.8" fill="#0f172a"/>' +
+          '<circle cx="60" cy="54" r="3.5" fill="#ffffff"/><circle cx="60" cy="54" r="1.8" fill="#0f172a"/>' +
+          '<polygon points="42,61 58,61 50,70" fill="#facc15" stroke="#b45309" stroke-width="2"/>' +
+          '</svg>',
+        jirachi:
+          '<svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="50" cy="50" r="47" fill="#fef9c3" stroke="#eab308" stroke-width="4"/>' +
+          '<!-- Three Star Wish-Tag Points -->' +
+          '<polygon points="50,8 58,34 42,34" fill="#facc15" stroke="#b45309" stroke-width="2"/>' +
+          '<polygon points="18,28 40,38 30,50" fill="#facc15" stroke="#b45309" stroke-width="2"/>' +
+          '<polygon points="82,28 60,38 70,50" fill="#facc15" stroke="#b45309" stroke-width="2"/>' +
+          '<!-- Teal Wish Tags -->' +
+          '<rect x="14" y="26" width="8" height="16" rx="2" fill="#14b8a6"/>' +
+          '<rect x="78" y="26" width="8" height="16" rx="2" fill="#14b8a6"/>' +
+          '<circle cx="50" cy="58" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>' +
+          '<circle cx="41" cy="55" r="3.5" fill="#0284c7"/><circle cx="59" cy="55" r="3.5" fill="#0284c7"/>' +
+          '<path d="M45,64 Q50,69 55,64" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</svg>'
+      };
+
+      const PARTNERS = [
+        { id: "blacephalon", name: "Blacephalon", tip: "Boom! Let's light up the sky with fireworks and lanterns from around the globe!" },
+        { id: "chimecho",    name: "Chimecho",    tip: "Ring-a-ling! Listen to festive bells and greetings in many languages!" },
+        { id: "oricorio",    name: "Oricorio",    tip: "Dance to the rhythm of Carnival drums and joyful celebrations!" },
+        { id: "ludicolo",    name: "Ludicolo",    tip: "¡Fiesta! Let's celebrate colorful marigolds, music, and family traditions!" },
+        { id: "jirachi",     name: "Jirachi",     tip: "Make a wish on a star lantern under the bright harvest moon!" }
+      ];
+
+      /* ================= 8 WORLD FESTIVALS WITH CUSTOM INLINE SVGs ================= */
+      const FESTIVALS = [
+        {
+          id: "diwali", name: "Diwali (Festival of Lights)", icon: "🪔",
+          region: "India & South Asia", calendar: "Autumn (Hindu Lunar)", greeting: "Shubh Diwali!",
+          stories: {
+            easy: "Families light tiny clay oil lamps called diyas, draw colorful rangoli flower art on their doorsteps, and share sweet treats!",
+            med:  "Diwali is India's famous five-day Festival of Lights, celebrating the victory of light over darkness and good over evil with lamps, fireworks, and sweets!",
+            hard: "Celebrated across India and worldwide in October or November, Diwali honors Lakshmi (goddess of prosperity) with earthen diyas, intricate rangoli powder designs, and family feasts."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#312e81"/>' +
+            '<!-- Fireworks -->' +
+            '<g stroke="#facc15" stroke-width="2.5" stroke-linecap="round"><line x1="70" y1="45" x2="70" y2="25"/><line x1="70" y1="45" x2="88" y2="33"/><line x1="70" y1="45" x2="52" y2="33"/><line x1="250" y1="42" x2="250" y2="22"/><line x1="250" y1="42" x2="268" y2="30"/><line x1="250" y1="42" x2="232" y2="30"/></g>' +
+            '<!-- Colorful Rangoli Mandala -->' +
+            '<circle cx="160" cy="142" r="52" fill="#ec4899" stroke="#facc15" stroke-width="4"/>' +
+            '<circle cx="160" cy="142" r="36" fill="#f97316" stroke="#ffffff" stroke-width="3"/>' +
+            '<circle cx="160" cy="142" r="20" fill="#14b8a6" stroke="#fef08a" stroke-width="3"/>' +
+            '<circle cx="160" cy="142" r="8" fill="#facc15"/>' +
+            '<!-- Glowing Clay Diya Lamp -->' +
+            '<path d="M126,96 Q160,118 194,96 Q184,116 136,116 Z" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>' +
+            '<path d="M160,64 Q172,80 160,96 Q148,80 160,64 Z" fill="#facc15" stroke="#ea580c" stroke-width="2"/>' +
+            '</svg>'
+        },
+        {
+          id: "lunar", name: "Lunar New Year", icon: "🧧",
+          region: "China & East Asia", calendar: "Late Winter (Lunar)", greeting: "Xin Nian Kuai Le!",
+          stories: {
+            easy: "People hang bright red lanterns, watch colorful Lion Dances with drums, and give kids lucky red envelopes!",
+            med:  "Lunar New Year welcomes spring with family reunion dinners, red and gold decorations for good luck, Lion Dances, and a 12-animal zodiac calendar!",
+            hard: "Beginning on the first new moon of the lunisolar calendar, Lunar New Year features red hongbao envelopes, dragon and lion dances, and 15 days of celebration ending with the Lantern Festival."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#7f1d1d"/>' +
+            '<!-- Hanging Red & Gold Lanterns -->' +
+            '<line x1="85" y1="0" x2="85" y2="34" stroke="#facc15" stroke-width="3"/>' +
+            '<ellipse cx="85" cy="68" rx="34" ry="38" fill="#ef4444" stroke="#facc15" stroke-width="4"/>' +
+            '<rect x="69" y="28" width="32" height="8" rx="3" fill="#facc15"/><rect x="69" y="102" width="32" height="8" rx="3" fill="#facc15"/>' +
+            '<line x1="85" y1="110" x2="85" y2="142" stroke="#facc15" stroke-width="4"/>' +
+            '<line x1="235" y1="0" x2="235" y2="34" stroke="#facc15" stroke-width="3"/>' +
+            '<ellipse cx="235" cy="68" rx="34" ry="38" fill="#ef4444" stroke="#facc15" stroke-width="4"/>' +
+            '<rect x="219" y="28" width="32" height="8" rx="3" fill="#facc15"/><rect x="219" y="102" width="32" height="8" rx="3" fill="#facc15"/>' +
+            '<line x1="235" y1="110" x2="235" y2="142" stroke="#facc15" stroke-width="4"/>' +
+            '<!-- Lucky Red Envelope -->' +
+            '<rect x="132" y="88" width="56" height="84" rx="8" fill="#dc2626" stroke="#facc15" stroke-width="3.5"/>' +
+            '<circle cx="160" cy="126" r="14" fill="#facc15"/>' +
+            '</svg>'
+        },
+        {
+          id: "eid", name: "Eid al-Fitr", icon: "🌙",
+          region: "Middle East & Worldwide", calendar: "Islamic Lunar Calendar", greeting: "Eid Mubarak!",
+          stories: {
+            easy: "When the thin crescent moon appears in the night sky, families celebrate with new clothes, sweet dates, gifts, and joyful hugs!",
+            med:  "Eid al-Fitr marks the end of Ramadan. Families gather for morning prayers, share sweet pastries, give gifts (Eidi) to children, and help neighbors in need!",
+            hard: "Celebrated by Muslims worldwide upon sighting the new crescent moon of Shawwal, Eid al-Fitr emphasizes gratitude, charity (Zakat al-Fitr), community meals, and festive fanoos lanterns."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#0f172a"/>' +
+            '<!-- Crescent Moon & Stars -->' +
+            '<path d="M92,34 A34,34 0 1,0 124,78 A26,26 0 1,1 92,34 Z" fill="#facc15"/>' +
+            '<polygon points="134,44 137,51 144,51 138,55 140,62 134,58 128,62 130,55 124,51 131,51" fill="#fef08a"/>' +
+            '<!-- Mosque Dome & Minaret -->' +
+            '<rect x="115" y="132" width="120" height="78" fill="#0d9488" stroke="#facc15" stroke-width="2.5"/>' +
+            '<path d="M125,132 Q175,72 225,132 Z" fill="#14b8a6" stroke="#facc15" stroke-width="2.5"/>' +
+            '<rect x="244" y="86" width="22" height="124" fill="#0f766e" stroke="#facc15" stroke-width="2"/>' +
+            '<polygon points="242,86 255,64 268,86" fill="#facc15"/>' +
+            '</svg>'
+        },
+        {
+          id: "hanukkah", name: "Hanukkah (Festival of Lights)", icon: "🕎",
+          region: "Israel & Jewish Communities", calendar: "Winter (Hebrew Calendar)", greeting: "Chag Sameach!",
+          stories: {
+            easy: "Families light one new candle each night on an eight-branch menorah, spin wooden dreidel tops, and eat crispy potato latkes!",
+            med:  "Hanukkah lasts eight nights! People light the nine-branched hanukkiah menorah, play dreidel games for chocolate gelt coins, and enjoy jelly sufganiyot donuts!",
+            hard: "Commemorating the rededication of the Second Temple in Jerusalem and the miracle of one day's oil burning for eight nights, Hanukkah is celebrated with nightly candle lighting and fried foods."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#1e3a8a"/>' +
+            '<!-- Golden 9-Branch Menorah -->' +
+            '<rect x="126" y="172" width="68" height="12" rx="4" fill="#facc15"/>' +
+            '<rect x="155" y="64" width="10" height="108" fill="#facc15"/>' +
+            '<path d="M84,96 Q84,136 160,136 Q236,136 236,96" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>' +
+            '<path d="M104,96 Q104,124 160,124 Q216,124 216,96" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>' +
+            '<path d="M124,96 Q124,112 160,112 Q196,112 196,96" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>' +
+            '<path d="M142,96 Q142,102 160,102 Q178,102 178,96" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>' +
+            '<!-- Glowing Candle Flames -->' +
+            '<g fill="#fef08a" stroke="#f97316" stroke-width="1.5">' +
+            '<circle cx="84" cy="84" r="6"/><circle cx="104" cy="84" r="6"/><circle cx="124" cy="84" r="6"/><circle cx="142" cy="84" r="6"/>' +
+            '<circle cx="160" cy="52" r="8"/>' +
+            '<circle cx="178" cy="84" r="6"/><circle cx="196" cy="84" r="6"/><circle cx="216" cy="84" r="6"/><circle cx="236" cy="84" r="6"/>' +
+            '</g></svg>'
+        },
+        {
+          id: "muertos", name: "Día de los Muertos", icon: "🌼",
+          region: "Mexico & Latin America", calendar: "November 1–2", greeting: "¡Feliz Día de los Muertos!",
+          stories: {
+            easy: "Families decorate joyful altars with bright orange marigold flowers, colorful paper banners, and sweet pan de muerto bread to remember loved ones!",
+            med:  "Día de los Muertos (Day of the Dead) is a colorful celebration of family memories with bright cempasúchil marigolds, painted sugar skulls, music, and favorite family foods!",
+            hard: "Blending Indigenous Mesoamerican traditions with November festivities, families build multi-tiered ofrendas adorned with marigolds, papel picado banners, and photos honoring ancestors."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#4c1d95"/>' +
+            '<!-- Papel Picado Banners -->' +
+            '<polygon points="20,16 70,16 64,46 26,46" fill="#ec4899"/><polygon points="80,16 130,16 124,46 86,46" fill="#facc15"/>' +
+            '<polygon points="190,16 240,16 234,46 196,46" fill="#14b8a6"/><polygon points="250,16 300,16 294,46 256,46" fill="#f97316"/>' +
+            '<!-- Decorated Sugar Skull & Marigolds -->' +
+            '<circle cx="160" cy="108" r="42" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>' +
+            '<rect x="138" y="136" width="44" height="26" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>' +
+            '<circle cx="144" cy="104" r="10" fill="#ec4899"/><circle cx="176" cy="104" r="10" fill="#0284c7"/>' +
+            '<polygon points="160,114 155,124 165,124" fill="#7c3aed"/>' +
+            '<!-- Orange Marigold Blossoms -->' +
+            '<circle cx="88" cy="156" r="22" fill="#f97316" stroke="#facc15" stroke-width="4"/>' +
+            '<circle cx="232" cy="156" r="22" fill="#f97316" stroke="#facc15" stroke-width="4"/>' +
+            '</svg>'
+        },
+        {
+          id: "carnival", name: "Carnival", icon: "🎭",
+          region: "Brazil & Worldwide", calendar: "February / March", greeting: "Bom Carnaval!",
+          stories: {
+            easy: "People wear sparkling feathered masks and bright costumes while dancing to upbeat samba drums in giant street parades!",
+            med:  "Rio de Janeiro's Carnival is one of the world's biggest street parties, featuring dazzling parade floats, samba music, feather costumes, and confetti!",
+            hard: "Celebrated across Brazil, Trinidad, and Venice before Lent, Carnival showcases samba schools, rhythmic percussion ensembles, and elaborate hand-crafted costumes."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#0284c7"/>' +
+            '<!-- Carnival Feathers -->' +
+            '<ellipse cx="112" cy="64" rx="14" ry="38" transform="rotate(-28 112 64)" fill="#facc15"/>' +
+            '<ellipse cx="160" cy="52" rx="14" ry="42" fill="#ec4899"/>' +
+            '<ellipse cx="208" cy="64" rx="14" ry="38" transform="rotate(28 208 64)" fill="#22c55e"/>' +
+            '<!-- Masquerade Mask -->' +
+            '<path d="M84,116 Q160,82 236,116 Q220,162 160,148 Q100,162 84,116 Z" fill="#facc15" stroke="#78350f" stroke-width="3.5"/>' +
+            '<ellipse cx="130" cy="122" rx="18" ry="11" fill="#1e1b4b"/><ellipse cx="190" cy="122" rx="18" ry="11" fill="#1e1b4b"/>' +
+            '<circle cx="160" cy="108" r="7" fill="#ec4899"/>' +
+            '</svg>'
+        },
+        {
+          id: "holi", name: "Holi (Festival of Colors)", icon: "🎨",
+          region: "India & Nepal", calendar: "Spring (Full Moon)", greeting: "Holi Hai!",
+          stories: {
+            easy: "Friends and families toss bright pink, yellow, blue, and green color powders in the air to welcome sunny spring!",
+            med:  "Holi is the joyful Spring Festival of Colors! People laugh, dance, sing, and playfully splash rainbow gulal powder and water balloons together!",
+            hard: "Observed on the last full moon of the Hindu lunar month of Phalguna, Holi celebrates the arrival of spring, friendship, and forgiveness with vibrant plant-based color powders."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#fef9c3"/>' +
+            '<!-- Rainbow Color Splashes -->' +
+            '<circle cx="96" cy="84" r="46" fill="#ec4899" opacity="0.85"/>' +
+            '<circle cx="216" cy="88" r="48" fill="#0ea5e9" opacity="0.85"/>' +
+            '<circle cx="156" cy="134" r="52" fill="#facc15" opacity="0.9"/>' +
+            '<circle cx="122" cy="142" r="34" fill="#22c55e" opacity="0.85"/>' +
+            '<circle cx="198" cy="140" r="34" fill="#a855f7" opacity="0.85"/>' +
+            '<g fill="#ffffff"><circle cx="156" cy="105" r="6"/><circle cx="110" cy="64" r="4"/><circle cx="228" cy="68" r="5"/></g>' +
+            '</svg>'
+        },
+        {
+          id: "midautumn", name: "Mid-Autumn Moon Festival", icon: "🥮",
+          region: "China, Vietnam & East Asia", calendar: "Autumn Harvest Full Moon", greeting: "Zhong Qiu Jie Kuai Le!",
+          stories: {
+            easy: "Families gather under the biggest, brightest full moon of autumn to eat sweet round mooncakes and carry glowing paper lanterns!",
+            med:  "The Mid-Autumn Festival celebrates the autumn harvest when the full moon shines brightest! Families admire the moon, share mooncakes, and tell moon legends!",
+            hard: "Held on the 15th day of the 8th lunar month, the Mid-Autumn Festival is a harvest thanksgiving celebrated with round mooncakes symbolizing family unity and glowing lanterns."
+          },
+          svg:
+            '<svg width="320" height="210" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="320" height="210" fill="#1e1b4b"/>' +
+            '<!-- Glowing Full Harvest Moon -->' +
+            '<circle cx="230" cy="68" r="42" fill="#fef08a" stroke="#facc15" stroke-width="5"/>' +
+            '<circle cx="218" cy="58" r="7" fill="#fde047"/><circle cx="242" cy="76" r="9" fill="#fde047"/>' +
+            '<!-- Golden Round Mooncake -->' +
+            '<circle cx="116" cy="134" r="44" fill="#d97706" stroke="#78350f" stroke-width="4"/>' +
+            '<circle cx="116" cy="134" r="32" fill="none" stroke="#fef08a" stroke-width="3" stroke-dasharray="6 4"/>' +
+            '<rect x="102" y="120" width="28" height="28" rx="4" fill="none" stroke="#fef08a" stroke-width="2.5"/>' +
+            '</svg>'
+        }
+      ];
+
+      /* ================= 16 TRADITIONS & SYMBOLS FOR TAB 2 ================= */
+      const SYMBOLS = [
+        { id: "diya",      name: "Clay Diya Lamp",         fest: "Diwali (Festival of Lights)", clue: "A small earthen oil lamp with a cotton wick lit in rows on doorsteps!", fact: "Millions of glowing diyas light up homes across India during Diwali!", svg: '<svg viewBox="0 0 80 80"><path d="M16,46 Q40,64 64,46 Q56,64 24,64 Z" fill="#d97706" stroke="#78350f" stroke-width="3"/><path d="M40,16 Q52,32 40,46 Q28,32 40,16 Z" fill="#facc15" stroke="#ea580c" stroke-width="2.5"/></svg>' },
+        { id: "rangoli",   name: "Colorful Rangoli Art",   fest: "Diwali (Festival of Lights)", clue: "Symmetrical flower patterns made on the floor with colored rice or sand!", fact: "Rangoli patterns welcome guests and good luck into homes during Diwali!", svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="#ec4899" stroke="#facc15" stroke-width="3"/><circle cx="40" cy="40" r="18" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.5"/><circle cx="40" cy="40" r="8" fill="#facc15"/></svg>' },
+        { id: "hongbao",   name: "Lucky Red Envelope",     fest: "Lunar New Year",              clue: "A bright red and gold gift pocket filled with lucky money for kids!", fact: "Red symbolizes happiness and good fortune in Lunar New Year traditions!", svg: '<svg viewBox="0 0 80 80"><rect x="22" y="12" width="36" height="56" rx="6" fill="#dc2626" stroke="#facc15" stroke-width="3"/><circle cx="40" cy="38" r="10" fill="#facc15"/></svg>' },
+        { id: "liondance", name: "Lion Dance Costume",     fest: "Lunar New Year",              clue: "Two dancers move a colorful furry lion head to the beat of drums and cymbals!", fact: "The energetic Lion Dance brings joy and chases away bad luck for the new year!", svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="42" r="24" fill="#ef4444" stroke="#facc15" stroke-width="3"/><circle cx="31" cy="36" r="5" fill="#ffffff"/><circle cx="49" cy="36" r="5" fill="#ffffff"/><rect x="28" y="48" width="24" height="10" rx="4" fill="#facc15"/></svg>' },
+        { id: "crescent",  name: "Crescent Moon & Star",   fest: "Eid al-Fitr",                 clue: "Spotting this thin silver moon in the evening sky signals the start of the celebration!", fact: "Islamic months follow the phases of the Moon, so sighting the new crescent begins Eid!", svg: '<svg viewBox="0 0 80 80"><path d="M36,16 A24,24 0 1,0 58,48 A18,18 0 1,1 36,16 Z" fill="#facc15"/><polygon points="56,22 58,28 64,28 59,31 61,37 56,33 51,37 53,31 48,28 54,28" fill="#fef08a"/></svg>' },
+        { id: "dates",     name: "Sweet Dates & Pastries", fest: "Eid al-Fitr",                 clue: "Sweet caramel-like fruits and honey cookies shared with family and neighbors!", fact: "Sharing sweet treats on Eid al-Fitr celebrates gratitude and community!", svg: '<svg viewBox="0 0 80 80"><ellipse cx="32" cy="44" rx="14" ry="9" transform="rotate(-25 32 44)" fill="#78350f" stroke="#451a03" stroke-width="2.5"/><ellipse cx="48" cy="40" rx="14" ry="9" transform="rotate(20 48 40)" fill="#92400e" stroke="#451a03" stroke-width="2.5"/></svg>' },
+        { id: "menorah",   name: "Nine-Branch Menorah",    fest: "Hanukkah (Festival of Lights)", clue: "A golden candle holder where one more candle is lit on each of 8 winter nights!", fact: "The center helper candle (Shamash) lights the other 8 candles of the hanukkiah!", svg: '<svg viewBox="0 0 80 80"><rect x="26" y="62" width="28" height="6" fill="#facc15"/><rect x="38" y="20" width="4" height="42" fill="#facc15"/><path d="M18,32 Q18,48 40,48 Q62,48 62,32" fill="none" stroke="#facc15" stroke-width="4"/><circle cx="40" cy="14" r="4" fill="#fef08a"/></svg>' },
+        { id: "dreidel",   name: "Spinning Dreidel Top",   fest: "Hanukkah (Festival of Lights)", clue: "A four-sided spinning top with Hebrew letters played for chocolate coins!", fact: "Kids spin the dreidel and win chocolate gelt coins during Hanukkah!", svg: '<svg viewBox="0 0 80 80"><rect x="37" y="12" width="6" height="14" rx="2" fill="#facc15"/><rect x="24" y="26" width="32" height="24" rx="4" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><polygon points="24,50 56,50 40,68" fill="#1d4ed8"/></svg>' },
+        { id: "marigold",  name: "Bright Orange Marigolds",fest: "Día de los Muertos",          clue: "Fragrant golden-orange flowers arranged in paths and arches on family altars!", fact: "Cempasúchil marigolds are bright and fragrant so loved ones can find their way to the celebration!", svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="#f97316" stroke="#facc15" stroke-width="4"/><circle cx="40" cy="40" r="14" fill="#ea580c" stroke="#fef08a" stroke-width="2.5"/><circle cx="40" cy="40" r="6" fill="#facc15"/></svg>' },
+        { id: "papel",     name: "Papel Picado Banners",   fest: "Día de los Muertos",          clue: "Colorful tissue-paper flags cut with lacy patterns that flutter in the breeze!", fact: "Papel picado banners add bright colors and represent the element of wind!", svg: '<svg viewBox="0 0 80 80"><line x1="8" y1="18" x2="72" y2="18" stroke="#facc15" stroke-width="3"/><polygon points="14,18 36,18 33,56 17,56" fill="#ec4899"/><polygon points="44,18 66,18 63,56 47,56" fill="#14b8a6"/></svg>' },
+        { id: "mask",      name: "Feathered Parade Mask",  fest: "Carnival",                    clue: "A glittering eye mask topped with tall colorful plumes for street parades!", fact: "Masquerade masks and feather costumes turn Carnival parades into moving rainbows!", svg: '<svg viewBox="0 0 80 80"><ellipse cx="40" cy="22" rx="7" ry="14" fill="#ec4899"/><path d="M16,44 Q40,30 64,44 Q58,62 40,56 Q22,62 16,44 Z" fill="#facc15" stroke="#78350f" stroke-width="2.5"/><circle cx="30" cy="46" r="5" fill="#1e1b4b"/><circle cx="50" cy="46" r="5" fill="#1e1b4b"/></svg>' },
+        { id: "drum",      name: "Samba Parade Drum",      fest: "Carnival",                    clue: "A lively percussion drum played by hundreds of musicians marching together!", fact: "Samba drum ensembles keep dancers moving all day and night during Brazil's Carnival!", svg: '<svg viewBox="0 0 80 80"><rect x="20" y="24" width="40" height="34" rx="6" fill="#16a34a" stroke="#facc15" stroke-width="3"/><ellipse cx="40" cy="24" rx="20" ry="6" fill="#fef9c3"/><line x1="26" y1="28" x2="34" y2="56" stroke="#facc15" stroke-width="2.5"/><line x1="54" y1="28" x2="46" y2="56" stroke="#facc15" stroke-width="2.5"/></svg>' },
+        { id: "gulal",     name: "Bowls of Gulal Powder",  fest: "Holi (Festival of Colors)",   clue: "Mounds of bright pink, yellow, and blue powder tossed into the spring air!", fact: "People playfully toss colorful gulal powder to celebrate spring and friendship!", svg: '<svg viewBox="0 0 80 80"><path d="M22,44 Q40,20 58,44 Z" fill="#ec4899"/><path d="M16,44 L64,44 L56,62 L24,62 Z" fill="#d97706" stroke="#78350f" stroke-width="2.5"/></svg>' },
+        { id: "pichkari",  name: "Spring Water Blaster",   fest: "Holi (Festival of Colors)",   clue: "A playful brass or colorful water squirter used in outdoor spring celebrations!", fact: "Kids splash colored water with pichkaris during sunny Holi afternoon parties!", svg: '<svg viewBox="0 0 80 80"><rect x="20" y="34" width="38" height="14" rx="5" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/><rect x="10" y="38" width="10" height="6" fill="#facc15"/><circle cx="66" cy="36" r="4" fill="#38bdf8"/><circle cx="70" cy="44" r="3" fill="#ec4899"/></svg>' },
+        { id: "mooncake",  name: "Round Harvest Mooncake", fest: "Mid-Autumn Moon Festival",    clue: "A golden stamped pastry shaped just like the full harvest moon!", fact: "Families slice round mooncakes into wedges to share together under the full moon!", svg: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="#d97706" stroke="#78350f" stroke-width="3"/><circle cx="40" cy="40" r="16" fill="none" stroke="#fef08a" stroke-width="2" stroke-dasharray="4 3"/></svg>' },
+        { id: "skylantern",name: "Glowing Paper Lantern",   fest: "Mid-Autumn Moon Festival",    clue: "A warm glowing lantern carried by children on an autumn full-moon night!", fact: "Glowing paper lanterns light up evening walks during the Mid-Autumn Festival!", svg: '<svg viewBox="0 0 80 80"><line x1="40" y1="8" x2="40" y2="20" stroke="#facc15" stroke-width="3"/><ellipse cx="40" cy="42" rx="18" ry="22" fill="#f97316" stroke="#facc15" stroke-width="3"/><rect x="32" y="18" width="16" height="5" fill="#78350f"/><rect x="32" y="61" width="16" height="5" fill="#78350f"/></svg>' }
+      ];
+
+      /* ================= TAB 3: GREETINGS & LANTERN STUDIO DATA ================= */
+      const GREETINGS = [
+        { phrase: "Shubh Diwali!",          lang: "Hindi (India)",      meaning: "Happy Diwali!" },
+        { phrase: "Xin Nian Kuai Le!",      lang: "Mandarin (China)",   meaning: "Happy New Year!" },
+        { phrase: "Eid Mubarak!",           lang: "Arabic",             meaning: "Blessed Eid Celebration!" },
+        { phrase: "Chag Sameach!",          lang: "Hebrew",             meaning: "Happy Holiday!" },
+        { phrase: "¡Feliz Celebración!",    lang: "Spanish",            meaning: "Happy Celebration!" },
+        { phrase: "Bom Carnaval!",          lang: "Portuguese (Brazil)",meaning: "Happy Carnival!" }
+      ];
+
+      const SWATCHES = ["#ef4444", "#f59e0b", "#ec4899", "#8b5cf6", "#0ea5e9", "#22c55e"];
+      const PATTERNS = ["Stars", "Hearts", "Diamonds", "Waves"];
+
+      /* ================= TAB 4: 24 AGE-SCALED WORLD CULTURE QUIZ QUESTIONS ================= */
+      const QUIZ_QUESTIONS = {
+        easy: [
+          { q: "Which holiday from India is called the 'Festival of Lights' and uses clay diya lamps?", opts: ["Diwali", "Carnival", "Thanksgiving", "April Fools"], ans: 0, hint: "Families light rows of glowing lamps and draw colorful rangoli!", exp: "Diwali is India's joyful Festival of Lights!" },
+          { q: "What color are the lucky gift envelopes given to children during Lunar New Year?", opts: ["Red and Gold", "Black and Gray", "Brown and Green", "All White"], ans: 0, hint: "Red is the luckiest color in East Asian celebrations!", exp: "Lucky red envelopes (hongbao) wish children health and good fortune!" },
+          { q: "How many nights does Hanukkah last?", opts: ["8 nights", "2 nights", "20 nights", "1 night"], ans: 0, hint: "Count the branches on a hanukkiah menorah!", exp: "Hanukkah is celebrated for 8 nights!" },
+          { q: "Which bright orange flowers are used to decorate altars for Día de los Muertos?", opts: ["Marigolds", "Cactuses", "Pinecones", "Dandelions"], ans: 0, hint: "Their bright orange color looks like sunshine!", exp: "Fragrant orange marigolds (cempasúchil) brighten Día de los Muertos altars!" },
+          { q: "Which festival in India is famous for tossing bright rainbow powders in the spring?", opts: ["Holi", "Hanukkah", "Eid al-Fitr", "Mid-Autumn Festival"], ans: 0, hint: "It's called the Festival of Colors!", exp: "Holi celebrates spring with rainbow color powders and music!" },
+          { q: "What shape in the night sky marks the start of Eid al-Fitr?", opts: ["A thin Crescent Moon", "A Square Cloud", "A Shooting Comet", "A Rainbow"], ans: 0, hint: "Look for a curved sliver of moon!", exp: "Sighting the new crescent moon begins Eid al-Fitr!" },
+          { q: "What round sweet pastry do families share under the full moon during the Mid-Autumn Festival?", opts: ["Mooncakes", "Pretzels", "Tacos", "Waffles"], ans: 0, hint: "Its name matches the bright full moon in the sky!", exp: "Round mooncakes symbolize family togetherness under the harvest moon!" },
+          { q: "Which Brazilian celebration is famous for giant parades, samba drums, and feathered costumes?", opts: ["Carnival", "Hanukkah", "Diwali", "Holi"], ans: 0, hint: "People wear glittering masquerade masks!", exp: "Carnival in Rio de Janeiro is famous around the world for music and parades!" }
+        ],
+        med: [
+          { q: "What is the colorful floor art made from colored rice, sand, or flower petals during Diwali called?", opts: ["Rangoli", "Origami", "Papel Picado", "Dreidel"], ans: 0, hint: "Starts with the letter 'R'!", exp: "Rangoli patterns are drawn at doorways to welcome guests and good luck!" },
+          { q: "Why does the Hanukkah menorah (hanukkiah) have NINE candle holders instead of eight?", opts: ["Eight for the 8 nights plus one 'helper' candle (Shamash) to light the others", "One extra in case a candle breaks", "For nine months of the year", "Because 9 is an odd number"], ans: 0, hint: "The middle candle is taller and lights the rest!", exp: "The Shamash ('helper' candle) is used to light the 8 nightly Hanukkah candles!" },
+          { q: "What is a key tradition of Eid al-Fitr that helps neighbors and people in need?", opts: ["Giving charity (Zakat al-Fitr) and sharing meals", "Hiding all the food", "Staying completely silent", "Building snowmen"], ans: 0, hint: "Generosity and kindness are at the heart of Eid!", exp: "Giving charity before Eid prayers ensures everyone in the community can celebrate!" },
+          { q: "How many animals make up the Lunar New Year zodiac cycle?", opts: ["12 animals (Rat, Ox, Tiger, Rabbit, Dragon...)", "5 animals", "50 animals", "3 animals"], ans: 0, hint: "One animal for each year in a 12-year cycle!", exp: "The Chinese Zodiac repeats a 12-animal cycle every 12 years!" },
+          { q: "What does 'Día de los Muertos' translate to in English?", opts: ["Day of the Dead", "Day of the Sun", "Festival of Rain", "Night of Lanterns"], ans: 0, hint: "It is a joyful Mexican holiday honoring family ancestors!", exp: "Día de los Muertos is a joyful celebration remembering loved ones who passed away!" },
+          { q: "What kind of upbeat Brazilian music and dance fills the streets during Rio's Carnival?", opts: ["Samba", "Waltz", "Opera", "Lullaby"], ans: 0, hint: "Played by huge percussion drum bands!", exp: "Samba music and dance are the heartbeat of Brazilian Carnival!" },
+          { q: "During which season does Holi (the Festival of Colors) take place?", opts: ["Spring", "Mid-Winter", "Late Autumn", "Summer"], ans: 0, hint: "Flowers are blooming and winter is ending!", exp: "Holi welcomes the warmth and colors of spring!" },
+          { q: "What do the four Hebrew letters on a Hanukkah dreidel stand for?", opts: ["A Great Miracle Happened There", "Happy Winter Snow Day", "Spin Fast and Win", "Light Eight Candles"], ans: 0, hint: "Nun, Gimel, Hei, Shin!", exp: "The letters stand for 'Nes Gadol Hayah Sham' — A Great Miracle Happened There!" }
+        ],
+        hard: [
+          { q: "Why does the date of Lunar New Year change every year on the standard Gregorian calendar?", opts: ["Because it follows the phases of the Moon (lunisolar calendar)", "Because people vote on a new date", "Because of leap seconds", "Because seasons reverse"], ans: 0, hint: "A lunar month is ~29.5 days long!", exp: "Lunar New Year begins on the second new moon after the winter solstice, falling between January 21 and February 20!" },
+          { q: "What is the multi-tiered family altar built during Día de los Muertos called?", opts: ["An Ofrenda", "A Ziggurat", "A Menorah", "A Pagoda"], ans: 0, hint: "It means 'offering' in Spanish!", exp: "An ofrenda displays photos, marigolds, candles, water, and favorite foods of ancestors!" },
+          { q: "What are the lacy cut-paper banners hung overhead during Mexican celebrations called?", opts: ["Papel Picado", "Rangoli", "Hongbao", "Gelt"], ans: 0, hint: "Literally 'pecked/perforated paper' in Spanish!", exp: "Artisans chisel intricate patterns into stacks of colorful tissue paper to make papel picado!" },
+          { q: "Why do many world festivals—like Diwali, Hanukkah, and Lunar New Year—feature bright lights and lanterns?", opts: ["Light symbolizes hope, knowledge, warmth, and overcoming darkness", "Because electricity hadn't been invented yet", "To scare away clouds", "Only to cook food"], ans: 0, hint: "Think about what light represents across cultures!", exp: "Across human cultures, light is a universal symbol of hope, wisdom, renewal, and joy!" },
+          { q: "On which night of the lunar month is the Mid-Autumn Festival always celebrated?", opts: ["The 15th night (when the Moon is completely full)", "The 1st night (new moon)", "The 7th night (half moon)", "The 30th night"], ans: 0, hint: "Halfway through a ~30-day lunar cycle!", exp: "The 15th day of the 8th lunar month coincides with the brightest full harvest moon!" },
+          { q: "Which festival includes the playful sibling bond celebration called 'Bhai Dooj' on its final day?", opts: ["Diwali", "Carnival", "Hanukkah", "Holi"], ans: 0, hint: "The 5th day of India's Festival of Lights!", exp: "Diwali's fifth day celebrates the lifelong bond of love and protection between brothers and sisters!" },
+          { q: "What traditional food made from grated potatoes is fried in oil during Hanukkah?", opts: ["Latkes (potato pancakes)", "Mooncakes", "Pan de Muerto", "Samosas"], ans: 0, hint: "Often served with applesauce or sour cream!", exp: "Crispy potato latkes are fried in oil to commemorate the Hanukkah oil miracle!" },
+          { q: "What do all 8 festivals in Blacephalon's Explorer have in common across cultures?", opts: ["They bring families and communities together through food, light, music, and gratitude", "They all happen on the exact same date", "They all use snow", "They are only celebrated in one city"], ans: 0, hint: "Think about why humans everywhere love celebrating!", exp: "Every culture celebrates seasons, family, gratitude, and joy through shared traditions!" }
+        ]
+      };
+
+      /* ================= 6 COLLECTIBLE CULTURAL EXPLORER BADGES ================= */
+      const BADGES = [
+        { id: "first_stamp",  icon: "✈️", name: "First Stamp",          desc: "Stamp 1st festival in Passport" },
+        { id: "world_guest",  icon: "🌍", name: "World Festival Guest", desc: "Collect all 8 festival stamps" },
+        { id: "sym_scholar",  icon: "🏮", name: "Symbol Scholar",       desc: "Match 6 cultural symbols" },
+        { id: "lantern_art",  icon: "🎨", name: "Lantern Artist",       desc: "Celebrate in Lantern Studio" },
+        { id: "streak5",      icon: "🔥", name: "5-Celebration Streak", desc: "Reach a streak of 5" },
+        { id: "global_amb",   icon: "👑", name: "Global Ambassador",    desc: "Earn 150+ total stars" }
+      ];
+
+      function getBadgeSvg(id) {
+        const open = '<svg width="44" height="44" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+        switch (id) {
+          case "first_stamp":
+            return open + '<rect x="10" y="10" width="28" height="28" rx="6" fill="#6d28d9" stroke="#facc15" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="#facc15"/></svg>';
+          case "world_guest":
+            return open + '<circle cx="24" cy="24" r="18" fill="#0284c7" stroke="#facc15" stroke-width="3"/><path d="M14,18 Q22,12 28,20 T34,30" fill="none" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/></svg>';
+          case "sym_scholar":
+            return open + '<ellipse cx="24" cy="24" rx="13" ry="16" fill="#ef4444" stroke="#facc15" stroke-width="3"/><line x1="24" y1="6" x2="24" y2="42" stroke="#facc15" stroke-width="2.5"/></svg>';
+          case "lantern_art":
+            return open + '<circle cx="24" cy="24" r="16" fill="#ec4899" stroke="#facc15" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="#facc15"/></svg>';
+          case "streak5":
+            return open + '<polygon points="24,6 29,18 42,18 32,26 35,39 24,31 13,39 16,26 6,18 19,18" fill="#facc15" stroke="#b45309" stroke-width="2.5"/></svg>';
+          default:
+            return open + '<polygon points="10,34 12,16 20,24 24,12 28,24 36,16 38,34" fill="#facc15" stroke="#4c1d95" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+      }
+
+      /* ================= PERSISTENT STATE ================= */
+      let stats = {
+        partnerId: "blacephalon",
+        level: "easy",
+        voiceOn: true,
+        soundOn: true,
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        stampedFests: [],
+        allFestsBonus: false,
+        matchedSymbols: [],
+        craftCelebrated: 0,
+        quizCorrect: 0,
+        badges: {}
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "explorer";
+      let activeFestIdx = 0;
+      let currentSpeakText = "";
+
+      let symIdx = 0;
+      let symAnswered = false;
+
+      let craftType = "lantern"; // "lantern" | "rangoli"
+      let craftColor = "#ef4444";
+      let craftPatternIdx = 0;
+      let craftSparkles = true;
+
+      let quizIdx = { easy: 0, med: 0, hard: 0 };
+      let currentQuiz = null;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+      let speechTimer = null;
+      window._festUtterance = null;
+
+      /* ================= WEB AUDIO & SPEECH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playChime() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (e) {}
+      }
+
+      function playFanfare(freqs) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const notes = freqs || [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = ctx.currentTime + i * 0.085;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function playRetryBuzz() {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.17);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (e) {}
+      }
+
+      function speakText(text) {
+        if (!stats.voiceOn) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+          const run = function () {
+            const u = new SpeechSynthesisUtterance(text);
+            window._festUtterance = u;
+            u.lang = "en-US";
+            u.rate = 0.94;
+            u.pitch = 1.05;
+            window.speechSynthesis.speak(u);
+          };
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            speechTimer = setTimeout(run, 75);
+          } else {
+            run();
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_festivals_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_festivals_stats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              stats = Object.assign(stats, parsed);
+              if (!Array.isArray(stats.stampedFests)) stats.stampedFests = [];
+              if (!Array.isArray(stats.matchedSymbols)) stats.matchedSymbols = [];
+              if (!stats.badges || typeof stats.badges !== "object") stats.badges = {};
+            }
+          }
+        } catch (e) {}
+      }
+
+      function checkBadges() {
+        if (stats.stampedFests.length >= 1) stats.badges.first_stamp = true;
+        if (stats.stampedFests.length >= 8) stats.badges.world_guest = true;
+        if (stats.matchedSymbols.length >= 6) stats.badges.sym_scholar = true;
+        if (stats.craftCelebrated >= 1) stats.badges.lantern_art = true;
+        if (stats.bestStreak >= 5) stats.badges.streak5 = true;
+        if (stats.stars >= 150) stats.badges.global_amb = true;
+      }
+
+      function renderStatsAndBadges() {
+        checkBadges();
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("streakVal").textContent = stats.streak;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        let unlockedCount = 0;
+        BADGES.forEach(function (b) {
+          const isUnlocked = !!stats.badges[b.id];
+          if (isUnlocked) unlockedCount += 1;
+          const div = document.createElement("div");
+          div.className = "badge-item" + (isUnlocked ? " unlocked" : "");
+          div.innerHTML =
+            '<div class="badge-svg-wrap">' + (isUnlocked ? getBadgeSvg(b.id) : '<span style="font-size:1.6rem;">🔒</span>') + '</div>' +
+            '<span class="badge-name">' + b.name + '</span>' +
+            '<span class="badge-desc">' + b.desc + '</span>';
+          grid.appendChild(div);
+        });
+        document.getElementById("badgeCountVal").textContent = unlockedCount;
+      }
+
+      /* ================= PARTNERS ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span class="section-label">🎆 Festival Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partnerId ? " active" : "");
+          btn.innerHTML = (PARTNER_SVGS[p.id] || PARTNER_SVGS.blacephalon) + '<span>' + p.name + '</span>';
+          btn.addEventListener("click", function () {
+            stats.partnerId = p.id;
+            document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId];
+            document.getElementById("bannerPrompt").textContent = p.name + " says: \"" + p.tip + "\"";
+            playChime();
+            saveStats();
+            renderPartners();
+          });
+          list.appendChild(btn);
+        });
+        document.getElementById("partnerAvatarBox").innerHTML = PARTNER_SVGS[stats.partnerId] || PARTNER_SVGS.blacephalon;
+      }
+
+      /* ================= TAB 1: WORLD FESTIVAL EXPLORER ================= */
+      function renderFestSelector() {
+        const wrap = document.getElementById("festSelector");
+        wrap.innerHTML = "";
+        FESTIVALS.forEach(function (f, idx) {
+          const stamped = stats.stampedFests.indexOf(f.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fest-pill" + (idx === activeFestIdx ? " active" : "") + (stamped ? " stamped" : "");
+          btn.textContent = f.icon + " " + f.name.split(" (")[0] + (stamped ? " ✓" : "");
+          btn.addEventListener("click", function () {
+            activeFestIdx = idx;
+            playChime();
+            renderFestSelector();
+            renderFestCard();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderFestCard() {
+        const f = FESTIVALS[activeFestIdx];
+        const stamped = stats.stampedFests.indexOf(f.id) !== -1;
+
+        document.getElementById("festArtBox").innerHTML = f.svg;
+        document.getElementById("festTitle").textContent = f.icon + " " + f.name;
+        document.getElementById("festRegionTag").textContent = "📍 " + f.region;
+        document.getElementById("festCalTag").textContent = "🗓️ " + f.calendar;
+        document.getElementById("festGreetTag").textContent = "💬 \"" + f.greeting + "\"";
+        document.getElementById("festStory").textContent = f.stories[stats.level];
+
+        const stampBtn = document.getElementById("stampFestBtn");
+        if (stamped) {
+          stampBtn.textContent = "✅ Festival Stamp Collected!";
+          stampBtn.disabled = true;
+        } else {
+          stampBtn.textContent = "✈️ Collect Festival Stamp (+15 ⭐)";
+          stampBtn.disabled = false;
+        }
+
+        const count = stats.stampedFests.length;
+        document.getElementById("festStampedCount").textContent = count;
+        document.getElementById("festProgFill").style.width = Math.round((count / 8) * 100) + "%";
+
+        currentSpeakText = f.name + ", celebrated in " + f.region + ". Greeting: " + f.greeting + ". " + f.stories[stats.level];
+      }
+
+      function collectFestStamp() {
+        const f = FESTIVALS[activeFestIdx];
+        if (!f || stats.stampedFests.indexOf(f.id) !== -1) return;
+
+        stats.stampedFests.push(f.id);
+        stats.stars += 15;
+
+        let msg = "🛂 Passport stamped for " + f.name + "! +15 ⭐";
+        if (stats.stampedFests.length >= 8 && !stats.allFestsBonus) {
+          stats.allFestsBonus = true;
+          stats.stars += 30;
+          msg = "🎆 WORLD CELEBRATION CHAMPION! All 8 Festivals Explored! Bonus +30 ⭐ Stars!";
+          playFanfare([523.25, 659.25, 783.99, 1046.5, 1318.5]);
+        } else {
+          playFanfare();
+        }
+
+        document.getElementById("bannerPrompt").textContent = msg;
+        const avatar = document.getElementById("partnerAvatarBox");
+        avatar.classList.add("bounce");
+        setTimeout(function () { avatar.classList.remove("bounce"); }, 1200);
+
+        saveStats();
+        renderStatsAndBadges();
+        renderFestSelector();
+        renderFestCard();
+      }
+
+      /* ================= TAB 2: TRADITIONS & SYMBOLS MATCH ================= */
+      function loadSymbolRound() {
+        symAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("symFeedback").classList.add("hidden");
+        document.getElementById("symNextBtn").classList.add("hidden");
+
+        const sym = SYMBOLS[symIdx % SYMBOLS.length];
+        document.getElementById("symNum").textContent = (symIdx % SYMBOLS.length) + 1;
+        document.getElementById("symMatchedCount").textContent = stats.matchedSymbols.length;
+        document.getElementById("symMedallion").innerHTML = sym.svg;
+        document.getElementById("symName").textContent = sym.name;
+        document.getElementById("symClue").textContent = sym.clue;
+        currentSpeakText = sym.name + ". " + sym.clue + " Which festival uses this tradition?";
+
+        const allFestNames = FESTIVALS.map(function (f) { return f.name; });
+        const distractors = shuffle(allFestNames.filter(function (n) { return n !== sym.fest; })).slice(0, 3);
+        const choices = shuffle([sym.fest].concat(distractors));
+        const letters = ["A", "B", "C", "D"];
+
+        const wrap = document.getElementById("symOpts");
+        wrap.innerHTML = "";
+        choices.forEach(function (fName, i) {
+          const fObj = FESTIVALS.find(function (f) { return f.name === fName; });
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = fName === sym.fest ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + (fObj ? fObj.icon + " " : "") + fName + '</span>';
+          btn.addEventListener("click", function () {
+            if (symAnswered) return;
+            symAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("symFeedback");
+            if (fName === sym.fest) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              if (stats.matchedSymbols.indexOf(sym.id) === -1) {
+                stats.matchedSymbols.push(sym.id);
+              }
+              document.getElementById("symMatchedCount").textContent = stats.matchedSymbols.length;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🎉 Festive Match! +10 ⭐ — " + sym.fact;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🏮 Good try! " + sym.name + " belongs to " + sym.fest + ". " + sym.fact;
+              playRetryBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("symNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB 3: GREETING & LANTERN STUDIO ================= */
+      function renderGreetingList() {
+        const list = document.getElementById("greetingList");
+        list.innerHTML = "";
+        GREETINGS.forEach(function (g) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "greet-row";
+          btn.innerHTML =
+            '<div style="text-align:left;">' +
+            '<div class="greet-phrase">' + g.phrase + '</div>' +
+            '<div class="greet-sub">' + g.lang + ' • "' + g.meaning + '"</div>' +
+            '</div>' +
+            '<span style="font-size:1.35rem;">🔊</span>';
+          btn.addEventListener("click", function () {
+            playChime();
+            speakText(g.phrase + " In " + g.lang + ", that means " + g.meaning);
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function renderSwatchRow() {
+        const row = document.getElementById("swatchRow");
+        row.innerHTML = "";
+        SWATCHES.forEach(function (hex) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch-btn" + (hex === craftColor ? " active" : "");
+          btn.style.background = hex;
+          btn.setAttribute("aria-label", "Select color " + hex);
+          btn.addEventListener("click", function () {
+            craftColor = hex;
+            playChime();
+            renderSwatchRow();
+            renderCraftSvg();
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function renderCraftSvg() {
+        const svg = document.getElementById("craftSvg");
+        const pat = PATTERNS[craftPatternIdx % PATTERNS.length];
+        const sparkles = craftSparkles
+          ? '<g fill="#fef08a">' +
+            '<circle cx="42" cy="44" r="3.5"/><circle cx="198" cy="48" r="4"/>' +
+            '<circle cx="38" cy="186" r="3"/><circle cx="202" cy="182" r="3.5"/>' +
+            '<polygon points="120,14 123,22 131,22 125,27 127,35 120,30 113,35 115,27 109,22 117,22"/>' +
+            '</g>'
+          : '';
+
+        let patOverlay = "";
+        if (pat === "Stars") {
+          patOverlay = '<polygon points="120,98 124,110 136,110 126,117 130,129 120,122 110,129 114,117 104,110 116,110" fill="#fef08a"/>';
+        } else if (pat === "Hearts") {
+          patOverlay = '<path d="M120,128 Q98,110 108,98 Q116,92 120,102 Q124,92 132,98 Q142,110 120,128 Z" fill="#fef08a"/>';
+        } else if (pat === "Diamonds") {
+          patOverlay = '<polygon points="120,94 138,114 120,134 102,114" fill="#fef08a"/>';
+        } else {
+          patOverlay = '<path d="M88,114 Q104,102 120,114 T152,114" fill="none" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/>';
+        }
+
+        if (craftType === "lantern") {
+          svg.innerHTML =
+            sparkles +
+            '<line x1="120" y1="28" x2="120" y2="56" stroke="#facc15" stroke-width="4"/>' +
+            '<ellipse cx="120" cy="114" rx="54" ry="58" fill="' + craftColor + '" stroke="#facc15" stroke-width="5"/>' +
+            '<ellipse cx="120" cy="114" rx="32" ry="58" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="2.5"/>' +
+            '<rect x="94" y="52" width="52" height="11" rx="4" fill="#facc15"/>' +
+            '<rect x="94" y="166" width="52" height="11" rx="4" fill="#facc15"/>' +
+            '<line x1="120" y1="177" x2="120" y2="216" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>' +
+            '<line x1="110" y1="177" x2="104" y2="210" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="130" y1="177" x2="136" y2="210" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>' +
+            patOverlay;
+        } else {
+          // Rangoli Mandala
+          svg.innerHTML =
+            sparkles +
+            '<circle cx="120" cy="118" r="76" fill="' + craftColor + '" stroke="#facc15" stroke-width="5"/>' +
+            '<circle cx="120" cy="118" r="56" fill="#1e1b4b" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 6"/>' +
+            '<circle cx="120" cy="118" r="38" fill="' + craftColor + '" stroke="#fef08a" stroke-width="3"/>' +
+            patOverlay;
+        }
+      }
+
+      /* ================= TAB 4: WORLD CULTURE QUIZ ================= */
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+
+        const pool = QUIZ_QUESTIONS[stats.level];
+        const idx = quizIdx[stats.level] % pool.length;
+        currentQuiz = pool[idx];
+
+        document.getElementById("quizNum").textContent = idx + 1;
+        document.getElementById("quizQText").textContent = currentQuiz.q;
+        currentSpeakText = currentQuiz.q;
+
+        const correctText = currentQuiz.opts[currentQuiz.ans];
+        const shuffled = shuffle(currentQuiz.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".opt-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              stats.stars += 10;
+              stats.streak += 1;
+              if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+              stats.quizCorrect += 1;
+              document.getElementById("partnerAvatarBox").classList.add("bounce");
+              fb.className = "feedback-box good";
+              fb.textContent = "🎆 Cultural Star! +10 ⭐ — Blacephalon's Fact: " + currentQuiz.exp;
+              playFanfare();
+            } else {
+              btn.classList.add("wrong");
+              stats.streak = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🏮 Good try! Blacephalon's Fact: " + currentQuiz.exp;
+              playRetryBuzz();
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderStatsAndBadges();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ================= TAB & LEVEL SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById("partnerAvatarBox").classList.remove("bounce");
+        document.getElementById("panel-explorer").classList.toggle("hidden", tab !== "explorer");
+        document.getElementById("panel-match").classList.toggle("hidden", tab !== "match");
+        document.getElementById("panel-studio").classList.toggle("hidden", tab !== "studio");
+        document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+
+        document.getElementById("tab-explorer").className = "mode-tab" + (tab === "explorer" ? " active-explorer" : "");
+        document.getElementById("tab-match").className = "mode-tab" + (tab === "match" ? " active-match" : "");
+        document.getElementById("tab-studio").className = "mode-tab" + (tab === "studio" ? " active-studio" : "");
+        document.getElementById("tab-quiz").className = "mode-tab" + (tab === "quiz" ? " active-quiz" : "");
+
+        if (tab === "explorer") {
+          document.getElementById("bannerKicker").textContent = "🌍 World Festival Explorer";
+          document.getElementById("bannerPrompt").textContent = "Select any world festival below to explore its story, greeting, and collect a Passport Stamp!";
+          renderFestSelector();
+          renderFestCard();
+        } else if (tab === "match") {
+          document.getElementById("bannerKicker").textContent = "🏮 Traditions & Symbols Match";
+          document.getElementById("bannerPrompt").textContent = "Match 16 festive lamps, foods, masks, and flowers to their celebrations!";
+          loadSymbolRound();
+        } else if (tab === "studio") {
+          document.getElementById("bannerKicker").textContent = "🎨 Greeting & Lantern Studio";
+          document.getElementById("bannerPrompt").textContent = "Listen to festive greetings in 6 languages and design your own glowing Lantern or Rangoli!";
+          currentSpeakText = "Welcome to the Greeting and Lantern Studio! Tap any greeting to hear it, or customize your own glowing festival lantern.";
+          renderGreetingList();
+          renderSwatchRow();
+          renderCraftSvg();
+        } else {
+          document.getElementById("bannerKicker").textContent = "🎓 World Culture Quiz";
+          document.getElementById("bannerPrompt").textContent = "Test your world festival knowledge to earn +10 ⭐ Stars and unlock badges!";
+          loadQuizQuestion();
+        }
+      }
+
+      function setLevel(lvl) {
+        stats.level = lvl;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("lvl-" + k).classList.toggle("active", k === lvl);
+        });
+        saveStats();
+        if (activeTab === "explorer") renderFestCard();
+        else if (activeTab === "quiz") loadQuizQuestion();
+      }
+
+      /* ================= INITIALIZATION ================= */
+      loadStats();
+
+      document.getElementById("voiceToggleBtn").textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+      document.getElementById("voiceToggleBtn").classList.toggle("off", !stats.voiceOn);
+      document.getElementById("soundToggleBtn").textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+      document.getElementById("soundToggleBtn").classList.toggle("off", !stats.soundOn);
+
+      document.getElementById("voiceToggleBtn").addEventListener("click", function () {
+        stats.voiceOn = !stats.voiceOn;
+        this.textContent = stats.voiceOn ? "🗣️ Voice: On" : "🔇 Voice: Off";
+        this.classList.toggle("off", !stats.voiceOn);
+        if (!stats.voiceOn && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveStats();
+      });
+
+      document.getElementById("soundToggleBtn").addEventListener("click", function () {
+        stats.soundOn = !stats.soundOn;
+        this.textContent = stats.soundOn ? "🔊 SFX: On" : "🔇 SFX: Off";
+        this.classList.toggle("off", !stats.soundOn);
+        saveStats();
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      ["easy", "med", "hard"].forEach(function (lvl) {
+        document.getElementById("lvl-" + lvl).addEventListener("click", function () { setLevel(lvl); });
+      });
+
+      document.getElementById("tab-explorer").addEventListener("click", function () { switchTab("explorer"); });
+      document.getElementById("tab-match").addEventListener("click", function () { switchTab("match"); });
+      document.getElementById("tab-studio").addEventListener("click", function () { switchTab("studio"); });
+      document.getElementById("tab-quiz").addEventListener("click", function () { switchTab("quiz"); });
+
+      // Tab 1 listeners
+      document.getElementById("stampFestBtn").addEventListener("click", collectFestStamp);
+      document.getElementById("festReadBtn").addEventListener("click", function () {
+        if (currentSpeakText) speakText(currentSpeakText);
+      });
+
+      // Tab 2 listeners
+      document.getElementById("symHintBtn").addEventListener("click", function () {
+        if (symAnswered) return;
+        const sym = SYMBOLS[symIdx % SYMBOLS.length];
+        const fb = document.getElementById("symFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + sym.clue;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + sym.clue);
+      });
+      document.getElementById("symNextBtn").addEventListener("click", function () {
+        symIdx += 1;
+        loadSymbolRound();
+      });
+
+      // Tab 3 Studio listeners
+      document.getElementById("craftLanternBtn").addEventListener("click", function () {
+        craftType = "lantern";
+        this.classList.add("active");
+        document.getElementById("craftRangoliBtn").classList.remove("active");
+        playChime();
+        renderCraftSvg();
+      });
+      document.getElementById("craftRangoliBtn").addEventListener("click", function () {
+        craftType = "rangoli";
+        this.classList.add("active");
+        document.getElementById("craftLanternBtn").classList.remove("active");
+        playChime();
+        renderCraftSvg();
+      });
+      document.getElementById("cyclePatternBtn").addEventListener("click", function () {
+        craftPatternIdx = (craftPatternIdx + 1) % PATTERNS.length;
+        this.textContent = "✨ Pattern: " + PATTERNS[craftPatternIdx];
+        playChime();
+        renderCraftSvg();
+      });
+      document.getElementById("toggleSparkleBtn").addEventListener("click", function () {
+        craftSparkles = !craftSparkles;
+        this.textContent = craftSparkles ? "🎆 Sparkles: On" : "✨ Sparkles: Off";
+        playChime();
+        renderCraftSvg();
+      });
+      document.getElementById("saveCraftBtn").addEventListener("click", function () {
+        stats.craftCelebrated += 1;
+        stats.stars += 10;
+        saveStats();
+        renderStatsAndBadges();
+        const fb = document.getElementById("craftFeedback");
+        fb.textContent = "🎆 Your glowing " + (craftType === "lantern" ? "Festival Lantern" : "Rangoli Mandala") + " is shining bright! +10 ⭐";
+        fb.classList.remove("hidden");
+        document.getElementById("partnerAvatarBox").classList.add("bounce");
+        setTimeout(function () { document.getElementById("partnerAvatarBox").classList.remove("bounce"); }, 1200);
+        playFanfare();
+        speakText("Your festival creation is shining bright!");
+      });
+
+      // Tab 4 Quiz listeners
+      document.getElementById("quizHintBtn").addEventListener("click", function () {
+        if (quizAnswered || !currentQuiz) return;
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "feedback-box hint";
+        fb.textContent = "💡 Hint: " + currentQuiz.hint;
+        fb.classList.remove("hidden");
+        speakText("Hint: " + currentQuiz.hint);
+      });
+      document.getElementById("quizReadBtn").addEventListener("click", function () {
+        if (currentQuiz) speakText(quizAnswered ? currentQuiz.exp : currentQuiz.q);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        quizIdx[stats.level] += 1;
+        loadQuizQuestion();
+      });
+
+      // Initial Boot
+      if (!PARTNER_SVGS[stats.partnerId]) stats.partnerId = "blacephalon";
+      renderPartners();
+      renderStatsAndBadges();
+      setLevel(stats.level);
+      switchTab("explorer");
+    });
+  </script>
+</body>
+</html>
