@@ -1,1 +1,2293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#10b981" />
+  <title>♻️ Shaymin's Recycling &amp; Earth Guardians — Pokémon Kids World</title>
+  <style>
+    /* ================= NATURE & ECO DESIGN TOKENS ================= */
+    :root {
+      --bg-eco: linear-gradient(160deg, #dcfce7 0%, #e0f2fe 50%, #fef9c3 100%);
+      --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-mint: #ecfdf5;
+      --leaf-deep: #064e3b;
+      --leaf-dark: #047857;
+      --leaf: #10b981;
+      --leaf-light: #a7f3d0;
+      --sky-dark: #0369a1;
+      --sky: #0284c7;
+      --sky-light: #bae6fd;
+      --gold-dark: #b45309;
+      --gold: #f59e0b;
+      --gold-bright: #facc15;
+      --gold-soft: #fef9c3;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --rose: #e11d48;
+      --rose-dark: #9f1239;
+      --slate: #475569;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+      --radius: 20px;
+      --shadow: 0 12px 28px rgba(4, 120, 87, 0.14);
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-eco);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 10px 10px 64px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle floating leaf-dot background pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    button, a {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ================= STICKY TOP BAR ================= */
+    .top-bar {
+      position: sticky;
+      top: 6px;
+      z-index: 60;
+      background: linear-gradient(135deg, #065f46 0%, #059669 52%, #0284c7 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--gold-bright);
+      border-bottom: 5px solid var(--gold-dark);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef08a, #22c55e);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1rem, 2.5vw, 1.38rem);
+      font-weight: 900;
+      color: #fef9c3;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #d1fae5;
+      font-weight: 700;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      border: 2px solid rgba(254, 240, 138, 0.78);
+      border-bottom: 4px solid rgba(6, 78, 59, 0.65);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 7px 11px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .hud-btn:active { transform: translateY(2px); }
+    .hud-btn.off { opacity: 0.52; }
+
+    .star-pill {
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      color: #422006;
+      border: 2px solid #ffffff;
+      border-bottom: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 6px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .badge-pill {
+      background: #0f172a;
+      color: #fef08a;
+      border: 2px solid var(--gold-bright);
+      border-bottom: 4px solid var(--gold-dark);
+      border-radius: 14px;
+      padding: 6px 11px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    /* ================= HERO BANNER WITH PARTNER & AGE TIER ================= */
+    .hero-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--leaf-light);
+      border-bottom: 5px solid var(--leaf);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-top {
+      background: linear-gradient(135deg, #047857 0%, #0d9488 52%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 2.5px solid var(--gold-bright);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+
+    .partner-float-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.42) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border: 2.5px solid rgba(250, 204, 21, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .partner-float-wrap img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+      display: block;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .coach-kicker {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+
+    .coach-bubble {
+      margin: 3px 0 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .hero-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .partner-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 4px 12px 4px 6px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .partner-chip img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-chip.active {
+      border-color: var(--leaf-dark);
+      border-bottom-color: var(--leaf-deep);
+      background: var(--surface-mint);
+      transform: translateY(-1px);
+    }
+
+    .age-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      border: 2px solid #94a3b8;
+      border-radius: 15px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .age-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-height: 40px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .age-btn.active {
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(4, 120, 87, 0.3);
+    }
+
+    /* ================= 6 INTERACTIVE TABS ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 500px) {
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      border: 2px solid var(--leaf-light);
+      border-bottom: 4px solid var(--leaf-dark);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      min-height: 48px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(4, 120, 87, 0.1);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active { transform: translateY(2px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #422006;
+      border-color: #fef08a;
+      border-bottom-color: #92400e;
+    }
+
+    /* ================= MAIN STAGE CARD ================= */
+    .stage-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--leaf-light);
+      border-bottom: 5px solid var(--leaf);
+      border-radius: var(--radius);
+      padding: 16px 15px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .tactile-btn {
+      border: 2px solid transparent;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.35);
+      border-radius: 15px;
+      padding: 10px 15px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) { transform: translateY(2px); }
+    .tactile-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-speak   { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.7); }
+    .btn-leaf    { background: #10b981; border-bottom-color: #065f46; }
+    .btn-sky     { background: #0284c7; border-bottom-color: #0c4a6e; }
+    .btn-gold    { background: #facc15; border-bottom-color: #a16207; color: #422006; }
+    .btn-purple  { background: #7c3aed; border-bottom-color: #4c1d95; }
+    .btn-rose    { background: #e11d48; border-bottom-color: #881337; }
+    .btn-slate   { background: #475569; border-bottom-color: #1e293b; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 2px solid var(--leaf);
+      border-bottom: 4px solid var(--leaf-dark);
+      background: var(--surface-mint);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 15px;
+      min-height: 46px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: linear-gradient(135deg, #047857, #0284c7);
+      color: #ffffff;
+      border-bottom-color: #064e3b;
+    }
+
+    /* ================= MODULE 1: ECO EXPLORER ================= */
+    .eco-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .eco-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .eco-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .eco-card-btn {
+      border: 2.5px solid #cbd5e1;
+      border-bottom: 5px solid #94a3b8;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 11px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .eco-card-btn:hover { transform: translateY(-2px); border-color: var(--leaf); }
+    .eco-card-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      border-bottom-color: var(--gold-dark);
+    }
+
+    .explored-check {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 0.78rem;
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .spotlight-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+      border: 3px solid var(--leaf);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+    }
+
+    .info-panel {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .action-tip-box {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.4;
+    }
+
+    /* ================= MODULE 2: BIN SORTER ================= */
+    .sorter-stage {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      border: 2.5px solid var(--leaf-light);
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .bins-grid.three-bins {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 560px;
+    }
+
+    @media (max-width: 580px) {
+      .bins-grid, .bins-grid.three-bins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .bin-card-btn {
+      border: 3px solid #94a3b8;
+      border-bottom: 6px solid #475569;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 14px 8px;
+      min-height: 76px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+
+    .bin-card-btn:hover:not(:disabled) { transform: translateY(-3px); }
+    .bin-card-btn.bin-recycle { border-color: #0284c7; border-bottom-color: #0369a1; background: #e0f2fe; color: #0c4a6e; }
+    .bin-card-btn.bin-compost { border-color: #16a34a; border-bottom-color: #15803d; background: #dcfce7; color: #14532d; }
+    .bin-card-btn.bin-reuse   { border-color: #7c3aed; border-bottom-color: #5b21b6; background: #f3e8ff; color: #4c1d95; }
+    .bin-card-btn.bin-trash   { border-color: #64748b; border-bottom-color: #334155; background: #f1f5f9; color: #1e293b; }
+    .bin-card-btn.correct     { box-shadow: 0 0 0 4px #4ade80; transform: scale(1.04); }
+    .bin-card-btn.wrong       { opacity: 0.55; border-color: #e11d48; }
+
+    /* ================= MODULE 3: ECO-TOWN BUILDER ================= */
+    .mission-box {
+      background: linear-gradient(135deg, #fef9c3, #fde68a);
+      border: 2.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: #451a03;
+      font-weight: 900;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .town-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .town-grid { grid-template-columns: 1fr; }
+    }
+
+    .town-canvas-box {
+      background: #0f172a;
+      border: 3px solid var(--gold-bright);
+      border-radius: 22px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .town-canvas-box svg {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+    }
+
+    @keyframes spinTurbine {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .turbine-blades {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinTurbine 2.4s linear infinite;
+    }
+
+    @keyframes solarShimmer {
+      0%, 100% { opacity: 0.88; }
+      50%      { opacity: 1; }
+    }
+
+    .solar-panel-glow {
+      animation: solarShimmer 1.8s ease-in-out infinite;
+    }
+
+    .gauges-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .gauge-box {
+      background: #1e293b;
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 7px 9px;
+      color: #ffffff;
+    }
+
+    .gauge-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #fef08a;
+      margin-bottom: 4px;
+    }
+
+    .gauge-track {
+      height: 10px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .town-controls {
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ctrl-row {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .stepper-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      border-bottom: 3px solid rgba(15, 23, 42, 0.3);
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .toggle-pill {
+      border: 2px solid #94a3b8;
+      border-bottom: 4px solid #475569;
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 12px;
+      padding: 6px 12px;
+      min-height: 38px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .toggle-pill.on {
+      background: #dcfce7;
+      border-color: #16a34a;
+      border-bottom-color: #14532d;
+      color: #14532d;
+    }
+
+    .toggle-pill.coal-on {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      border-bottom-color: #9f1239;
+      color: #881337;
+    }
+
+    .upgrades-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    /* ================= MODULE 4: HABIT HEROES ================= */
+    .habit-arena {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .habit-arena { grid-template-columns: 1fr; }
+    }
+
+    .habit-choice-card {
+      border: 3px solid #cbd5e1;
+      border-bottom: 6px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .habit-choice-card:hover:not(:disabled) {
+      transform: translateY(-4px);
+      border-color: var(--leaf);
+    }
+
+    .habit-choice-card.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      border-bottom-color: #14532d;
+    }
+
+    .habit-choice-card.wrong {
+      background: #fef9c3;
+      border-color: #f59e0b;
+      border-bottom-color: #b45309;
+    }
+
+    /* ================= MODULE 5 & 6: QUIZ & TROPHIES ================= */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .choice-card:hover:not(:disabled) { border-color: var(--leaf); transform: translateY(-2px); }
+    .choice-card.correct { background: #dcfce7; border-color: #16a34a; border-bottom-color: #14532d; color: #14532d; }
+    .choice-card.wrong   { background: #ffe4e6; border-color: #e11d48; border-bottom-color: #881337; color: #881337; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #ecfdf5;
+      color: #047857;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 560px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #10b981, #facc15, #0284c7);
+      transition: width 0.3s ease;
+    }
+
+    .feedback-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .feedback-box.good { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+    .feedback-box.bad  { background: #ffe4e6; border: 2px solid #e11d48; color: #881337; }
+    .feedback-box.hint { background: var(--gold-soft); border: 2px solid var(--gold); color: #78350f; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+    }
+
+    .badge-card {
+      border: 2px dashed #cbd5e1;
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .badge-card.unlocked {
+      border-style: solid;
+      border-color: var(--gold);
+      border-bottom: 5px solid var(--gold-dark);
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+      opacity: 1;
+    }
+
+    .badge-name { font-size: 0.92rem; font-weight: 900; color: #064e3b; }
+    .badge-desc { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .metric-pill {
+      background: #064e3b;
+      border: 2px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .metric-lbl { font-size: 0.7rem; font-weight: 900; color: #a7f3d0; text-transform: uppercase; }
+    .metric-val { font-size: 1.15rem; font-weight: 900; color: #fef08a; margin-top: 2px; }
+
+    .reset-confirm-box {
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      color: #881337;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <!-- ================= TOP BAR ================= -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">♻️</div>
+        <div>
+          <h1>♻️ Shaymin's Recycling &amp; Earth Guardians</h1>
+          <p>Sort waste, build clean-energy towns &amp; protect our planet!</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <a class="hud-btn" href="../index.html">← Back to Hub</a>
+        <span class="star-pill">⭐ <span id="starsVal">0</span></span>
+        <span class="badge-pill">🏆 <span id="hudBadgeCount">0</span>/6</span>
+        <button id="sfxBtn" class="hud-btn" type="button">🔊 Sound: On</button>
+        <button id="voiceBtn" class="hud-btn" type="button">🗣️ Read Aloud: On</button>
+      </div>
+    </header>
+
+    <!-- ================= HERO BANNER, PARTNERS & AGE TIERS ================= -->
+    <section class="hero-card" aria-label="Partner and Age Selector">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div id="partnerFloatWrap" class="partner-float-wrap" role="img" aria-label="Selected Partner Pokémon"></div>
+          <div>
+            <div id="coachKicker" class="coach-kicker">🌍 Eco Explorer</div>
+            <p id="coachBubble" class="coach-bubble">Welcome, Earth Guardian! Tap any eco card below to learn how we can keep our planet blooming!</p>
+          </div>
+        </div>
+        <button id="readBannerBtn" class="tactile-btn btn-speak" type="button">🔊 Read Aloud</button>
+      </div>
+
+      <div class="hero-controls-row">
+        <div class="partner-list" id="partnerList">
+          <span style="font-weight:900; font-size:0.86rem; color:#047857;">🌱 Partner:</span>
+        </div>
+
+        <div class="age-group" role="group" aria-label="Age Tier Selector">
+          <button id="age-easy" class="age-btn active" type="button">Ages 5–6</button>
+          <button id="age-med" class="age-btn" type="button">Ages 7–8</button>
+          <button id="age-hard" class="age-btn" type="button">Ages 9–10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 INTERACTIVE TABS ================= -->
+    <nav class="mode-tabs" aria-label="Earth Guardian Modes">
+      <button id="tab-explorer" class="tab-btn active" type="button">🌍 Eco Explorer</button>
+      <button id="tab-sorter" class="tab-btn" type="button">♻️ Bin Sorter</button>
+      <button id="tab-town" class="tab-btn" type="button">⚡ Eco-Town Lab</button>
+      <button id="tab-habits" class="tab-btn" type="button">💧 Habit Heroes</button>
+      <button id="tab-quiz" class="tab-btn" type="button">🎓 Eco Quiz</button>
+      <button id="tab-trophies" class="tab-btn" type="button">🏆 Trophies</button>
+    </nav>
+
+    <!-- ================= MAIN STAGE CARD ================= -->
+    <main class="stage-card">
+      <!-- ================= MODULE 1: ECO EXPLORER ================= -->
+      <section id="panel-explorer" style="display:flex; flex-direction:column; gap:13px;">
+        <div id="ecoCardsGrid" class="eco-cards-grid"></div>
+
+        <div class="spotlight-grid">
+          <div class="svg-stage">
+            <div id="expSvgWrap"></div>
+          </div>
+
+          <div class="info-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h2 id="expTitle" style="margin:0; font-size:1.32rem; color:#047857;">📉 Reduce</h2>
+              <button id="expReadBtn" class="tactile-btn btn-sky" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🔊 Read Aloud</button>
+            </div>
+            <p id="expDesc" style="margin:0; font-size:0.96rem; font-weight:700; color:#334155; line-height:1.48;"></p>
+            <div class="action-tip-box">
+              🌟 <strong>Kid Action Tip:</strong> <span id="expTip"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 2: BIN SORTER LAB ================= -->
+      <section id="panel-sorter" class="hidden">
+        <div class="sorter-stage">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:900; font-size:0.9rem; color:#047857;">
+            <span>🔥 Current Streak: <span id="sortStreakVal">0</span></span>
+            <span>•</span>
+            <span>♻️ Total Sorted: <span id="sortTotalVal">0</span></span>
+          </div>
+
+          <div id="sortEmoji" style="font-size:4.2rem; line-height:1;">🥫</div>
+          <h2 id="sortItemName" style="margin:0; font-size:1.4rem; color:#0f172a;">Aluminum Can</h2>
+          <p style="margin:0; font-size:0.94rem; font-weight:800; color:#475569;">Tap the right bin to sort this item!</p>
+
+          <div id="binsGrid" class="bins-grid"></div>
+
+          <button id="sortNextBtn" class="tactile-btn btn-gold hidden" type="button">♻️ Next Item →</button>
+          <div id="sortFeedback" class="feedback-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 3: ECO-TOWN BUILDER & CLEAN ENERGY LAB ================= -->
+      <section id="panel-town" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="sub-tabs">
+          <button id="townFreeBtn" class="sub-btn active" type="button">🎨 Free Build</button>
+          <button id="townMissionBtn" class="sub-btn" type="button">🎯 Guardian Missions (+15 ⭐)</button>
+        </div>
+
+        <div id="townMissionBox" class="mission-box hidden">
+          <span id="townMissionText">🎯 Mission #1: 100% Clean Power!</span>
+          <button id="nextTownMissionBtn" class="tactile-btn btn-leaf" style="padding:6px 12px; min-height:38px; font-size:0.82rem;" type="button">🎲 Next Mission</button>
+        </div>
+
+        <div class="town-grid">
+          <div class="town-canvas-box">
+            <svg id="ecoTownSvg" viewBox="0 0 460 240" role="img" aria-label="Interactive Animated Eco-Town"></svg>
+            <div class="gauges-row">
+              <div class="gauge-box">
+                <div class="gauge-head"><span>🌤️ Clean Air</span><span id="gaugeAirVal">50%</span></div>
+                <div class="gauge-track"><div id="gaugeAirFill" class="gauge-fill" style="width:50%; background:#38bdf8;"></div></div>
+              </div>
+              <div class="gauge-box">
+                <div class="gauge-head"><span>⚡ Town Power</span><span id="gaugePowerVal">50%</span></div>
+                <div class="gauge-track"><div id="gaugePowerFill" class="gauge-fill" style="width:50%; background:#facc15;"></div></div>
+              </div>
+              <div class="gauge-box">
+                <div class="gauge-head"><span>🌍 Happiness</span><span id="gaugeHappyVal">50%</span></div>
+                <div class="gauge-track"><div id="gaugeHappyFill" class="gauge-fill" style="width:50%; background:#4ade80;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="town-controls">
+            <div style="font-weight:900; font-size:0.84rem; color:#047857; text-transform:uppercase;">⚡ Power Sources</div>
+            <div class="ctrl-row">
+              <span>☀️ Solar Panels (0–4)</span>
+              <div class="stepper-group">
+                <button class="step-btn" data-pwr="solar" data-d="-1" style="background:#ef4444;" type="button">−</button>
+                <span id="valSolar" style="min-width:18px; text-align:center;">1</span>
+                <button class="step-btn" data-pwr="solar" data-d="1" style="background:#10b981;" type="button">+</button>
+              </div>
+            </div>
+            <div class="ctrl-row">
+              <span>🌬️ Wind Turbines (0–4)</span>
+              <div class="stepper-group">
+                <button class="step-btn" data-pwr="wind" data-d="-1" style="background:#ef4444;" type="button">−</button>
+                <span id="valWind" style="min-width:18px; text-align:center;">1</span>
+                <button class="step-btn" data-pwr="wind" data-d="1" style="background:#10b981;" type="button">+</button>
+              </div>
+            </div>
+            <div class="ctrl-row">
+              <span>💧 Hydro Dam</span>
+              <button id="btnHydro" class="toggle-pill" type="button">Off</button>
+            </div>
+            <div class="ctrl-row">
+              <span>🏭 Old Coal Plant</span>
+              <button id="btnCoal" class="toggle-pill coal-on" type="button">On (Smog!)</button>
+            </div>
+
+            <div style="font-weight:900; font-size:0.84rem; color:#047857; text-transform:uppercase; margin-top:4px;">🌿 Green Upgrades</div>
+            <div class="upgrades-grid">
+              <button id="upgPark" class="toggle-pill" type="button">🌳 Tree Park: Off</button>
+              <button id="upgBike" class="toggle-pill" type="button">🚲 Bike Lanes: Off</button>
+              <button id="upgRain" class="toggle-pill" type="button">🌧️ Rain Barrels: Off</button>
+              <button id="upgRecycle" class="toggle-pill" type="button">♻️ Recycling Center: Off</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="townFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- ================= MODULE 4: WATER & HABIT HEROES ================= -->
+      <section id="panel-habits" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="text-align:center; font-weight:900; font-size:0.92rem; color:#047857;">
+          💧 Habits Completed: <span id="habitDoneVal">0</span> / 12
+        </div>
+        <h2 id="habitPromptTitle" style="margin:0; text-align:center; font-size:1.22rem; color:#064e3b;">
+          🪥 Brushing Teeth: Which choice helps Earth?
+        </h2>
+
+        <div id="habitArena" class="habit-arena"></div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="habitNextBtn" class="tactile-btn btn-leaf hidden" type="button">💧 Next Eco-Choice →</button>
+        </div>
+        <div id="habitFeedback" class="feedback-box hidden"></div>
+      </section>
+
+      <!-- ================= MODULE 5: ECO QUIZ ================= -->
+      <section id="panel-quiz" class="hidden">
+        <div id="quizActiveView" class="sorter-stage">
+          <div style="font-weight:900; font-size:0.9rem; color:#047857;">
+            Question <span id="quizNumVal">1</span> / 8 • Score: <span id="quizScoreVal">0</span> / 8 • Best: <span id="quizBestVal">0</span>/8
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+          <h2 id="quizQText" style="margin:4px 0; max-width:650px; font-size:clamp(1.08rem, 2.5vw, 1.3rem); color:#0f172a; line-height:1.4;">
+            Loading question...
+          </h2>
+          <div id="quizOpts" class="choices-grid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReadBtn" class="tactile-btn btn-sky" type="button">🔊 Read Question</button>
+            <button id="quizNextBtn" class="tactile-btn btn-leaf hidden" type="button">🎓 Next Question →</button>
+          </div>
+          <div id="quizFeedback" class="feedback-box hidden"></div>
+        </div>
+
+        <div id="quizSummaryView" class="sorter-stage hidden">
+          <div style="font-size:3.5rem;">🎉🌍</div>
+          <h2 id="quizSummaryTitle" style="margin:0; color:#064e3b;">Quiz Complete!</h2>
+          <p id="quizSummaryText" style="margin:0; font-size:1.05rem; font-weight:800; color:#334155;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button id="quizReplayBtn" class="tactile-btn btn-leaf" type="button">🔄 Play Again</button>
+            <button id="quizSwitchTierBtn" class="tactile-btn btn-gold" type="button">⬆️ Try Next Age Tier</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 6: TROPHY CASE ================= -->
+      <section id="panel-trophies" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="info-panel" style="align-items:center; text-align:center;">
+          <div style="font-size:1.18rem; font-weight:900; color:#064e3b;">
+            🎖️ Guardian Rank: <span id="trophyRankName">Seedling Helper</span>
+          </div>
+          <div class="progress-track">
+            <div id="rankProgressFill" class="progress-fill" style="width:10%;"></div>
+          </div>
+          <div id="rankNextHint" style="font-size:0.84rem; font-weight:800; color:#475569;">
+            Earn 50 stars to reach Green Scout!
+          </div>
+
+          <div class="metrics-row" style="max-width:740px;">
+            <div class="metric-pill"><div class="metric-lbl">Cards Explored</div><div class="metric-val" id="statExplored">1/6</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Items Sorted</div><div class="metric-val" id="statSorted">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Town Missions</div><div class="metric-val" id="statMissions">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Habits Done</div><div class="metric-val" id="statHabits">0</div></div>
+            <div class="metric-pill"><div class="metric-lbl">Best Quiz</div><div class="metric-val" id="statQuizBest">0/8</div></div>
+          </div>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid"></div>
+
+        <div style="display:flex; justify-content:center;">
+          <button id="resetInitBtn" class="tactile-btn btn-rose" type="button">🗑️ Reset Progress</button>
+        </div>
+        <div id="resetConfirmBox" class="reset-confirm-box hidden">
+          <span>Are you sure you want to reset all stars, missions, and badges?</span>
+          <button id="resetYesBtn" class="tactile-btn btn-rose" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Yes, Reset</button>
+          <button id="resetCancelBtn" class="tactile-btn btn-slate" style="padding:6px 13px; min-height:38px; font-size:0.82rem;" type="button">Cancel</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      'use strict';
+
+      /* ================= POKEAPI ARTWORK + INLINE SVG LEAF/POKEBALL FALLBACK ================= */
+      const ART_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+
+      const FALLBACK_SVG_URI =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">' +
+          '<circle cx="40" cy="40" r="35" fill="#10b981" stroke="#facc15" stroke-width="4"/>' +
+          '<circle cx="40" cy="40" r="24" fill="#ffffff" stroke="#064e3b" stroke-width="3.5"/>' +
+          '<path d="M16,40 A24,24 0 0,1 64,40 Z" fill="#22c55e" stroke="#064e3b" stroke-width="3.5"/>' +
+          '<line x1="16" y1="40" x2="64" y2="40" stroke="#064e3b" stroke-width="4"/>' +
+          '<path d="M31,40 Q40,26 49,40 Q40,54 31,40 Z" fill="#fef08a" stroke="#064e3b" stroke-width="2.5"/>' +
+          '</svg>'
+        );
+
+      function createPokeImg(id, altText) {
+        const img = document.createElement("img");
+        img.src = ART_BASE + id + ".png";
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = FALLBACK_SVG_URI;
+        };
+        return img;
+      }
+
+      /* ================= 5 ECO GUARDIAN PARTNERS ================= */
+      const PARTNERS = [
+        { id: 492, name: "Shaymin",   quote: "Every small eco-action helps flowers bloom and cleans the sky!" },
+        { id: 1,   name: "Bulbasaur", quote: "Plants love rich compost soil and clean rainwater!" },
+        { id: 7,   name: "Squirtle",  quote: "Turn off the tap while brushing—every drop of water counts!" },
+        { id: 470, name: "Leafeon",   quote: "Clean solar and wind power keep the forest air fresh and crisp!" },
+        { id: 25,  name: "Pikachu",   quote: "Pika-pi! Flip off lights when you leave a room to save electricity!" }
+      ];
+
+      /* ================= MODULE 1: 6 ECO EXPLORER CARDS ================= */
+      const ECO_CARDS = [
+        {
+          id: "reduce", name: "Reduce", icon: "📉",
+          tip: "Bring a reusable water bottle and lunchbox so you make less trash every day!",
+          desc: {
+            easy: "Reduce means using LESS stuff so we don't make big piles of trash!",
+            med: "Reducing waste before it even starts—like skipping single-use plastics—is the #1 way to help Earth.",
+            hard: "Source reduction lowers raw material extraction, manufacturing energy, and landfill volume before waste is ever created."
+          },
+          svg:
+            '<svg viewBox="0 0 220 140"><rect x="35" y="45" width="46" height="72" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>' +
+            '<path d="M92,76 L132,76 L122,64 M132,76 L122,88" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<rect x="148" y="68" width="32" height="49" rx="8" fill="#10b981" stroke="#065f46" stroke-width="3"/>' +
+            '<text x="164" y="98" font-size="18" text-anchor="middle">🌿</text></svg>'
+        },
+        {
+          id: "reuse", name: "Reuse", icon: "🔄",
+          tip: "Donate toys and clothes you outgrow, or turn clean glass jars into pencil cups!",
+          desc: {
+            easy: "Reuse means using things again and again—or giving them to a friend—instead of throwing them away!",
+            med: "Reusing bags, bottles, jars, and toys keeps sturdy items out of landfills and saves factory energy.",
+            hard: "Extending product lifespans through repair, upcycling, and donation conserves embodied energy and resources."
+          },
+          svg:
+            '<svg viewBox="0 0 220 140"><circle cx="110" cy="70" r="44" fill="#e0f2fe" stroke="#0284c7" stroke-width="4" stroke-dasharray="14 8"/>' +
+            '<text x="110" y="82" font-size="38" text-anchor="middle">🛍️</text></svg>'
+        },
+        {
+          id: "recycle", name: "Recycle", icon: "♻️",
+          tip: "Rinse out aluminum cans, plastic bottles, and clean paper before putting them in the blue bin!",
+          desc: {
+            easy: "Recycle means turning old paper, cans, and bottles into brand-new things!",
+            med: "Recycling melts down clean metal, glass, and plastic or pulps paper so factories don't have to cut new trees or mine new ore.",
+            hard: "Recycling aluminum saves up to 95% of the energy needed to make new cans from raw bauxite ore—always keep items clean and dry!"
+          },
+          svg:
+            '<svg viewBox="0 0 220 140"><rect x="65" y="34" width="90" height="86" rx="14" fill="#0284c7" stroke="#0c4a6e" stroke-width="3.5"/>' +
+            '<rect x="56" y="24" width="108" height="14" rx="6" fill="#38bdf8" stroke="#0c4a6e" stroke-width="3"/>' +
+            '<text x="110" y="92" font-size="38" text-anchor="middle">♻️</text></svg>'
+        },
+        {
+          id: "compost", name: "Compost", icon: "🌱",
+          tip: "Put fruit peels, apple cores, eggshells, and yard leaves into a compost bin to feed gardens!",
+          desc: {
+            easy: "Compost turns banana peels and leaves into yummy, dark dirt that helps flowers grow!",
+            med: "Worms and tiny microbes break down food scraps and leaves into nutrient-rich soil called compost.",
+            hard: "Aerobic composting recycles organic nutrients back into topsoil and prevents food scraps from producing methane gas in landfills."
+          },
+          svg:
+            '<svg viewBox="0 0 220 140"><path d="M40,115 Q110,60 180,115 Z" fill="#78350f" stroke="#451a03" stroke-width="3"/>' +
+            '<path d="M110,82 L110,44" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>' +
+            '<ellipse cx="96" cy="52" rx="14" ry="8" fill="#22c55e" transform="rotate(-25 96 52)"/>' +
+            '<ellipse cx="124" cy="52" rx="14" ry="8" fill="#22c55e" transform="rotate(25 124 52)"/></svg>'
+        },
+        {
+          id: "energy", name: "Clean Energy", icon: "⚡",
+          tip: "Flip off lights and unplug chargers when you're done—and cheer for solar panels and wind turbines!",
+          desc: {
+            easy: "Clean energy uses sunshine, wind, and flowing water to make electricity without smoky clouds!",
+            med: "Renewable energy from Solar panels, Wind turbines, and Hydro dams never runs out and keeps our air clean.",
+            hard: "Transitioning from fossil fuels like coal to renewable solar, wind, and hydroelectric power dramatically reduces greenhouse gas emissions."
+          },
+          svg:
+            '<svg viewBox="0 0 220 140"><circle cx="62" cy="46" r="22" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>' +
+            '<line x1="152" y1="54" x2="152" y2="122" stroke="#475569" stroke-width="6"/>' +
+            '<g class="turbine-blades"><line x1="152" y1="54" x2="152" y2="22" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>' +
+            '<line x1="152" y1="54" x2="178" y2="70" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>' +
+            '<line x1="152" y1="54" x2="126" y2="70" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/></g>' +
+            '<circle cx="152" cy="54" r="5" fill="#0f172a"/></svg>'
+        },
+        {
+          id: "water", name: "Water Savers", icon: "💧",
+          tip: "Turn off the faucet while brushing your teeth and take shorter showers to save gallons every day!",
+          desc: {
+            easy: "Fresh clean water is precious! Turning off the tap saves water for people, plants, and animals.",
+            med: "Less than 1% of Earth's water is easy-to-reach fresh water—collecting rainwater and fixing drips helps protect it.",
+            hard: "Conserving freshwater reduces energy used to pump and purify water while preserving rivers, wetlands, and aquatic habitats."
+          },
+          svg:
+            '<svg viewBox="0 0 220 140"><path d="M110,20 C110,20 156,74 156,96 A46,46 0 1,1 64,96 C64,74 110,20 110,20 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="4"/>' +
+            '<path d="M88,92 A22,22 0 0,0 108,114" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></svg>'
+        }
+      ];
+
+      /* ================= MODULE 2: 20 BIN SORTER ITEMS ================= */
+      const SORTER_ITEMS = [
+        { emoji: "🥫", name: "Aluminum Can",             bin: "recycle", exp: "Aluminum cans can be recycled over and over into new cans!" },
+        { emoji: "🍌", name: "Banana Peel",              bin: "compost", exp: "Fruit peels break down naturally into rich garden compost!" },
+        { emoji: "🫙", name: "Glass Jar",                bin: "recycle", exp: "Clean glass jars melt down to become brand-new glass!" },
+        { emoji: "📰", name: "Newspaper",                bin: "recycle", exp: "Clean paper and newspapers are pulped into fresh recycled paper!" },
+        { emoji: "🧴", name: "Plastic Water Bottle",     bin: "recycle", exp: "Empty plastic bottles go in the Recycle bin!" },
+        { emoji: "🍎", name: "Apple Core",               bin: "compost", exp: "Apple cores are organic scraps that enrich compost soil!" },
+        { emoji: "🍕", name: "Greasy Pizza Box",         bin: "compost", exp: "Food grease ruins paper recycling, so greasy cardboard goes to Compost (or Trash)!" },
+        { emoji: "📦", name: "Clean Cardboard Box",      bin: "recycle", exp: "Flatten clean cardboard boxes and put them in Recycling!" },
+        { emoji: "👕", name: "Old T-Shirt (Good Shape)", bin: "reuse",   exp: "Wearable clothes should be Donated or Reused instead of trashed!" },
+        { emoji: "🧻", name: "Used Tissue",              bin: "trash",   exp: "Used tissues are too fragile and germy to recycle, so they go in the Trash." },
+        { emoji: "🥚", name: "Eggshells",                bin: "compost", exp: "Crushed eggshells add awesome calcium to compost soil!" },
+        { emoji: "🛍️", name: "Foil Chip Bag",            bin: "trash",   exp: "Multi-layer foil & plastic chip bags can't be recycled at most centers—Trash." },
+        { emoji: "🥛", name: "Plastic Milk Jug",         bin: "recycle", exp: "Rinse out sturdy plastic milk jugs and place them in Recycling!" },
+        { emoji: "🧸", name: "Toy You Outgrew",          bin: "reuse",   exp: "Another child will love a gently used toy—Reuse & Donate!" },
+        { emoji: "☕", name: "Broken Ceramic Mug",       bin: "trash",   exp: "Ceramic mugs melt differently than bottle glass, so broken ones go in Trash." },
+        { emoji: "🍂", name: "Leaves & Grass",           bin: "compost", exp: "Yard leaves and grass clippings are nature's favorite Compost ingredients!" },
+        { emoji: "🥫", name: "Steel Soup Can",           bin: "recycle", exp: "Rinsed steel cans are magnetic and super easy to recycle!" },
+        { emoji: "🏺", name: "Mason Jar for Crafts",     bin: "reuse",   exp: "Clean mason jars make awesome Reusable pencil holders or snack jars!" },
+        { emoji: "🥤", name: "Styrofoam Cup",            bin: "trash",   exp: "Foam cups usually cannot be recycled—Trash (and next time use a reusable cup!)." },
+        { emoji: "☕", name: "Coffee Grounds",           bin: "compost", exp: "Coffee grounds add nitrogen that helps compost and garden plants thrive!" }
+      ];
+
+      /* ================= MODULE 3: 6 ECO-TOWN MISSIONS ================= */
+      const TOWN_MISSIONS = [
+        { id: "clean100", title: "100% Clean Power!", desc: "Turn OFF the Old Coal Plant and reach 100% Town Power using clean energy!", check: function (t, m) { return !t.coal && m.power >= 100; } },
+        { id: "smog",     title: "Clear the Smog!",   desc: "Reach 90%+ Clean Air so the sky turns bright blue with a rainbow!", check: function (t, m) { return m.air >= 90; } },
+        { id: "park",     title: "Super Green Park Town!", desc: "Activate Tree Park, Bike Lanes, and reach 85%+ Earth Happiness!", check: function (t, m) { return t.park && t.bike && m.happy >= 85; } },
+        { id: "water",    title: "Water-Wise Eco Village!", desc: "Turn on Rain Barrels, Hydro Dam, and keep Coal OFF!", check: function (t, m) { return t.rain && t.hydro && !t.coal; } },
+        { id: "windsol",  title: "Solar & Wind Duo!", desc: "Build at least 2 Solar Panels AND 2 Wind Turbines with Coal OFF!", check: function (t, m) { return t.solar >= 2 && t.wind >= 2 && !t.coal; } },
+        { id: "utopia",   title: "Master Eco-Town!",  desc: "Reach 95%+ Clean Air, 100% Town Power, and 95%+ Earth Happiness!", check: function (t, m) { return m.air >= 95 && m.power >= 100 && m.happy >= 95; } }
+      ];
+
+      /* ================= MODULE 4: 12 HABIT HEROES SHOWDOWNS ================= */
+      const HABITS = [
+        { title: "🪥 Brushing Teeth", bad: { e: "🚰", t: "Leave tap running the whole time" }, good: { e: "💧", t: "Turn tap off while brushing" }, impact: "Saves up to 4 gallons of fresh water every single brush!" },
+        { title: "🎒 Drink on a Trip", bad: { e: "🧴", t: "Buy single-use plastic bottles" }, good: { e: "🫗", t: "Bring a reusable water bottle" }, impact: "Keeps hundreds of plastic bottles out of oceans each year!" },
+        { title: "💡 Leaving a Room", bad: { e: "🔆", t: "Leave all lights shining" }, good: { e: "🌙", t: "Flip the light switch off" }, impact: "Saves electricity and lowers power-plant pollution!" },
+        { title: "🏞️ Short Trip to Park", bad: { e: "🚗", t: "Drive a gas car 2 blocks" }, good: { e: "🚲", t: "Ride a bike or walk" }, impact: "Zero tailpipe exhaust—keeps neighborhood air clean!" },
+        { title: "🛒 Grocery Shopping", bad: { e: "🛍️", t: "Take lots of new plastic bags" }, good: { e: "🧺", t: "Bring reusable cloth bags" }, impact: "Stops flimsy plastic bags from blowing into wildlife habitats!" },
+        { title: "🥪 Packing Lunchbox", bad: { e: "🗑️", t: "Use throwaway foil & baggies" }, good: { e: "🍱", t: "Pack washable containers" }, impact: "Creates a zero-waste lunch every school day!" },
+        { title: "🖍️ Drawing on Paper", bad: { e: "📄", t: "Toss paper after using 1 side" }, good: { e: "📑", t: "Draw on both sides of the sheet" }, impact: "Cuts paper use in half and helps save forest trees!" },
+        { title: "🚿 Getting Clean", bad: { e: "🛁", t: "Fill a giant overflowing tub" }, good: { e: "🚿", t: "Take a quick 5-minute shower" }, impact: "Saves 20+ gallons of warm water and heating energy!" },
+        { title: "🔧 Dripping Faucet", bad: { e: "🙈", t: "Ignore the drip-drip sound" }, good: { e: "🛠️", t: "Tell an adult so it gets fixed" }, impact: "Fixing one leaky faucet saves over 3,000 gallons a year!" },
+        { title: "🧸 Broken Toy", bad: { e: "🗑️", t: "Throw it in the trash right away" }, good: { e: "🩹", t: "Try to repair or donate parts" }, impact: "Repairing keeps plastic and metal out of landfills!" },
+        { title: "🍽️ Food Leftovers", bad: { e: "🗑️", t: "Dump leftovers in the trash" }, good: { e: "🥡", t: "Save for tomorrow or compost scraps" }, impact: "Reduces food waste and turns peels into garden soil!" },
+        { title: "🌻 Empty Dirt Patch", bad: { e: "🏜️", t: "Leave it bare with litter" }, good: { e: "🐝", t: "Plant native flowers for bees" }, impact: "Native blooms feed pollinators and beautify your yard!" }
+      ];
+
+      /* ================= MODULE 5: 24-QUESTION AGE-SCALED QUIZ ================= */
+      const QUIZ_BANK = {
+        easy: [
+          { q: "Which bin does a Banana Peel belong in?", opts: ["🌱 Compost", "♻️ Recycle", "🗑️ Trash", "🔋 Battery Bin"], ans: 0, exp: "Banana peels break down into rich soil in the Compost bin!" },
+          { q: "Which bin does a clean Aluminum Can go in?", opts: ["♻️ Recycle", "🌱 Compost", "🗑️ Trash", "🌳 Tree Park"], ans: 0, exp: "Aluminum cans are super easy to Recycle into new cans!" },
+          { q: "What should you do with the water faucet while brushing your teeth?", opts: ["Turn it OFF", "Leave it blasting", "Fill the whole sink", "Play with bubbles"], ans: 0, exp: "Turning off the tap saves gallons of fresh water!" },
+          { q: "Which energy comes from bright sunshine?", opts: ["☀️ Solar Energy", "🏭 Coal Smoke", "🗑️ Trash", "🚗 Exhaust"], ans: 0, exp: "Solar panels capture clean sunlight to make electricity!" },
+          { q: "What does REUSE mean?", opts: ["Use something again instead of tossing it", "Throw everything in the trash", "Buy 10 new plastic bottles", "Leave lights on"], ans: 0, exp: "Reusing bottles, bags, and toys keeps trash out of landfills!" },
+          { q: "What should you do when you leave an empty room?", opts: ["Turn off the lights", "Turn on extra lamps", "Leave the TV loud", "Open the fridge"], ans: 0, exp: "Flipping off lights saves energy right away!" },
+          { q: "Which bin does a clean Newspaper go in?", opts: ["♻️ Recycle", "🌱 Compost", "🗑️ Trash", "💧 Water"], ans: 0, exp: "Clean paper can be recycled into brand-new paper!" },
+          { q: "Why are trees so helpful to Earth?", opts: ["They clean the air and give homes to wildlife", "They make smog", "They use up all the wind", "They make plastic"], ans: 0, exp: "Trees absorb carbon dioxide and release fresh oxygen!" }
+        ],
+        med: [
+          { q: "What are the famous '3 Rs' of protecting our planet?", opts: ["Reduce, Reuse, Recycle", "Run, Rest, Read", "Rain, Rock, River", "Red, Round, Ready"], ans: 0, exp: "Reduce first, Reuse second, and Recycle third!" },
+          { q: "Why shouldn't a Greasy Pizza Box go in the paper Recycling bin?", opts: ["Oil and grease ruin the paper recycling pulp", "It is too square", "It is made of metal", "It is too light"], ans: 0, exp: "Food grease contaminates paper recycling—compost greasy cardboard instead!" },
+          { q: "What turns apple cores, eggshells, and leaves into rich garden soil?", opts: ["Composting (worms & microbes)", "Freezing in ice", "Melting plastic", "Burning coal"], ans: 0, exp: "Decomposers in compost recycle food scraps into nutrient-rich soil!" },
+          { q: "Which of these is a RENEWABLE clean energy source?", opts: ["🌬️ Wind Turbines", "🏭 Coal Plant", "⛽ Gasoline", "🛢️ Oil"], ans: 0, exp: "Wind, Solar, and Hydro energy are renewable and don't pollute the air!" },
+          { q: "What is the best thing to do with a sturdy toy or T-shirt you outgrew?", opts: ["Donate or Reuse it", "Throw it in the river", "Put it in Compost", "Bury it"], ans: 0, exp: "Donating gives gently used items a happy second life!" },
+          { q: "How do Rain Barrels help an Eco-Town?", opts: ["They collect rainwater to water gardens instead of using tap water", "They make electricity", "They burn coal", "They create smog"], ans: 0, exp: "Rain barrels save treated tap water for drinking and cooking!" },
+          { q: "Why is riding a bike to a nearby park an Eco Guardian habit?", opts: ["It produces zero air pollution", "It uses lots of gasoline", "It makes loud smog", "It wastes water"], ans: 0, exp: "Biking and walking keep the air clean and give you great exercise!" },
+          { q: "Before recycling a plastic milk jug or soup can, what should you do?", opts: ["Empty and rinse it clean", "Fill it with dirt", "Crush it with food inside", "Paint it"], ans: 0, exp: "Clean, empty recyclables prevent contamination at sorting centers!" }
+        ],
+        hard: [
+          { q: "About how much energy is saved by recycling an aluminum can compared to making a new one from raw ore?", opts: ["Up to 95% energy saved!", "Only 5%", "0% energy saved", "It uses more energy"], ans: 0, exp: "Recycling aluminum is one of the highest-impact recycling wins on Earth!" },
+          { q: "Why is REDUCING waste considered even better than Recycling?", opts: ["It prevents energy and materials from being used in the first place", "Recycling doesn't work", "Reducing makes more trash", "Only adults can reduce"], ans: 0, exp: "Source reduction avoids manufacturing, transport, and recycling energy altogether!" },
+          { q: "Why is composting food scraps better for the climate than sending them to a landfill?", opts: ["Landfilled food rots without oxygen and releases methane gas", "Landfills turn apples into plastic", "Compost creates smog", "Food scraps freeze in landfills"], ans: 0, exp: "Aerobic composting avoids methane—a potent greenhouse gas!" },
+          { q: "Why can't foil-lined chip bags usually be recycled in curbside bins?", opts: ["They fuse layers of plastic and aluminum that machines can't easily separate", "They are made of pure glass", "They are organic", "They are too heavy"], ans: 0, exp: "Multi-material packaging is hard to recycle—reusable snack containers are a great swap!" },
+          { q: "How does a Hydroelectric Dam generate clean electricity?", opts: ["Flowing water spins turbines connected to generators", "It burns coal underwater", "It traps lightning bolts", "It boils ocean salt"], ans: 0, exp: "Moving water's kinetic energy spins turbines without burning fossil fuels!" },
+          { q: "What happens to an Eco-Town's air quality when a Coal Plant is replaced with Solar & Wind?", opts: ["Smog and greenhouse gas emissions drop sharply", "Air pollution doubles", "Wind stops blowing", "Sunlight disappears"], ans: 0, exp: "Renewable power generates electricity without burning fossil fuels!" },
+          { q: "Less than 1% of Earth's total water is easily accessible freshwater. Which habit saves the MOST water over a year?", opts: ["Fixing dripping faucets & taking shorter showers", "Leaving the hose running", "Washing 1 shirt at a time", "Watering sidewalks"], ans: 0, exp: "Fixing leaks and shortening showers can save thousands of gallons annually!" },
+          { q: "Why does planting native flowers help local ecosystems?", opts: ["Native plants need less water and feed local bees & butterflies", "They block all rain", "They turn into plastic", "They replace solar panels"], ans: 0, exp: "Native plants are adapted to local soil and support vital pollinators!" }
+        ]
+      };
+
+      /* ================= MODULE 6: 6 CUSTOM INLINE SVG BADGES ================= */
+      const BADGES = [
+        {
+          id: "eco_explorer", name: "Earth Learner", desc: "Explore all 6 Eco Explorer cards",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="20" fill="#0284c7" stroke="#064e3b" stroke-width="3"/><path d="M12,18 Q20,10 28,16 T38,24 Q30,36 18,32 Z" fill="#10b981"/></svg>'
+        },
+        {
+          id: "bin_hero", name: "Sorting Champion", desc: "Sort 8 items correctly in Bin Sorter",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><rect x="11" y="14" width="26" height="26" rx="5" fill="#10b981" stroke="#064e3b" stroke-width="3"/><rect x="8" y="10" width="32" height="6" rx="3" fill="#34d399" stroke="#064e3b" stroke-width="2.5"/><text x="24" y="33" font-size="14" text-anchor="middle">♻️</text></svg>'
+        },
+        {
+          id: "town_builder", name: "Clean Energy Architect", desc: "Complete 3 Eco-Town Missions",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="20" fill="#fef08a" stroke="#b45309" stroke-width="3"/><polygon points="26,8 14,26 24,26 22,40 34,22 24,22" fill="#f59e0b" stroke="#92400e" stroke-width="2"/></svg>'
+        },
+        {
+          id: "habit_hero", name: "Habit Hero", desc: "Complete 6 Daily Eco-Choices",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M24,6 C24,6 38,22 38,30 A14,14 0 1,1 10,30 C10,22 24,6 24,6 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/></svg>'
+        },
+        {
+          id: "quiz_whiz", name: "Eco Quiz Whiz", desc: "Score 6/8+ on any Quiz tier",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><polygon points="24,6 30,18 43,20 33,29 36,42 24,35 12,42 15,29 5,20 18,18" fill="#facc15" stroke="#b45309" stroke-width="2.5"/></svg>'
+        },
+        {
+          id: "planet_guardian", name: "Shaymin's Earth Guardian", desc: "Earn 150+ total Stars",
+          svg: '<svg viewBox="0 0 48 48" width="44" height="44"><path d="M8,34 L12,14 L24,23 L36,14 L40,34 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/><circle cx="24" cy="12" r="5" fill="#10b981" stroke="#064e3b" stroke-width="2"/></svg>'
+        }
+      ];
+
+      /* ================= PERSISTENT STATE (EXACT KEY: pkw_ecology_stats) ================= */
+      let stats = {
+        stars: 0,
+        badges: [],
+        bestQuizScore: 0,
+        exploredCards: ["reduce"],
+        sortedCount: 0,
+        missionsDone: [],
+        habitsDone: [],
+        partner: 492,
+        tier: "easy",
+        soundOn: true,
+        voiceOn: true
+      };
+
+      /* ================= RUNTIME STATE ================= */
+      let activeTab = "explorer";
+      let activeEcoCardId = "reduce";
+      let currentSpeakText = "";
+
+      // Bin Sorter
+      let sortDeck = [];
+      let sortIdx = 0;
+      let sortStreak = 0;
+      let sortAnswered = false;
+
+      // Eco-Town
+      let townMissionMode = false;
+      let townMissionIdx = 0;
+      let town = { solar: 1, wind: 1, hydro: false, coal: true, park: false, bike: false, rain: false, recycle: false };
+      let townMissionCelebrated = false;
+
+      // Habit Heroes
+      let habitIdx = 0;
+      let habitAnswered = false;
+
+      // Eco Quiz
+      let quizPos = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      let audioCtx = null;
+
+      /* ================= WEB AUDIO SYNTH ================= */
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!stats.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === "pop") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(860, now + 0.07);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.09);
+          } else if (type === "splash") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(720, now + 0.14);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.17);
+          } else if (type === "buzz") {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.16);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.18);
+          } else {
+            const notes = type === "fanfare" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+            notes.forEach(function (f, i) {
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "triangle";
+              const t = now + i * 0.085;
+              osc.frequency.setValueAtTime(f, t);
+              g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.23);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function speak(text) {
+        if (!stats.voiceOn || !text) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US"; u.rate = 0.95; u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      /* ================= FULL-SCREEN CONFETTI CANVAS ================= */
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#10b981", "#facc15", "#0284c7", "#f97316", "#ec4899"];
+        const pieces = [];
+        for (let i = 0; i < 65; i++) {
+          pieces.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.18,
+            vx: (Math.random() - 0.5) * 10,
+            vy: -Math.random() * 8 - 2,
+            size: 6 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * 360
+          });
+        }
+        let frame = 0;
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += 8;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          });
+          frame += 1;
+          if (frame < 75) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      /* ================= PERSISTENCE, RANK & BADGES ================= */
+      function saveStats() {
+        try { localStorage.setItem("pkw_ecology_stats", JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem("pkw_ecology_stats");
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              stats = Object.assign(stats, p);
+              if (!Array.isArray(stats.badges)) stats.badges = [];
+              if (!Array.isArray(stats.exploredCards)) stats.exploredCards = ["reduce"];
+              if (!Array.isArray(stats.missionsDone)) stats.missionsDone = [];
+              if (!Array.isArray(stats.habitsDone)) stats.habitsDone = [];
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getRankInfo(stars) {
+        if (stars >= 350) return { name: "Master Earth Guardian", pct: 100, next: "Max Guardian Rank Reached! 🌍👑" };
+        if (stars >= 220) return { name: "Planet Protector", pct: Math.round(((stars - 220) / 130) * 100), next: "Earn " + (350 - stars) + " more ⭐ to reach Master Earth Guardian!" };
+        if (stars >= 120) return { name: "Eco Ranger", pct: Math.round(((stars - 120) / 100) * 100), next: "Earn " + (220 - stars) + " more ⭐ to reach Planet Protector!" };
+        if (stars >= 50)  return { name: "Green Scout", pct: Math.round(((stars - 50) / 70) * 100), next: "Earn " + (120 - stars) + " more ⭐ to reach Eco Ranger!" };
+        return { name: "Seedling Helper", pct: Math.round((stars / 50) * 100), next: "Earn " + (50 - stars) + " more ⭐ to reach Green Scout!" };
+      }
+
+      function unlockBadge(id) {
+        if (stats.badges.indexOf(id) === -1) stats.badges.push(id);
+      }
+
+      function evaluateBadges() {
+        if (stats.exploredCards.length >= 6) unlockBadge("eco_explorer");
+        if (stats.sortedCount >= 8) unlockBadge("bin_hero");
+        if (stats.missionsDone.length >= 3) unlockBadge("town_builder");
+        if (stats.habitsDone.length >= 6) unlockBadge("habit_hero");
+        if (stats.bestQuizScore >= 6) unlockBadge("quiz_whiz");
+        if (stats.stars >= 150) unlockBadge("planet_guardian");
+      }
+
+      function renderHudAndTrophies() {
+        evaluateBadges();
+        const r = getRankInfo(stats.stars);
+        document.getElementById("starsVal").textContent = stats.stars;
+        document.getElementById("hudBadgeCount").textContent = stats.badges.length;
+
+        document.getElementById("trophyRankName").textContent = r.name;
+        document.getElementById("rankProgressFill").style.width = Math.max(6, r.pct) + "%";
+        document.getElementById("rankNextHint").textContent = r.next;
+        document.getElementById("statExplored").textContent = stats.exploredCards.length + "/6";
+        document.getElementById("statSorted").textContent = stats.sortedCount;
+        document.getElementById("statMissions").textContent = stats.missionsDone.length;
+        document.getElementById("statHabits").textContent = stats.habitsDone.length;
+        document.getElementById("statQuizBest").textContent = stats.bestQuizScore + "/8";
+        document.getElementById("quizBestVal").textContent = stats.bestQuizScore;
+
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+        BADGES.forEach(function (b) {
+          const unlocked = stats.badges.indexOf(b.id) !== -1;
+          const card = document.createElement("div");
+          card.className = "badge-card" + (unlocked ? " unlocked" : "");
+          card.innerHTML =
+            '<div>' + (unlocked ? b.svg : '<span style="font-size:1.8rem;">🔒</span>') + '</div>' +
+            '<div class="badge-name">' + b.name + '</div>' +
+            '<div class="badge-desc">' + b.desc + '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      function setPartnerSpeech(msg) {
+        document.getElementById("coachBubble").textContent = msg;
+      }
+
+      /* ================= PARTNER SELECTOR ================= */
+      function renderPartners() {
+        const list = document.getElementById("partnerList");
+        list.innerHTML = '<span style="font-weight:900; font-size:0.86rem; color:#047857;">🌱 Partner:</span>';
+        PARTNERS.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "partner-chip" + (p.id === stats.partner ? " active" : "");
+          btn.appendChild(createPokeImg(p.id, p.name));
+          const lbl = document.createElement("span");
+          lbl.textContent = p.name;
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            stats.partner = p.id;
+            playSound("pop");
+            saveStats();
+            renderPartners();
+            setPartnerSpeech(p.name + " says: \"" + p.quote + "\"");
+          });
+          list.appendChild(btn);
+        });
+
+        const activeP = PARTNERS.find(function (x) { return x.id === stats.partner; }) || PARTNERS[0];
+        const wrap = document.getElementById("partnerFloatWrap");
+        wrap.innerHTML = "";
+        wrap.appendChild(createPokeImg(activeP.id, activeP.name));
+      }
+
+      /* ================= MODULE 1: ECO EXPLORER ================= */
+      function renderExplorer() {
+        const grid = document.getElementById("ecoCardsGrid");
+        grid.innerHTML = "";
+        ECO_CARDS.forEach(function (c) {
+          const isExp = stats.exploredCards.indexOf(c.id) !== -1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "eco-card-btn" + (c.id === activeEcoCardId ? " active" : "");
+          btn.innerHTML =
+            (isExp ? '<span class="explored-check">✅</span>' : '') +
+            '<span style="font-size:1.65rem;">' + c.icon + '</span><span>' + c.name + '</span>';
+          btn.addEventListener("click", function () {
+            activeEcoCardId = c.id;
+            if (stats.exploredCards.indexOf(c.id) === -1) {
+              stats.exploredCards.push(c.id);
+              stats.stars += 5;
+              saveStats();
+              renderHudAndTrophies();
+              setPartnerSpeech("Awesome! You explored " + c.name + "! +5 ⭐");
+            }
+            playSound(c.id === "water" ? "splash" : "pop");
+            renderExplorer();
+          });
+          grid.appendChild(btn);
+        });
+
+        const card = ECO_CARDS.find(function (x) { return x.id === activeEcoCardId; }) || ECO_CARDS[0];
+        const desc = card.desc[stats.tier] || card.desc.easy;
+        document.getElementById("expSvgWrap").innerHTML = card.svg;
+        document.getElementById("expTitle").textContent = card.icon + " " + card.name;
+        document.getElementById("expDesc").textContent = desc;
+        document.getElementById("expTip").textContent = card.tip;
+        currentSpeakText = card.name + ". " + desc + " Kid Action Tip: " + card.tip;
+      }
+
+      /* ================= MODULE 2: BIN SORTER LAB ================= */
+      function buildSortDeck() {
+        const filtered = stats.tier === "easy"
+          ? SORTER_ITEMS.filter(function (i) { return i.bin !== "reuse"; })
+          : SORTER_ITEMS;
+        sortDeck = shuffle(filtered);
+        sortIdx = 0;
+      }
+
+      function loadSortItem() {
+        sortAnswered = false;
+        if (sortDeck.length === 0) buildSortDeck();
+        const item = sortDeck[sortIdx % sortDeck.length];
+
+        document.getElementById("sortStreakVal").textContent = sortStreak;
+        document.getElementById("sortTotalVal").textContent = stats.sortedCount;
+        document.getElementById("sortEmoji").textContent = item.emoji;
+        document.getElementById("sortItemName").textContent = item.name;
+        document.getElementById("sortFeedback").classList.add("hidden");
+        document.getElementById("sortNextBtn").classList.add("hidden");
+        currentSpeakText = item.name + ". Which bin does it belong in?";
+
+        const bins = stats.tier === "easy"
+          ? [
+              { id: "recycle", label: "♻️ Recycle", cls: "bin-recycle" },
+              { id: "compost", label: "🌱 Compost", cls: "bin-compost" },
+              { id: "trash",   label: "🗑️ Trash",   cls: "bin-trash" }
+            ]
+          : [
+              { id: "recycle", label: "♻️ Recycle",        cls: "bin-recycle" },
+              { id: "compost", label: "🌱 Compost",        cls: "bin-compost" },
+              { id: "reuse",   label: "🔄 Reuse / Donate", cls: "bin-reuse" },
+              { id: "trash",   label: "🗑️ Trash",          cls: "bin-trash" }
+            ];
+
+        const grid = document.getElementById("binsGrid");
+        grid.className = "bins-grid" + (bins.length === 3 ? " three-bins" : "");
+        grid.innerHTML = "";
+
+        bins.forEach(function (b) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bin-card-btn " + b.cls;
+          btn.dataset.correct = b.id === item.bin ? "1" : "0";
+          btn.textContent = b.label;
+          btn.addEventListener("click", function () {
+            if (sortAnswered) return;
+            sortAnswered = true;
+            grid.querySelectorAll(".bin-card-btn").forEach(function (x) {
+              x.disabled = true;
+              if (x.dataset.correct === "1") x.classList.add("correct");
+            });
+
+            const fb = document.getElementById("sortFeedback");
+            if (b.id === item.bin) {
+              stats.stars += 10;
+              stats.sortedCount += 1;
+              sortStreak += 1;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("sortStreakVal").textContent = sortStreak;
+              document.getElementById("sortTotalVal").textContent = stats.sortedCount;
+              fb.className = "feedback-box good";
+              fb.textContent = "♻️ Spot On! +10 ⭐ — " + item.exp;
+              setPartnerSpeech("Way to sort, Earth Guardian! " + item.name + " went right where it belongs!");
+              playSound("fanfare");
+              if (sortStreak > 0 && sortStreak % 5 === 0) launchConfetti();
+            } else {
+              btn.classList.add("wrong");
+              sortStreak = 0;
+              document.getElementById("sortStreakVal").textContent = 0;
+              fb.className = "feedback-box bad";
+              fb.textContent = "🌍 Good try! " + item.exp;
+              playSound("buzz");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("sortNextBtn").classList.remove("hidden");
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      /* ================= MODULE 3: ECO-TOWN BUILDER ================= */
+      function computeTownMetrics() {
+        const cleanPower = town.solar * 20 + town.wind * 20 + (town.hydro ? 30 : 0);
+        const power = Math.min(100, cleanPower + (town.coal ? 45 : 0));
+
+        let air = 70 + (town.park ? 15 : 0) + (town.bike ? 10 : 0) + (town.recycle ? 5 : 0) - (town.coal ? 45 : 0);
+        air = Math.max(10, Math.min(100, air));
+
+        let happy = Math.round(air * 0.45 + power * 0.35 + (town.park ? 8 : 0) + (town.bike ? 6 : 0) + (town.rain ? 5 : 0) + (town.recycle ? 6 : 0));
+        happy = Math.max(10, Math.min(100, happy));
+
+        return { air: air, power: power, happy: happy };
+      }
+
+      function renderEcoTown() {
+        const m = computeTownMetrics();
+
+        // Sync numeric & toggle controls
+        document.getElementById("valSolar").textContent = town.solar;
+        document.getElementById("valWind").textContent = town.wind;
+
+        const btnHydro = document.getElementById("btnHydro");
+        btnHydro.textContent = town.hydro ? "On (+30% ⚡)" : "Off";
+        btnHydro.className = "toggle-pill" + (town.hydro ? " on" : "");
+
+        const btnCoal = document.getElementById("btnCoal");
+        btnCoal.textContent = town.coal ? "On (Smog!)" : "Off (Clean!)";
+        btnCoal.className = "toggle-pill" + (town.coal ? " coal-on" : " on");
+
+        const upgMap = [
+          ["upgPark", "park", "🌳 Tree Park"],
+          ["upgBike", "bike", "🚲 Bike Lanes"],
+          ["upgRain", "rain", "🌧️ Rain Barrels"],
+          ["upgRecycle", "recycle", "♻️ Recycling Center"]
+        ];
+        upgMap.forEach(function (u) {
+          const el = document.getElementById(u[0]);
+          el.textContent = u[2] + ": " + (town[u[1]] ? "On" : "Off");
+          el.className = "toggle-pill" + (town[u[1]] ? " on" : "");
+        });
+
+        // Gauges
+        document.getElementById("gaugeAirVal").textContent = m.air + "%";
+        document.getElementById("gaugeAirFill").style.width = m.air + "%";
+        document.getElementById("gaugePowerVal").textContent = m.power + "%";
+        document.getElementById("gaugePowerFill").style.width = m.power + "%";
+        document.getElementById("gaugeHappyVal").textContent = m.happy + "%";
+        document.getElementById("gaugeHappyFill").style.width = m.happy + "%";
+
+        // Dynamic SVG Scene
+        const skyColor = m.air >= 80 ? "#38bdf8" : m.air >= 50 ? "#7dd3fc" : "#94a3b8";
+        let svg = '<rect width="460" height="240" fill="' + skyColor + '"/>';
+        svg += '<circle cx="408" cy="40" r="22" fill="#fde047"/>';
+
+        // Rainbow & Birds when Clean Air >= 85%
+        if (m.air >= 85) {
+          svg += '<path d="M40,150 A110,110 0 0,1 260,150" fill="none" stroke="#f87171" stroke-width="5" opacity="0.7"/>';
+          svg += '<path d="M46,150 A104,104 0 0,1 254,150" fill="none" stroke="#facc15" stroke-width="5" opacity="0.7"/>';
+          svg += '<path d="M52,150 A98,98 0 0,1 248,150" fill="none" stroke="#4ade80" stroke-width="5" opacity="0.7"/>';
+          svg += '<text x="165" y="48" font-size="18">🐦</text><text x="210" y="36" font-size="16">🐦</text>';
+        }
+
+        // Ground & River
+        svg += '<rect x="0" y="160" width="460" height="80" fill="#22c55e"/>';
+        svg += '<path d="M0,210 Q140,192 280,212 T460,206 L460,240 L0,240 Z" fill="#0284c7"/>';
+
+        // Houses
+        svg += '<rect x="170" y="132" width="42" height="34" fill="#fef3c7" stroke="#78350f" stroke-width="2"/><polygon points="166,132 191,112 216,132" fill="#ef4444"/>';
+        svg += '<rect x="224" y="128" width="46" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><polygon points="220,128 247,108 274,128" fill="#0284c7"/>';
+
+        // Solar Panels
+        for (let s = 0; s < town.solar; s++) {
+          const sx = 14 + s * 34;
+          svg += '<rect class="solar-panel-glow" x="' + sx + '" y="148" width="26" height="16" rx="3" fill="#1d4ed8" stroke="#fef08a" stroke-width="2"/>';
+        }
+
+        // Spinning Wind Turbines
+        for (let w = 0; w < town.wind; w++) {
+          const wx = 296 + w * 38;
+          svg += '<line x1="' + wx + '" y1="96" x2="' + wx + '" y2="162" stroke="#f8fafc" stroke-width="4"/>';
+          svg += '<g class="turbine-blades">' +
+                 '<line x1="' + wx + '" y1="96" x2="' + wx + '" y2="74" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>' +
+                 '<line x1="' + wx + '" y1="96" x2="' + (wx + 19) + '" y2="107" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>' +
+                 '<line x1="' + wx + '" y1="96" x2="' + (wx - 19) + '" y2="107" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>' +
+                 '</g><circle cx="' + wx + '" cy="96" r="3.5" fill="#0f172a"/>';
+        }
+
+        // Hydro Dam
+        if (town.hydro) {
+          svg += '<rect x="330" y="196" width="54" height="28" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>';
+          svg += '<text x="357" y="216" font-size="14" text-anchor="middle">💧⚡</text>';
+        }
+
+        // Old Coal Plant + Smog
+        if (town.coal) {
+          svg += '<rect x="20" y="106" width="44" height="54" fill="#475569" stroke="#1e293b" stroke-width="2"/>';
+          svg += '<rect x="36" y="76" width="12" height="30" fill="#334155"/>';
+          svg += '<circle cx="48" cy="58" r="14" fill="#64748b" opacity="0.75"/><circle cx="72" cy="44" r="18" fill="#64748b" opacity="0.6"/>';
+        }
+
+        // Green Upgrades
+        if (town.park)    svg += '<text x="95" y="162" font-size="26">🌳</text><text x="122" y="166" font-size="24">🌲</text>';
+        if (town.bike)    svg += '<text x="195" y="194" font-size="22">🚲</text>';
+        if (town.rain)    svg += '<text x="272" y="168" font-size="18">🛢️💧</text>';
+        if (town.recycle) svg += '<rect x="285" y="142" width="32" height="24" rx="4" fill="#10b981" stroke="#ffffff" stroke-width="2"/><text x="301" y="159" font-size="14" text-anchor="middle">♻️</text>';
+
+        document.getElementById("ecoTownSvg").innerHTML = svg;
+
+        // Check Guardian Mission completion
+        if (townMissionMode && !townMissionCelebrated) {
+          const mis = TOWN_MISSIONS[townMissionIdx % TOWN_MISSIONS.length];
+          if (mis.check(town, m)) {
+            townMissionCelebrated = true;
+            if (stats.missionsDone.indexOf(mis.id) === -1) stats.missionsDone.push(mis.id);
+            stats.stars += 15;
+            saveStats();
+            renderHudAndTrophies();
+            launchConfetti();
+            playSound("fanfare");
+            const fb = document.getElementById("townFeedback");
+            fb.className = "feedback-box good";
+            fb.textContent = "🎉 GUARDIAN MISSION COMPLETE: " + mis.title + " +15 ⭐!";
+            fb.classList.remove("hidden");
+            setPartnerSpeech("Amazing work! You completed " + mis.title + "!");
+          }
+        }
+      }
+
+      function setupTownMission() {
+        const mis = TOWN_MISSIONS[townMissionIdx % TOWN_MISSIONS.length];
+        townMissionCelebrated = false;
+        town = { solar: 0, wind: 0, hydro: false, coal: true, park: false, bike: false, rain: false, recycle: false };
+        document.getElementById("townMissionText").textContent = "🎯 " + mis.title + " — " + mis.desc;
+        document.getElementById("townFeedback").classList.add("hidden");
+        currentSpeakText = mis.title + ". " + mis.desc;
+        renderEcoTown();
+      }
+
+      /* ================= MODULE 4: WATER & HABIT HEROES ================= */
+      function loadHabit() {
+        habitAnswered = false;
+        const h = HABITS[habitIdx % HABITS.length];
+        document.getElementById("habitDoneVal").textContent = stats.habitsDone.length;
+        document.getElementById("habitPromptTitle").textContent = h.title + ": Which choice helps Earth?";
+        document.getElementById("habitFeedback").classList.add("hidden");
+        document.getElementById("habitNextBtn").classList.add("hidden");
+        currentSpeakText = h.title + ". Which choice helps Earth? " + h.bad.t + ", or " + h.good.t + "?";
+
+        const cards = shuffle([
+          Object.assign({ isGood: true }, h.good),
+          Object.assign({ isGood: false }, h.bad)
+        ]);
+
+        const arena = document.getElementById("habitArena");
+        arena.innerHTML = "";
+        cards.forEach(function (c) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "habit-choice-card";
+          btn.dataset.good = c.isGood ? "1" : "0";
+          btn.innerHTML =
+            '<span style="font-size:3.2rem; line-height:1;">' + c.e + '</span>' +
+            '<span style="font-size:1.05rem; font-weight:900; color:#0f172a;">' + c.t + '</span>';
+          btn.addEventListener("click", function () {
+            if (habitAnswered) return;
+            habitAnswered = true;
+            arena.querySelectorAll(".habit-choice-card").forEach(function (x) {
+              x.disabled = true;
+              if (x.dataset.good === "1") x.classList.add("correct");
+            });
+
+            const fb = document.getElementById("habitFeedback");
+            if (c.isGood) {
+              if (stats.habitsDone.indexOf(h.title) === -1) stats.habitsDone.push(h.title);
+              stats.stars += 10;
+              saveStats();
+              renderHudAndTrophies();
+              document.getElementById("habitDoneVal").textContent = stats.habitsDone.length;
+              fb.className = "feedback-box good";
+              fb.textContent = "🌍 Eco Guardian Choice! +10 ⭐ — " + h.impact;
+              setPartnerSpeech("Heroic eco habit! " + h.impact);
+              playSound("splash");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box hint";
+              fb.textContent = "💡 Next time try: \"" + h.good.t + "\"! " + h.impact;
+              playSound("buzz");
+            }
+            fb.classList.remove("hidden");
+            document.getElementById("habitNextBtn").classList.remove("hidden");
+          });
+          arena.appendChild(btn);
+        });
+      }
+
+      /* ================= MODULE 5: ECO QUIZ ================= */
+      function startQuiz() {
+        quizPos = 0; quizScore = 0;
+        document.getElementById("quizActiveView").classList.remove("hidden");
+        document.getElementById("quizSummaryView").classList.add("hidden");
+        loadQuizQuestion();
+      }
+
+      function loadQuizQuestion() {
+        quizAnswered = false;
+        const pool = QUIZ_BANK[stats.tier];
+        const qObj = pool[quizPos];
+
+        document.getElementById("quizNumVal").textContent = quizPos + 1;
+        document.getElementById("quizScoreVal").textContent = quizScore;
+        document.getElementById("quizProgressFill").style.width = (((quizPos + 1) / 8) * 100) + "%";
+        document.getElementById("quizQText").textContent = qObj.q;
+        document.getElementById("quizFeedback").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        currentSpeakText = qObj.q;
+
+        const correctText = qObj.opts[qObj.ans];
+        const shuffled = shuffle(qObj.opts);
+        const letters = ["A", "B", "C", "D"];
+        const wrap = document.getElementById("quizOpts");
+        wrap.innerHTML = "";
+
+        shuffled.forEach(function (txt, i) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-card";
+          btn.dataset.correct = txt === correctText ? "1" : "0";
+          btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + txt + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            wrap.querySelectorAll(".choice-card").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.correct === "1") b.classList.add("correct");
+            });
+
+            const fb = document.getElementById("quizFeedback");
+            if (txt === correctText) {
+              quizScore += 1;
+              stats.stars += 10;
+              document.getElementById("quizScoreVal").textContent = quizScore;
+              fb.className = "feedback-box good";
+              fb.textContent = "🌿 Earth Guardian Correct! +10 ⭐ — " + qObj.exp;
+              playSound("fanfare");
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback-box bad";
+              fb.textContent = "🌍 Good try! " + qObj.exp;
+              playSound("buzz");
+            }
+
+            fb.classList.remove("hidden");
+            document.getElementById("quizNextBtn").textContent = quizPos === 7 ? "🏆 See Quiz Summary →" : "🎓 Next Question →";
+            document.getElementById("quizNextBtn").classList.remove("hidden");
+            saveStats();
+            renderHudAndTrophies();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function showQuizSummary() {
+        if (quizScore > stats.bestQuizScore) stats.bestQuizScore = quizScore;
+        saveStats();
+        renderHudAndTrophies();
+        document.getElementById("quizActiveView").classList.add("hidden");
+        document.getElementById("quizSummaryView").classList.remove("hidden");
+        document.getElementById("quizSummaryTitle").textContent = "🎓 Quiz Complete: " + quizScore + " / 8!";
+        document.getElementById("quizSummaryText").textContent =
+          quizScore >= 6
+            ? "Fantastic job, Earth Guardian! You earned stars and unlocked the Eco Quiz Whiz badge!"
+            : "Great effort! Explore the Eco Explorer cards and try again to beat your high score!";
+        if (quizScore >= 6) { launchConfetti(); playSound("fanfare"); }
+      }
+
+      /* ================= TAB & AGE TIER SWITCHING ================= */
+      function switchTab(tab) {
+        activeTab = tab;
+        ["explorer", "sorter", "town", "habits", "quiz", "trophies"].forEach(function (k) {
+          document.getElementById("panel-" + k).classList.toggle("hidden", k !== tab);
+          document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+
+        if (tab === "explorer") {
+          document.getElementById("coachKicker").textContent = "🌍 Eco Explorer";
+          setPartnerSpeech("Tap any of the 6 Eco cards to learn how to Reduce, Reuse, Recycle, Compost & Save Energy!");
+          renderExplorer();
+        } else if (tab === "sorter") {
+          document.getElementById("coachKicker").textContent = "♻️ Bin Sorter Lab";
+          setPartnerSpeech("Sort everyday items into the right bin and build a 5-streak for confetti!");
+          buildSortDeck();
+          loadSortItem();
+        } else if (tab === "town") {
+          document.getElementById("coachKicker").textContent = "⚡ Eco-Town Lab";
+          setPartnerSpeech("Turn off the smoky Coal Plant and power up your town with Solar, Wind, and Hydro!");
+          renderEcoTown();
+        } else if (tab === "habits") {
+          document.getElementById("coachKicker").textContent = "💧 Water & Habit Heroes";
+          setPartnerSpeech("Pick the Eco Guardian habit in each everyday showdown to see how much you save!");
+          loadHabit();
+        } else if (tab === "quiz") {
+          document.getElementById("coachKicker").textContent = "🎓 Eco Quiz";
+          setPartnerSpeech("Answer 8 age-scaled Earth Guardian questions to earn bonus stars!");
+          startQuiz();
+        } else {
+          document.getElementById("coachKicker").textContent = "🏆 Trophy Case";
+          setPartnerSpeech("Collect all 6 Earth Guardian Badges and climb to Master Earth Guardian!");
+          renderHudAndTrophies();
+        }
+      }
+
+      function setAgeTier(tier) {
+        stats.tier = tier;
+        ["easy", "med", "hard"].forEach(function (k) {
+          document.getElementById("age-" + k).classList.toggle("active", k === tier);
+        });
+        saveStats();
+        if (activeTab === "explorer") renderExplorer();
+        else if (activeTab === "sorter") { buildSortDeck(); loadSortItem(); }
+        else if (activeTab === "quiz") startQuiz();
+      }
+
+      /* ================= EVENT LISTENERS & BOOT ================= */
+      loadStats();
+
+      const sfxBtn = document.getElementById("sfxBtn");
+      const voiceBtn = document.getElementById("voiceBtn");
+      function syncAudioBtns() {
+        sfxBtn.textContent = stats.soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        sfxBtn.classList.toggle("off", !stats.soundOn);
+        voiceBtn.textContent = stats.voiceOn ? "🗣️ Read Aloud: On" : "🔇 Read Aloud: Off";
+        voiceBtn.classList.toggle("off", !stats.voiceOn);
+      }
+      syncAudioBtns();
+
+      sfxBtn.addEventListener("click", function () { stats.soundOn = !stats.soundOn; syncAudioBtns(); saveStats(); });
+      voiceBtn.addEventListener("click", function () {
+        stats.voiceOn = !stats.voiceOn;
+        syncAudioBtns();
+        saveStats();
+        if (!stats.voiceOn && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      });
+
+      document.getElementById("readBannerBtn").addEventListener("click", function () {
+        speak(currentSpeakText || document.getElementById("coachBubble").textContent);
+      });
+      document.getElementById("expReadBtn").addEventListener("click", function () { speak(currentSpeakText); });
+
+      ["easy", "med", "hard"].forEach(function (t) {
+        document.getElementById("age-" + t).addEventListener("click", function () { setAgeTier(t); });
+      });
+
+      ["explorer", "sorter", "town", "habits", "quiz", "trophies"].forEach(function (tab) {
+        document.getElementById("tab-" + tab).addEventListener("click", function () { switchTab(tab); });
+      });
+
+      // Module 2 events
+      document.getElementById("sortNextBtn").addEventListener("click", function () { sortIdx += 1; loadSortItem(); });
+
+      // Module 3 Eco-Town events
+      document.getElementById("townFreeBtn").addEventListener("click", function () {
+        townMissionMode = false;
+        this.classList.add("active");
+        document.getElementById("townMissionBtn").classList.remove("active");
+        document.getElementById("townMissionBox").classList.add("hidden");
+        document.getElementById("townFeedback").classList.add("hidden");
+      });
+      document.getElementById("townMissionBtn").addEventListener("click", function () {
+        townMissionMode = true;
+        this.classList.add("active");
+        document.getElementById("townFreeBtn").classList.remove("active");
+        document.getElementById("townMissionBox").classList.remove("hidden");
+        setupTownMission();
+      });
+      document.getElementById("nextTownMissionBtn").addEventListener("click", function () {
+        townMissionIdx += 1;
+        setupTownMission();
+      });
+
+      document.querySelectorAll(".step-btn[data-pwr]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const k = btn.getAttribute("data-pwr");
+          const d = parseInt(btn.getAttribute("data-d"), 10);
+          town[k] = Math.max(0, Math.min(4, town[k] + d));
+          playSound("pop");
+          renderEcoTown();
+        });
+      });
+      document.getElementById("btnHydro").addEventListener("click", function () { town.hydro = !town.hydro; playSound("splash"); renderEcoTown(); });
+      document.getElementById("btnCoal").addEventListener("click", function () { town.coal = !town.coal; playSound("pop"); renderEcoTown(); });
+      [["upgPark", "park"], ["upgBike", "bike"], ["upgRain", "rain"], ["upgRecycle", "recycle"]].forEach(function (u) {
+        document.getElementById(u[0]).addEventListener("click", function () {
+          town[u[1]] = !town[u[1]];
+          playSound(u[1] === "rain" ? "splash" : "pop");
+          renderEcoTown();
+        });
+      });
+
+      // Module 4 Habit events
+      document.getElementById("habitNextBtn").addEventListener("click", function () { habitIdx += 1; loadHabit(); });
+
+      // Module 5 Quiz events
+      document.getElementById("quizReadBtn").addEventListener("click", function () { speak(currentSpeakText); });
+      document.getElementById("quizNextBtn").addEventListener("click", function () {
+        if (quizPos === 7) showQuizSummary();
+        else { quizPos += 1; loadQuizQuestion(); }
+      });
+      document.getElementById("quizReplayBtn").addEventListener("click", startQuiz);
+      document.getElementById("quizSwitchTierBtn").addEventListener("click", function () {
+        const nextTier = stats.tier === "easy" ? "med" : stats.tier === "med" ? "hard" : "easy";
+        setAgeTier(nextTier);
+      });
+
+      // Module 6 Safe Two-Step Inline Reset
+      document.getElementById("resetInitBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.remove("hidden");
+      });
+      document.getElementById("resetCancelBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+      });
+      document.getElementById("resetYesBtn").addEventListener("click", function () {
+        stats = {
+          stars: 0, badges: [], bestQuizScore: 0, exploredCards: ["reduce"],
+          sortedCount: 0, missionsDone: [], habitsDone: [], partner: 492,
+          tier: stats.tier, soundOn: stats.soundOn, voiceOn: stats.voiceOn
+        };
+        sortStreak = 0;
+        saveStats();
+        document.getElementById("resetConfirmBox").classList.add("hidden");
+        renderPartners();
+        renderHudAndTrophies();
+        playSound("pop");
+      });
+
+      // Initial Boot
+      ["easy", "med", "hard"].forEach(function (k) {
+        document.getElementById("age-" + k).classList.toggle("active", k === stats.tier);
+      });
+      renderPartners();
+      renderHudAndTrophies();
+      switchTab("explorer");
+    });
+  </script>
+</body>
+</html>
